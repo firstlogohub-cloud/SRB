@@ -1,0 +1,117 @@
+{% extends 'bookings/templates/main.html' %}
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% block content %} 
+<style>
+    body{
+        background:url('../../static/img/barbershop-pattern.jpg') !important;
+        background-attachment: fixed;
+    }
+</style>
+<section>
+  <div class="page-header mt-5 mb-5">
+    <div class="container">
+        <div class="row equal">
+            <div class="col-md-4 col-lg-4 col-xl-4 col-sm-12 col-xs-12 text-center" style="padding:56px;border: 5px solid black;">                
+                <h1 style="font-weight: 600;">
+               {{ branch.salon.name }}
+                </h1>
+                <h3>{{ branch.name }}</h3>
+                <p style="font-size: 1rem;">
+                {{ branch.location }}
+                </p>
+                {% if branch.booking_status %}
+                <a href="{% url 'select_branch_services' branch.slug %}" class="btn bg-gradient-primary float-right p-3" style="margin-top: auto;margin-bottom: 10px;">{% trans "Book now" %}</a>
+                {% endif %}
+        </div>
+            <div class="col-md-8 col-lg-8 col-xl-8 col-sm-12 col-xs-12 p-0">
+                <img src="{{ MEDIA_URL }}{{ branch.banner }}" alt="" style="width:100%">
+            </div>
+
+        </div>
+
+
+        <div class="row pt-5">
+            <div class="col-md-8 col-lg-8 col-xl-8 col-sm-12 col-xs-12">
+                <h1 class="mb-3">{% trans "Working times" %}</h1>
+                {% if branch.gender_type == "male" %}
+                <p class="mb-3" style="font-size:16px;display: inline;font-size: 18px;display: inline;padding: 1px 10px 6px 10px;border-radius: 50px;background: black;color: #fff;"><i class="fa fa-male"></i> {% trans "male" %}</p>
+                {% endif %}
+
+                {% if branch.gender_type == "female" %}
+                <p class="mb-3" style="font-size:16px;display: inline;font-size: 18px;display: inline;padding: 1px 10px 6px 10px;border-radius: 50px;background: black;color: #fff;"><i class="fa fa-female"></i> {% trans "female" %}</p>
+                {% endif %}
+                {% comment %} <p style="font-size: 1.1rem;margin-top:10px;">{{ branch.description }}</p> {% endcomment %}
+                <p style="font-size: 1.1rem;margin-top:10px;">
+                    {% if shifts %}  
+                    <div class="card bg-white">
+                        <div class="table-responsive">
+                          <table class="table align-items-center mb-0">
+                            <thead>
+                              <tr>
+                                <th class="text-uppercase text-secondary font-weight-bolder opacity-7 ">{% trans 'Day' %}</th>
+                                <th class="text-uppercase text-secondary font-weight-bolder opacity-7 ps-2">{% trans 'From' %}</th>
+                                <th class="text-center text-uppercase text-secondary font-weight-bolder opacity-7">{% trans 'To' %}</th>                                
+                              </tr>
+                            </thead> 
+                            <tbody>                                
+                                {% for shift in shifts %}
+                              <tr>
+                                <td>                                  
+                                  {% trans shift.week_day %}
+                                </td>
+                                <td>
+                                    <p class="text-uppercase font-weight-bolder h5">{{ shift.shift_start|time:'H:i A' }}</p>
+                                </td>
+                                <td class="align-middle text-center text-sm">
+                                    <p class="text-uppercase font-weight-bolder h5">{{ shift.shift_end|time:'H:i A' }}</p>
+                                </td>
+                              </tr>
+                              {% endfor %}                              
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>    
+                      {% endif %}
+                </p>
+            </div>
+            <div class="col-md-4 col-lg-4 col-xl-4 col-sm-12 col-xs-12">                
+                <h1 class="mb-3">{% trans "Location" %}</h1>
+                <p style="font-size: 1rem;">{{ branch.location }}</p>
+                <a href="{% if branch.lat != null and branch.longt != null %}https://www.google.com/maps/search/?api=1&query=24.829454651481267,46.68144915045646 {% else %}  javascript:void(0); {% endif %}">
+                    <img src="../../static/img/location-icon.png" class="w-20">
+                </a>                
+            </div>
+        </div>
+            <hr style="color:#000;opacity: 1;height: 1px;">
+            <section>
+            <h1 class="mb-5 text-center">{% trans "services" %}</h1>
+            <div class="row">
+                {% for service in branch.service_set.all %}
+                <div class="col-md-2 col-lg-2 col-xl-2 col-sm-4 col-xs-4 text-center list-services mt-4">
+                    <div style="position:relative;">
+                        <img style="width:100px;height:auto;margin-bottom:15px" src="{{ MEDIA_URL }}{{service.image.image}}" />
+                        <h5 class="font-weight-bolder">{{service.name}}</h5>
+                        <p>{{ service.price }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            </section>
+            <hr style="color:#000;opacity: 1;height: 1px;">
+            <h1 class="mb-5 text-center">{% trans "Employees" %}</h1>
+            <div class="row">
+                {% for employee in branch.employee_set.all %}
+                <div class="col-md-2 col-lg-2 col-xl-2 col-sm-4 col-xs-4 text-center">
+                    <div style="position:relative;">
+                        <img style="width:100px;height:auto;margin-bottom:15px" src="{{ MEDIA_URL }}default-user.png" />
+                        <p>{{employee.name}}</p>
+                    </div>
+
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+  </div>
+</section>
+{% endblock %}

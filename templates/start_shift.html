@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load static %}
+
+{% block content %}
+<main class="main-content mt-0 ps ps__rtl">
+    <section>
+      <div class="page-header min-vh-75" style="background-color: #fbfbfb;border-radius: 7px;">
+        <div class="container">
+          <div class="row">
+            <div class="col-xl-4 col-lg-5 col-md-6 d-flex flex-column mx-auto">
+
+            </div>
+            <div class="d-flex flex-column mx-auto">
+              <div class="card card-plain dir-rtl" style="border:none !important;">
+                <div class="card-body">
+                    <div style="text-align: center;">
+                        <img src="{% static 'img/start-shift.png' %}" style="max-width: 100%;">
+                        <p style="color:#8e8e8e;font-style:italic">{% trans 'work shift did not started yet, please click the button below to start the shift so you can create invoices' %}</p>
+                        <form method= "POST" action="{% url 'performstartshift' %}" style="display: inline-block;">
+                            {% csrf_token %}
+                            <button type="submit" id="startshift" class="btn bg-gradient-info mb-0"><i class="fa fa-clock-o" aria-hidden="true"></i>  {% trans 'please start the shift first' %}</button>
+                        </form>
+                        <span class="mx-2">{% trans "or" %}</span>
+                        <form method= "POST" action="{% url 'reopen_last_shift' %}" style="display: inline-block;">
+                          {% csrf_token %}
+                          <button type="submit" id="reopenshift" class="btn bg-gradient-info mb-0"><i class="fa fa-undo-alt" aria-hidden="true"></i>  {% trans 're-open last shift' %}</button>
+                      </form>
+                    
+                    </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-xl-4 col-lg-5 col-md-6 d-flex flex-column mx-auto">
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  <div class="ps__rail-x" style="left: 0px; bottom: 0px;"><div class="ps__thumb-x" tabindex="0" style="left: 0px; width: 0px;"></div></div><div class="ps__rail-y" style="top: 0px; right: 1905px;"><div class="ps__thumb-y" tabindex="0" style="top: 0px; height: 0px;"></div></div></main>
+<script>
+  $('#startshift').click(function() {
+    $(this).attr('disabled', 'disabled');
+    $(this).parents('form').submit();
+});
+</script>
+
+<script>
+  $('#reopenshift').click(function() {
+    $(this).attr('disabled', 'disabled');
+    $(this).parents('form').submit();
+});
+</script>
+{% endblock %}

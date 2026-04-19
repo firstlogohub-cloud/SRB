@@ -1,0 +1,104 @@
+{% extends booking_template %}
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% block content %}  
+<style>
+  hr{
+    color: #c3c3c3 !important;
+  }
+</style>
+<section>
+  <div class="page-header">
+      <div class="row">            
+        <div class="col-xl-12 col-lg-12 col-md-12 d-flex flex-column mx-auto">
+          <div class="card card-plain mt-5 pt-5 {% if LANGUAGE_BIDI %}dir-rtl{%endif%}" style="background: #ffffff;">
+            <div class="card-header pb-0 text-left bg-transparent">
+              <div style="text-align: center;">
+                <h3 class="font-weight-bolder text-info">{% trans 'Which employee you would like preffer  ?' %}</h3>                    
+              </div>    
+            </div>
+            <div class="card-body">
+              {% include "bookings/templates/booked.html" %}
+                <form action="{% url 'select_employee' %}" method="POST">
+                {% csrf_token %}
+                {% if employees %}
+               <div class="row mt-5 mb-5"> 
+                <div class="col-xl-4 col-md-4 col-sm-12 col-xs-12 mb-xl-0 pt-4">
+                  {% include "bookings/templates/booking_data.html" %}
+                </div>
+                
+                <div class="col-xl-8 col-md-8 col-sm-12 col-xs-12 mb-xl-0 overflow-auto" style="max-height: 600px;">
+                  <div class="row overflow-auto">
+                
+                {% for employee in employees %}                    
+                <div class="col-xl-4 col-md-4 col-sm-6 col-xs-12 mb-xl-0 mt-2">
+                    <input type="radio" name="employee" value="{{employee.0}}" data-emp="{{employee.1}}" id="{{employee.0}}" class="service-image invisible" />
+                    <label class="service-image border border-secondary border-0" for="{{employee.0}}">
+                        <div class="card">
+                            <div class="card-body p-1 py-3">
+                              <div class="row">
+                                <div class="col-12">
+                                  <div class="numbers">
+                                    <h5 class="font-weight-bolder mb-0">
+                                      {{employee.1}}
+                                    </h5>
+                                  </div>
+                                </div>                                   
+                              </div>
+                            </div>
+                          </div>
+                    </label>                        
+                  </div>
+                  {% endfor %}
+                  </div>
+                  </div>
+                  </div>
+                  {% else %} 
+                <div class="alert alert-primary alert-dismissible fade show text-center mt-5 mb-5" role="alert">
+                  <span class="alert-icon"><i class="ni ni-scissors text-white h4"></i></span>
+                  <span class="alert-text text-white text-center h5">---- {% trans 'No employees available now' %} ---- </span>
+                  <span class="alert-icon"><i class="ni ni-scissors text-white h4"></i></span>
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+                {% endif %}
+               <div class="row"> 
+                <div class="col-md-6 col-sm-6 col-xs-6 m-auto">
+                  <a href="{% url 'select_branch_services' branch_data.slug %}" class="btn btn-primary w-100 btn-lg p-3 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}" role="button" aria-pressed="true"><i class="fa {% if LANGUAGE_BIDI%} fa-arrow-right {%else%} fa-arrow-left {%endif%}"></i> {% trans "back" %} </a>
+                  </div>
+                {% if employees %}
+                <div class="col-md-6 col-sm-6 col-xs-6 m-auto">
+                  <button type="submit" onclick="return validate()" class="btn btn-primary btn-lg w-100 p-3 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "next" %} <i class="fa {% if LANGUAGE_BIDI%} fa-arrow-left {%else%} fa-arrow-right {%endif%}"></i></button>
+                 </div>
+                 {% endif %}
+                
+              </div>
+               </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-4 col-lg-5 col-md-6 d-flex flex-column mx-auto">              
+        </div>
+      </div>
+  </div>
+</section>
+<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+  $(document).ready(function() {
+    $('input:radio').change(function() {
+      $('.emp_tag').html('');
+      $('.emp_tag').append(`<div class="col-12"><center>
+                    <h5 class="font-weight-bolder">`+$(this).data('emp')+`</h5>
+          </div><hr>`);
+    })
+
+    {% if booking_emp %}  
+    $('input:radio#{{ booking_emp.id }}').trigger('click')
+    {% endif %}
+
+  })
+  function validate(){return!($('input[name="employee"]:checked').length<1)||(Swal.fire({position:"top-end",icon:"error",title:'{% trans "select an employee" %}',showConfirmButton:!1,timer:1500}),!1)}
+</script>
+{% endblock %}

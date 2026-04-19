@@ -1,0 +1,1529 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load has_group %}
+ {% load i18n %}
+ {% load humanize l10n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %} -->
+
+
+{% block content%}
+<style>
+.card.z-index-2{
+  min-height:100% !important;
+}
+  .row{
+    padding: 0px 15px;
+  }
+  h5{
+    font-size: 1rem !important;
+    font-weight: bold;
+  }
+  .card:not(.card-red):not(.card-green):not(.chart-card){
+    /*background:#faf8ff !important;*/
+    background:radial-gradient(at 20% 30%, #F7F4FF 0%, transparent 60%), radial-gradient(at 80% 25%, #FBF2F7 0%, transparent 60%), radial-gradient(at 70% 75%, #F4F1FF 0%, transparent 65%), radial-gradient(at 30% 70%, #F6EDF4 0%, transparent 65%), linear-gradient(180deg, #FCFAFF 0%, #FCFAFF 100%);
+    /*border:1px solid #e4d0ff;*/
+  }
+</style>
+<div class="row">
+  {% if messages %}
+  {% for message in messages %}
+  {%if message.tags == 'error'%}
+  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+    <span style="color:#fff">{{message}}</span>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true" style="color:#fff">&times;</span>
+    </button>
+</div>
+</div>
+    {%endif%}
+  {% endfor %}
+  {% endif %}
+  {% if request.user|has_group:"salon manager" %}
+
+  <!-- admin total salses-->
+
+<div class="row">
+  <div class="nav-wrapper position-relative end-0 text-center">
+    <ul class="nav nav-pills nav-fill  p-0 py-0" role="tablist">
+       <li class="nav-item">
+          <a class="nav-link mytab mb-0 px-0 py-2 active" style="font-size: 18px;" data-bs-toggle="tab" href="#day-tab" role="tab" aria-controls="dashboard" aria-selected="false">
+            {% trans "current day" %}
+          </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link mytab mb-0 px-0 py-2" style="font-size: 18px;" data-bs-toggle="tab" href="#month-tab" role="tab" aria-controls="profile" aria-selected="true">
+          {% trans "current month" %}
+        </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link mytab mb-0 px-0 py-2" style="font-size: 18px;" data-bs-toggle="tab" href="#overall-tab" role="tab" aria-controls="profile" aria-selected="true">
+        {% trans "overall" %}
+      </a>
+   </li>
+     </ul>
+ </div> <!--end of nav-wrapper for tabs menu-->
+</div>
+
+ <div class="tab-content">
+  <div class="tab-pane fade show" id="overall-tab" role="tabpanel" aria-labelledby="first-tab">
+  
+  <div class="row p-0 row-eq-height">
+    <h3 class="mb-4 mt-4">{% trans "total report" %}</h3>
+    <div class="col-md-8 mb-5">
+      <div class="card chart-card z-index-2">
+        <div class="card-header">
+          <h5>{% trans "sales and purchases overview" %}</h5>
+        </div>
+        <div class="card-body p-3">
+          <div class="chart">
+            <canvas id="line-chart" class="chart-canvas" style="max-height: 289px !important;"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-5">
+      <div class="card chart-card z-index-2">
+        <div class="card-header">
+          <h5>{% trans "best selling services" %}</h5>
+        </div>
+        <div class="card-body p-3">
+          <div class="chart">
+            <canvas id="pie-chart" class="chart-canvas" ></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row p-0">
+
+    <div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+      <div class="card">
+        <div class="card-body p-1 py-3">
+          <div class="row">
+            <div class="col-8" style="display:flex;align-items:center">
+              <div class="numbers">
+                <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total_sales" %}</p>
+                <h5 class="font-weight-bolder mb-0">
+                    
+                    {{ total_sales|floatformat:2|intcomma }} <span class="icon-saudi_riyal"></span>
+
+                </h5>
+              </div>
+            </div>
+            <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-sales.svg" class="svgimg"  />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+      <div class="card">
+        <div class="card-body p-1 py-3">
+          <div class="row">
+            <div class="col-8" style="display:flex;align-items:center">
+              <div class="numbers">
+                <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total credit sales" %}</p>
+                <h5 class="font-weight-bolder mb-0">
+                    
+                    {{ total_credit_sales|floatformat:2|intcomma }} <span class="icon-saudi_riyal"></span>
+
+                </h5>
+              </div>
+            </div>
+            <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-credit.svg" class="svgimg"  />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+      <div class="card">
+        <div class="card-body p-1 py-3">
+          <div class="row">
+            <div class="col-8" style="display:flex;align-items:center">
+              <div class="numbers">
+                <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total cash sales" %}</p>
+                <h5 class="font-weight-bolder mb-0">
+                    
+                    {{ total_cash_sales|floatformat:2|intcomma }} <span class="icon-saudi_riyal"></span>
+
+                </h5>
+              </div>
+            </div>
+            <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-cash.svg" class="svgimg"  />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+      <div class="card">
+        <div class="card-body p-1 py-3">
+          <div class="row">
+            <div class="col-8" style="display:flex;align-items:center">
+              <div class="numbers">
+                <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total sales invoices" %}</p>
+                <h5 class="font-weight-bolder mb-0">
+                    
+                    {{ sales_invoices_count}}
+
+                </h5>
+              </div>
+            </div>
+            <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-invoices.svg" class="svgimg"  />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- end of admin total sales-->
+    {% endif %}
+    {% if request.user|has_group:"salon manager" %}
+    <!-- admin total purchases-->
+    <div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+      <div class="card">
+        <div class="card-body p-1 py-3">
+          <div class="row">
+            <div class="col-8" style="display:flex;align-items:center">
+              <div class="numbers">
+                <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total_purchases" %}</p>
+                <h5 class="font-weight-bolder mb-0">
+                    {% if total_purchases %}
+                    {{total_purchases|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span>
+                    {%else%}
+                    0.00 <span class="icon-saudi_riyal"></span>
+                    {% endif %}
+                  <!-- <span class="text-danger text-sm font-weight-bolder">-2%</span> -->
+                </h5>
+              </div>
+            </div>
+            <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-purchases.svg" class="svgimg"  />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+      <div class="card">
+        <div class="card-body p-1 py-3">
+          <div class="row">
+            <div class="col-8" style="display:flex;align-items:center">
+              <div class="numbers">
+                <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total_incidental_purchases" %}</p>
+                <h5 class="font-weight-bolder mb-0">
+                    {{total_incidental_purchases|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span>
+                  <!-- <span class="text-danger text-sm font-weight-bolder">-2%</span> -->
+                </h5>
+              </div>
+            </div>
+            <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-incidental-purchases.svg" class="svgimg"  />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+      <div class="card">
+        <div class="card-body p-1 py-3">
+          <div class="row">
+            <div class="col-8" style="display:flex;align-items:center">
+              <div class="numbers">
+                <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total general expenses" %}</p>
+                <h5 class="font-weight-bolder mb-0">
+                    {{total_general_expenses|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span>
+                </h5>
+              </div>
+            </div>
+            <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-general-expenses.svg" class="svgimg"  />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+      <div class="card">
+        <div class="card-body p-1 py-3">
+          <div class="row">
+            <div class="col-8" style="display:flex;align-items:center">
+              <div class="numbers">
+                <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total profit" %}</p>
+                <h5 class="font-weight-bolder mb-0">
+                    {{total_profit|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span>
+                </h5>
+              </div>
+            </div>
+            <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-profit.svg" class="svgimg"  />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--end of admin total purchases-->
+    <div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+      <div class="card {% if branch_credit_amout.final_credit > 0 %}card-green{% else %}card-red{% endif %}">
+        <div class="card-body p-1 py-3">
+          <div class="row">
+            <div class="col-8" style="display:flex;align-items:center">
+              <div class="numbers">
+                <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "branch credit amount" %}</p>
+                <h5 class="font-weight-bolder mb-0">
+                    {{branch_credit_amount.final_credit|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span>
+                </h5>
+              </div>
+            </div>
+            <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon {% if branch_credit_amout.final_credit > 0 %}icon-green{% else %}icon-red{% endif %} icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/branch-credit.svg" class="svgimg"  />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+      <div class="card {% if cashier_cash_amount.current_cash_amount > 0 %}card-green{% else %}card-red{% endif %}">
+        <div class="card-body p-1 py-3">
+          <div class="row">
+            <div class="col-8" style="display:flex;align-items:center">
+              <div class="numbers">
+                <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "cashier cash amount" %}</p>
+                <h5 class="font-weight-bolder mb-0">
+                    {{cashier_cash_amount.current_cash_amount|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span>
+                </h5>
+              </div>
+            </div>
+            <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon {% if cashier_cash_amount.current_cash_amount > 0 %}icon-green{% else %}icon-red{% endif %} icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-cashier-cash.svg" class="svgimg"  />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+
+    <div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+      <div class="card {% if shift_status %}card-green{% else %}card-red{% endif %}">
+        <div class="card-body p-1 py-3">
+          <div class="row">
+            <div class="col-8" style="display:flex;align-items:center">
+              <div class="numbers">
+                <h5 class="font-weight-bolder mb-2">
+                  {% if shift_status %}
+                    {% trans "branch" %} {% trans "opened" %} 
+                  {% else %}
+                  {% trans "closed" %}
+                  {% endif %}
+                </h5>
+                  {% if shift_status %}
+                  <p class="text-sm mb-0 text-capitalize font-weight-bold">
+                    {{shift.start_at|date:'Y-m-d • h:i A'}}
+                  </p>
+                  {% endif %}
+              </div>
+            </div>
+            <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon {% if shift_status %}icon-green{% else %}icon-red-shift{% endif %} icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-shift.svg" class="svgimg"  />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  {%if request.user|has_group:"salon manager"%}
+<div class="row p-0">
+  <h3 class="mb-4 mt-4">{% trans "Sales wise employees" %} ({% trans "overall" %})</h3>
+  
+  {% for employee_sales in employees_sales %}
+  {% for employee in employees %}
+  {% if employee_sales.employee == employee.id %}
+  <div class="col-xl-4 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+    <div class="card" style="background:radial-gradient(at 20% 30%, #F7F4FF 0%, transparent 60%), radial-gradient(at 80% 25%, #FBF2F7 0%, transparent 60%), radial-gradient(at 70% 75%, #F4F1FF 0%, transparent 65%), radial-gradient(at 30% 70%, #F6EDF4 0%, transparent 65%), linear-gradient(180deg, #FCFAFF 0%, #FCFAFF 100%) !important;">
+      <div class="card-body px-3 py-3">
+            <!-- <div class="numbers">
+              <h5 class="mb-0 text-capitalize font-weight-bold">{{employee.name}}</h5>
+              <hr class="horizontal dark mt-0">
+              <p class="text-sm mb-0">
+                {% trans "total sales" %}: {{employee_sales.total|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span>
+              </p>
+              {% for employee_commissions in employees_commissions %}
+              {% if employee_commissions.employee == employee.id %}
+              <p class="text-sm mb-0">
+              {% trans "total commissions" %}: {{employee_commissions.total|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span>
+              </p>
+              <p class="text-sm mb-0">
+              {% trans "paid commissions" %}: {{employee_commissions.paid|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span>
+              </p>
+              <p class="text-sm mb-0">
+              {% trans "remaining commissions" %}: {{employee_commissions.remaining|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span>
+              </p>
+              {%endif%}
+              {%endfor%}
+            </div> -->
+            <div class="numbers">
+              <h5 class="mb-0 text-capitalize font-weight-bold text-center">{{employee.name}}</h5>
+              <hr class="horizontal dark mt-0">
+              <div class="row">
+                <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+                  <p class="text-sm mb-0">{% trans "total sales" %}</p>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+                  <p class="text-sm mb-0 {%if LANGUAGE_BIDI %}float-left{%else%}float-right{%endif%}">{{employee_sales.total|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span></p>
+                </div>
+                {% for employee_commissions in employees_commissions %}
+              {% if employee_commissions.employee == employee.id %}
+                <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+                  <p class="text-sm mb-0">{% trans "total commissions" %}</p>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+                  <p class="text-sm mb-0 {%if LANGUAGE_BIDI %}float-left{%else%}float-right{%endif%}">{{employee_commissions.total|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span></p>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+                  <p class="text-sm mb-0">{% trans "paid commissions" %}</p>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+                  <p class="text-sm mb-0 {%if LANGUAGE_BIDI %}float-left{%else%}float-right{%endif%}">{{employee_commissions.paid|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span></p>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+                  <p class="text-sm mb-0">{% trans "remaining commissions" %}</p>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+                  <p class="text-sm mb-0 {%if LANGUAGE_BIDI %}float-left{%else%}float-right{%endif%}">{{employee_commissions.remaining|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span></p>
+                </div>
+                {%endif%}
+                {%endfor%}
+              </div>
+            </div>
+      </div>
+    </div>
+  </div>
+  {%endif%}
+  {%endfor%}
+  {%endfor%}
+</div>
+
+<div class="row p-0 row-eq-height">
+  <h3 class="mb-4 mt-4">{% trans "best employee" %}</h3>
+  
+  {% for best_employee in best_employees %}
+  <div class="col-md-12">
+    <div class="card z-index-2 mb-4" style="background:radial-gradient(at 20% 30%, #F7F4FF 0%, transparent 60%), radial-gradient(at 80% 25%, #FBF2F7 0%, transparent 60%), radial-gradient(at 70% 75%, #F4F1FF 0%, transparent 65%), radial-gradient(at 30% 70%, #F6EDF4 0%, transparent 65%), linear-gradient(180deg, #FCFAFF 0%, #FCFAFF 100%) !important;">
+      <div class="card-body p-3 pt-0 pb-0" style="display:flex;align-items:center;">
+        <img src="{{ MEDIA_URL }}icons/1st.gif" style="max-width: 130px;margin-top: -16px;" />
+        {% for employee in employees %}
+        {% if employee.id == best_employee.employee %}
+        <div>
+        <h3 class="fst mb-2">{{employee.name}}</h3>
+        <p>{% trans "with total sales" %}: {{best_employee.total_sales|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span></p>
+        </div>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{%endif%}
+</div>
+</div><!--end of tab-pane overall-->
+
+
+
+
+
+<!-- this month start-->
+
+<div class="tab-pane fade show" id="month-tab" role="tabpanel" aria-labelledby="second-tab">
+{%if request.user|has_group:"salon manager" %}
+
+<div class="row p-0">
+  <h3 class="mb-4 mt-4">{% trans "total report" %} ({{today|date:"F"}})</h3>
+    <div class="col-md-8 mb-5">
+      <div class="card chart-card z-index-2">
+        <div class="card-header">
+          <h5>{% trans "sales and purchases overview" %}</h5>
+        </div>
+        <div class="card-body p-3">
+          <div class="chart">
+            <canvas id="line-chart-month" class="chart-canvas" style="max-height: 289px !important;"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-5">
+      <div class="card chart-card z-index-2">
+        <div class="card-header">
+          <h5>{% trans "best selling services" %}</h5>
+        </div>
+        <div class="card-body p-3">
+          <div class="chart">
+            <canvas id="pie-chart-month" class="chart-canvas" ></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  <!-- this month sales-->
+  <div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+    <div class="card">
+      <div class="card-body p-1 py-3">
+        <div class="row">
+          <div class="col-8" style="display:flex;align-items:center">
+            <div class="numbers">
+              <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total_sales" %}</p>
+              <h5 class="font-weight-bolder mb-0">
+                  
+                  {{ total_sales_this_month|floatformat:2|intcomma }} <span class="icon-saudi_riyal"></span>
+
+              </h5>
+            </div>
+          </div>
+          <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-sales.svg" class="svgimg"  />
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+    <div class="card">
+      <div class="card-body p-1 py-3">
+        <div class="row">
+          <div class="col-8" style="display:flex;align-items:center">
+            <div class="numbers">
+              <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total credit sales" %}</p>
+              <h5 class="font-weight-bolder mb-0">
+                  
+                  {{ total_credit_sales_this_month|floatformat:2|intcomma }} <span class="icon-saudi_riyal"></span>
+
+              </h5>
+            </div>
+          </div>
+          <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-credit.svg" class="svgimg"  />
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+    <div class="card">
+      <div class="card-body p-1 py-3">
+        <div class="row">
+          <div class="col-8" style="display:flex;align-items:center">
+            <div class="numbers">
+              <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total cash sales" %}</p>
+              <h5 class="font-weight-bolder mb-0">
+                  
+                  {{ total_cash_sales_this_month|floatformat:2|intcomma }} <span class="icon-saudi_riyal"></span>
+
+              </h5>
+            </div>
+          </div>
+          <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-cash.svg" class="svgimg"  />
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+    <div class="card">
+      <div class="card-body p-1 py-3">
+        <div class="row">
+          <div class="col-8" style="display:flex;align-items:center">
+            <div class="numbers">
+              <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total sales invoices" %}</p>
+              <h5 class="font-weight-bolder mb-0">
+                  
+                  {{ sales_invoices_count_this_month}}
+
+              </h5>
+            </div>
+          </div>
+          <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-invoices.svg" class="svgimg"  />
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<!-- end of this month sales-->
+<!-- this month purchases -->
+<div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+  <div class="card">
+    <div class="card-body p-1 py-3">
+      <div class="row">
+        <div class="col-8" style="display:flex;align-items:center">
+          <div class="numbers">
+            <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total_purchases" %}</p>
+            <h5 class="font-weight-bolder mb-0">
+                {% if total_purchases %}
+                {{total_purchases_this_month|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span>
+                {%else%}
+                0.00 <span class="icon-saudi_riyal"></span>
+                {% endif %}
+              <!-- <span class="text-danger text-sm font-weight-bolder">-2%</span> -->
+            </h5>
+          </div>
+        </div>
+        <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-purchases.svg" class="svgimg"  />
+              </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+  <div class="card">
+    <div class="card-body p-1 py-3">
+      <div class="row">
+        <div class="col-8" style="display:flex;align-items:center">
+          <div class="numbers">
+            <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total_incidental_purchases" %}</p>
+            <h5 class="font-weight-bolder mb-0">
+                {{total_incidental_purchases_this_month|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span>
+              <!-- <span class="text-danger text-sm font-weight-bolder">-2%</span> -->
+            </h5>
+          </div>
+        </div>
+        <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-incidental-purchases.svg" class="svgimg"  />
+              </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+  <div class="card">
+    <div class="card-body p-1 py-3">
+      <div class="row">
+        <div class="col-8" style="display:flex;align-items:center">
+          <div class="numbers">
+            <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total general expenses" %}</p>
+            <h5 class="font-weight-bolder mb-0">
+                {{total_general_expenses_this_month|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span>
+            </h5>
+          </div>
+        </div>
+        <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-general-expenses.svg" class="svgimg"  />
+              </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+  <div class="card">
+    <div class="card-body p-1 py-3">
+      <div class="row">
+        <div class="col-8" style="display:flex;align-items:center">
+          <div class="numbers">
+            <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total profit" %}</p>
+            <h5 class="font-weight-bolder mb-0">
+                {{total_profit_this_month|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span>
+            </h5>
+          </div>
+        </div>
+        <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-profit.svg" class="svgimg"  />
+              </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- end of this month purchases -->
+</div>
+<div class="row p-0">
+  <h3 class="mb-4 mt-4">{% trans "Sales wise employees" %} ({{today|date:"F"}})</h3>
+  
+  {% for employee_sales in employees_sales_this_month %}
+  {% for employee in employees %}
+  {% if employee_sales.employee == employee.id %}
+  <div class="col-xl-4 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+    <div class="card" style="background:radial-gradient(at 20% 30%, #F7F4FF 0%, transparent 60%), radial-gradient(at 80% 25%, #FBF2F7 0%, transparent 60%), radial-gradient(at 70% 75%, #F4F1FF 0%, transparent 65%), radial-gradient(at 30% 70%, #F6EDF4 0%, transparent 65%), linear-gradient(180deg, #FCFAFF 0%, #FCFAFF 100%) !important;">
+      <div class="card-body px-3 py-3">
+        <div class="numbers">
+          <h5 class="mb-0 text-capitalize font-weight-bold text-center">{{employee.name}}</h5>
+          <hr class="horizontal dark mt-0">
+          <div class="row">
+            <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+              <p class="text-sm mb-0">{% trans "total sales" %}</p>
+            </div>
+            <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+              <p class="text-sm mb-0 {%if LANGUAGE_BIDI %}float-left{%else%}float-right{%endif%}">{{employee_sales.total|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span></p>
+            </div>
+            {% for employee_commissions in employees_commissions_this_month %}
+          {% if employee_commissions.employee == employee.id %}
+            <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+              <p class="text-sm mb-0">{% trans "total commissions" %}</p>
+            </div>
+            <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+              <p class="text-sm mb-0 {%if LANGUAGE_BIDI %}float-left{%else%}float-right{%endif%}">{{employee_commissions.total|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span></p>
+            </div>
+            <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+              <p class="text-sm mb-0">{% trans "paid commissions" %}</p>
+            </div>
+            <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+              <p class="text-sm mb-0 {%if LANGUAGE_BIDI %}float-left{%else%}float-right{%endif%}">{{employee_commissions.paid|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span></p>
+            </div>
+            <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+              <p class="text-sm mb-0">{% trans "remaining commissions" %}</p>
+            </div>
+            <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+              <p class="text-sm mb-0 {%if LANGUAGE_BIDI %}float-left{%else%}float-right{%endif%}">{{employee_commissions.remaining|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span></p>
+            </div>
+            {%endif%}
+            {%endfor%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {%endif%}
+  {%endfor%}
+  {%endfor%}
+</div>
+<div class="row p-0 row-eq-height">
+  <h3 class="mb-4 mt-4">{% trans "employee of the month" %} ({{today|date:"F"}})</h3>
+  
+  {% for best_employee in best_employees_this_month %}
+  <div class="col-md-12">
+    <div class="card z-index-2 mb-4" style="background:radial-gradient(at 20% 30%, #F7F4FF 0%, transparent 60%), radial-gradient(at 80% 25%, #FBF2F7 0%, transparent 60%), radial-gradient(at 70% 75%, #F4F1FF 0%, transparent 65%), radial-gradient(at 30% 70%, #F6EDF4 0%, transparent 65%), linear-gradient(180deg, #FCFAFF 0%, #FCFAFF 100%) !important;">
+      <div class="card-body p-3 pt-0 pb-0" style="display:flex;align-items:center;">
+        <img src="{{ MEDIA_URL }}icons/1st.gif" style="max-width: 130px;margin-top: -16px;" />
+        {% for employee in employees %}
+        {% if employee.id == best_employee.employee %}
+        <div>
+        <h3 class="fst mb-2">{{employee.name}}</h3>
+        <p>{% trans "with total sales" %}: {{best_employee.total_sales|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span></p>
+        </div>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{%endif%}
+
+ </div><!--end of month tab-pane-->
+
+<!-- todays start -->
+<div class="tab-pane fade active" id="day-tab" role="tabpanel" aria-labelledby="third-tab">
+<div class="row p-0">
+  <!-- this day sales-->
+  <h3 class="mb-4 mt-4">{% trans "total report" %}</h3>
+  <div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+    <div class="card">
+      <div class="card-body p-1 py-3">
+        <div class="row">
+          <div class="col-8" style="display:flex;align-items:center">
+            <div class="numbers">
+              <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total_sales" %}</p>
+              <h5 class="font-weight-bolder mb-0">
+                  
+                  {{ total_sales_today|floatformat:2|intcomma }} <span class="icon-saudi_riyal"></span>
+
+              </h5>
+            </div>
+          </div>
+          <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-sales.svg" class="svgimg"  />
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+    <div class="card">
+      <div class="card-body p-1 py-3">
+        <div class="row">
+          <div class="col-8" style="display:flex;align-items:center">
+            <div class="numbers">
+              <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total credit sales" %}</p>
+              <h5 class="font-weight-bolder mb-0">
+                  
+                  {{ total_credit_sales_today|floatformat:2|intcomma }} <span class="icon-saudi_riyal"></span>
+
+              </h5>
+            </div>
+          </div>
+          <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-credit.svg" class="svgimg"  />
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+    <div class="card">
+      <div class="card-body p-1 py-3">
+        <div class="row">
+          <div class="col-8" style="display:flex;align-items:center">
+            <div class="numbers">
+              <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total cash sales" %}</p>
+              <h5 class="font-weight-bolder mb-0">
+                  
+                  {{ total_cash_sales_today|floatformat:2|intcomma }} <span class="icon-saudi_riyal"></span>
+
+              </h5>
+            </div>
+          </div>
+          <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-cash.svg" class="svgimg"  />
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+    <div class="card">
+      <div class="card-body p-1 py-3">
+        <div class="row">
+          <div class="col-8" style="display:flex;align-items:center">
+            <div class="numbers">
+              <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total sales invoices" %}</p>
+              <h5 class="font-weight-bolder mb-0">
+                  
+                  {{ sales_invoices_count_today}}
+
+              </h5>
+            </div>
+          </div>
+          <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-invoices.svg" class="svgimg"  />
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<!-- end of this day sales-->
+<!-- this day purchases -->
+<div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+  <div class="card">
+    <div class="card-body p-1 py-3">
+      <div class="row">
+        <div class="col-8" style="display:flex;align-items:center">
+          <div class="numbers">
+            <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total_purchases" %}</p>
+            <h5 class="font-weight-bolder mb-0">
+                {% if total_purchases %}
+                {{total_purchases_today|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span>
+                {%else%}
+                0.00 <span class="icon-saudi_riyal"></span>
+                {% endif %}
+              <!-- <span class="text-danger text-sm font-weight-bolder">-2%</span> -->
+            </h5>
+          </div>
+        </div>
+        <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-purchases.svg" class="svgimg"  />
+              </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+  <div class="card">
+    <div class="card-body p-1 py-3">
+      <div class="row">
+        <div class="col-8" style="display:flex;align-items:center">
+          <div class="numbers">
+            <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total_incidental_purchases" %}</p>
+            <h5 class="font-weight-bolder mb-0">
+                {{total_incidental_purchases_today|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span>
+              <!-- <span class="text-danger text-sm font-weight-bolder">-2%</span> -->
+            </h5>
+          </div>
+        </div>
+        <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-incidental-purchases.svg" class="svgimg"  />
+              </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+  <div class="card">
+    <div class="card-body p-1 py-3">
+      <div class="row">
+        <div class="col-8" style="display:flex;align-items:center">
+          <div class="numbers">
+            <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total general expenses" %}</p>
+            <h5 class="font-weight-bolder mb-0">
+                {{total_general_expenses_today|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span>
+            </h5>
+          </div>
+        </div>
+        <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-general-expenses.svg" class="svgimg"  />
+              </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% if request.user|has_group:"salon manager" %}
+<div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+  <div class="card">
+    <div class="card-body p-1 py-3">
+      <div class="row">
+        <div class="col-8" style="display:flex;align-items:center">
+          <div class="numbers">
+            <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total profit" %}</p>
+            <h5 class="font-weight-bolder mb-0">
+                {{total_profit_today|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span>
+            </h5>
+          </div>
+        </div>
+        <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-profit.svg" class="svgimg"  />
+              </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{%endif%}
+<!-- end of this day purchases -->
+<div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+  <div class="card">
+    <div class="card-body p-1 py-3">
+      <div class="row">
+        <div class="col-8" style="display:flex;align-items:center">
+          <div class="numbers">
+            <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total commissions" %}</p>
+            <h5 class="font-weight-bolder mb-0">
+                {{total_commissions_for_today|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span>
+            </h5>
+          </div>
+        </div>
+        <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-commission.svg" class="svgimg"  />
+              </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+  <div class="card">
+    <div class="card-body p-1 py-3">
+      <div class="row">
+        <div class="col-8" style="display:flex;align-items:center">
+          <div class="numbers">
+            <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total paid commissions" %}</p>
+            <h5 class="font-weight-bolder mb-0">
+                {{total_paid_commissions_for_today|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span>
+            </h5>
+          </div>
+        </div>
+        <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-commission.svg" class="svgimg"  />
+              </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+  <div class="card">
+    <div class="card-body p-1 py-3">
+      <div class="row">
+        <div class="col-8" style="display:flex;align-items:center">
+          <div class="numbers">
+            <p class="text-sm mb-0 text-capitalize font-weight-bold">{% trans "total remaining commissions" %}</p>
+            <h5 class="font-weight-bolder mb-0">
+                {{total_remaining_commissions_for_today|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span>
+            </h5>
+          </div>
+        </div>
+        <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-commission.svg" class="svgimg"  />
+              </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="col-xl-3 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+      <div class="card {% if shift_status %}card-green{% else %}card-red{% endif %}">
+        <div class="card-body p-1 py-3">
+          <div class="row">
+            <div class="col-8" style="display:flex;align-items:center">
+              <div class="numbers">
+                <h5 class="font-weight-bolder mb-2">
+                  {% if shift_status %}
+                    {% trans "branch" %} {% trans "opened" %} 
+                  {% else %}
+                  {% trans "closed" %}
+                  {% endif %}
+                </h5>
+                  {% if shift_status %}
+                  <p class="text-sm mb-0 text-capitalize font-weight-bold">
+                    {{shift.start_at|date:'Y-m-d • h:i A'}}
+                  </p>
+                  {% endif %}
+              </div>
+            </div>
+            <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon {% if shift_status %}icon-green{% else %}icon-red-shift{% endif %} dark icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-shift.svg" class="svgimg"  />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+<div class="row p-0">
+  <h3 class="mb-4 mt-4">{% trans "Sales wise employees" %}</h3>
+  
+  {% for employee_sales in employees_sales_today %}
+  {% for employee in employees %}
+  {% if employee_sales.employee == employee.id %}
+  <div class="col-xl-4 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4">
+    <div class="card" style="background:radial-gradient(at 20% 30%, #F7F4FF 0%, transparent 60%), radial-gradient(at 80% 25%, #FBF2F7 0%, transparent 60%), radial-gradient(at 70% 75%, #F4F1FF 0%, transparent 65%), radial-gradient(at 30% 70%, #F6EDF4 0%, transparent 65%), linear-gradient(180deg, #FCFAFF 0%, #FCFAFF 100%) !important;">
+      <div class="card-body px-3 py-3">
+            <div class="numbers">
+              <h5 class="mb-0 text-capitalize font-weight-bold text-center">{{employee.name}}</h5>
+              <hr class="horizontal dark mt-0">
+              <div class="row">
+                <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+                  <p class="text-sm mb-0">{% trans "total sales" %}</p>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+                  <p class="text-sm mb-0 {%if LANGUAGE_BIDI %}float-left{%else%}float-right{%endif%}">{{employee_sales.total|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span></p>
+                </div>
+                {% for employee_commissions in employees_commissions_today %}
+              {% if employee_commissions.employee == employee.id %}
+                <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+                  <p class="text-sm mb-0">{% trans "total commissions" %}</p>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+                  <p class="text-sm mb-0 {%if LANGUAGE_BIDI %}float-left{%else%}float-right{%endif%}">{{employee_commissions.total|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span></p>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+                  <p class="text-sm mb-0">{% trans "paid commissions" %}</p>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+                  <p class="text-sm mb-0 {%if LANGUAGE_BIDI %}float-left{%else%}float-right{%endif%}">{{employee_commissions.paid|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span></p>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+                  <p class="text-sm mb-0">{% trans "remaining commissions" %}</p>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-6 pb-2">
+                  <p class="text-sm mb-0 {%if LANGUAGE_BIDI %}float-left{%else%}float-right{%endif%}">{{employee_commissions.remaining|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span></p>
+                </div>
+                {%endif%}
+                {%endfor%}
+              </div>
+            </div>
+      </div>
+    </div>
+  </div>
+  {%endif%}
+  {%endfor%}
+  {%endfor%}
+</div>
+<div class="row p-0 row-eq-height">
+  <h3 class="mb-4 mt-4">{% trans "employee of the day" %}</h3>
+  
+  {% for best_employee in best_employees_today %}
+  <div class="col-md-12">
+    <div class="card z-index-2 mb-4" style="background:radial-gradient(at 20% 30%, #F7F4FF 0%, transparent 60%), radial-gradient(at 80% 25%, #FBF2F7 0%, transparent 60%), radial-gradient(at 70% 75%, #F4F1FF 0%, transparent 65%), radial-gradient(at 30% 70%, #F6EDF4 0%, transparent 65%), linear-gradient(180deg, #FCFAFF 0%, #FCFAFF 100%) !important;">
+      <div class="card-body p-3 pt-0 pb-0" style="display:flex;align-items:center;">
+        <img src="{{ MEDIA_URL }}icons/1st.gif" style="max-width: 130px;margin-top: -16px;" class="pb-3" />
+        {% for employee in employees %}
+        {% if employee.id == best_employee.employee %}
+        <div>
+        <h3 class="fst mb-2">{{employee.name}}</h3>
+        <p>{% trans "with total sales" %}: {{best_employee.total_sales|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span></p>
+        </div>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+</div><!--end of today tab-pane-->
+</div><!--tab content end-->
+
+<!-- end of todays stats -->
+
+
+    {% if request.user|has_group:"admin" %}
+  <div class="row pt-3">
+      <h5>{% trans "cashiers_cash" %}</h5>
+      {% for cashier in cashiers %}
+    <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+      <div class="card">
+        <div class="card-body px-3">
+          <div class="row">
+            <div class="col-8" style="display:flex;align-items:center">
+              <div class="numbers">
+                <p class="text-sm mb-0 text-capitalize font-weight-bold">{{ cashier.first_name }} {{ cashier.last_name }}</p>
+                <h5 class="font-weight-bolder mb-0">
+                    {{ cashier.cashier_cash }}
+                  <!-- <span class="text-success text-sm font-weight-bolder">+3%</span> -->
+                </h5>
+              </div>
+            </div>
+            <div class="col-4 p-0 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape border-radius-md bg-custom-green text-center d-flex align-items-center justify-content-center">
+                <img src="{{ MEDIA_URL }}icons/d-cashier-cash.svg" class="svgimg"  />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+
+  {% if messages %}
+{% for message in messages %}
+<input type="hidden" id="day-report-url" data-url="{% url 'print_day_commission_report' message %}" />
+<script>
+
+url = $("#day-report-url").data("url");
+
+$("<iframe id='print-frame'>")                             // create a new iframe element
+    .hide()                               // make it invisible
+    .attr("src", url) // point the iframe to the page you want to print
+    .appendTo("body"); 
+</script>
+{% endfor %}
+{% endif %}
+
+  <script src="{% static 'js/plugins/chartjs.min.js' %}"></script>
+  <script>
+var ctx2 = document.getElementById("line-chart").getContext("2d");
+
+const maxVal = Math.max(
+  ...{{ sales_chart|safe }},
+  ...{{ purchases_chart|safe }}
+);
+
+function formatK(value) {
+  const abs = Math.abs(value);
+  if (abs >= 1000000) return (abs / 1000000) + 'M';
+  if (abs >= 1000) return (abs / 1000) + 'k';
+  return abs;
+}
+
+new Chart(ctx2, {
+  type: "bar",
+  data: {
+    labels: {{ months_names|safe }},
+    datasets: [
+      {
+        label: "{% trans 'sales' %}",
+        data: {{ sales_chart|safe }},
+        backgroundColor: "#623fb5",
+        borderRadius: 8,
+        stack: 'cashflow'
+      },
+      {
+        label: "{% trans 'purchases' %}",
+        data: {{ purchases_chart|safe }}.map(v => -v),
+        backgroundColor: "#e4d0ff",
+        borderRadius: 8,
+        stack: 'cashflow'
+      }
+    ]
+  },
+  options: {
+    indexAxis: 'y',  // ← horizontal bars
+    responsive: true,
+    maintainAspectRatio: false,
+
+    layout: {
+      padding: {
+        left: 20,
+        right: 20
+      }
+    },
+
+    interaction: {
+      mode: 'nearest',
+      axis: 'y',
+      intersect: false
+    },
+    hover: {
+      mode: 'nearest',
+      axis: 'y',
+      intersect: false
+    },
+
+    plugins: {
+      legend: {
+        display: true
+      },
+      tooltip: {
+        callbacks: {
+          label: function(context) {
+            return context.dataset.label + ': ' + formatK(context.raw);
+          }
+        }
+      }
+    },
+
+scales: {
+  x: {
+    stacked: true,
+    offset: true,   // ← FIX #1
+    min: -maxVal,
+    max: maxVal,
+    grid: {
+      drawBorder: false,
+      borderDash: [5, 5],
+      color: function(context) {
+        return context.tick.value === 0 ? '#9ca3af' : '#e5e7eb';
+      }
+    },
+    ticks: {
+      callback: function(value) {
+        return formatK(value);
+      },
+      color: '#b2b9bf',
+      padding: 10,
+      font: {
+        size: 11,
+        family: "Rubik"
+      }
+    }
+  },
+  y: {
+    stacked: true,
+    grace: '10%',
+    grid: {
+      display: false
+    },
+    ticks: {
+      color: '#b2b9bf',
+      padding: 12,
+      font: {
+        size: 14,
+        family: "Rubik",
+      }
+    }
+  }
+}
+
+  }
+});
+
+
+
+
+// line chart for month
+var ctx3 = document.getElementById("line-chart-month").getContext("2d");
+
+    var gradientStroke1 = ctx3.createLinearGradient(0, 230, 0, 50);
+
+    gradientStroke1.addColorStop(1, 'rgba(98, 63, 181, .4)');
+    gradientStroke1.addColorStop(0.2, 'rgba(98, 63, 181, .4)');
+    gradientStroke1.addColorStop(0, 'rgba(98, 63, 181, .4)');
+
+    var gradientStroke2 = ctx3.createLinearGradient(0, 250, 0, 50);
+
+    gradientStroke2.addColorStop(1, 'rgba(228, 208, 255, .4)');
+    gradientStroke2.addColorStop(0.2, 'rgba(228, 208, 255, .4)');
+    gradientStroke2.addColorStop(0, 'rgba(228, 208, 255, .4)');
+    new Chart(ctx3, {
+      type: "line",
+      data: {
+        labels: {{current_month_days}},
+        datasets: [{
+            label: "{% trans 'sales' %}",
+            tension: 0.4,
+            borderWidth: 0,
+            pointRadius: 0,
+            borderColor: "#623fb5",
+            borderWidth: 3,
+            backgroundColor: gradientStroke1,
+            fill: true,
+            data: {{current_month_sales_chart|safe}},
+            maxBarThickness: 6,
+
+          },
+          {
+            label: "{% trans 'purchases' %}",
+            tension: 0.4,
+            borderWidth: 0,
+            pointRadius: 0,
+            borderColor: "#e4d0ff",
+            borderWidth: 3,
+            backgroundColor: gradientStroke2,
+            fill: true,
+            data: {{current_month_purchases_chart|safe}},
+            maxBarThickness: 6
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: true,
+          },
+        },
+        interaction: {
+          intersect: false,
+          mode: 'index',
+          axis: 'y',
+        },
+        scales: {
+          
+          y: {
+            grid: {
+              drawBorder: false,
+              display: true,
+              drawOnChartArea: true,
+              drawTicks: false,
+              borderDash: [5, 5]
+            },
+            ticks: {
+              display: true,
+              padding: 10,
+              color: '#b2b9bf',
+              font: {
+                size: 11,
+                family: "Rubik",
+                style: 'normal',
+                lineHeight: 2
+              },
+            }
+          },
+          x: {
+            grid: {
+              drawBorder: false,
+              display: false,
+              drawOnChartArea: true,
+              drawTicks: false,
+              borderDash: [5, 5]
+            },
+            ticks: {
+              display: true,
+              color: '#b2b9bf',
+              padding: 10,
+              font: {
+                size: 11,
+                family: "Rubik",
+                style: 'normal',
+                lineHeight: 2
+              },
+            }
+          },
+        },
+      },
+    });
+// end of line chart for month
+     // Pie chart
+     var ctx4 = document.getElementById("pie-chart").getContext("2d");
+     services = '{{services_arr}}';
+     totals = '{{services_totals_arr}}';
+     console.log(services.replace(/&quot;/g,'"').split(","));
+     console.log(totals.replace(/&quot;/g,'"').replaceAll("\'",'').replaceAll("\"",'').split(","));
+     Chart.defaults.font.family = 'Rubik';
+     Chart.defaults.font.size =14;
+new Chart(ctx4, {
+  type: "pie",
+  data: {
+    labels: services.replace(/&quot;/g,'"').replaceAll("\'",'').replaceAll("\"",'').split(","),
+    datasets: [{
+      label: "Services",
+      weight: 9,
+      cutout: 50,
+      tension: 0.9,
+      pointRadius: 2,
+      borderWidth: 2,
+      backgroundColor: ['#e4d0ff', '#623fb5', '#f6f2ff', '#9c7de4ff'],
+      data: totals.replace(/&quot;/g,'"').replaceAll("\'",'').replaceAll("\"",'').split(","),
+      fill: false
+    }],
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        labels:{
+          font: {
+              size: 12,
+              family:'Rubik'
+            }
+        },
+        display: true,
+        
+      }
+    },
+    interaction: {
+      intersect: true,
+      mode: 'index',
+    },
+    scales: {
+      y: {
+        grid: {
+          drawBorder: false,
+          display: false,
+          drawOnChartArea: false,
+          drawTicks: false,
+        },
+        ticks: {
+          display: false
+        }
+      },
+      x: {
+        grid: {
+          drawBorder: false,
+          display: false,
+          drawOnChartArea: false,
+          drawTicks: false,
+        },
+        ticks: {
+          display: false,
+        }
+      },
+    },
+  },
+});
+
+// pie chart month
+var ctx5 = document.getElementById("pie-chart-month").getContext("2d");
+     services = '{{month_services_arr}}';
+     totals = '{{month_services_totals_arr}}';
+     console.log(services.replace(/&quot;/g,'"').split(","));
+     console.log(totals.replace(/&quot;/g,'"').replaceAll("\'",'').replaceAll("\"",'').split(","));
+     Chart.defaults.font.family = 'Rubik';
+     Chart.defaults.font.size =14;
+new Chart(ctx5, {
+  type: "pie",
+  data: {
+    labels: services.replace(/&quot;/g,'"').replaceAll("\'",'').replaceAll("\"",'').split(","),
+    datasets: [{
+      label: "Services",
+      weight: 9,
+      cutout: 50,
+      tension: 0.9,
+      pointRadius: 2,
+      borderWidth: 2,
+      backgroundColor: ['#e4d0ff', '#623fb5', '#f6f2ff', '#9c7de4ff'],
+      data: totals.replace(/&quot;/g,'"').replaceAll("\'",'').replaceAll("\"",'').split(","),
+      fill: false
+    }],
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        labels:{
+          font: {
+              size: 12,
+              family:'Rubik'
+            }
+        },
+        display: true,
+        
+      }
+    },
+    interaction: {
+      intersect: true,
+      mode: 'index',
+    },
+    scales: {
+      y: {
+        grid: {
+          drawBorder: false,
+          display: false,
+          drawOnChartArea: false,
+          drawTicks: false,
+        },
+        ticks: {
+          display: false
+        }
+      },
+      x: {
+        grid: {
+          drawBorder: false,
+          display: false,
+          drawOnChartArea: false,
+          drawTicks: false,
+        },
+        ticks: {
+          display: false,
+        }
+      },
+    },
+  },
+});
+// end of pie chart month
+  </script>
+{% endblock %}

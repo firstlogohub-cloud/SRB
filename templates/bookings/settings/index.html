@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+<div class="row">
+    <form action="{% url 'booking_settings' %}" method="POST" id="settings_form">
+        {% csrf_token %}
+        <div class="col-12">
+            <div class="card mb-4">
+                <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+                    <h3 class="" style="display: inline-block;">{% trans "settings" %}</h3>
+                    <button type="submit" class="btn bg-gradient-primary {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "Update" %}</button>
+                    
+                </div>
+                <div class="card-body px-3 pt-0 pb-5">                   
+                        {% if messages %}
+                        {% for message in messages %}
+                        <div class="alert alert-info alert-dismissible fade show" role="alert">
+                            <span style="color:#fff">{{ message }}</span>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true" style="color:#fff">&times;</span>
+                            </button>
+                        </div>
+                        {% endfor %}
+                        {% endif %}
+                        <div class="row">
+                            <div class="col-md-3 col-lg-3 col-sm-4 colxs-12">
+                                <h5>{% trans "salon" %}</h5>
+                                <hr>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" {% if branch.booking_status %} checked {% endif %} name="booking_enabled" type="checkbox" id="branch" >
+                                    <label class="form-check-label p-0" for="branch">{% trans "booking enabled" %} </label>
+                                  </div>
+                            </div>
+                            <div class="col-md-3 col-lg-3 col-sm-4 colxs-12">
+                                <h5>{% trans "Employees for booking" %}</h5>
+                                <hr>
+                                {% for employee in employees %}
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" {% if employee.2 %} checked {% endif %} value="{{employee.0}}" name="booking_emps" type="checkbox" id="{{employee.0}}" >
+                                    <label class="form-check-label p-0" for="{{employee.0}}">{{employee.1}}</label>
+                                    {% if employee.3 > 0 %}
+                                        <f class="text-danger">( {{ employee.3 }} {% trans "booking is pending" %} )  </f>
+                                    {% endif %}
+                                                                    
+                                </div>
+                                {% endfor %}
+                            </div>
+                            <div class="col-md-6 col-lg-6 col-sm-4 colxs-12">
+                                <h5>{% trans "branch link" %}</h5>
+                                <hr>
+                                <p class="mylink">{{ request.get_host }}{{branch_link}}</p>
+                                <p><button type="button" class="btn bg-gradient-primary btn-sm copy_link {% if LANGUAGE_BIDI %}float-right{% else %}float-left{% endif %} mx-2">{% trans "copy link" %}</button></p>
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+        </form>
+</div>
+
+<script>
+   var copylinkBtn = document.querySelector('.copy_link');
+    copylinkBtn.addEventListener('click', function(event) {
+  var emailLink = document.querySelector('.mylink');
+  var range = document.createRange();
+  range.selectNode(emailLink);
+  window.getSelection().addRange(range);
+  try {
+    var successful = document.execCommand('copy');
+    var msg = successful ? '{% trans "link copied" %}' : '{% trans "problem ,please copy manually" %}';
+    alert(msg)
+  } catch (err) {
+  }
+  window.getSelection().removeAllRanges();
+});
+
+</script>
+
+{% endblock %}

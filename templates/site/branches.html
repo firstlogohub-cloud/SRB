@@ -1,0 +1,172 @@
+{% extends 'bookings/templates/main.html' %}
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% block content %} 
+<style>
+    body{
+        background:#ffffff !important;
+    }
+    .card{
+        background:#f1f3f4 !important;
+        border-radius: 20px !important;
+        overflow: hidden;
+    }
+    #map{
+        border-radius: 20px !important;
+    }
+    .gm-style-iw .gm-style-iw-c{
+        padding-right: 0px;
+    padding-bottom: 0px;
+    max-width: 300px !important;
+    max-height: 537px;
+    min-width: 0px;
+    }
+    .position-sticky{
+        position: sticky;
+        top:20px;
+    }
+
+    @media screen and (max-width:595px) {
+        #map{
+            height: 400px !important;
+        }
+    }
+</style>
+
+<section>
+
+  <div class="page-header mt-5 mb-5" style="overflow: visible !important;">
+    <div class="container">
+        <div class="row">
+            <h1 class="mt-3 text-center">{% trans "Browse salons list, choose and book !" %}</h1>            
+            <p class="text-center" style="color:#9b9b9b;font-size: 1.1rem;">{% trans "With SRB, we offer you a variant and best salons for you, enable location access and enjoy your booking" %}</p>
+            <div><hr style="color:#e3e3e3;width:55%;height:2px;opacity:1;margin-top:10px;margin-bottom:27px;margin-right:auto;margin-left:auto"></div>
+            <div class="col-md-8 col-lg-8 col-xl-8 col-sm-12 col-xs-12 position-sticky z-index-sticky h-100">
+                <div id="map" class="w-100" style="height:940px"></div>
+            </div>
+            <div class="col-md-4 col-lg-4 col-xl-4 col-sm-12 col-xs-12">
+                {% if branches %}  
+                {% for branch in branches %}          
+  
+                    <a href="{{  branch.get_absolute_url  }}">
+                    <div class="card mb-4">
+                        <span class="badge badge-secondary" style="position:absolute;top:10px;left:10px;background: white;color: black;">{% translate branch.gender_type %}</span>
+                        <img class="card-img-top" src="{{ MEDIA_URL }}{{ branch.banner }}">
+                        <div class="position-relative" style="height: 50px;overflow: hidden;margin-top: -50px;z-index:2;position: relative;">
+                        </div>
+                        <div class="card-body">
+                            <h5>
+                                {{ branch.salon.name }}
+                                </h5>
+                        <h4 class="text-bold" >
+                        {{ branch.name }}
+                        </h4>
+                        <p class="mb-0">
+                        {{ branch.description|slice:"0:95" }} ...
+                        </p>
+                        <p class="distance p-0 m-0 float-right" data-lat="{{ branch.lat }}" data-longt="{{ branch.longt }}"></p>
+                        </div>
+                    </div>
+                </a>
+                {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+  </div>
+</section>
+<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+<script
+      src="https://maps.googleapis.com/maps/api/js?libraries=geometry,places&key=AIzaSyDD3gatyN8gJPXZo_850PoId473PXPkbe4&v=weekly" async defer
+    ></script>
+<script> 
+    var markers   = [];
+    var info_window   = [];
+    lat = 24.773605857993545
+    longt = 46.665709889911554
+    $(document).ready(function(){
+        getLocation();
+        load_map(lat,longt);
+        $('body').on('click', '.relocate', function() {
+            getLocation();
+        })
+    })    
+    function load_map(lat,longt,myself=false) {
+        const myLatLng = { lat: lat, lng: longt };
+        const map = new google.maps.Map(document.getElementById("map"), {
+            zoom: myself==false?11:15,
+            center: myLatLng,
+        });
+        if(myself==true){
+            new google.maps.Marker({
+                position: { lat: lat, lng: longt },
+                map,
+                icon: '{{ MEDIA_URL }}icons/iam.png',
+                title: 'i am here',
+            });
+        }
+        {% if branches %}  
+        {% for branch in branches %}  
+            marker = new google.maps.Marker({
+                position: { lat: parseFloat('{{ branch.lat }}'), lng: parseFloat('{{ branch.longt }}') },
+                map,
+                icon: '{{ MEDIA_URL }}icons/salons.png',
+                title: '{{branch.salon.name}} - {{branch.name}}',
+            });
+            markers.push(marker);
+            info_window.push(`<div class="card" style="border-radius:0px !important;">
+                <div class="card-header p-0 position-relative z-index-1" style="border-radius:0px !important;">
+                  <a href="{{  branch.get_absolute_url  }}" class="d-block">
+                    <img src="{{ MEDIA_URL }}{{branch.banner}}" style="max-width:100%">
+                  </a>
+                </div>            
+                <div class="card-body pt-2">
+                  <div class="author align-items-center">
+                    <img src="{{ MEDIA_URL }}{{branch.salon.logo}}" alt="..." class="avatar shadow">
+                    <div class="name ps-3">
+                      <span>{{branch.salon.name}}</span>
+                      <div class="stats">
+                        <small>{{branch.name}}</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>`);
+        {% endfor %}
+        {% endif %}        
+        for (var i = 0; i < markers.length; i++) {
+            markers[i].infowindow = new google.maps.InfoWindow({
+              content: info_window[i],
+              maxWidth:'300'
+            });
+            google.maps.event.addListener(markers[i], 'click', function() {
+              this.infowindow.open(map, this);
+            });
+        }
+
+        if(myself==true){
+            getDistance(lat,longt)
+        }
+    }    
+    function getLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(setDefCordinates);
+        } else { 
+            x.innerHTML = "Geolocation is not supported by this browser.";
+        }
+    }
+    function setDefCordinates(position){
+        lat = position.coords.latitude;
+        longt = position.coords.longitude;
+        load_map(lat,longt,true)
+    }
+    
+    function getDistance(lat,longt){
+        var all = $(".distance").map(function() {
+            var loc2 = new google.maps.LatLng($(this).data('lat'),$(this).data('longt'));
+            dist = google.maps.geometry.spherical.computeDistanceBetween(new google.maps.LatLng(lat,longt),loc2);
+            $(this).html('<i class="ni ni-pin-3"></i> '+(dist/1000).toFixed(2)+' Km')
+        }).get();
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Ensure all subdomains go to the same Passenger app
+RewriteCond %{HTTP_HOST} !^app\.srbapp\.com$ [NC]
+RewriteRule ^(.*)$ /$1 [L]
+
+PassengerAppRoot "/home/srbappcom/mysalon"
+PassengerBaseURI "/"
+PassengerPython "/home/srbappcom/virtualenv/mysalon/3.7/bin/python"

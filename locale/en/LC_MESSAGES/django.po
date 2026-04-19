@@ -1,0 +1,6189 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-02-05 17:50+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\bookings\models.py:10
+msgid "week_day"
+msgstr ""
+
+#: .\bookings\models.py:11
+msgid "shift_start"
+msgstr ""
+
+#: .\bookings\models.py:12
+msgid "shift_end"
+msgstr ""
+
+#: .\bookings\models.py:17 .\bookings\models.py:37 .\main\models-srbapp.py:329
+#: .\main\models.py:272 .\templates\advances\index.html:31
+#: .\templates\advances\print_advance.html:63
+#: .\templates\bookings\admin\index.html:36
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:18
+#: .\templates\bookings\dashboard\index.html:65
+#: .\templates\commissions\index.html:27 .\templates\deductions\index.html:31
+#: .\templates\deductions\print_deduction.html:63
+#: .\templates\employees\employees_reckonings_list.html:28
+#: .\templates\employees\print_employee_reckoning.html:63
+#: .\templates\orders\create_debit_note.html:127
+#: .\templates\orders\deleted_orders.html:31 .\templates\orders\index.html:32
+#: .\templates\orders\sales_report.html:82
+#: .\templates\pdf_prints\print_sales_report.html:64
+#: .\templates\reports\print_cashier_reckoning.html:60
+#: .\templates\reports\print_reckoning.html:79
+#: .\templates\salary_reckoning.html:60
+#, fuzzy
+#| msgid "Employees"
+msgid "employee"
+msgstr "Empolyees"
+
+#: .\bookings\models.py:18 .\bookings\models.py:32 .\main\models-srbapp.py:38
+#: .\main\models-srbapp.py:57 .\main\models-srbapp.py:148
+#: .\main\models-srbapp.py:170 .\main\models-srbapp.py:202
+#: .\main\models-srbapp.py:282 .\main\models-srbapp.py:341 .\main\models.py:50
+#: .\main\models.py:67 .\main\models.py:96 .\main\models.py:117
+#: .\main\models.py:147 .\main\models.py:216 .\main\models.py:284
+#: .\templates\cashier\index.html:340 .\templates\cashier\index.html:1018
+#: .\templates\subscriptions-old\view\invoice.html:209
+#: .\templates\subscriptions\view\index.html:41
+#: .\templates\subscriptions\view\invoice.html:257
+msgid "branch"
+msgstr "Branch"
+
+#: .\bookings\models.py:25 .\bookings\models.py:41 .\main\models-srbapp.py:284
+#: .\main\models-srbapp.py:589 .\main\models.py:40 .\main\models.py:218
+#: .\main\models.py:532 .\templates\bookings\dashboard\index.html:67
+#: .\templates\employees\index.html:35
+#: .\templates\subscriptions-old\view\index.html:43
+#: .\templates\subscriptions\update\branch.html:88
+#: .\templates\subscriptions\view\index.html:45
+msgid "status"
+msgstr ""
+
+#: .\bookings\models.py:33 .\main\models-srbapp.py:327 .\main\models.py:270
+#: .\templates\bookings\admin\index.html:34
+#: .\templates\bookings\dashboard\index.html:63
+#: .\templates\orders\create_debit_note.html:121
+#: .\templates\orders\deleted_orders.html:30 .\templates\orders\index.html:31
+#: .\templates\orders\sales_report.html:78
+#: .\templates\pdf_prints\print_sales_report.html:60
+#: .\templates\reports\sales_tax_report.html:42
+#, fuzzy
+#| msgid "Update employee"
+msgid "customer"
+msgstr "Update Employee"
+
+#: .\bookings\models.py:39 .\templates\services\index.html:31
+#, fuzzy
+#| msgid "id_expiration"
+msgid "duration"
+msgstr "Id expiration date"
+
+#: .\bookings\models.py:40 .\main\models-srbapp.py:336 .\main\models.py:280
+#: .\templates\base-old.html:304 .\templates\base.html:378
+#: .\templates\bookings\admin\index.html:37
+#: .\templates\bookings\dashboard\index.html:66
+#: .\templates\orders\create.html:17
+#: .\templates\orders\create_debit_note.html:39
+#: .\templates\services\index.html:9 .\templates\site\branch_details.html:89
+msgid "services"
+msgstr ""
+
+#: .\bookings\models.py:42
+#, fuzzy
+#| msgid "Update employee"
+msgid "custom name"
+msgstr "Update Employee"
+
+#: .\bookings\utils.py:159 .\subscriptions\utils.py:24
+msgid "phone number is wrong"
+msgstr ""
+
+#: .\bookings\utils.py:162 .\bookings\views.py:485 .\main\views.py:5942
+#: .\subscriptions\views.py:532
+msgid "Both passwords should be same"
+msgstr ""
+
+#: .\bookings\utils.py:165 .\bookings\views.py:490 .\main\views.py:5947
+#: .\subscriptions\views.py:536
+msgid "password length be 6 or more than 6"
+msgstr ""
+
+#: .\bookings\utils.py:169 .\subscriptions\utils.py:31
+#: .\subscriptions\utils.py:47
+msgid "phone is already existing"
+msgstr ""
+
+#: .\bookings\utils.py:172 .\subscriptions\utils.py:34
+#: .\subscriptions\utils.py:58
+msgid "check the phone number format..!"
+msgstr ""
+
+#: .\bookings\views.py:105
+msgid "invalid time selected, please selece start and end times"
+msgstr ""
+
+#: .\bookings\views.py:122 .\main\views.py:522
+msgid "service added successfully"
+msgstr ""
+
+#: .\bookings\views.py:163
+msgid "Shift updated..!"
+msgstr ""
+
+#: .\bookings\views.py:201
+#, fuzzy
+#| msgid "commission"
+msgid "registered successfully"
+msgstr "Commission"
+
+#: .\bookings\views.py:237 .\templates\bookings\order\service.html:117
+#, fuzzy
+#| msgid "Update employee"
+msgid "select a service"
+msgstr "Update Employee"
+
+#: .\bookings\views.py:252
+#, fuzzy
+#| msgid "New employee"
+msgid "select a employee"
+msgstr "New Employee"
+
+#: .\bookings\views.py:276
+#, fuzzy
+#| msgid "Update employee"
+msgid "select a date"
+msgstr "Update Employee"
+
+#: .\bookings\views.py:281
+#, fuzzy
+#| msgid "Update employee"
+msgid "select a valid date"
+msgstr "Update Employee"
+
+#: .\bookings\views.py:313
+msgid ""
+"Ooooops ! the time is selected by another user. please choose another time "
+"hurry ...."
+msgstr ""
+
+#: .\bookings\views.py:347
+msgid "You have been booked"
+msgstr ""
+
+#: .\bookings\views.py:362
+msgid "booking is off today"
+msgstr ""
+
+#: .\bookings\views.py:401 .\bookings\views.py:403 .\bookings\views.py:414
+#: .\bookings\views.py:425
+#, fuzzy
+#| msgid "Delete"
+msgid "Deleted"
+msgstr "Delete"
+
+#: .\bookings\views.py:424
+msgid "Server error"
+msgstr ""
+
+#: .\bookings\views.py:444
+msgid "Success"
+msgstr ""
+
+#: .\bookings\views.py:468 .\main\views.py:5925 .\subscriptions\views.py:516
+msgid "Please fill all the data"
+msgstr ""
+
+#: .\bookings\views.py:473 .\main\views.py:5930 .\subscriptions\views.py:521
+msgid "either username or email is already existing"
+msgstr ""
+
+#: .\bookings\views.py:481 .\main\views.py:5938 .\subscriptions\views.py:529
+msgid "Please fill both passwords"
+msgstr ""
+
+#: .\bookings\views.py:494 .\bookings\views.py:498 .\main\views.py:5951
+#: .\main\views.py:5955 .\subscriptions\views.py:540
+#: .\subscriptions\views.py:543
+msgid "success"
+msgstr ""
+
+#: .\bookings\views.py:518
+msgid "booking shifts still not added "
+msgstr ""
+
+#: .\invoicing\models.py:88
+msgid "Pending"
+msgstr ""
+
+#: .\invoicing\models.py:89
+#, fuzzy
+#| msgid "Update"
+msgid "Reported"
+msgstr "Update"
+
+#: .\invoicing\models.py:90
+msgid "Failed"
+msgstr ""
+
+#: .\invoicing\views.py:35
+msgid "Tenant not detected."
+msgstr ""
+
+#: .\invoicing\views.py:54
+#, fuzzy
+#| msgid "commission"
+msgid "✅ ZATCA onboarding completed successfully!"
+msgstr "Commission"
+
+#: .\invoicing\views.py:100
+msgid "⚠️ Previous onboarding failed. Please try again with a new OTP."
+msgstr ""
+
+#: .\invoicing\views.py:127
+msgid ""
+"🎉 ZATCA onboarding completed successfully! You can now generate compliant e-"
+"invoices."
+msgstr "🎉 تمت عملية الربط بنجاح، من الآن سيتم إرسال فواتيرك ومزامنتها مع منصة فاتورة بشكل آلي عند إصدارها"
+
+#: .\invoicing\views.py:138
+msgid "Onboarding completed but approval status is unclear. Please check logs."
+msgstr ""
+
+#: .\invoicing\views.py:146
+msgid "Onboarding failed: "
+msgstr ""
+
+#: .\invoicing\views.py:156
+msgid "Invalid OTP input. Please enter a valid 6-digit code."
+msgstr ""
+
+#: .\invoicing\views.py:171
+msgid "Enter your OTP from ZATCA portal to begin onboarding."
+msgstr ""
+
+#: .\invoicing\views.py:236
+msgid "Onboarding reset successfully. You can start fresh."
+msgstr ""
+
+#: .\main\decorators.py:23
+msgid "no groups"
+msgstr ""
+
+#: .\main\forms.py:26 .\main\forms.py:93 .\main\forms.py:111
+#: .\main\forms.py:125 .\main\forms.py:139 .\main\forms.py:197
+#: .\main\forms.py:212 .\main\models-srbapp.py:51 .\main\models-srbapp.py:145
+#: .\main\models-srbapp.py:259 .\main\models.py:61 .\main\models.py:94
+#: .\main\models.py:195 .\subscriptions\forms.py:12 .\subscriptions\forms.py:17
+#: .\templates\cashier_reckoning.html:64 .\templates\customers\index.html:30
+#: .\templates\employees\index.html:30
+#: .\templates\general_expenses_items\index.html:29
+#: .\templates\incidental_products\index.html:29
+#: .\templates\products\index.html:30 .\templates\providers\index.html:29
+#: .\templates\reckoning.html:54
+#: .\templates\reports\detailed_employee_report.html:125
+#: .\templates\reports\employee_report.html:139
+#: .\templates\reports\total_commissions_report.html:62
+#: .\templates\service_providers\index.html:29
+#: .\templates\services\create.html:12 .\templates\services\index.html:29
+#: .\templates\services\update.html:12
+#: .\templates\taxable_general_expenses\index.html:29
+#: .\templates\taxable_general_expenses\update.html:12
+#: .\templates\untaxable_general_expenses\index.html:29
+#: .\templates\untaxable_general_expenses\update.html:12
+#: .\templates\users\index.html:29
+msgid "Name"
+msgstr "Name"
+
+#: .\main\forms.py:27 .\main\models-srbapp.py:260 .\main\models.py:196
+#: .\templates\employees\index.html:34
+msgid "id_number"
+msgstr "Id number"
+
+#: .\main\forms.py:33 .\main\models-srbapp.py:262 .\main\models.py:198
+msgid "health_card"
+msgstr "Health card"
+
+#: .\main\forms.py:126 .\main\forms.py:140 .\main\models-srbapp.py:36
+#: .\main\models-srbapp.py:137 .\main\models.py:48 .\main\models.py:86
+#: .\templates\authenticate\login.html:63
+#: .\templates\authenticate\login.html:65
+#: .\templates\bookings\register\index.html:64
+#: .\templates\customers\index.html:31 .\templates\providers\index.html:30
+#: .\templates\subscriptions-old\add\index.html:97
+#: .\templates\subscriptions-old\add\index.html:98
+#: .\templates\subscriptions-old\view\invoice.html:213
+#: .\templates\subscriptions\add\index.html:97
+#: .\templates\subscriptions\add\index.html:98
+#: .\templates\subscriptions\update\salon.html:43
+#: .\templates\subscriptions\update\salon.html:44
+#: .\templates\subscriptions\view\index.html:40
+#: .\templates\subscriptions\view\invoice.html:261
+msgid "phone"
+msgstr ""
+
+#: .\main\forms.py:148 .\main\forms.py:149
+#: .\templates\subscriptions-old\add\cachier.html:50
+#: .\templates\subscriptions-old\add\manager.html:51
+#: .\templates\subscriptions\add\cachier.html:51
+#: .\templates\subscriptions\add\cashier_new.html:51
+#: .\templates\subscriptions\add\manager.html:52
+#: .\templates\subscriptions\add\manager_new.html:51
+msgid "email"
+msgstr ""
+
+#: .\main\forms.py:153 .\main\forms.py:154
+#, fuzzy
+#| msgid "Name"
+msgid "username"
+msgstr "Name"
+
+#: .\main\forms.py:158 .\main\forms.py:159
+#: .\templates\authenticate\login.html:67
+#: .\templates\authenticate\login.html:69
+#: .\templates\bookings\register\index.html:73
+#: .\templates\bookings\register\index.html:75
+#: .\templates\subscriptions-old\add\cachier.html:31
+#: .\templates\subscriptions-old\add\cachier.html:32
+#: .\templates\subscriptions-old\add\manager.html:32
+#: .\templates\subscriptions-old\add\manager.html:33
+#: .\templates\subscriptions\add\cachier.html:32
+#: .\templates\subscriptions\add\cachier.html:33
+#: .\templates\subscriptions\add\cashier_new.html:32
+#: .\templates\subscriptions\add\cashier_new.html:33
+#: .\templates\subscriptions\add\manager.html:33
+#: .\templates\subscriptions\add\manager.html:34
+#: .\templates\subscriptions\add\manager_new.html:32
+#: .\templates\subscriptions\add\manager_new.html:33
+msgid "password"
+msgstr ""
+
+#: .\main\forms.py:162 .\main\forms.py:163
+#, fuzzy
+#| msgid "position"
+msgid "password confirmation"
+msgstr "Position"
+
+#: .\main\forms.py:180 .\templates\subscriptions-old\add\cachier.html:37
+#: .\templates\subscriptions-old\add\cachier.html:38
+#: .\templates\subscriptions-old\add\manager.html:38
+#: .\templates\subscriptions-old\add\manager.html:39
+#: .\templates\subscriptions\add\cachier.html:38
+#: .\templates\subscriptions\add\cachier.html:39
+#: .\templates\subscriptions\add\cashier_new.html:38
+#: .\templates\subscriptions\add\cashier_new.html:39
+#: .\templates\subscriptions\add\manager.html:39
+#: .\templates\subscriptions\add\manager.html:40
+#: .\templates\subscriptions\add\manager_new.html:38
+#: .\templates\subscriptions\add\manager_new.html:39
+#, fuzzy
+#| msgid "Name"
+msgid "first name"
+msgstr "Name"
+
+#: .\main\forms.py:181 .\templates\subscriptions-old\add\cachier.html:43
+#: .\templates\subscriptions-old\add\manager.html:44
+#: .\templates\subscriptions\add\cachier.html:44
+#: .\templates\subscriptions\add\cashier_new.html:44
+#: .\templates\subscriptions\add\manager.html:45
+#: .\templates\subscriptions\add\manager_new.html:44
+#, fuzzy
+#| msgid "Name"
+msgid "last name"
+msgstr "Name"
+
+#: .\main\forms.py:227
+msgid "VAT Number (15 digits)"
+msgstr ""
+
+#: .\main\forms.py:228
+#, fuzzy
+#| msgid "id_number"
+msgid "CR Number (10 digits)"
+msgstr "Id number"
+
+#: .\main\forms.py:229
+#, fuzzy
+#| msgid "id_number"
+msgid "Phone Number (10 digits)"
+msgstr "Id number"
+
+#: .\main\forms.py:237
+msgid "VAT number must contain digits only."
+msgstr ""
+
+#: .\main\forms.py:239
+msgid "VAT number must be exactly 15 digits."
+msgstr ""
+
+#: .\main\forms.py:248
+msgid "CR number must contain digits only."
+msgstr ""
+
+#: .\main\forms.py:250
+msgid "CR number must be exactly 10 digits."
+msgstr ""
+
+#: .\main\forms.py:259
+msgid "Phone number must contain digits only."
+msgstr ""
+
+#: .\main\forms.py:261
+msgid "Phone number must be exactly 10 digits."
+msgstr ""
+
+#: .\main\forms.py:283 .\templates\salon\branch_update.html:17
+msgid "Street Name"
+msgstr ""
+
+#: .\main\forms.py:287
+#, fuzzy
+#| msgid "id_number"
+msgid "Building Number (4 digits)"
+msgstr "Id number"
+
+#: .\main\forms.py:291 .\templates\salon\branch_update.html:27
+#, fuzzy
+#| msgid "Name"
+msgid "City Name"
+msgstr "Name"
+
+#: .\main\forms.py:295
+#, fuzzy
+#| msgid "Update employee"
+msgid "Postal Code (5 digits)"
+msgstr "Update Employee"
+
+#: .\main\forms.py:299 .\templates\salon\branch_update.html:37
+msgid "District (optional)"
+msgstr ""
+
+#: .\main\forms.py:309
+msgid "Building number must be exactly 4 digits."
+msgstr ""
+
+#: .\main\forms.py:315
+msgid "Postal code must be exactly 5 digits."
+msgstr ""
+
+#: .\main\models-srbapp.py:11 .\main\models-srbapp.py:18
+#: .\main\models-srbapp.py:52 .\main\models.py:12 .\main\models.py:62
+#: .\templates\products\index.html:29 .\templates\services\create.html:14
+#: .\templates\services\update.html:14
+#: .\templates\taxable_general_expenses\update.html:14
+#: .\templates\untaxable_general_expenses\update.html:14 .\tenants\models.py:14
+msgid "image"
+msgstr ""
+
+#: .\main\models-srbapp.py:19 .\templates\subscriptions-old\add\index.html:110
+#: .\templates\subscriptions\add\index.html:111
+#: .\templates\subscriptions\update\salon.html:61 .\tenants\models.py:15
+msgid "demo"
+msgstr ""
+
+#: .\main\models-srbapp.py:35 .\main\models-srbapp.py:126
+#: .\main\models-srbapp.py:136 .\main\models-srbapp.py:603
+#: .\main\models-srbapp.py:612 .\main\models.py:47 .\main\models.py:74
+#: .\main\models.py:85 .\main\models.py:547 .\main\models.py:556
+#: .\templates\bookings\register\index.html:60
+#: .\templates\bookings\register\index.html:62
+#: .\templates\commissions\report.html:69
+#: .\templates\reports\salary_path_report.html:41
+#: .\templates\reports\services_report.html:19
+#: .\templates\subscriptions-old\add\branch.html:24
+#: .\templates\subscriptions-old\add\branch.html:25
+#: ⁨.\templates\subscriptions-old\add\index copy.html⁩:62
+#: .\templates\subscriptions-old\add\index.html:79
+#: .\templates\subscriptions-old\add\index.html:80
+#: .\templates\subscriptions-old\packages\index.html:45
+#: .\templates\subscriptions-old\view\index.html:39
+#: .\templates\subscriptions\add\branch.html:24
+#: .\templates\subscriptions\add\branch.html:25
+#: .\templates\subscriptions\add\index.html:79
+#: .\templates\subscriptions\add\index.html:80
+#: .\templates\subscriptions\packages\index.html:45
+#: .\templates\subscriptions\update\branch.html:24
+#: .\templates\subscriptions\update\branch.html:25
+#: .\templates\subscriptions\update\salon.html:24
+#: .\templates\subscriptions\update\salon.html:25
+#, fuzzy
+#| msgid "Name"
+msgid "name"
+msgstr "Name"
+
+#: .\main\models-srbapp.py:48 .\main\models.py:59
+msgid "carton"
+msgstr ""
+
+#: .\main\models-srbapp.py:49 .\main\models.py:59
+msgid "unit"
+msgstr ""
+
+#: .\main\models-srbapp.py:53 .\main\models.py:63
+msgid "unit_type"
+msgstr ""
+
+#: .\main\models-srbapp.py:54 .\main\models.py:64
+msgid "carton_items_count"
+msgstr ""
+
+#: .\main\models-srbapp.py:55 .\main\models-srbapp.py:146
+#: .\main\models-srbapp.py:356 .\main\models-srbapp.py:366 .\main\models.py:65
+#: .\main\models.py:320 .\main\models.py:333 .\templates\products\index.html:31
+msgid "sale_price"
+msgstr ""
+
+#: .\main\models-srbapp.py:138 .\main\models-srbapp.py:605 .\main\models.py:87
+#: .\main\models.py:549 .\templates\reports\purchases_tax_report.html:43
+#, fuzzy
+#| msgid "id_number"
+msgid "tax_number"
+msgstr "Id number"
+
+#: .\main\models-srbapp.py:139 .\main\models-srbapp.py:169
+#: .\main\models-srbapp.py:201 .\main\models-srbapp.py:281
+#: .\main\models-srbapp.py:340 .\main\models-srbapp.py:606
+#: .\templates\bookings\settings\index.html:27
+#: ⁨.\templates\subscriptions-old\add\index copy.html⁩:63
+#: .\templates\subscriptions-old\view\index.html:40
+#: .\templates\subscriptions-old\view\invoice.html:205
+#: .\templates\subscriptions\view\index.html:39
+#: .\templates\subscriptions\view\invoice.html:253
+msgid "salon"
+msgstr "Salon"
+
+#: .\main\models-srbapp.py:157 .\main\models-srbapp.py:189 .\main\models.py:106
+#: .\main\models.py:136 .\templates\incidental_purchases\create.html:65
+#: .\templates\purchases\create.html:66
+msgid "with vat"
+msgstr ""
+
+#: .\main\models-srbapp.py:158 .\main\models-srbapp.py:190 .\main\models.py:106
+#: .\main\models.py:136 .\templates\incidental_purchases\create.html:67
+#: .\templates\purchases\create.html:68
+#, fuzzy
+#| msgid "total_income_target"
+msgid "without vat"
+msgstr "Total income target (if exists)"
+
+#: .\main\models-srbapp.py:160 .\main\models-srbapp.py:192 .\main\models.py:108
+#: .\main\models.py:138 .\templates\incidental_purchases\index.html:29
+#: .\templates\pdf_prints\print_purchases_report.html:59
+#: .\templates\purchases\index.html:29
+#: .\templates\purchases\purchases_report.html:64
+#: .\templates\reports\purchases_tax_report.html:42
+#, fuzzy
+#| msgid "Update employee"
+msgid "provider"
+msgstr "Update Employee"
+
+#: .\main\models-srbapp.py:161 .\main\models-srbapp.py:193
+#: .\main\models-srbapp.py:328 .\main\models.py:271
+msgid "user"
+msgstr ""
+
+#: .\main\models-srbapp.py:162 .\main\models-srbapp.py:194
+#: .\main\models-srbapp.py:330 .\main\models.py:110 .\main\models.py:140
+#: .\main\models.py:274 .\templates\incidental_purchases\index.html:33
+#: .\templates\orders\deleted_orders.html:39 .\templates\orders\index.html:43
+#: .\templates\orders\sales_report.html:76
+#: .\templates\pdf_prints\print_purchases_report.html:58
+#: .\templates\pdf_prints\print_sales_report.html:58
+#: .\templates\purchases\index.html:33
+#: .\templates\purchases\purchases_report.html:63
+msgid "date_created"
+msgstr ""
+
+#: .\main\models-srbapp.py:163 .\main\models-srbapp.py:195 .\main\models.py:111
+#: .\main\models.py:141
+msgid "vat status"
+msgstr ""
+
+#: .\main\models-srbapp.py:164 .\main\models-srbapp.py:196
+#: .\main\models-srbapp.py:331 .\main\models.py:112 .\main\models.py:142
+#: .\main\models.py:275 .\templates\incidental_purchases\index.html:30
+#: .\templates\orders\deleted_orders.html:37 .\templates\orders\index.html:36
+#: .\templates\orders\sales_report.html:85
+#: .\templates\pdf_prints\print_purchases_report.html:62
+#: .\templates\pdf_prints\print_sales_report.html:67
+#: .\templates\purchases\index.html:30
+#: .\templates\purchases\purchases_report.html:67
+msgid "vat"
+msgstr ""
+
+#: .\main\models-srbapp.py:165 .\main\models-srbapp.py:166
+#: .\main\models-srbapp.py:197 .\main\models-srbapp.py:198
+#: .\main\models-srbapp.py:332 .\main\models-srbapp.py:333 .\main\models.py:113
+#: .\main\models.py:114 .\main\models.py:143 .\main\models.py:144
+#: .\main\models.py:276 .\main\models.py:277
+#: .\templates\cashier_reckoning.html:68
+#: .\templates\commissions\report.html:118
+#: .\templates\commissions\report.html:148
+#: .\templates\incidental_purchases\index.html:32
+#: .\templates\orders\deleted_orders.html:35 .\templates\orders\index.html:39
+#: .\templates\orders\sales_report.html:83
+#: .\templates\pdf_prints\print_purchases_report.html:60
+#: .\templates\pdf_prints\print_sales_report.html:65
+#: .\templates\purchases\index.html:32
+#: .\templates\purchases\purchases_report.html:65 .\templates\reckoning.html:58
+#: .\templates\reports\profit_and_loss_report.html:160
+#: .\templates\subscriptions-old\add\dates.html:103
+#: .\templates\subscriptions-old\view\invoice.html:273
+#: .\templates\subscriptions-old\view\subscription_view.html:63
+#: .\templates\subscriptions-old\view\subscription_view.html:187
+#: .\templates\subscriptions-old\view\subscription_view.html:251
+#: .\templates\subscriptions\add\dates.html:108
+#: .\templates\subscriptions\view\invoice.html:321
+#: .\templates\subscriptions\view\subscription_view.html:68
+#: .\templates\subscriptions\view\subscription_view.html:192
+#: .\templates\subscriptions\view\subscription_view.html:256
+#: .\templates\taxable_general_expenses\create.html:49
+#: .\templates\taxable_general_expenses\index.html:33
+#: .\templates\untaxable_general_expenses\index.html:31
+msgid "total"
+msgstr ""
+
+#: .\main\models-srbapp.py:167 .\main\models-srbapp.py:199
+#: .\main\models-srbapp.py:335 .\main\models.py:115 .\main\models.py:145
+#: .\main\models.py:279 .\templates\base-old.html:312 .\templates\base.html:388
+#: .\templates\orders\create.html:22
+#: .\templates\orders\create_debit_note.html:44
+#: .\templates\products\index.html:9
+msgid "products"
+msgstr ""
+
+#: .\main\models-srbapp.py:168 .\main\models-srbapp.py:200
+#: .\main\models-srbapp.py:337 .\main\models.py:116 .\main\models.py:146
+#: .\main\models.py:281 .\templates\incidental_purchases\create.html:69
+#: .\templates\incidental_purchases\index.html:31
+#: .\templates\orders\create.html:137
+#: .\templates\orders\create_debit_note.html:157
+#: .\templates\orders\deleted_orders.html:36 .\templates\orders\index.html:35
+#: .\templates\orders\sales_report.html:84
+#: .\templates\pdf_prints\print_purchases_report.html:61
+#: .\templates\pdf_prints\print_sales_report.html:66
+#: .\templates\purchases\create.html:70 .\templates\purchases\index.html:31
+#: .\templates\purchases\purchases_report.html:66
+msgid "discount_amount"
+msgstr ""
+
+#: .\main\models-srbapp.py:171 .\main\models-srbapp.py:203
+#: .\main\models-srbapp.py:344 .\main\models.py:118 .\main\models.py:148
+#: .\main\models.py:289
+msgid "shift"
+msgstr ""
+
+#: .\main\models-srbapp.py:177 .\main\models-srbapp.py:209
+#: .\main\models-srbapp.py:355 .\main\models-srbapp.py:365 .\main\models.py:125
+#: .\main\models.py:155 .\main\models.py:319 .\main\models.py:332
+#: .\templates\incidental_purchases\create.html:38
+#: .\templates\orders\create.html:84
+#: .\templates\orders\create_debit_note.html:100
+#: .\templates\purchases\create.html:39
+msgid "quantity"
+msgstr ""
+
+#: .\main\models-srbapp.py:178 .\main\models-srbapp.py:210 .\main\models.py:126
+#: .\main\models.py:156 .\templates\incidental_purchases\create.html:39
+#: .\templates\orders\create.html:85
+#: .\templates\orders\create_debit_note.html:101
+#: .\templates\purchases\create.html:40 .\templates\services\create.html:22
+#: .\templates\services\index.html:30 .\templates\services\update.html:22
+#: .\templates\subscriptions-old\add\dates.html:101
+#: .\templates\subscriptions-old\packages\index.html:47
+#: .\templates\subscriptions-old\view\invoice.html:247
+#: .\templates\subscriptions-old\view\invoice.html:265
+#: .\templates\subscriptions-old\view\subscription_view.html:61
+#: .\templates\subscriptions-old\view\subscription_view.html:185
+#: .\templates\subscriptions\add\dates.html:106
+#: .\templates\subscriptions\packages\index.html:47
+#: .\templates\subscriptions\view\invoice.html:295
+#: .\templates\subscriptions\view\invoice.html:313
+#: .\templates\subscriptions\view\subscription_view.html:66
+#: .\templates\subscriptions\view\subscription_view.html:190
+#: .\templates\taxable_general_expenses\update.html:22
+#: .\templates\untaxable_general_expenses\update.html:22
+msgid "price"
+msgstr ""
+
+#: .\main\models-srbapp.py:221 .\main\models.py:167
+#: .\templates\commissions\report.html:69
+#: .\templates\reports\detailed_employee_report.html:196
+#: .\templates\reports\employee_report.html:166
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "only commission"
+msgstr "Monthly commission"
+
+#: .\main\models-srbapp.py:222 .\main\models.py:167
+#: .\templates\commissions\report.html:69
+#: .\templates\reports\detailed_employee_report.html:197
+#: .\templates\reports\employee_report.html:167
+#, fuzzy
+#| msgid "salary"
+msgid "only salary"
+msgstr "Salary"
+
+#: .\main\models-srbapp.py:223 .\main\models.py:167
+#: .\templates\commissions\report.html:69
+#: .\templates\reports\detailed_employee_report.html:198
+#: .\templates\reports\employee_report.html:168
+#, fuzzy
+#| msgid "employee gets salary and commission"
+msgid "salary and commission"
+msgstr "salary and commission"
+
+#: .\main\models-srbapp.py:231 .\main\models.py:170
+msgid "fixed commission"
+msgstr "fixed commission"
+
+#: .\main\models-srbapp.py:237
+msgid "Employee will pay for id, heath card and insurance costs"
+msgstr "Employee will pay for id, heath card and insurance costs"
+
+#: .\main\models-srbapp.py:238
+msgid "Salon will pay for id, heath card and insurance costs"
+msgstr "Salon will pay for id, heath card and insurance costs"
+
+#: .\main\models-srbapp.py:246 .\main\models.py:183
+msgid "barber"
+msgstr "Barber"
+
+#: .\main\models-srbapp.py:247 .\main\models.py:184
+msgid "massage specialist"
+msgstr "massage specialist"
+
+#: .\main\models-srbapp.py:248 .\main\models.py:185
+msgid "bodycare and manicare"
+msgstr "bodycare and manicare"
+
+#: .\main\models-srbapp.py:249 .\main\models.py:186
+msgid "labor"
+msgstr "labor"
+
+#: .\main\models-srbapp.py:255 .\main\models.py:193
+#, fuzzy
+#| msgid "Update"
+msgid "active"
+msgstr "Update"
+
+#: .\main\models-srbapp.py:256 .\main\models.py:193
+msgid "inactive"
+msgstr ""
+
+#: .\main\models-srbapp.py:261 .\main\models.py:197
+msgid "id_expiration"
+msgstr "Id expiration date"
+
+#: .\main\models-srbapp.py:263 .\main\models.py:199
+msgid "health_card_expiration_date"
+msgstr "Health card expiration date"
+
+#: .\main\models-srbapp.py:264 .\main\models.py:200
+#: .\templates\employees\index.html:31
+#: .\templates\reports\salary_path_report.html:42
+msgid "position"
+msgstr "Position"
+
+#: .\main\models-srbapp.py:265 .\main\models.py:201
+#: .\templates\commissions\report.html:69
+#: .\templates\reports\detailed_employee_report.html:193
+#: .\templates\reports\employee_report.html:163
+#: .\templates\reports\salary_path_report.html:43
+msgid "deal_type"
+msgstr "Deal type"
+
+#: .\main\models-srbapp.py:267 .\main\models.py:202
+#: .\templates\employees\index.html:52 .\templates\salary_reckoning.html:61
+msgid "salary"
+msgstr "Salary"
+
+#: .\main\models-srbapp.py:268 .\main\models.py:203
+msgid "extra_commission_type"
+msgstr "Extra commission type (if exists)"
+
+#: .\main\models-srbapp.py:269 .\main\models.py:204
+msgid "fixed_commission"
+msgstr "Fixed commission"
+
+#: .\main\models-srbapp.py:270 .\main\models.py:205
+msgid "daily_commission"
+msgstr "Daily commission"
+
+#: .\main\models-srbapp.py:271 .\main\models.py:206
+msgid "monthly_commission"
+msgstr "Monthly commission"
+
+#: .\main\models-srbapp.py:272 .\main\models.py:207
+msgid "daily_target"
+msgstr "Daily target"
+
+#: .\main\models-srbapp.py:273 .\main\models.py:208
+msgid "monthly_target"
+msgstr "Monthly target"
+
+#: .\main\models-srbapp.py:274 .\main\models.py:209
+msgid "product_sale_commission"
+msgstr "Product sale commission (if exists)"
+
+#: .\main\models-srbapp.py:275 .\main\models.py:210
+msgid "total_income_target"
+msgstr "Total income target (if exists)"
+
+#: .\main\models-srbapp.py:276 .\main\models.py:211
+msgid "total_income_commission"
+msgstr "Total income commission (if exists)"
+
+#: .\main\models-srbapp.py:277 .\main\models.py:212
+msgid "id_cost"
+msgstr "Id cost"
+
+#: .\main\models-srbapp.py:278 .\main\models.py:213
+msgid "health_card_cost"
+msgstr "Health card cost"
+
+#: .\main\models-srbapp.py:279 .\main\models.py:214
+msgid "insurance_cost"
+msgstr "Insurance cost"
+
+#: .\main\models-srbapp.py:280 .\main\models.py:215
+msgid "cost_responsible"
+msgstr "Cost encharge"
+
+#: .\main\models-srbapp.py:334 .\main\models.py:278
+#: .\templates\commissions\report.html:74
+#: .\templates\orders\deleted_orders.html:32 .\templates\orders\index.html:33
+#: .\templates\orders\sales_report.html:79
+#: .\templates\pdf_prints\print_sales_report.html:61
+#: .\templates\reports\detailed_employee_report.html:61
+msgid "payment_method"
+msgstr ""
+
+#: .\main\models-srbapp.py:338 .\main\models.py:282
+#: .\templates\orders\deleted_orders.html:33 .\templates\orders\index.html:37
+#: .\templates\orders\sales_report.html:80
+#: .\templates\pdf_prints\print_sales_report.html:62
+msgid "tips"
+msgstr ""
+
+#: .\main\models-srbapp.py:339 .\main\models.py:283
+#: .\templates\orders\create.html:145 .\templates\orders\deleted_orders.html:34
+#: .\templates\orders\index.html:38 .\templates\orders\sales_report.html:81
+#: .\templates\pdf_prints\print_sales_report.html:63
+#, fuzzy
+#| msgid "commission"
+msgid "tips_payment_method"
+msgstr "Commission"
+
+#: .\main\models-srbapp.py:343 .\main\models.py:286 .\main\models.py:288
+#: .\templates\employees\index.html:55
+#: .\templates\reports\detailed_employee_report.html:63
+#, fuzzy
+#| msgid "commission"
+msgid "commission"
+msgstr "Commission"
+
+#: .\main\models-srbapp.py:346 .\main\models.py:291
+#: .\templates\orders\sales_report.html:89
+#: .\templates\pdf_prints\print_sales_report.html:69
+#, fuzzy
+#| msgid "Update employee"
+msgid "profit"
+msgstr "Update Employee"
+
+#: .\main\models-srbapp.py:416 .\main\models.py:390
+msgid "start_at"
+msgstr ""
+
+#: .\main\models-srbapp.py:417 .\main\models.py:391
+msgid "end_at"
+msgstr ""
+
+#: .\main\models-srbapp.py:418 .\main\models.py:392
+#, fuzzy
+#| msgid "Create"
+msgid "created_at"
+msgstr "Create"
+
+#: .\main\models-srbapp.py:419 .\main\models.py:393
+#, fuzzy
+#| msgid "Update"
+msgid "updated_at"
+msgstr "Update"
+
+#: .\main\models-srbapp.py:434 .\main\models-srbapp.py:451
+#: .\main\models-srbapp.py:459 .\main\models-srbapp.py:464
+#: .\main\models-srbapp.py:481 .\main\models-srbapp.py:529
+#: .\main\models-srbapp.py:566 .\main\models-srbapp.py:588
+#: .\main\models-srbapp.py:597 .\main\models-srbapp.py:628
+#: .\main\models-srbapp.py:637 .\main\models-srbapp.py:647 .\main\models.py:408
+#: .\main\models.py:427 .\main\models.py:436 .\main\models.py:442
+#: .\main\models.py:458 .\main\models.py:485 .\main\models.py:508
+#: .\main\models.py:531 .\main\models.py:542 .\main\models.py:574
+#: .\main\models.py:584 .\main\models.py:594 .\main\models.py:605
+#: .\templates\advances\index.html:30
+#: .\templates\advances\print_advance.html:58
+#: .\templates\bookings\admin\index.html:22
+#: .\templates\bookings\admin\index.html:33
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:17
+#: .\templates\bookings\dashboard\index.html:62
+#: .\templates\cashier\cashier_cash_movement.html:50
+#: .\templates\cashier\cashier_deducts.html:30
+#: .\templates\cashier\cashier_feeds.html:28
+#: .\templates\cashier\print_cashier_deduct.html:51
+#: .\templates\cashier\print_cashier_feed.html:51
+#: .\templates\commissions\index.html:31 .\templates\deductions\index.html:30
+#: .\templates\deductions\print_deduction.html:58
+#: .\templates\employees\employees_reckonings_list.html:32
+#: .\templates\employees\print_employee_reckoning.html:58
+#: .\templates\reports\advances_deductions_report.html:55
+#: .\templates\reports\branch_credit_progress.html:72
+#: .\templates\reports\commissions_reckoning_report.html:49
+#: .\templates\reports\detailed_employee_report.html:58
+#: .\templates\reports\employee_credits_report.html:70
+#: .\templates\reports\employee_report.html:56
+#: .\templates\reports\profit_and_loss_report.html:90
+#: .\templates\reports\purchases_tax_report.html:40
+#: .\templates\reports\reckoning_report.html:49
+#: .\templates\reports\sales_tax_report.html:40
+#: .\templates\subscriptions-old\view\invoice.html:233
+#: .\templates\subscriptions\view\invoice.html:281
+#: .\templates\taxable_general_expenses\index.html:34
+#: .\templates\untaxable_general_expenses\index.html:32
+#, fuzzy
+#| msgid "Update"
+msgid "date"
+msgstr "Update"
+
+#: .\main\models-srbapp.py:437 .\main\models.py:412
+msgid "shift_start_at"
+msgstr ""
+
+#: .\main\models-srbapp.py:438 .\main\models.py:413
+msgid "shift_end_at"
+msgstr ""
+
+#: .\main\models-srbapp.py:439 .\main\models.py:414
+#: .\templates\reports\employee_report.html:57
+#: .\templates\reports\profit_and_loss_report.html:91
+#: .\templates\reports\total_commissions_report.html:63
+#, fuzzy
+#| msgid "total_income_target"
+msgid "total_invoices"
+msgstr "Total income target (if exists)"
+
+#: .\main\models-srbapp.py:527 .\main\models-srbapp.py:564 .\main\models.py:483
+#: .\main\models.py:506
+#: .\templates\subscriptions-old\view\subscription_view.html:109
+#: .\templates\subscriptions\view\subscription_view.html:114
+#, fuzzy
+#| msgid "Update"
+msgid "date_from"
+msgstr "Update"
+
+#: .\main\models-srbapp.py:528 .\main\models-srbapp.py:565 .\main\models.py:484
+#: .\main\models.py:507
+#, fuzzy
+#| msgid "Update"
+msgid "date_to"
+msgstr "Update"
+
+#: .\main\models-srbapp.py:582 .\main\models.py:526
+#: .\templates\reports\print_cashier_reckoning.html:58
+#: .\templates\subscriptions-old\add\dates.html:66
+#: .\templates\subscriptions-old\add\dates.html:67
+#: .\templates\subscriptions-old\view\subscription_view.html:98
+#: .\templates\subscriptions-old\view\subscription_view.html:99
+#: .\templates\subscriptions-old\view\subscription_view.html:188
+#: .\templates\subscriptions-old\view\subscription_view.html:252
+#: .\templates\subscriptions-old\view\subscription_view.html:265
+#: .\templates\subscriptions\add\dates.html:70
+#: .\templates\subscriptions\add\dates.html:72
+#: .\templates\subscriptions\view\subscription_view.html:103
+#: .\templates\subscriptions\view\subscription_view.html:104
+#: .\templates\subscriptions\view\subscription_view.html:193
+#: .\templates\subscriptions\view\subscription_view.html:257
+#: .\templates\subscriptions\view\subscription_view.html:270
+msgid "paid"
+msgstr ""
+
+#: .\main\models-srbapp.py:583 .\main\models.py:526
+msgid "unpaid"
+msgstr ""
+
+#: .\main\models-srbapp.py:604 .\main\models-srbapp.py:613 .\main\models.py:548
+#: .\main\models.py:557
+msgid "tax_status"
+msgstr ""
+
+#: .\main\models-srbapp.py:621 .\main\models.py:567 .\main\models.py:580
+#: .\main\models.py:590
+#, fuzzy
+#| msgid "Name"
+msgid "item name"
+msgstr "Name"
+
+#: .\main\models.py:18 .\templates\site\branch_details.html:38
+#: .\templates\subscriptions-old\add\branch.html:38
+#: .\templates\subscriptions-old\view\subscription_view.html:144
+#: .\templates\subscriptions\add\branch.html:38
+#: .\templates\subscriptions\update\branch.html:38
+#: .\templates\subscriptions\view\subscription_view.html:149
+#, fuzzy
+#| msgid "salon"
+msgid "male"
+msgstr "Salon"
+
+#: .\main\models.py:18 .\templates\site\branch_details.html:42
+#: .\templates\subscriptions-old\add\branch.html:39
+#: .\templates\subscriptions-old\view\subscription_view.html:146
+#: .\templates\subscriptions\add\branch.html:39
+#: .\templates\subscriptions\update\branch.html:39
+#: .\templates\subscriptions\view\subscription_view.html:151
+msgid "female"
+msgstr ""
+
+#: .\main\models.py:31
+#, fuzzy
+#| msgid "deal_type"
+msgid "gender_type"
+msgstr "Deal type"
+
+#: .\main\models.py:32 .\templates\subscriptions-old\add\branch.html:45
+#: .\templates\subscriptions\add\branch.html:45
+#: .\templates\subscriptions\update\branch.html:45
+#, fuzzy
+#| msgid "barber"
+msgid "banner"
+msgstr "Barber"
+
+#: .\main\models.py:33 .\templates\subscriptions-old\add\branch.html:75
+#: .\templates\subscriptions-old\add\branch.html:76
+#: .\templates\subscriptions-old\view\invoice.html:246
+#: .\templates\subscriptions\add\branch.html:75
+#: .\templates\subscriptions\add\branch.html:76
+#: .\templates\subscriptions\update\branch.html:80
+#: .\templates\subscriptions\update\branch.html:81
+#: .\templates\subscriptions\view\invoice.html:294
+#, fuzzy
+#| msgid "id_expiration"
+msgid "description"
+msgstr "Id expiration date"
+
+#: .\main\models.py:34 .\templates\subscriptions-old\add\branch.html:51
+#: .\templates\subscriptions-old\add\branch.html:52
+#: .\templates\subscriptions\add\branch.html:51
+#: .\templates\subscriptions\add\branch.html:52
+#: .\templates\subscriptions\update\branch.html:56
+#: .\templates\subscriptions\update\branch.html:57
+msgid "slug"
+msgstr ""
+
+#: .\main\models.py:35
+msgid "booking_enabled"
+msgstr ""
+
+#: .\main\models.py:66 .\main\models.py:95
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "purchase_price"
+msgstr "Monthly commission"
+
+#: .\main\models.py:187
+#, fuzzy
+#| msgid "branch"
+msgid "branch manager"
+msgstr "Branch"
+
+#: .\main\models.py:188 .\templates\orders\create_debit_note.html:138
+msgid "representative"
+msgstr ""
+
+#: .\main\models.py:219 .\templates\bookings\settings\index.html:31
+#: .\templates\subscriptions-old\add\branch.html:58
+#: .\templates\subscriptions\add\branch.html:58
+#: .\templates\subscriptions\update\branch.html:63
+msgid "booking enabled"
+msgstr ""
+
+#: .\main\models.py:253
+#, fuzzy
+#| msgid "online"
+msgid "one"
+msgstr "credit"
+
+#: .\main\models.py:254
+msgid "zero"
+msgstr ""
+
+#: .\main\models.py:273
+#, fuzzy
+#| msgid "Update employee"
+msgid "representative_employee"
+msgstr "Update Employee"
+
+#: .\main\models.py:287
+#, fuzzy
+#| msgid "employee gets only a commission"
+msgid "representative_commission"
+msgstr "commission only"
+
+#: .\main\models.py:321 .\main\models.py:334
+#, fuzzy
+#| msgid "commission"
+msgid "discount"
+msgstr "Commission"
+
+#: .\main\models.py:322 .\main\models.py:335
+msgid "price_after_discount"
+msgstr ""
+
+#: .\main\views.py:406 .\main\views.py:448
+msgid "branch can only have one branch manager"
+msgstr ""
+
+#: .\main\views.py:410
+msgid "employee added successfully"
+msgstr ""
+
+#: .\main\views.py:452
+msgid "employee updated successfully"
+msgstr ""
+
+#: .\main\views.py:472
+msgid "employee deleted successfully"
+msgstr ""
+
+#: .\main\views.py:553
+msgid "service updated successfully"
+msgstr ""
+
+#: .\main\views.py:572
+msgid "service deleted successfully"
+msgstr ""
+
+#: .\main\views.py:617 .\main\views.py:699
+msgid "product added successfully"
+msgstr ""
+
+#: .\main\views.py:641 .\main\views.py:723
+msgid "product updated successfully"
+msgstr ""
+
+#: .\main\views.py:644
+msgid "product not updated"
+msgstr ""
+
+#: .\main\views.py:662 .\main\views.py:741
+msgid "product deleted successfully"
+msgstr ""
+
+#: .\main\views.py:797
+msgid "customer added successfully"
+msgstr ""
+
+#: .\main\views.py:821
+msgid "customer updated successfully"
+msgstr ""
+
+#: .\main\views.py:839
+msgid "customer deleted successfully"
+msgstr ""
+
+#: .\main\views.py:884
+msgid "provider added successfully"
+msgstr ""
+
+#: .\main\views.py:908
+msgid "provider updated successfully"
+msgstr ""
+
+#: .\main\views.py:926
+msgid "provider deleted successfully"
+msgstr ""
+
+#: .\main\views.py:1663
+#, fuzzy
+#| msgid "commission"
+msgid "Order created successfully"
+msgstr "Commission"
+
+#: .\main\views.py:2008
+msgid "Credit note reason is required"
+msgstr ""
+
+#: .\main\views.py:2075
+#, fuzzy
+#| msgid "commission"
+msgid "Credit note created successfully"
+msgstr "Commission"
+
+#: .\main\views.py:2183
+msgid "No increases detected. Debit note not created."
+msgstr ""
+
+#: .\main\views.py:2255
+#, fuzzy
+#| msgid "commission"
+msgid "Debit note created successfully"
+msgstr "Commission"
+
+#: .\main\views.py:2817
+msgid "order deleted successfully"
+msgstr ""
+
+#: .\main\views.py:2978
+msgid "amount entered is greater than remaining amount for this employee"
+msgstr ""
+
+#: .\main\views.py:2990
+#, fuzzy
+#| msgid "commission"
+msgid "commission amount added successfully"
+msgstr "Commission"
+
+#: .\main\views.py:2993
+msgid ""
+"you can not edit commissions because shift is closed, try to reopen the last "
+"shift to be able to edit"
+msgstr ""
+
+#: .\main\views.py:3367
+msgid ""
+"you have already end the shift, please comeback once you start a new shift"
+msgstr ""
+
+#: .\main\views.py:4358
+#, fuzzy
+#| msgid "commission"
+msgid "deduction updated successfully"
+msgstr "Commission"
+
+#: .\main\views.py:4493
+#, fuzzy
+#| msgid "commission"
+msgid "advance updated successfully"
+msgstr "Commission"
+
+#: .\main\views.py:4552
+msgid ""
+"you cannot re-open the last shift because you've already make reckoning for "
+"the shift"
+msgstr ""
+
+#: .\main\views.py:4557
+msgid "you cannot re-open the last shift, please delete cashier feed first"
+msgstr ""
+
+#: .\main\views.py:4562
+msgid "you cannot re-open the last shift, please delete cashier deduct first"
+msgstr ""
+
+#: .\main\views.py:4651
+#, fuzzy
+#| msgid "commission"
+msgid "last shift re-opened successfully"
+msgstr "Commission"
+
+#: .\main\views.py:4654
+msgid "there is no shift to re-open"
+msgstr ""
+
+#: .\main\views.py:5148 .\main\views.py:5667
+msgid ""
+"there is reckonings after this reckoning you cannot delete this reckoning "
+"unless you delete every reckoning after"
+msgstr ""
+
+#: .\main\views.py:5153 .\main\views.py:5672
+msgid ""
+"there is commissions reckonings after this reckoning you cannot delete this "
+"reckoning unless you delete every commission reckoning after"
+msgstr ""
+
+#: .\main\views.py:5259
+#, fuzzy
+#| msgid "commission"
+msgid "Reckoning has been deleted successfully"
+msgstr "Commission"
+
+#: .\main\views.py:5260
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "branch credit progress has been updated"
+msgstr "Monthly commission"
+
+#: .\main\views.py:5261 .\main\views.py:5738
+msgid "cashier cash progress has been updated"
+msgstr ""
+
+#: .\main\views.py:5262 .\main\views.py:5739
+#, fuzzy
+#| msgid "employee gets only a commission"
+msgid "employee commissions has been restored"
+msgstr "commission only"
+
+#: .\main\views.py:5736
+#, fuzzy
+#| msgid "commission"
+msgid "Commission reckoning has been deleted successfully"
+msgstr "Commission"
+
+#: .\main\views.py:5737
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "employee credit record has been deleted"
+msgstr "Monthly commission"
+
+#: .\main\views.py:5885
+msgid "you can not add more than user per group"
+msgstr ""
+
+#: .\main\views.py:5897
+#, fuzzy
+#| msgid "commission"
+msgid "user added successfully"
+msgstr "Commission"
+
+#: .\main\views.py:6083 .\main\views.py:6103
+#, fuzzy
+#| msgid "commission"
+msgid "salary has been paid successfully"
+msgstr "Commission"
+
+#: .\main\views.py:6229
+#, fuzzy
+#| msgid "commission"
+msgid "employee has been paid and turned to inactive successfully"
+msgstr "Commission"
+
+#: .\main\views.py:6566
+#, fuzzy
+#| msgid "commission"
+msgid "service provider added successfully"
+msgstr "Commission"
+
+#: .\main\views.py:6598
+#, fuzzy
+#| msgid "commission"
+msgid "service provider updated successfully"
+msgstr "Commission"
+
+#: .\main\views.py:6616
+#, fuzzy
+#| msgid "commission"
+msgid "service provider deleted successfully"
+msgstr "Commission"
+
+#: .\main\views.py:6650
+#, fuzzy
+#| msgid "commission"
+msgid "general expenses item added successfully"
+msgstr "Commission"
+
+#: .\main\views.py:6671
+#, fuzzy
+#| msgid "commission"
+msgid "general expenses item updated successfully"
+msgstr "Commission"
+
+#: .\main\views.py:6686
+#, fuzzy
+#| msgid "commission"
+msgid "general expenses item deleted successfully"
+msgstr "Commission"
+
+#: .\main\views.py:6740 .\main\views.py:6811
+#, fuzzy
+#| msgid "commission"
+msgid "general expense invoice added successfully"
+msgstr "Commission"
+
+#: .\main\views.py:6761 .\main\views.py:6832
+#, fuzzy
+#| msgid "commission"
+msgid "general expense invoice deleted successfully"
+msgstr "Commission"
+
+#: .\main\views.py:6958
+msgid ""
+"the amount is greater than cashier cash, please enter amount less or equal "
+"to cashier cash"
+msgstr ""
+
+#: .\main\views.py:7058
+#, fuzzy
+#| msgid "commission"
+msgid "cashier feed has been deleted successfully"
+msgstr "Commission"
+
+#: .\main\views.py:7119
+#, fuzzy
+#| msgid "commission"
+msgid "cashier deduct has been deleted successfully"
+msgstr "Commission"
+
+#: .\main\views.py:7680
+#, fuzzy
+#| msgid "commission"
+msgid "cashier permissions updated successfully"
+msgstr "Commission"
+
+#: .\main\views.py:7991
+#, fuzzy
+#| msgid "commission"
+msgid "Salon information updated successfully."
+msgstr "Commission"
+
+#: .\main\views.py:8009
+#, fuzzy
+#| msgid "commission"
+msgid "Branch information updated successfully."
+msgstr "Commission"
+
+#: .\members\models-srbapp.py:50 .\members\models.py:52
+#: .\templates\base-old.html:209 .\templates\base.html:246
+#: .\templates\reports\print_reckoning.html:126
+msgid "cashier_cash"
+msgstr ""
+
+#: .\members\views.py:14
+#, fuzzy
+#| msgid "commission"
+msgid "Invalid credentials."
+msgstr "Commission"
+
+#: .\members\views.py:28
+msgid "No salon assigned to this account."
+msgstr ""
+
+#: .\members\views.py:33
+msgid "Salon domain not configured."
+msgstr ""
+
+#: .\mysalon\settings.py:341
+msgid "Arabic"
+msgstr "Arabic"
+
+#: .\mysalon\settings.py:342
+msgid "English"
+msgstr "English"
+
+#: .\mysalon\settings.py:343
+msgid "Turkish"
+msgstr "Turkish"
+
+#: .\salon_twilio\forms.py:20
+msgid "Twilio Account SID"
+msgstr ""
+
+#: .\salon_twilio\forms.py:24
+msgid "Twilio Auth Token"
+msgstr ""
+
+#: .\salon_twilio\forms.py:30
+msgid "WhatsApp Number (e.g. +9665xxxxxxx)"
+msgstr ""
+
+#: .\salon_twilio\forms.py:45
+msgid "WhatsApp number must start with + and include country code."
+msgstr ""
+
+#: .\salon_twilio\forms.py:49
+msgid "WhatsApp number must contain digits only after +."
+msgstr ""
+
+#: .\salon_twilio\forms.py:52
+msgid "WhatsApp number is too short."
+msgstr ""
+
+#: .\salon_twilio\forms.py:63 .\whatsapp_app\forms.py:170
+#, fuzzy
+#| msgid "Update employee"
+msgid "Select Customers"
+msgstr "Update Employee"
+
+#: .\salon_twilio\forms.py:69
+msgid "Write your WhatsApp message here..."
+msgstr ""
+
+#: .\salon_twilio\forms.py:72
+#: .\templates\salon_twilio\bulk_text_message.html:38
+msgid "Message Body"
+msgstr ""
+
+#: .\salon_twilio\views.py:55
+msgid "Twilio WhatsApp configuration saved."
+msgstr ""
+
+#: .\salon_twilio\views.py:121
+msgid "WhatsApp messages are being sent"
+msgstr ""
+
+#: .\subscriptions\forms.py:13 .\subscriptions\forms.py:18
+msgid "Days"
+msgstr ""
+
+#: .\subscriptions\forms.py:14 .\subscriptions\forms.py:19
+#, fuzzy
+#| msgid "Update employee"
+msgid "Price"
+msgstr "Update Employee"
+
+#: .\subscriptions\utils.py:43
+msgid "phone number is invalid"
+msgstr ""
+
+#: .\subscriptions\utils.py:51
+msgid "email is already existing"
+msgstr ""
+
+#: .\subscriptions\utils.py:55
+msgid "username is already existing"
+msgstr ""
+
+#: .\subscriptions\views.py:188 .\subscriptions\views.py:348
+msgid "subscription created..!"
+msgstr ""
+
+#: .\subscriptions\views.py:335 .\subscriptions\views.py:413
+msgid "paying amount is greater than the total amount"
+msgstr ""
+
+#: .\subscriptions\views.py:359 .\subscriptions\views.py:377
+#: .\subscriptions\views.py:395 .\subscriptions\views.py:461
+#: .\subscriptions\views.py:499
+msgid "successfull..!"
+msgstr ""
+
+#: .\subscriptions\views.py:425
+msgid "successful..!"
+msgstr ""
+
+#: .\subscriptions\views.py:433
+#: .\templates\subscriptions-old\view\invoice.html:194
+#: .\templates\subscriptions\view\invoice.html:354
+msgid "srb"
+msgstr ""
+
+#: .\templates\advances\create.html:9
+msgid "New advance"
+msgstr ""
+
+#: .\templates\advances\create.html:12 .\templates\advances\update.html:12
+#: .\templates\deductions\create.html:12 .\templates\deductions\update.html:12
+#: .\templates\orders\create.html:115
+#: .\templates\reports\advances_deductions_report.html:26
+#: .\templates\reports\detailed_employee_report.html:28
+#: .\templates\reports\employee_credits_report.html:27
+#: .\templates\reports\employee_report.html:27
+#, fuzzy
+#| msgid "New employee"
+msgid "choose employee"
+msgstr "New Employee"
+
+#: .\templates\advances\create.html:18 .\templates\advances\update.html:18
+#, fuzzy
+#| msgid "commission"
+msgid "enter advance amount"
+msgstr "Commission"
+
+#: .\templates\advances\create.html:20 .\templates\advances\update.html:20
+#: .\templates\reports\branch_credit_progress.html:218
+#: .\templates\reports\branch_credit_progress.html:228
+msgid "enter statement"
+msgstr ""
+
+#: .\templates\advances\create.html:22 .\templates\base-old.html:503
+#: .\templates\base-old.html:527 .\templates\base.html:806
+#: .\templates\base.html:830 .\templates\customers\create.html:13
+#: .\templates\deductions\create.html:22 .\templates\employees\create.html:13
+#: .\templates\general_expenses_items\create.html:13
+#: .\templates\incidental_products\create.html:13
+#: .\templates\products\create.html:13 .\templates\providers\create.html:13
+#: .\templates\service_providers\create.html:13
+#: .\templates\services\create.html:62
+#: .\templates\taxable_general_expenses\create.html:28
+#: .\templates\untaxable_general_expenses\create.html:28
+#: .\templates\users\create.html:13
+msgid "Add"
+msgstr "Add"
+
+#: .\templates\advances\delete_confirm.html:9
+msgid "Are you sure you want to delete this advance "
+msgstr ""
+
+#: .\templates\advances\delete_confirm.html:12
+#: .\templates\customers\delete_confirm.html:12
+#: .\templates\deductions\delete_confirm.html:12
+#: .\templates\employees\delete_confirm.html:12
+#: .\templates\general_expenses_items\delete_confirm.html:12
+#: .\templates\incidental_products\delete_confirm.html:12
+#: .\templates\incidental_purchases\delete_confirm.html:12
+#: .\templates\orders\delete_confirm.html:12
+#: .\templates\products\delete_confirm.html:12
+#: .\templates\providers\delete_confirm.html:12
+#: .\templates\purchases\delete_confirm.html:12
+#: .\templates\service_providers\delete_confirm.html:12
+#: .\templates\services\delete_confirm.html:12
+#: .\templates\taxable_general_expenses\delete_confirm.html:12
+#: .\templates\untaxable_general_expenses\delete_confirm.html:12
+msgid "No"
+msgstr ""
+
+#: .\templates\advances\delete_confirm.html:13
+#: .\templates\customers\delete_confirm.html:13
+#: .\templates\deductions\delete_confirm.html:13
+#: .\templates\employees\delete_confirm.html:13
+#: .\templates\general_expenses_items\delete_confirm.html:13
+#: .\templates\incidental_products\delete_confirm.html:13
+#: .\templates\incidental_purchases\delete_confirm.html:13
+#: .\templates\orders\delete_confirm.html:13
+#: .\templates\products\delete_confirm.html:13
+#: .\templates\providers\delete_confirm.html:13
+#: .\templates\purchases\delete_confirm.html:13
+#: .\templates\service_providers\delete_confirm.html:13
+#: .\templates\services\delete_confirm.html:13
+#: .\templates\taxable_general_expenses\delete_confirm.html:13
+#: .\templates\untaxable_general_expenses\delete_confirm.html:13
+msgid "Yes"
+msgstr ""
+
+#: .\templates\advances\index.html:9 .\templates\base-old.html:241
+#: .\templates\base.html:282 .\templates\reports\salary_path_report.html:48
+msgid "advances"
+msgstr ""
+
+#: .\templates\advances\index.html:10 .\templates\customers\index.html:10
+#: .\templates\deductions\index.html:10 .\templates\employees\index.html:10
+#: .\templates\general_expenses_items\index.html:10
+#: .\templates\incidental_products\index.html:10
+#: .\templates\products\index.html:10 .\templates\providers\index.html:10
+#: .\templates\service_providers\index.html:10
+#: .\templates\services\index.html:10
+#: .\templates\subscriptions-old\view\index.html:20
+#: .\templates\subscriptions\view\index.html:20
+#: .\templates\taxable_general_expenses\index.html:10
+#: .\templates\untaxable_general_expenses\index.html:10
+#: .\templates\users\index.html:10
+msgid "Create"
+msgstr "Create"
+
+#: .\templates\advances\index.html:32
+#: .\templates\advances\print_advance.html:73
+#, fuzzy
+#| msgid "commission"
+msgid "advance amount"
+msgstr "Commission"
+
+#: .\templates\advances\index.html:33
+#: .\templates\advances\print_advance.html:68
+#: .\templates\cashier\cashier_deducts.html:33
+#: .\templates\cashier\cashier_feeds.html:31
+#: .\templates\cashier\print_cashier_deduct.html:66
+#: .\templates\cashier\print_cashier_feed.html:65
+#: .\templates\cashier_reckoning.html:67
+#: .\templates\deductions\print_deduction.html:68 .\templates\reckoning.html:57
+#: .\templates\salary_reckoning.html:63
+msgid "statement"
+msgstr ""
+
+#: .\templates\advances\index.html:54
+#: .\templates\cashier\cashier_deducts.html:58
+#: .\templates\cashier\cashier_feeds.html:56
+#: .\templates\commissions\days_report.html:88
+#: .\templates\deductions\index.html:54
+#: .\templates\employees\employees_reckonings_list.html:45
+#: .\templates\orders\deleted_orders.html:91 .\templates\orders\index.html:110
+#: .\templates\orders\sales_report.html:18
+#: .\templates\purchases\purchases_report.html:13
+#: .\templates\reports\commissions_reckoning_report.html:86
+#: .\templates\reports\profit_and_loss_date.html:186
+#: .\templates\reports\reckoning_report.html:86
+#: .\templates\subscriptions-old\view\invoice.html:288
+#: .\templates\subscriptions\view\invoice.html:360
+#, fuzzy
+#| msgid "Update employee"
+msgid "print"
+msgstr "Update Employee"
+
+#: .\templates\advances\index.html:55 .\templates\bookings\admin\index.html:74
+#: .\templates\customers\index.html:50 .\templates\deductions\index.html:55
+#: .\templates\general_expenses_items\index.html:49
+#: .\templates\incidental_products\index.html:48
+#: .\templates\incidental_purchases\index.html:58
+#: .\templates\orders\deleted_orders.html:92 .\templates\products\index.html:59
+#: .\templates\providers\index.html:48 .\templates\purchases\index.html:58
+#: .\templates\reports\commissions_reckoning_report.html:90
+#: .\templates\reports\reckoning_report.html:90
+#: .\templates\service_providers\index.html:52
+#: .\templates\services\index.html:58
+#: .\templates\taxable_general_expenses\index.html:64
+#: .\templates\untaxable_general_expenses\index.html:55
+msgid "Delete"
+msgstr "Delete"
+
+#: .\templates\advances\index.html:70 .\templates\advances\index.html:75
+#: .\templates\advances\index.html:176
+#: .\templates\bookings\admin\index.html:118
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:83
+#: .\templates\bookings\shift\index.html:121
+#: .\templates\cashier\cashier_cash_movement.html:103
+#: .\templates\cashier\cashier_cash_movement.html:107
+#: .\templates\cashier\cashier_cash_movement.html:223
+#: .\templates\cashier\cashier_deducts.html:74
+#: .\templates\cashier\cashier_deducts.html:78
+#: .\templates\cashier\cashier_deducts.html:191
+#: .\templates\cashier\cashier_feeds.html:72
+#: .\templates\cashier\cashier_feeds.html:76
+#: .\templates\cashier\cashier_feeds.html:189
+#: .\templates\commissions\days_report.html:105
+#: .\templates\commissions\days_report.html:109
+#: .\templates\commissions\days_report.html:185
+#: .\templates\commissions\index.html:152 .\templates\customers\index.html:65
+#: .\templates\customers\index.html:69 .\templates\customers\index.html:142
+#: .\templates\deductions\index.html:70 .\templates\deductions\index.html:75
+#: .\templates\deductions\index.html:176
+#: .\templates\employees\employees_reckonings_list.html:115
+#: .\templates\employees\index.html:84 .\templates\employees\index.html:88
+#: .\templates\employees\index.html:171
+#: .\templates\general_expenses_items\index.html:81
+#: .\templates\incidental_products\index.html:80
+#: .\templates\incidental_purchases\index.html:74
+#: .\templates\incidental_purchases\index.html:78
+#: .\templates\incidental_purchases\index.html:190
+#: .\templates\orders\deleted_orders.html:120
+#: .\templates\orders\deleted_orders.html:124
+#: .\templates\orders\deleted_orders.html:243 .\templates\orders\index.html:157
+#: .\templates\orders\index.html:161 .\templates\orders\index.html:284
+#: .\templates\orders\sales_report.html:178
+#: .\templates\orders\sales_report.html:182 .\templates\products\index.html:73
+#: .\templates\products\index.html:78 .\templates\products\index.html:144
+#: .\templates\providers\index.html:63 .\templates\providers\index.html:68
+#: .\templates\providers\index.html:131 .\templates\purchases\index.html:74
+#: .\templates\purchases\index.html:78 .\templates\purchases\index.html:164
+#: .\templates\purchases\purchases_report.html:117
+#: .\templates\purchases\purchases_report.html:121
+#: .\templates\purchases\purchases_report.html:212
+#: .\templates\reports\advances_deductions_report.html:189
+#: .\templates\reports\branch_credit_progress.html:148
+#: .\templates\reports\branch_credit_progress.html:152
+#: .\templates\reports\branch_credit_progress.html:329
+#: .\templates\reports\commissions_reckoning_report.html:109
+#: .\templates\reports\commissions_reckoning_report.html:114
+#: .\templates\reports\commissions_reckoning_report.html:193
+#: .\templates\reports\detailed_employee_report.html:463
+#: .\templates\reports\employee_credits_report.html:127
+#: .\templates\reports\employee_credits_report.html:131
+#: .\templates\reports\employee_credits_report.html:283
+#: .\templates\reports\employee_report.html:309
+#: .\templates\reports\profit_and_loss_date.html:260
+#: .\templates\reports\profit_and_loss_report.html:245
+#: .\templates\reports\purchases_tax_report.html:175
+#: .\templates\reports\reckoning_report.html:109
+#: .\templates\reports\reckoning_report.html:114
+#: .\templates\reports\reckoning_report.html:193
+#: .\templates\reports\salary_path_report.html:258
+#: .\templates\reports\sales_tax_report.html:171
+#: .\templates\reports\services_report.html:63
+#: .\templates\reports\services_report.html:68
+#: .\templates\reports\services_report.html:139
+#: .\templates\reports\total_commissions_report.html:216
+#: .\templates\service_providers\index.html:67
+#: .\templates\service_providers\index.html:72
+#: .\templates\service_providers\index.html:136
+#: .\templates\services\index.html:73 .\templates\services\index.html:78
+#: .\templates\services\index.html:142
+#: .\templates\subscriptions-old\view\index.html:131
+#: .\templates\subscriptions\view\index.html:144
+#: .\templates\taxable_general_expenses\index.html:80
+#: .\templates\taxable_general_expenses\index.html:84
+#: .\templates\taxable_general_expenses\index.html:157
+#: .\templates\untaxable_general_expenses\index.html:71
+#: .\templates\untaxable_general_expenses\index.html:75
+#: .\templates\untaxable_general_expenses\index.html:149
+#: .\templates\users\index.html:120
+msgid "previous"
+msgstr ""
+
+#: .\templates\advances\index.html:94 .\templates\advances\index.html:99
+#: .\templates\advances\index.html:177
+#: .\templates\bookings\admin\index.html:119
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:84
+#: .\templates\bookings\order\branch.html:57
+#: .\templates\bookings\order\date.html:328
+#: .\templates\bookings\order\employee.html:72
+#: .\templates\bookings\order\salon.html:46
+#: .\templates\bookings\order\service.html:74
+#: .\templates\bookings\shift\index.html:122
+#: .\templates\cashier\cashier_cash_movement.html:137
+#: .\templates\cashier\cashier_cash_movement.html:141
+#: .\templates\cashier\cashier_cash_movement.html:224
+#: .\templates\cashier\cashier_deducts.html:108
+#: .\templates\cashier\cashier_deducts.html:112
+#: .\templates\cashier\cashier_deducts.html:192
+#: .\templates\cashier\cashier_feeds.html:106
+#: .\templates\cashier\cashier_feeds.html:110
+#: .\templates\cashier\cashier_feeds.html:190
+#: .\templates\commissions\days_report.html:144
+#: .\templates\commissions\days_report.html:148
+#: .\templates\commissions\days_report.html:186
+#: .\templates\commissions\index.html:153 .\templates\customers\index.html:99
+#: .\templates\customers\index.html:103 .\templates\customers\index.html:143
+#: .\templates\deductions\index.html:94 .\templates\deductions\index.html:99
+#: .\templates\deductions\index.html:177
+#: .\templates\employees\employees_reckonings_list.html:116
+#: .\templates\employees\index.html:118 .\templates\employees\index.html:122
+#: .\templates\employees\index.html:172
+#: .\templates\general_expenses_items\index.html:82
+#: .\templates\incidental_products\index.html:81
+#: .\templates\incidental_purchases\index.html:108
+#: .\templates\incidental_purchases\index.html:112
+#: .\templates\incidental_purchases\index.html:191
+#: .\templates\orders\deleted_orders.html:154
+#: .\templates\orders\deleted_orders.html:158
+#: .\templates\orders\deleted_orders.html:244 .\templates\orders\index.html:195
+#: .\templates\orders\index.html:199 .\templates\orders\index.html:285
+#: .\templates\orders\sales_report.html:217
+#: .\templates\orders\sales_report.html:221 .\templates\products\index.html:97
+#: .\templates\products\index.html:102 .\templates\products\index.html:145
+#: .\templates\providers\index.html:87 .\templates\providers\index.html:92
+#: .\templates\providers\index.html:132 .\templates\purchases\index.html:108
+#: .\templates\purchases\index.html:112 .\templates\purchases\index.html:165
+#: .\templates\purchases\purchases_report.html:156
+#: .\templates\purchases\purchases_report.html:160
+#: .\templates\purchases\purchases_report.html:213
+#: .\templates\reports\advances_deductions_report.html:190
+#: .\templates\reports\branch_credit_progress.html:182
+#: .\templates\reports\branch_credit_progress.html:186
+#: .\templates\reports\branch_credit_progress.html:330
+#: .\templates\reports\commissions_reckoning_report.html:135
+#: .\templates\reports\commissions_reckoning_report.html:140
+#: .\templates\reports\commissions_reckoning_report.html:194
+#: .\templates\reports\detailed_employee_report.html:464
+#: .\templates\reports\employee_credits_report.html:161
+#: .\templates\reports\employee_credits_report.html:165
+#: .\templates\reports\employee_credits_report.html:284
+#: .\templates\reports\employee_report.html:310
+#: .\templates\reports\profit_and_loss_date.html:261
+#: .\templates\reports\profit_and_loss_report.html:246
+#: .\templates\reports\purchases_tax_report.html:176
+#: .\templates\reports\reckoning_report.html:135
+#: .\templates\reports\reckoning_report.html:140
+#: .\templates\reports\reckoning_report.html:194
+#: .\templates\reports\salary_path_report.html:259
+#: .\templates\reports\sales_tax_report.html:172
+#: .\templates\reports\services_report.html:87
+#: .\templates\reports\services_report.html:92
+#: .\templates\reports\services_report.html:140
+#: .\templates\reports\total_commissions_report.html:217
+#: .\templates\service_providers\index.html:91
+#: .\templates\service_providers\index.html:96
+#: .\templates\service_providers\index.html:137
+#: .\templates\services\index.html:97 .\templates\services\index.html:102
+#: .\templates\services\index.html:143
+#: .\templates\subscriptions-old\add\branch.html:85
+#: .\templates\subscriptions-old\add\cachier.html:55
+#: .\templates\subscriptions-old\add\index.html:114
+#: .\templates\subscriptions-old\add\manager.html:56
+#: .\templates\subscriptions-old\view\index.html:132
+#: .\templates\subscriptions\add\branch.html:85
+#: .\templates\subscriptions\add\cachier.html:56
+#: .\templates\subscriptions\add\cashier_new.html:56
+#: .\templates\subscriptions\add\index.html:115
+#: .\templates\subscriptions\add\manager.html:57
+#: .\templates\subscriptions\add\manager_new.html:56
+#: .\templates\subscriptions\view\index.html:145
+#: .\templates\taxable_general_expenses\index.html:114
+#: .\templates\taxable_general_expenses\index.html:118
+#: .\templates\taxable_general_expenses\index.html:158
+#: .\templates\untaxable_general_expenses\index.html:105
+#: .\templates\untaxable_general_expenses\index.html:109
+#: .\templates\untaxable_general_expenses\index.html:150
+#: .\templates\users\index.html:121
+msgid "next"
+msgstr ""
+
+#: .\templates\advances\index.html:110 .\templates\bookings\admin\index.html:83
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:51
+#: .\templates\bookings\dashboard\index.html:109
+#: .\templates\cashier\cashier_cash_movement.html:152
+#: .\templates\cashier\cashier_deducts.html:123
+#: .\templates\cashier\cashier_feeds.html:121
+#: .\templates\cashier_reckoning.html:118
+#: .\templates\commissions\days_report.html:158
+#: .\templates\commissions\index.html:79 .\templates\customers\index.html:114
+#: .\templates\deductions\index.html:110
+#: .\templates\employees\employees_reckonings_list.html:52
+#: .\templates\employees\index.html:132
+#: .\templates\general_expenses_items\index.html:56
+#: .\templates\incidental_products\index.html:55
+#: .\templates\incidental_purchases\index.html:124
+#: .\templates\orders\deleted_orders.html:169 .\templates\orders\index.html:210
+#: .\templates\orders\sales_report.html:233
+#: .\templates\pdf_prints\print_purchases_report.html:100
+#: .\templates\pdf_prints\print_sales_report.html:138
+#: .\templates\products\index.html:113 .\templates\providers\index.html:103
+#: .\templates\purchases\index.html:124
+#: .\templates\purchases\purchases_report.html:171
+#: .\templates\reckoning.html:150
+#: .\templates\reports\advances_deductions_report.html:106
+#: .\templates\reports\advances_deductions_report.html:186
+#: .\templates\reports\branch_credit_progress.html:197
+#: .\templates\reports\commissions_reckoning_report.html:151
+#: .\templates\reports\detailed_employee_report.html:108
+#: .\templates\reports\detailed_employee_report.html:460
+#: .\templates\reports\employee_credits_report.html:175
+#: .\templates\reports\employee_credits_report.html:280
+#: .\templates\reports\employee_report.html:122
+#: .\templates\reports\profit_and_loss_report.html:178
+#: .\templates\reports\purchases_tax_report.html:85
+#: .\templates\reports\reckoning_report.html:151
+#: .\templates\reports\salary_path_report.html:166
+#: .\templates\reports\sales_tax_report.html:81
+#: .\templates\reports\services_report.html:103
+#: .\templates\reports\total_commissions_report.html:126
+#: .\templates\salary_reckoning.html:117
+#: .\templates\service_providers\index.html:108
+#: .\templates\services\index.html:113
+#: .\templates\subscriptions-old\view\index.html:70
+#: .\templates\subscriptions\view\index.html:83
+#: .\templates\taxable_general_expenses\index.html:129
+#: .\templates\untaxable_general_expenses\index.html:119
+#: .\templates\users\index.html:57
+msgid "No data"
+msgstr ""
+
+#: .\templates\advances\index.html:174 .\templates\bookings\admin\index.html:24
+#: .\templates\bookings\admin\index.html:107
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:72
+#: .\templates\bookings\shift\index.html:110
+#: .\templates\cashier\cashier_cash_movement.html:41
+#: .\templates\cashier\cashier_cash_movement.html:221
+#: .\templates\cashier\cashier_deducts.html:189
+#: .\templates\cashier\cashier_feeds.html:187
+#: .\templates\cashier_reckoning.html:42
+#: .\templates\commissions\days_report.html:49
+#: .\templates\commissions\days_report.html:183
+#: .\templates\commissions\index.html:141 .\templates\customers\index.html:140
+#: .\templates\deductions\index.html:174
+#: .\templates\employees\employees_reckonings_list.html:104
+#: .\templates\employees\index.html:169
+#: .\templates\general_expenses_items\index.html:70
+#: .\templates\incidental_products\index.html:69
+#: .\templates\incidental_purchases\index.html:188
+#: .\templates\orders\deleted_orders.html:241 .\templates\orders\index.html:282
+#: .\templates\orders\sales_report.html:64 .\templates\products\index.html:141
+#: .\templates\providers\index.html:129 .\templates\purchases\index.html:162
+#: .\templates\purchases\purchases_report.html:54
+#: .\templates\purchases\purchases_report.html:210
+#: .\templates\reckoning.html:41
+#: .\templates\reports\advances_deductions_report.html:47
+#: .\templates\reports\advances_deductions_report.html:178
+#: .\templates\reports\branch_credit_progress.html:63
+#: .\templates\reports\branch_credit_progress.html:327
+#: .\templates\reports\commissions_reckoning_report.html:21
+#: .\templates\reports\commissions_reckoning_report.html:183
+#: .\templates\reports\detailed_employee_report.html:49
+#: .\templates\reports\detailed_employee_report.html:452
+#: .\templates\reports\employee_credits_report.html:59
+#: .\templates\reports\employee_credits_report.html:272
+#: .\templates\reports\employee_report.html:48
+#: .\templates\reports\employee_report.html:298
+#: .\templates\reports\profit_and_loss_date.html:91
+#: .\templates\reports\profit_and_loss_date.html:249
+#: .\templates\reports\profit_and_loss_report.html:80
+#: .\templates\reports\profit_and_loss_report.html:234
+#: .\templates\reports\purchases_tax_report.html:31
+#: .\templates\reports\purchases_tax_report.html:164
+#: .\templates\reports\reckoning_report.html:21
+#: .\templates\reports\reckoning_report.html:183
+#: .\templates\reports\salary_path_report.html:32
+#: .\templates\reports\salary_path_report.html:247
+#: .\templates\reports\sales_tax_report.html:31
+#: .\templates\reports\sales_tax_report.html:160
+#: .\templates\reports\services_report.html:137
+#: .\templates\reports\total_commissions_report.html:53
+#: .\templates\reports\total_commissions_report.html:205
+#: .\templates\salary_reckoning.html:49
+#: .\templates\service_providers\index.html:134
+#: .\templates\services\index.html:140
+#: .\templates\subscriptions-old\view\index.html:120
+#: .\templates\subscriptions\view\index.html:133
+#: .\templates\taxable_general_expenses\index.html:155
+#: .\templates\untaxable_general_expenses\index.html:147
+#: .\templates\users\index.html:109
+msgid "search"
+msgstr ""
+
+#: .\templates\advances\print_advance.html:80
+#: .\templates\commissions\report.html:163
+#: .\templates\deductions\print_deduction.html:80
+#: .\templates\employees\print_employee_reckoning.html:85
+#: .\templates\reports\print_cashier_reckoning.html:56
+#: .\templates\reports\salary_path_report.html:50
+msgid "signature"
+msgstr ""
+
+#: .\templates\advances\print_advance.html:81
+#: .\templates\cashier\print_cashier_deduct.html:79
+#: .\templates\cashier\print_cashier_feed.html:78
+#: .\templates\commissions\report.html:188
+#: .\templates\deductions\print_deduction.html:81
+#: .\templates\employees\print_employee_reckoning.html:86
+#: .\templates\reports\print_cashier_reckoning.html:95
+#: .\templates\reports\print_reckoning.html:142
+#: .\templates\reports\salary_path_report.html:212
+msgid "cashier signature"
+msgstr ""
+
+#: .\templates\advances\update.html:9
+#, fuzzy
+#| msgid "Update employee"
+msgid "Update advance"
+msgstr "Update Employee"
+
+#: .\templates\advances\update.html:22
+#: .\templates\bookings\profile\index.html:17
+#: .\templates\bookings\settings\index.html:11
+#: .\templates\bookings\shift\index.html:11
+#: .\templates\customers\update.html:13 .\templates\deductions\update.html:22
+#: .\templates\employees\update.html:13
+#: .\templates\general_expenses_items\update.html:13
+#: .\templates\incidental_products\update.html:13
+#: .\templates\incidental_purchases\update.html:13
+#: .\templates\permissions\manage.html:101 .\templates\products\update.html:13
+#: .\templates\providers\update.html:13 .\templates\purchases\update.html:13
+#: .\templates\service_providers\update.html:13
+#: .\templates\services\update.html:63
+#: .\templates\taxable_general_expenses\update.html:25
+#: .\templates\untaxable_general_expenses\update.html:25
+#: .\templates\users\update.html:31
+msgid "Update"
+msgstr "Update"
+
+#: .\templates\authenticate\login.html:48
+#: .\templates\bookings\register\index.html:45
+msgid "welcome back"
+msgstr ""
+
+#: .\templates\authenticate\login.html:49
+msgid "enter your phone number and password to login"
+msgstr ""
+
+#: .\templates\authenticate\login.html:72
+msgid "sign in"
+msgstr ""
+
+#: .\templates\authenticate\select_branch.html:49
+msgid "please select a branch to login"
+msgstr ""
+
+#: .\templates\authenticate\select_branch.html:63
+#, fuzzy
+#| msgid "id_expiration"
+msgid "you have no active subscriptions"
+msgstr "Id expiration date"
+
+#: .\templates\base-old.html:18 .\templates\base.html:18
+#: .\templates\pdf_prints\print_purchases_report.html:102
+#: .\templates\pdf_prints\print_sales_report.html:140
+msgid "SRB"
+msgstr ""
+
+#: .\templates\base-old.html:86 .\templates\base.html:89
+msgid "Barbershop Management System"
+msgstr ""
+
+#: .\templates\base-old.html:102 .\templates\base.html:119
+msgid "dashboard"
+msgstr ""
+
+#: .\templates\base-old.html:112 .\templates\base.html:129
+#: .\templates\employees\index.html:9 .\templates\site\branch_details.html:103
+msgid "Employees"
+msgstr "Empolyees"
+
+#: .\templates\base-old.html:118 .\templates\base.html:135
+#, fuzzy
+#| msgid "Employees"
+msgid "All employees"
+msgstr "Empolyees"
+
+#: .\templates\base-old.html:119 .\templates\base-old.html:402
+#: .\templates\base.html:136 .\templates\base.html:672
+#: .\templates\reports\employee_credits_report.html:19
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "employee credit report"
+msgstr "Monthly commission"
+
+#: .\templates\base-old.html:120 .\templates\base.html:137
+#: .\templates\reports\profit_and_loss_date.html:151
+#, fuzzy
+#| msgid "salon"
+msgid "salaries"
+msgstr "Salon"
+
+#: .\templates\base-old.html:121 .\templates\base.html:138
+#, fuzzy
+#| msgid "total_income_commission"
+msgid "reckonings history"
+msgstr "Total income commission (if exists)"
+
+#: .\templates\base-old.html:123 .\templates\base.html:141
+#: .\templates\commissions\index.html:9
+#: .\templates\reports\print_reckoning.html:61
+#: .\templates\reports\profit_and_loss_date.html:155
+#, fuzzy
+#| msgid "commission"
+msgid "commissions"
+msgstr "Commission"
+
+#: .\templates\base-old.html:131 .\templates\base.html:151
+#: .\templates\orders\index.html:9
+msgid "orders"
+msgstr ""
+
+#: .\templates\base-old.html:140 .\templates\base.html:161
+#: .\templates\orders\deleted_orders.html:9
+msgid "deleted orders"
+msgstr ""
+
+#: .\templates\base-old.html:149 .\templates\base.html:171
+msgid "pos"
+msgstr ""
+
+#: .\templates\base-old.html:157 .\templates\base.html:181
+#: .\templates\customers\index.html:9
+msgid "customers"
+msgstr ""
+
+#: .\templates\base-old.html:165 .\templates\base.html:191
+msgid "porviders"
+msgstr ""
+
+#: .\templates\base-old.html:173 .\templates\base.html:201
+#, fuzzy
+#| msgid "Update employee"
+msgid "service porviders"
+msgstr "Update Employee"
+
+#: .\templates\base-old.html:181 .\templates\base.html:210
+#: .\templates\cashier\cashier_cash_movement.html:55
+#: .\templates\cashier\index.html:1192 .\templates\cashier\index.html:1316
+#: .\templates\reports\branch_credit_progress.html:80
+msgid "purchases"
+msgstr ""
+
+#: .\templates\base-old.html:185 .\templates\base.html:215
+#: .\templates\purchases\index.html:9
+#: .\templates\reports\print_reckoning.html:60
+#: .\templates\reports\profit_and_loss_date.html:136
+#, fuzzy
+#| msgid "Update employee"
+msgid "products purchases"
+msgstr "Update Employee"
+
+#: .\templates\base-old.html:186 .\templates\base.html:218
+#: .\templates\cashier\cashier_cash_movement.html:56
+#: .\templates\incidental_purchases\index.html:9
+#: .\templates\reports\branch_credit_progress.html:81
+#: .\templates\reports\print_reckoning.html:59
+#: .\templates\reports\profit_and_loss_date.html:132
+#, fuzzy
+#| msgid "Update employee"
+msgid "incidental purchases"
+msgstr "Update Employee"
+
+#: .\templates\base-old.html:190 .\templates\base.html:224
+#: .\templates\reports\profit_and_loss_date.html:140
+msgid "general expenses"
+msgstr ""
+
+#: .\templates\base-old.html:197 .\templates\base.html:231
+msgid "taxable"
+msgstr ""
+
+#: .\templates\base-old.html:198 .\templates\base.html:232
+msgid "untaxable"
+msgstr ""
+
+#: .\templates\base-old.html:218 .\templates\base.html:256
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "branch credit"
+msgstr "Monthly commission"
+
+#: .\templates\base-old.html:222 .\templates\base.html:260
+#: .\templates\cashier\index.html:293
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "branch credit amount"
+msgstr "Monthly commission"
+
+#: .\templates\base-old.html:223 .\templates\base.html:261
+#: .\templates\cashier\cashier_feeds.html:9
+#, fuzzy
+#| msgid "Name"
+msgid "cashier feeds"
+msgstr "Name"
+
+#: .\templates\base-old.html:224 .\templates\base.html:262
+#: .\templates\cashier\cashier_deducts.html:9
+#, fuzzy
+#| msgid "Name"
+msgid "cashier deducts"
+msgstr "Name"
+
+#: .\templates\base-old.html:233 .\templates\base.html:272
+#: .\templates\deductions\index.html:9
+#: .\templates\reports\reckoning_report.html:53
+#: .\templates\reports\salary_path_report.html:47
+msgid "deductions"
+msgstr ""
+
+#: .\templates\base-old.html:250 .\templates\base-old.html:392
+#: .\templates\base.html:292 .\templates\base.html:662
+msgid "reports"
+msgstr ""
+
+#: .\templates\base-old.html:255 .\templates\base-old.html:395
+#: .\templates\base.html:298 .\templates\base.html:665
+#: .\templates\commissions\days_report.html:9
+msgid "days report"
+msgstr ""
+
+#: .\templates\base-old.html:257 .\templates\base-old.html:396
+#: .\templates\base.html:301 .\templates\base.html:666
+#: .\templates\orders\sales_report.html:10
+#: .\templates\pdf_prints\print_sales_report.html:45
+msgid "sales report"
+msgstr ""
+
+#: .\templates\base-old.html:258 .\templates\base.html:307
+#: .\templates\pdf_prints\print_purchases_report.html:45
+#: .\templates\purchases\purchases_report.html:10
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "purchases report"
+msgstr "Monthly commission"
+
+#: .\templates\base-old.html:259 .\templates\base-old.html:397
+#: .\templates\base.html:312 .\templates\base.html:667
+#: .\templates\reports\total_commissions_report.html:9
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "total commissions report"
+msgstr "Monthly commission"
+
+#: .\templates\base-old.html:260 .\templates\base-old.html:398
+#: .\templates\base.html:315 .\templates\base.html:668
+#: .\templates\reports\employee_report.html:9
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "total employee report"
+msgstr "Monthly commission"
+
+#: .\templates\base-old.html:261 .\templates\base-old.html:399
+#: .\templates\base.html:318 .\templates\base.html:669
+#: .\templates\reports\detailed_employee_report.html:10
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "detailed employee report"
+msgstr "Monthly commission"
+
+#: .\templates\base-old.html:262 .\templates\base-old.html:400
+#: .\templates\base.html:321 .\templates\base.html:670
+#: .\templates\reports\sales_tax_report.html:9
+msgid "sales tax report"
+msgstr ""
+
+#: .\templates\base-old.html:263 .\templates\base-old.html:401
+#: .\templates\base.html:324 .\templates\base.html:671
+#: .\templates\reports\purchases_tax_report.html:9
+msgid "purchases tax report"
+msgstr ""
+
+#: .\templates\base-old.html:264 .\templates\base.html:327
+#: .\templates\reports\print_reckoning.html:49
+#: .\templates\reports\reckoning_report.html:9
+msgid "reckoning report"
+msgstr ""
+
+#: .\templates\base-old.html:265 .\templates\base.html:330
+#: .\templates\reports\salary_path_report.html:5
+#: .\templates\reports\salary_path_report.html:12
+msgid "salary path report"
+msgstr ""
+
+#: .\templates\base-old.html:266 .\templates\base.html:333
+#: .\templates\reports\advances_deductions_report.html:19
+#, fuzzy
+#| msgid "commission"
+msgid "advances and deductions report"
+msgstr "Commission"
+
+#: .\templates\base-old.html:269 .\templates\base.html:336
+#: .\templates\reports\commissions_reckoning_report.html:9
+#: .\templates\reports\print_cashier_reckoning.html:49
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "commission reckoning report"
+msgstr "Monthly commission"
+
+#: .\templates\base-old.html:274 .\templates\base-old.html:292
+#: .\templates\base.html:345 .\templates\base.html:364
+#: .\templates\bookings\settings\index.html:10
+msgid "settings"
+msgstr ""
+
+#: .\templates\base-old.html:282 .\templates\base-old.html:290
+#: .\templates\base.html:354 .\templates\base.html:362
+msgid "bookings"
+msgstr ""
+
+#: .\templates\base-old.html:291 .\templates\base.html:363
+#: .\templates\bookings\shift\index.html:10
+msgid "shifts"
+msgstr ""
+
+#: .\templates\base-old.html:293 .\templates\base.html:365
+#: .\templates\bookings\admin\slotes\slotes.html:14
+#, fuzzy
+#| msgid "salon"
+msgid "slotes"
+msgstr "Salon"
+
+#: .\templates\base-old.html:294 .\templates\base.html:366
+msgid "make booking"
+msgstr ""
+
+#: .\templates\base-old.html:295 .\templates\base.html:367
+#, fuzzy
+#| msgid "branch"
+msgid "copy branch link"
+msgstr "Branch"
+
+#: .\templates\base-old.html:320 .\templates\base.html:398
+#: .\templates\incidental_products\index.html:9
+#, fuzzy
+#| msgid "Update employee"
+msgid "incidental products"
+msgstr "Update Employee"
+
+#: .\templates\base-old.html:328 .\templates\base.html:408
+#: .\templates\general_expenses_items\index.html:9
+msgid "general expenses items"
+msgstr ""
+
+#: .\templates\base-old.html:337 .\templates\base.html:418
+#: .\templates\users\index.html:9
+#, fuzzy
+#| msgid "Update employee"
+msgid "users"
+msgstr "Update Employee"
+
+#: .\templates\base-old.html:344 .\templates\base.html:508
+msgid "support"
+msgstr ""
+
+#: .\templates\base-old.html:352 .\templates\base.html:516
+#: .\templates\subscriptions-old\view\subscription_view.html:173
+#: .\templates\subscriptions\view\subscription_view.html:178
+#, fuzzy
+#| msgid "id_expiration"
+msgid "subscriptions"
+msgstr "Id expiration date"
+
+#: .\templates\base-old.html:360 .\templates\base.html:524
+#, fuzzy
+#| msgid "id_expiration"
+msgid "add subscriptions"
+msgstr "Id expiration date"
+
+#: .\templates\base-old.html:387
+#: .\templates\bookings\templates\navigation.html:28
+#: .\templates\subscriptions-old\templates\navigation.html:35
+#: .\templates\subscriptions\templates\navigation.html:35
+msgid "switch"
+msgstr "Switch"
+
+#: .\templates\base-old.html:403 .\templates\base.html:673
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "branch credit report"
+msgstr "Monthly commission"
+
+#: .\templates\base-old.html:411 .\templates\base.html:681
+#: .\templates\bookings\templates\navigation.html:35
+#: .\templates\subscriptions-old\templates\navigation.html:43
+#: .\templates\subscriptions\templates\navigation.html:43
+msgid "logout"
+msgstr ""
+
+#: .\templates\base-old.html:466 .\templates\base.html:769
+#: .\templates\whatsapp_app\send_test_message.html:68
+msgid "search_with_phone"
+msgstr ""
+
+#: .\templates\base-old.html:490 .\templates\base.html:793
+#, fuzzy
+#| msgid "Update employee"
+msgid "create new customer"
+msgstr "Update Employee"
+
+#: .\templates\base-old.html:514 .\templates\base.html:817
+#, fuzzy
+#| msgid "Update employee"
+msgid "create new provider"
+msgstr "Update Employee"
+
+#: .\templates\base.html:304 .\templates\reports\services_report.html:10
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "services report"
+msgstr "Monthly commission"
+
+#: .\templates\base.html:339 .\templates\reports\profit_and_loss_date.html:60
+#: .\templates\reports\profit_and_loss_date.html:100
+#: .\templates\reports\profit_and_loss_report.html:50
+msgid "Profit_and_loss_report"
+msgstr ""
+
+#: .\templates\base.html:426
+#, fuzzy
+#| msgid "commission"
+msgid "permissions"
+msgstr "Commission"
+
+#: .\templates\base.html:434 .\templates\salon\salon_update.html:9
+#, fuzzy
+#| msgid "salon"
+msgid "Salon Settings"
+msgstr "Salon"
+
+#: .\templates\base.html:442 .\templates\salon\branch_update.html:9
+#, fuzzy
+#| msgid "branch"
+msgid "Branch Settings"
+msgstr "Branch"
+
+#: .\templates\base.html:450
+msgid "zatca"
+msgstr ""
+
+#: .\templates\base.html:478
+#, fuzzy
+#| msgid "id_number"
+msgid "Whatsapp"
+msgstr "Id number"
+
+#: .\templates\base.html:484
+msgid "Watsapp Config"
+msgstr ""
+
+#: .\templates\base.html:489 .\templates\salon_twilio\bulk_text_message.html:43
+#: .\templates\whatsapp_app\send_test_message.html:54
+msgid "Send Message"
+msgstr ""
+
+#: .\templates\base.html:490
+msgid "All Messages"
+msgstr ""
+
+#: .\templates\base.html:500
+msgid "Ask Ai"
+msgstr ""
+
+#: .\templates\base.html:529 .\templates\base.html:537
+#: .\templates\subscriptions-old\packages\index.html:14
+#: .\templates\subscriptions\packages\index.html:14
+msgid "packages"
+msgstr ""
+
+#: .\templates\base.html:706
+msgid "Developed with"
+msgstr ""
+
+#: .\templates\base.html:708
+msgid "by"
+msgstr ""
+
+#: .\templates\base.html:938
+msgid "verifying..."
+msgstr ""
+
+#: .\templates\bookings\admin\calendar_view.html:7
+#: .\templates\bookings\admin\index.html:8
+msgid "booking today"
+msgstr ""
+
+#: .\templates\bookings\admin\calendar_view.html:9
+msgid "view list"
+msgstr ""
+
+#: .\templates\bookings\admin\calendar_view.html:47
+#: .\templates\bookings\admin\index.html:46
+msgid "Booked by admin"
+msgstr ""
+
+#: .\templates\bookings\admin\calendar_view.html:56
+#: .\templates\subscriptions-old\packages\index.html:32
+#: .\templates\subscriptions\packages\index.html:32
+#: .\templates\subscriptions\update\branch.html:94
+#: .\templates\subscriptions\update\salon.html:67
+msgid "cancel"
+msgstr ""
+
+#: .\templates\bookings\admin\calendar_view.html:57
+#, fuzzy
+#| msgid "total_income_target"
+msgid "to invoice"
+msgstr "Total income target (if exists)"
+
+#: .\templates\bookings\admin\calendar_view.html:80
+msgid "No schedule today"
+msgstr ""
+
+#: .\templates\bookings\admin\index.html:10
+msgid "calendar view"
+msgstr ""
+
+#: .\templates\bookings\admin\index.html:17
+msgid "New bookings"
+msgstr ""
+
+#: .\templates\bookings\admin\index.html:35
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:19
+#: .\templates\bookings\dashboard\index.html:64
+#, fuzzy
+#| msgid "Update"
+msgid "time"
+msgstr "Update"
+
+#: .\templates\bookings\admin\index.html:72
+#, fuzzy
+#| msgid "Create"
+msgid "create invoice"
+msgstr "Create"
+
+#: .\templates\bookings\admin\index.html:106
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:71
+#: .\templates\bookings\shift\index.html:109
+#: .\templates\commissions\index.html:140
+#: .\templates\employees\employees_reckonings_list.html:103
+#: .\templates\general_expenses_items\index.html:69
+#: .\templates\incidental_products\index.html:68
+#: .\templates\reports\advances_deductions_report.html:177
+#: .\templates\reports\commissions_reckoning_report.html:182
+#: .\templates\reports\detailed_employee_report.html:451
+#: .\templates\reports\employee_credits_report.html:271
+#: .\templates\reports\employee_report.html:297
+#: .\templates\reports\profit_and_loss_date.html:248
+#: .\templates\reports\profit_and_loss_report.html:233
+#: .\templates\reports\purchases_tax_report.html:163
+#: .\templates\reports\reckoning_report.html:182
+#: .\templates\reports\salary_path_report.html:246
+#: .\templates\reports\sales_tax_report.html:159
+#: .\templates\reports\total_commissions_report.html:204
+#: .\templates\subscriptions-old\view\index.html:119
+#: .\templates\subscriptions\view\index.html:132
+#: .\templates\users\index.html:108
+msgid "processing"
+msgstr ""
+
+#: .\templates\bookings\admin\index.html:108
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:73
+#: .\templates\bookings\shift\index.html:111
+#: .\templates\commissions\index.html:142
+#: .\templates\employees\employees_reckonings_list.html:105
+#: .\templates\general_expenses_items\index.html:71
+#: .\templates\incidental_products\index.html:70
+#: .\templates\products\index.html:142
+#: .\templates\reports\advances_deductions_report.html:179
+#: .\templates\reports\commissions_reckoning_report.html:184
+#: .\templates\reports\detailed_employee_report.html:453
+#: .\templates\reports\employee_credits_report.html:273
+#: .\templates\reports\employee_report.html:299
+#: .\templates\reports\profit_and_loss_date.html:250
+#: .\templates\reports\profit_and_loss_report.html:235
+#: .\templates\reports\purchases_tax_report.html:165
+#: .\templates\reports\reckoning_report.html:184
+#: .\templates\reports\salary_path_report.html:248
+#: .\templates\reports\sales_tax_report.html:161
+#: .\templates\reports\total_commissions_report.html:206
+#: .\templates\subscriptions-old\view\index.html:121
+#: .\templates\subscriptions\view\index.html:134
+#: .\templates\users\index.html:110
+msgid "show"
+msgstr ""
+
+#: .\templates\bookings\admin\index.html:108
+#: .\templates\bookings\admin\index.html:109
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:73
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:74
+#: .\templates\bookings\shift\index.html:111
+#: .\templates\bookings\shift\index.html:112
+#: .\templates\commissions\index.html:142
+#: .\templates\commissions\index.html:143
+#: .\templates\employees\employees_reckonings_list.html:105
+#: .\templates\employees\employees_reckonings_list.html:106
+#: .\templates\general_expenses_items\index.html:71
+#: .\templates\general_expenses_items\index.html:72
+#: .\templates\incidental_products\index.html:70
+#: .\templates\incidental_products\index.html:71
+#: .\templates\products\index.html:142
+#: .\templates\reports\advances_deductions_report.html:179
+#: .\templates\reports\advances_deductions_report.html:180
+#: .\templates\reports\advances_deductions_report.html:181
+#: .\templates\reports\commissions_reckoning_report.html:184
+#: .\templates\reports\commissions_reckoning_report.html:185
+#: .\templates\reports\detailed_employee_report.html:453
+#: .\templates\reports\detailed_employee_report.html:454
+#: .\templates\reports\employee_credits_report.html:273
+#: .\templates\reports\employee_credits_report.html:274
+#: .\templates\reports\employee_credits_report.html:275
+#: .\templates\reports\employee_report.html:299
+#: .\templates\reports\employee_report.html:300
+#: .\templates\reports\profit_and_loss_date.html:250
+#: .\templates\reports\profit_and_loss_date.html:251
+#: .\templates\reports\profit_and_loss_report.html:235
+#: .\templates\reports\profit_and_loss_report.html:236
+#: .\templates\reports\purchases_tax_report.html:165
+#: .\templates\reports\purchases_tax_report.html:166
+#: .\templates\reports\reckoning_report.html:184
+#: .\templates\reports\reckoning_report.html:185
+#: .\templates\reports\salary_path_report.html:248
+#: .\templates\reports\salary_path_report.html:249
+#: .\templates\reports\sales_tax_report.html:161
+#: .\templates\reports\sales_tax_report.html:162
+#: .\templates\reports\total_commissions_report.html:206
+#: .\templates\reports\total_commissions_report.html:207
+#: .\templates\subscriptions-old\view\index.html:121
+#: .\templates\subscriptions-old\view\index.html:122
+#: .\templates\subscriptions\view\index.html:134
+#: .\templates\subscriptions\view\index.html:135
+#: .\templates\users\index.html:110 .\templates\users\index.html:111
+msgid "entries"
+msgstr ""
+
+#: .\templates\bookings\admin\index.html:109
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:74
+#: .\templates\bookings\shift\index.html:112
+#: .\templates\commissions\index.html:143
+#: .\templates\employees\employees_reckonings_list.html:106
+#: .\templates\general_expenses_items\index.html:72
+#: .\templates\incidental_products\index.html:71
+#: .\templates\reports\advances_deductions_report.html:180
+#: .\templates\reports\advances_deductions_report.html:181
+#: .\templates\reports\commissions_reckoning_report.html:185
+#: .\templates\reports\detailed_employee_report.html:454
+#: .\templates\reports\employee_credits_report.html:274
+#: .\templates\reports\employee_credits_report.html:275
+#: .\templates\reports\employee_report.html:300
+#: .\templates\reports\profit_and_loss_date.html:251
+#: .\templates\reports\profit_and_loss_report.html:236
+#: .\templates\reports\purchases_tax_report.html:166
+#: .\templates\reports\reckoning_report.html:185
+#: .\templates\reports\salary_path_report.html:249
+#: .\templates\reports\sales_tax_report.html:162
+#: .\templates\reports\total_commissions_report.html:207
+#: .\templates\subscriptions-old\view\index.html:122
+#: .\templates\subscriptions\view\index.html:135
+#: .\templates\users\index.html:111
+msgid "showing"
+msgstr ""
+
+#: .\templates\bookings\admin\index.html:109
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:74
+#: .\templates\bookings\shift\index.html:112
+#: .\templates\commissions\index.html:143
+#: .\templates\employees\employees_reckonings_list.html:106
+#: .\templates\general_expenses_items\index.html:72
+#: .\templates\incidental_products\index.html:71
+#: .\templates\reports\advances_deductions_report.html:128
+#: .\templates\reports\advances_deductions_report.html:180
+#: .\templates\reports\advances_deductions_report.html:181
+#: .\templates\reports\commissions_reckoning_report.html:185
+#: .\templates\reports\detailed_employee_report.html:402
+#: .\templates\reports\detailed_employee_report.html:454
+#: .\templates\reports\employee_credits_report.html:250
+#: .\templates\reports\employee_credits_report.html:274
+#: .\templates\reports\employee_credits_report.html:275
+#: .\templates\reports\employee_report.html:248
+#: .\templates\reports\employee_report.html:300
+#: .\templates\reports\profit_and_loss_date.html:227
+#: .\templates\reports\profit_and_loss_date.html:251
+#: .\templates\reports\profit_and_loss_report.html:212
+#: .\templates\reports\profit_and_loss_report.html:236
+#: .\templates\reports\purchases_tax_report.html:166
+#: .\templates\reports\reckoning_report.html:185
+#: .\templates\reports\salary_path_report.html:249
+#: .\templates\reports\sales_tax_report.html:162
+#: .\templates\reports\total_commissions_report.html:155
+#: .\templates\reports\total_commissions_report.html:207
+#: .\templates\subscriptions-old\view\index.html:122
+#: .\templates\subscriptions-old\view\invoice.html:257
+#: .\templates\subscriptions\view\index.html:135
+#: .\templates\subscriptions\view\invoice.html:305
+#: .\templates\users\index.html:111
+msgid "to"
+msgstr ""
+
+#: .\templates\bookings\admin\index.html:109
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:74
+#: .\templates\bookings\shift\index.html:112
+#: .\templates\commissions\index.html:143
+#: .\templates\employees\employees_reckonings_list.html:106
+#: .\templates\general_expenses_items\index.html:72
+#: .\templates\incidental_products\index.html:71
+#: .\templates\reports\advances_deductions_report.html:180
+#: .\templates\reports\advances_deductions_report.html:181
+#: .\templates\reports\commissions_reckoning_report.html:185
+#: .\templates\reports\detailed_employee_report.html:454
+#: .\templates\reports\employee_credits_report.html:274
+#: .\templates\reports\employee_credits_report.html:275
+#: .\templates\reports\employee_report.html:300
+#: .\templates\reports\profit_and_loss_date.html:251
+#: .\templates\reports\profit_and_loss_report.html:236
+#: .\templates\reports\purchases_tax_report.html:166
+#: .\templates\reports\reckoning_report.html:185
+#: .\templates\reports\salary_path_report.html:249
+#: .\templates\reports\sales_tax_report.html:162
+#: .\templates\reports\total_commissions_report.html:207
+#: .\templates\subscriptions-old\view\index.html:122
+#: .\templates\subscriptions\view\index.html:135
+#: .\templates\users\index.html:111
+msgid "of"
+msgstr ""
+
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:8
+msgid "Blocked times"
+msgstr ""
+
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:9
+msgid "Block time"
+msgstr ""
+
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:29
+msgid "Today"
+msgstr ""
+
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:43
+msgid "Unblock"
+msgstr ""
+
+#: .\templates\bookings\admin\slotes\date.html:12
+#, fuzzy
+#| msgid "branch"
+msgid "block time"
+msgstr "Branch"
+
+#: .\templates\bookings\admin\slotes\date.html:13
+msgid "list"
+msgstr ""
+
+#: .\templates\bookings\admin\slotes\date.html:21
+#, fuzzy
+#| msgid "Update"
+msgid "Date"
+msgstr "Update"
+
+#: .\templates\bookings\admin\slotes\date.html:25
+#, fuzzy
+#| msgid "Employees"
+msgid "Employee"
+msgstr "Empolyees"
+
+#: .\templates\bookings\admin\slotes\date.html:36
+msgid "submit"
+msgstr ""
+
+#: .\templates\bookings\admin\slotes\slotes.html:46
+#, fuzzy
+#| msgid "branch"
+msgid "block"
+msgstr "Branch"
+
+#: .\templates\bookings\admin\slotes\slotes.html:52
+#: .\templates\bookings\order\slot.html:77
+msgid "Booking is off today"
+msgstr ""
+
+#: .\templates\bookings\admin\slotes\slotes.html:58
+#: .\templates\bookings\order\slot.html:83
+#, fuzzy
+#| msgid "Update employee"
+msgid "choose another date"
+msgstr "Update Employee"
+
+#: .\templates\bookings\dashboard\index.html:51
+msgid "My bookings"
+msgstr ""
+
+#: .\templates\bookings\dashboard\index.html:52
+#: .\templates\site\branch_details.html:24
+msgid "Book now"
+msgstr ""
+
+#: .\templates\bookings\dashboard\index.html:53
+msgid "clear bookings"
+msgstr ""
+
+#: .\templates\bookings\dashboard\index.html:95
+#, fuzzy
+#| msgid "online"
+msgid "Done"
+msgstr "credit"
+
+#: .\templates\bookings\dashboard\index.html:97
+msgid "Waiting"
+msgstr ""
+
+#: .\templates\bookings\dashboard\index.html:101
+#: .\templates\orders\create_credit_note.html:39
+#: .\templates\orders\create_debit_note.html:18
+msgid "Cancel"
+msgstr ""
+
+#: .\templates\bookings\order\branch.html:13
+msgid "Tap on the suitable branch"
+msgstr ""
+
+#: .\templates\bookings\order\branch.html:47
+msgid "No branches available now"
+msgstr ""
+
+#: .\templates\bookings\order\branch.html:61
+#: .\templates\bookings\order\date.html:325
+#: .\templates\bookings\order\employee.html:68
+#: .\templates\bookings\order\slot.html:67
+#: .\templates\subscriptions-old\add\branch.html:82
+#: .\templates\subscriptions-old\view\invoice.html:287
+#: .\templates\subscriptions\add\branch.html:82
+#: .\templates\subscriptions\view\invoice.html:359
+#, fuzzy
+#| msgid "branch"
+msgid "back"
+msgstr "Branch"
+
+#: .\templates\bookings\order\date.html:223
+msgid "Which date would you like to come ?"
+msgstr ""
+
+#: .\templates\bookings\order\date.html:253
+msgid "sun"
+msgstr ""
+
+#: .\templates\bookings\order\date.html:254
+#, fuzzy
+#| msgid "commission"
+msgid "mon"
+msgstr "Commission"
+
+#: .\templates\bookings\order\date.html:255
+#, fuzzy
+#| msgid "Update employee"
+msgid "tues"
+msgstr "Update Employee"
+
+#: .\templates\bookings\order\date.html:256
+msgid "wed"
+msgstr ""
+
+#: .\templates\bookings\order\date.html:257
+#, fuzzy
+#| msgid "Update employee"
+msgid "thurs"
+msgstr "Update Employee"
+
+#: .\templates\bookings\order\date.html:258
+msgid "fri"
+msgstr ""
+
+#: .\templates\bookings\order\date.html:259
+msgid "sat"
+msgstr ""
+
+#: .\templates\bookings\order\employee.html:17
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "Which employee you would like preffer  ?"
+msgstr "Monthly commission"
+
+#: .\templates\bookings\order\employee.html:59
+#, fuzzy
+#| msgid "employee gets only a salary"
+msgid "No employees available now"
+msgstr "salary only"
+
+#: .\templates\bookings\order\employee.html:102
+#, fuzzy
+#| msgid "New employee"
+msgid "select an employee"
+msgstr "New Employee"
+
+#: .\templates\bookings\order\salon.html:13
+msgid "which salon you would like to select ?"
+msgstr ""
+
+#: .\templates\bookings\order\service.html:18
+msgid "Please tap the services you would like to do"
+msgstr ""
+
+#: .\templates\bookings\order\service.html:25
+msgid "create booking shift here"
+msgstr ""
+
+#: .\templates\bookings\order\service.html:49
+msgid "SAR"
+msgstr ""
+
+#: .\templates\bookings\order\service.html:51
+msgid "minutes"
+msgstr ""
+
+#: .\templates\bookings\order\service.html:53
+#: .\templates\services\create.html:46 .\templates\services\create.html:49
+#: .\templates\services\create.html:52 .\templates\services\create.html:55
+#: .\templates\services\create.html:58 .\templates\services\update.html:48
+#: .\templates\services\update.html:51 .\templates\services\update.html:54
+#: .\templates\services\update.html:57 .\templates\services\update.html:60
+msgid "hour"
+msgstr ""
+
+#: .\templates\bookings\order\service.html:99
+#: .\templates\bookings\templates\booking_data.html:28
+#: .\templates\services\create.html:28 .\templates\services\create.html:31
+#: .\templates\services\create.html:34 .\templates\services\create.html:37
+#: .\templates\services\create.html:40 .\templates\services\create.html:43
+#: .\templates\services\index.html:50 .\templates\services\update.html:27
+#: .\templates\services\update.html:30 .\templates\services\update.html:33
+#: .\templates\services\update.html:36 .\templates\services\update.html:39
+#: .\templates\services\update.html:42 .\templates\services\update.html:45
+#: .\templates\subscriptions-old\templates\booking_data.html:28
+#: .\templates\subscriptions\templates\booking_data.html:28
+#, fuzzy
+#| msgid "commission"
+msgid "mnts"
+msgstr "Commission"
+
+#: .\templates\bookings\order\service.html:105
+#: .\templates\bookings\templates\booking_data.html:38
+#: .\templates\incidental_purchases\create.html:115
+#: .\templates\incidental_purchases\create.html:116
+#: .\templates\incidental_purchases\create.html:121
+#: .\templates\incidental_purchases\create.html:122
+#: .\templates\incidental_purchases\create.html:127
+#: .\templates\incidental_purchases\create.html:128
+#: .\templates\incidental_purchases\create.html:129
+#: .\templates\incidental_purchases\create.html:138
+#: .\templates\incidental_purchases\create.html:142
+#: .\templates\incidental_purchases\create.html:146
+#: .\templates\incidental_purchases\create.html:178
+#: .\templates\incidental_purchases\create.html:182
+#: .\templates\incidental_purchases\create.html:185
+#: .\templates\incidental_purchases\create.html:208
+#: .\templates\incidental_purchases\create.html:212
+#: .\templates\incidental_purchases\create.html:215
+#: .\templates\purchases\create.html:117 .\templates\purchases\create.html:118
+#: .\templates\purchases\create.html:123 .\templates\purchases\create.html:124
+#: .\templates\purchases\create.html:129 .\templates\purchases\create.html:130
+#: .\templates\purchases\create.html:131 .\templates\purchases\create.html:140
+#: .\templates\purchases\create.html:144 .\templates\purchases\create.html:148
+#: .\templates\purchases\create.html:180 .\templates\purchases\create.html:184
+#: .\templates\purchases\create.html:187 .\templates\purchases\create.html:210
+#: .\templates\purchases\create.html:214 .\templates\purchases\create.html:217
+#: .\templates\reckoning.html:265
+#: .\templates\reports\employee_credits_report.html:211
+#: .\templates\reports\employee_credits_report.html:219
+#: .\templates\subscriptions-old\templates\booking_data.html:38
+#: .\templates\subscriptions\templates\booking_data.html:38
+#: .\templates\subscriptions\view\invoice.html:286
+#: .\templates\subscriptions\view\invoice.html:314
+#: .\templates\subscriptions\view\invoice.html:318
+#: .\templates\subscriptions\view\invoice.html:322
+#: .\templates\taxable_general_expenses\create.html:43
+#: .\templates\taxable_general_expenses\create.html:49
+msgid "SR"
+msgstr ""
+
+#: .\templates\bookings\order\slot.html:17
+msgid "Which time would you like to come ?"
+msgstr ""
+
+#: .\templates\bookings\order\slot.html:56 .\templates\orders\create.html:103
+#, fuzzy
+#| msgid "Update employee"
+msgid "choose customer"
+msgstr "Update Employee"
+
+#: .\templates\bookings\order\slot.html:58 .\templates\orders\create.html:105
+#, fuzzy
+#| msgid "Update employee"
+msgid "default customer"
+msgstr "Update Employee"
+
+#: .\templates\bookings\order\slot.html:70
+#, fuzzy
+#| msgid "English"
+msgid "finish"
+msgstr "English"
+
+#: .\templates\bookings\profile\index.html:13
+#, fuzzy
+#| msgid "Update employee"
+msgid "Profile"
+msgstr "Update Employee"
+
+#: .\templates\bookings\register\index.html:46
+msgid "register here for online services"
+msgstr ""
+
+#: .\templates\bookings\register\index.html:69
+msgid "number be like 05XXXXXXXX"
+msgstr ""
+
+#: .\templates\bookings\register\index.html:77
+#, fuzzy
+#| msgid "position"
+msgid "confirm password"
+msgstr "Position"
+
+#: .\templates\bookings\register\index.html:79
+#, fuzzy
+#| msgid "position"
+msgid "confirm_password"
+msgstr "Position"
+
+#: .\templates\bookings\register\index.html:86
+#, fuzzy
+#| msgid "Create"
+msgid "register"
+msgstr "Create"
+
+#: .\templates\bookings\register\index.html:89
+msgid "already have account ?"
+msgstr ""
+
+#: .\templates\bookings\register\index.html:89
+#, fuzzy
+#| msgid "Update employee"
+msgid "login here"
+msgstr "Update Employee"
+
+#: .\templates\bookings\settings\index.html:35
+#, fuzzy
+#| msgid "employee gets only a commission"
+msgid "Employees for booking"
+msgstr "commission only"
+
+#: .\templates\bookings\settings\index.html:42
+msgid "booking is pending"
+msgstr ""
+
+#: .\templates\bookings\settings\index.html:49
+#, fuzzy
+#| msgid "branch"
+msgid "branch link"
+msgstr "Branch"
+
+#: .\templates\bookings\settings\index.html:52
+msgid "copy link"
+msgstr ""
+
+#: .\templates\bookings\settings\index.html:70
+msgid "link copied"
+msgstr ""
+
+#: .\templates\bookings\settings\index.html:70
+msgid "problem ,please copy manually"
+msgstr ""
+
+#: .\templates\bookings\shift\index.html:29
+#: .\templates\commissions\report.html:56
+msgid "day"
+msgstr ""
+
+#: .\templates\bookings\shift\index.html:30
+msgid "shift start"
+msgstr ""
+
+#: .\templates\bookings\shift\index.html:31
+msgid "shift end"
+msgstr ""
+
+#: .\templates\bookings\shift\index.html:42
+#: .\templates\bookings\shift\index.html:71
+msgid "saturday"
+msgstr ""
+
+#: .\templates\bookings\shift\index.html:43
+#: .\templates\bookings\shift\index.html:72
+msgid "sunday"
+msgstr ""
+
+#: .\templates\bookings\shift\index.html:44
+#: .\templates\bookings\shift\index.html:73
+msgid "monday"
+msgstr ""
+
+#: .\templates\bookings\shift\index.html:45
+#: .\templates\bookings\shift\index.html:74
+msgid "tuesday"
+msgstr ""
+
+#: .\templates\bookings\shift\index.html:46
+#: .\templates\bookings\shift\index.html:75
+msgid "wednesday"
+msgstr ""
+
+#: .\templates\bookings\shift\index.html:47
+#: .\templates\bookings\shift\index.html:76
+msgid "thursday"
+msgstr ""
+
+#: .\templates\bookings\shift\index.html:48
+#: .\templates\bookings\shift\index.html:77
+msgid "friday"
+msgstr ""
+
+#: .\templates\bookings\templates\navigation.html:42
+#: .\templates\subscriptions-old\templates\navigation.html:49
+#: .\templates\subscriptions\templates\navigation.html:49
+#, fuzzy
+#| msgid "Update employee"
+msgid "profile"
+msgstr "Update Employee"
+
+#: .\templates\bookings\templates\navigation.html:48
+#: .\templates\subscriptions-old\templates\navigation.html:20
+#: .\templates\subscriptions-old\templates\navigation.html:55
+#: .\templates\subscriptions\templates\navigation.html:20
+#: .\templates\subscriptions\templates\navigation.html:55
+#, fuzzy
+#| msgid "total_income_target"
+msgid "home"
+msgstr "Total income target (if exists)"
+
+#: .\templates\bookings\templates\navigation.html:55
+#: .\templates\subscriptions-old\templates\navigation.html:62
+#: .\templates\subscriptions\templates\navigation.html:62
+#: .\templates\subscriptions\view\index.html:46
+#: .\templates\subscriptions\view\subscription_view.html:56
+#, fuzzy
+#| msgid "Update employee"
+msgid "login"
+msgstr "Update Employee"
+
+#: .\templates\cashier\cashier_cash_movement.html:9
+#, fuzzy
+#| msgid "Name"
+msgid "cashier_cash_movement"
+msgstr "Name"
+
+#: .\templates\cashier\cashier_cash_movement.html:10
+#: .\templates\commissions\days_report.html:10
+#: .\templates\orders\sales_report.html:12
+#: .\templates\purchases\purchases_report.html:12
+#: .\templates\reports\branch_credit_progress.html:33
+#: .\templates\reports\profit_and_loss_date.html:61
+#: .\templates\reports\total_commissions_report.html:11
+msgid "show all"
+msgstr ""
+
+#: .\templates\cashier\cashier_cash_movement.html:51
+#: .\templates\commissions\days_report.html:60
+msgid "shift_end_datetime"
+msgstr ""
+
+#: .\templates\cashier\cashier_cash_movement.html:52
+#: .\templates\cashier\cashier_deducts.html:31
+#: .\templates\cashier\cashier_feeds.html:29
+#: .\templates\reports\branch_credit_progress.html:73
+msgid "start credit"
+msgstr ""
+
+#: .\templates\cashier\cashier_cash_movement.html:53
+#, fuzzy
+#| msgid "total_income_target"
+msgid "income"
+msgstr "Total income target (if exists)"
+
+#: .\templates\cashier\cashier_cash_movement.html:53
+#: .\templates\commissions\report.html:127
+#: .\templates\commissions\report.html:130 .\templates\orders\create.html:133
+#: .\templates\orders\create.html:147
+#: .\templates\orders\create_debit_note.html:153
+#: .\templates\orders\deleted_orders.html:102
+#: .\templates\orders\deleted_orders.html:104 .\templates\orders\index.html:140
+#: .\templates\orders\index.html:142 .\templates\orders\sales_report.html:154
+#: .\templates\orders\sales_report.html:156
+#: .\templates\pdf_prints\print_sales_report.html:124
+#: .\templates\pdf_prints\print_sales_report.html:126
+#: .\templates\reports\detailed_employee_report.html:100
+msgid "cash"
+msgstr ""
+
+#: .\templates\cashier\cashier_cash_movement.html:54
+msgid "deposit/deduct"
+msgstr ""
+
+#: .\templates\cashier\cashier_cash_movement.html:57
+#: .\templates\cashier\index.html:383 .\templates\cashier\index.html:410
+#: .\templates\cashier\index.html:708 .\templates\cashier\index.html:1068
+#: .\templates\reports\branch_credit_progress.html:78
+#, fuzzy
+#| msgid "employee gets salary and commission"
+msgid "paid commissions"
+msgstr "salary and commission"
+
+#: .\templates\cashier\cashier_cash_movement.html:58
+#: .\templates\reports\branch_credit_progress.html:82
+#: .\templates\reports\print_reckoning.html:58
+#, fuzzy
+#| msgid "Create"
+msgid "credit"
+msgstr "Create"
+
+#: .\templates\cashier\cashier_cash_movement.html:162
+#: .\templates\cashier_reckoning.html:20
+#, fuzzy
+#| msgid "total_income_commission"
+msgid "reckoning commissions"
+msgstr "Total income commission (if exists)"
+
+#: .\templates\cashier\cashier_deducts.html:32
+#: .\templates\cashier\cashier_feeds.html:30
+#: .\templates\cashier\print_cashier_deduct.html:61
+#: .\templates\cashier\print_cashier_feed.html:61
+#: .\templates\subscriptions-old\view\invoice.html:237
+#: .\templates\subscriptions\view\invoice.html:285
+#, fuzzy
+#| msgid "commission"
+msgid "amount"
+msgstr "Commission"
+
+#: .\templates\cashier\cashier_deducts.html:34
+#: .\templates\cashier\cashier_feeds.html:32
+#: .\templates\cashier\print_cashier_deduct.html:71
+#: .\templates\cashier\print_cashier_feed.html:70
+#: .\templates\reports\branch_credit_progress.html:85
+#, fuzzy
+#| msgid "Create"
+msgid "final_credit"
+msgstr "Create"
+
+#: .\templates\cashier\cashier_deducts.html:59
+#: .\templates\cashier\cashier_feeds.html:57
+#: .\templates\subscriptions-old\packages\index.html:33
+#: .\templates\subscriptions\packages\index.html:33
+#, fuzzy
+#| msgid "Delete"
+msgid "delete"
+msgstr "Delete"
+
+#: .\templates\cashier\index.html:50
+#, fuzzy
+#| msgid "Create"
+msgid "current day"
+msgstr "Create"
+
+#: .\templates\cashier\index.html:55
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "current month"
+msgstr "Monthly commission"
+
+#: .\templates\cashier\index.html:60 .\templates\cashier\index.html:363
+msgid "overall"
+msgstr ""
+
+#: .\templates\cashier\index.html:71 .\templates\cashier\index.html:468
+#: .\templates\cashier\index.html:759
+#, fuzzy
+#| msgid "Update employee"
+msgid "total report"
+msgstr "Update Employee"
+
+#: .\templates\cashier\index.html:75 .\templates\cashier\index.html:472
+msgid "sales and purchases overview"
+msgstr ""
+
+#: .\templates\cashier\index.html:87 .\templates\cashier\index.html:484
+msgid "best selling services"
+msgstr ""
+
+#: .\templates\cashier\index.html:106 .\templates\cashier\index.html:500
+#: .\templates\cashier\index.html:766
+#: .\templates\reports\profit_and_loss_report.html:94
+msgid "total_sales"
+msgstr ""
+
+#: .\templates\cashier\index.html:129 .\templates\cashier\index.html:523
+#: .\templates\cashier\index.html:789
+#, fuzzy
+#| msgid "Update employee"
+msgid "total credit sales"
+msgstr "Update Employee"
+
+#: .\templates\cashier\index.html:152 .\templates\cashier\index.html:546
+#: .\templates\cashier\index.html:812
+#, fuzzy
+#| msgid "Update employee"
+msgid "total cash sales"
+msgstr "Update Employee"
+
+#: .\templates\cashier\index.html:175 .\templates\cashier\index.html:569
+#: .\templates\cashier\index.html:835
+#, fuzzy
+#| msgid "total_income_target"
+msgid "total sales invoices"
+msgstr "Total income target (if exists)"
+
+#: .\templates\cashier\index.html:202 .\templates\cashier\index.html:594
+#: .\templates\cashier\index.html:860
+#: .\templates\reports\profit_and_loss_report.html:96
+#, fuzzy
+#| msgid "Update employee"
+msgid "total_purchases"
+msgstr "Update Employee"
+
+#: .\templates\cashier\index.html:228 .\templates\cashier\index.html:620
+#: .\templates\cashier\index.html:886
+#: .\templates\reports\profit_and_loss_report.html:95
+#, fuzzy
+#| msgid "Update employee"
+msgid "total_incidental_purchases"
+msgstr "Update Employee"
+
+#: .\templates\cashier\index.html:250 .\templates\cashier\index.html:642
+#: .\templates\cashier\index.html:908
+#, fuzzy
+#| msgid "Update employee"
+msgid "total general expenses"
+msgstr "Update Employee"
+
+#: .\templates\cashier\index.html:271 .\templates\cashier\index.html:663
+#: .\templates\cashier\index.html:930
+#, fuzzy
+#| msgid "Update employee"
+msgid "total profit"
+msgstr "Update Employee"
+
+#: .\templates\cashier\index.html:314
+#, fuzzy
+#| msgid "Name"
+msgid "cashier cash amount"
+msgstr "Name"
+
+#: .\templates\cashier\index.html:340 .\templates\cashier\index.html:1018
+msgid "opened"
+msgstr ""
+
+#: .\templates\cashier\index.html:342 .\templates\cashier\index.html:1020
+msgid "closed"
+msgstr ""
+
+#: .\templates\cashier\index.html:363 .\templates\cashier\index.html:681
+#: .\templates\cashier\index.html:1041
+#, fuzzy
+#| msgid "New employee"
+msgid "Sales wise employees"
+msgstr "New Employee"
+
+#: .\templates\cashier\index.html:375 .\templates\cashier\index.html:396
+#: .\templates\cashier\index.html:694 .\templates\cashier\index.html:1054
+#: .\templates\reports\branch_credit_progress.html:76
+#: .\templates\reports\profit_and_loss_date.html:126
+#: .\templates\reports\profit_and_loss_date.html:166
+#: .\templates\reports\services_report.html:20
+#, fuzzy
+#| msgid "Update employee"
+msgid "total sales"
+msgstr "Update Employee"
+
+#: .\templates\cashier\index.html:380 .\templates\cashier\index.html:404
+#: .\templates\cashier\index.html:702 .\templates\cashier\index.html:953
+#: .\templates\cashier\index.html:1062
+#: .\templates\commissions\days_report.html:63
+#: .\templates\commissions\report.html:177
+#: .\templates\reports\branch_credit_progress.html:77
+#: .\templates\reports\employee_report.html:59
+#: .\templates\reports\total_commissions_report.html:65
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "total commissions"
+msgstr "Monthly commission"
+
+#: .\templates\cashier\index.html:386 .\templates\cashier\index.html:416
+#: .\templates\cashier\index.html:714 .\templates\cashier\index.html:1074
+#: .\templates\reports\branch_credit_progress.html:79
+#: .\templates\reports\print_reckoning.html:78
+#, fuzzy
+#| msgid "total_income_commission"
+msgid "remaining commissions"
+msgstr "Total income commission (if exists)"
+
+#: .\templates\cashier\index.html:434
+#, fuzzy
+#| msgid "New employee"
+msgid "best employee"
+msgstr "New Employee"
+
+#: .\templates\cashier\index.html:445 .\templates\cashier\index.html:742
+#: .\templates\cashier\index.html:1102
+#, fuzzy
+#| msgid "Update employee"
+msgid "with total sales"
+msgstr "Update Employee"
+
+#: .\templates\cashier\index.html:731
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "employee of the month"
+msgstr "Monthly commission"
+
+#: .\templates\cashier\index.html:974 .\templates\commissions\report.html:179
+#, fuzzy
+#| msgid "employee gets salary and commission"
+msgid "total paid commissions"
+msgstr "salary and commission"
+
+#: .\templates\cashier\index.html:995 .\templates\commissions\report.html:180
+#, fuzzy
+#| msgid "total_income_commission"
+msgid "total remaining commissions"
+msgstr "Total income commission (if exists)"
+
+#: .\templates\cashier\index.html:1091
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "employee of the day"
+msgstr "Monthly commission"
+
+#: .\templates\cashier\index.html:1119
+#, fuzzy
+#| msgid "Name"
+msgid "cashiers_cash"
+msgstr "Name"
+
+#: .\templates\cashier\index.html:1185 .\templates\cashier\index.html:1303
+#, fuzzy
+#| msgid "salon"
+msgid "sales"
+msgstr "Salon"
+
+#: .\templates\cashier\print_cashier_deduct.html:56
+#: .\templates\cashier\print_cashier_feed.html:56
+#: .\templates\reports\advances_deductions_report.html:57
+#: .\templates\reports\employee_credits_report.html:72
+#, fuzzy
+#| msgid "Create"
+msgid "current credit"
+msgstr "Create"
+
+#: .\templates\cashier\print_cashier_deduct.html:80
+#: .\templates\cashier\print_cashier_feed.html:79
+#: .\templates\reports\print_reckoning.html:143
+#: .\templates\reports\salary_path_report.html:212
+msgid "manager signature"
+msgstr ""
+
+#: .\templates\cashier_reckoning.html:28 .\templates\reckoning.html:27
+#: .\templates\reports\advances_deductions_report.html:33
+#: .\templates\reports\commissions_reckoning_report.html:50
+#: .\templates\reports\detailed_employee_report.html:35
+#: .\templates\reports\employee_report.html:34
+#: .\templates\reports\print_cashier_reckoning.html:50
+#: .\templates\reports\print_reckoning.html:50
+#: .\templates\reports\profit_and_loss_date.html:77
+#: .\templates\reports\profit_and_loss_date.html:109
+#: .\templates\reports\profit_and_loss_report.html:66
+#: .\templates\reports\reckoning_report.html:50
+msgid "from shift"
+msgstr ""
+
+#: .\templates\cashier_reckoning.html:35 .\templates\reckoning.html:34
+#: .\templates\reports\advances_deductions_report.html:40
+#: .\templates\reports\commissions_reckoning_report.html:51
+#: .\templates\reports\detailed_employee_report.html:42
+#: .\templates\reports\employee_report.html:41
+#: .\templates\reports\print_cashier_reckoning.html:50
+#: .\templates\reports\print_reckoning.html:50
+#: .\templates\reports\profit_and_loss_date.html:84
+#: .\templates\reports\profit_and_loss_date.html:111
+#: .\templates\reports\profit_and_loss_report.html:73
+#: .\templates\reports\reckoning_report.html:51
+msgid "to shift"
+msgstr ""
+
+#: .\templates\cashier_reckoning.html:65 .\templates\reckoning.html:55
+#: .\templates\reports\commissions_reckoning_report.html:52
+#: .\templates\reports\print_cashier_reckoning.html:59
+#: .\templates\reports\print_reckoning.html:75
+#: .\templates\reports\reckoning_report.html:52
+msgid "dues"
+msgstr ""
+
+#: .\templates\cashier_reckoning.html:66 .\templates\reckoning.html:56
+#: .\templates\salary_reckoning.html:62
+msgid "dues_cut"
+msgstr ""
+
+#: .\templates\cashier_reckoning.html:69 .\templates\reckoning.html:59
+msgid "amount to pay"
+msgstr ""
+
+#: .\templates\cashier_reckoning.html:70 .\templates\commissions\index.html:30
+#: .\templates\commissions\report.html:160 .\templates\reckoning.html:60
+#: .\templates\reckoning.html:101 .\templates\reckoning.html:112
+#: .\templates\reports\advances_deductions_report.html:101
+#: .\templates\reports\commissions_reckoning_report.html:54
+#: .\templates\reports\employee_report.html:61
+#: .\templates\reports\print_cashier_reckoning.html:57
+#: .\templates\reports\reckoning_report.html:54
+#: .\templates\reports\total_commissions_report.html:67
+#: .\templates\salary_reckoning.html:64
+#: .\templates\subscriptions-old\view\subscription_view.html:253
+#: .\templates\subscriptions\view\subscription_view.html:258
+msgid "remaining"
+msgstr ""
+
+#: .\templates\cashier_reckoning.html:116 .\templates\reckoning.html:148
+#: .\templates\salon\branch_update.html:42
+#: .\templates\salon\salon_update.html:40
+#: .\templates\subscriptions-old\add\dates.html:73
+#: .\templates\subscriptions-old\packages\index.html:30
+#: .\templates\subscriptions-old\view\subscription_view.html:115
+#: .\templates\subscriptions\add\dates.html:79
+#: .\templates\subscriptions\packages\index.html:30
+#: .\templates\subscriptions\view\subscription_view.html:120
+#: .\templates\whatsapp_app\config_form.html:46
+#, fuzzy
+#| msgid "salon"
+msgid "save"
+msgstr "Salon"
+
+#: .\templates\commissions\days_report.html:34
+#: .\templates\purchases\purchases_report.html:38
+#: .\templates\reports\total_commissions_report.html:37
+msgid "من الفترة"
+msgstr ""
+
+#: .\templates\commissions\days_report.html:46
+#: .\templates\purchases\purchases_report.html:50
+#: .\templates\reports\total_commissions_report.html:49
+msgid "إلى الفترة"
+msgstr ""
+
+#: .\templates\commissions\days_report.html:59
+#: .\templates\commissions\report.html:57
+msgid "shift_start_datetime"
+msgstr ""
+
+#: .\templates\commissions\days_report.html:61
+#, fuzzy
+#| msgid "total_income_target"
+msgid "total invoices"
+msgstr "Total income target (if exists)"
+
+#: .\templates\commissions\days_report.html:62
+#: .\templates\commissions\report.html:172
+#: .\templates\reports\employee_report.html:58
+#: .\templates\reports\total_commissions_report.html:64
+#, fuzzy
+#| msgid "total_income_target"
+msgid "total income"
+msgstr "Total income target (if exists)"
+
+#: .\templates\commissions\index.html:9 .\templates\commissions\report.html:183
+msgid "cashier cash"
+msgstr ""
+
+#: .\templates\commissions\index.html:28 .\templates\commissions\report.html:75
+#, fuzzy
+#| msgid "commission"
+msgid "commission_amount"
+msgstr "Commission"
+
+#: .\templates\commissions\index.html:29
+#: .\templates\commissions\report.html:160
+#: .\templates\reports\commissions_reckoning_report.html:53
+#: .\templates\reports\employee_report.html:60
+#: .\templates\reports\total_commissions_report.html:66
+msgid "paid_amount"
+msgstr ""
+
+#: .\templates\commissions\index.html:32
+#, fuzzy
+#| msgid "commission"
+msgid "commission_pay"
+msgstr "Commission"
+
+#: .\templates\commissions\index.html:60 .\templates\commissions\index.html:64
+#: .\templates\commissions\index.html:67
+#: .\templates\reports\branch_credit_progress.html:217
+#: .\templates\reports\branch_credit_progress.html:227
+#: .\templates\taxable_general_expenses\create.html:25
+#: .\templates\untaxable_general_expenses\create.html:25
+msgid "enter amount"
+msgstr ""
+
+#: .\templates\commissions\index.html:61 .\templates\commissions\index.html:65
+#: .\templates\commissions\index.html:68
+#: .\templates\reports\branch_credit_progress.html:219
+msgid "add_amount"
+msgstr ""
+
+#: .\templates\commissions\index.html:86
+msgid ""
+"you can start add commission amount to your employees from this screen, then "
+"click on the button below to end the shift and generate commissions report "
+"to be signed by your employees"
+msgstr ""
+
+#: .\templates\commissions\index.html:87
+msgid ""
+"Note, the above table is showing only the commissions from start shift date "
+"until now"
+msgstr ""
+
+#: .\templates\commissions\index.html:90
+msgid "end the shift and generate report"
+msgstr ""
+
+#: .\templates\commissions\index.html:102 .\templates\reckoning.html:165
+#, fuzzy
+#| msgid "position"
+msgid "confirmation"
+msgstr "Position"
+
+#: .\templates\commissions\index.html:108
+msgid ""
+"are you sure you want to close this day worktime and generate daily report "
+"for commissions? please notice that you can not perform any invoices any "
+"more until you open a new worktime"
+msgstr ""
+
+#: .\templates\commissions\index.html:111 .\templates\reckoning.html:172
+#: .\templates\reports\employee_credits_report.html:228
+msgid "agree"
+msgstr ""
+
+#: .\templates\commissions\report.html:58
+msgid "shift_end_datetiem"
+msgstr ""
+
+#: .\templates\commissions\report.html:72
+#: .\templates\orders\deleted_orders.html:29 .\templates\orders\index.html:30
+#: .\templates\orders\sales_report.html:77
+#: .\templates\pdf_prints\print_sales_report.html:59
+#: .\templates\reports\detailed_employee_report.html:59
+#: .\templates\reports\purchases_tax_report.html:41
+#: .\templates\reports\sales_tax_report.html:41
+#: .\templates\subscriptions-old\view\invoice.html:229
+#: .\templates\subscriptions\view\invoice.html:277
+#, fuzzy
+#| msgid "id_number"
+msgid "invoice_number"
+msgstr "Id number"
+
+#: .\templates\commissions\report.html:73
+#: .\templates\reports\detailed_employee_report.html:60
+#: .\templates\reports\purchases_tax_report.html:44
+#: .\templates\reports\sales_tax_report.html:43
+#, fuzzy
+#| msgid "Update employee"
+msgid "total_value"
+msgstr "Update Employee"
+
+#: .\templates\commissions\report.html:84
+#, fuzzy
+#| msgid "commission"
+msgid "tips_short"
+msgstr "Commission"
+
+#: .\templates\commissions\report.html:134
+#: .\templates\commissions\report.html:137 .\templates\orders\create.html:135
+#: .\templates\orders\create.html:149
+#: .\templates\orders\create_debit_note.html:155
+#: .\templates\orders\deleted_orders.html:102
+#: .\templates\orders\deleted_orders.html:104 .\templates\orders\index.html:140
+#: .\templates\orders\index.html:142 .\templates\orders\sales_report.html:154
+#: .\templates\orders\sales_report.html:156
+#: .\templates\pdf_prints\print_sales_report.html:124
+#: .\templates\pdf_prints\print_sales_report.html:126
+#: .\templates\reports\detailed_employee_report.html:100
+msgid "online"
+msgstr "credit"
+
+#: .\templates\commissions\report.html:173
+#: .\templates\reports\profit_and_loss_date.html:118
+#, fuzzy
+#| msgid "Update employee"
+msgid "total cash"
+msgstr "Update Employee"
+
+#: .\templates\commissions\report.html:174
+msgid "total online"
+msgstr ""
+
+#: .\templates\commissions\report.html:175
+msgid "total vat"
+msgstr ""
+
+#: .\templates\commissions\report.html:176
+#, fuzzy
+#| msgid "total_income_target"
+msgid "total income without vat"
+msgstr "Total income target (if exists)"
+
+#: .\templates\commissions\report.html:178
+#, fuzzy
+#| msgid "branch"
+msgid "branch manager commission"
+msgstr "Branch"
+
+#: .\templates\commissions\report.html:181
+#, fuzzy
+#| msgid "Update employee"
+msgid "total product purchases"
+msgstr "Update Employee"
+
+#: .\templates\commissions\report.html:182
+#, fuzzy
+#| msgid "Update employee"
+msgid "total incidental purchases"
+msgstr "Update Employee"
+
+#: .\templates\commissions\report.html:187
+#, fuzzy
+#| msgid "Name"
+msgid "cashier name"
+msgstr "Name"
+
+#: .\templates\customers\create.html:9
+msgid "New customer"
+msgstr ""
+
+#: .\templates\customers\delete_confirm.html:9
+msgid "Are you sure you want to delete the customer "
+msgstr ""
+
+#: .\templates\customers\index.html:29
+msgid "ID"
+msgstr ""
+
+#: .\templates\customers\index.html:49 .\templates\employees\index.html:69
+#: .\templates\general_expenses_items\index.html:48
+#: .\templates\incidental_products\index.html:47
+#: .\templates\products\index.html:58 .\templates\providers\index.html:47
+#: .\templates\service_providers\index.html:51
+#: .\templates\services\index.html:57 .\templates\users\index.html:50
+msgid "Edit"
+msgstr "Edit"
+
+#: .\templates\customers\update.html:9
+#, fuzzy
+#| msgid "Update employee"
+msgid "Update customer"
+msgstr "Update Employee"
+
+#: .\templates\deductions\create.html:9
+#, fuzzy
+#| msgid "commission"
+msgid "New deduction"
+msgstr "Commission"
+
+#: .\templates\deductions\create.html:18 .\templates\deductions\update.html:18
+msgid "enter deduction amount"
+msgstr ""
+
+#: .\templates\deductions\create.html:20 .\templates\deductions\update.html:20
+msgid "enter reason"
+msgstr ""
+
+#: .\templates\deductions\delete_confirm.html:9
+msgid "Are you sure you want to delete this deduction "
+msgstr ""
+
+#: .\templates\deductions\index.html:32
+#: .\templates\deductions\print_deduction.html:73
+#, fuzzy
+#| msgid "commission"
+msgid "deduction amount"
+msgstr "Commission"
+
+#: .\templates\deductions\index.html:33
+#: .\templates\reports\print_reckoning.html:76
+msgid "reason"
+msgstr ""
+
+#: .\templates\deductions\update.html:9
+#, fuzzy
+#| msgid "commission"
+msgid "Update deduction"
+msgstr "Commission"
+
+#: .\templates\employees\create.html:9
+msgid "New employee"
+msgstr "New Employee"
+
+#: .\templates\employees\delete_confirm.html:9
+msgid "Are you sure you want to delete the employee "
+msgstr ""
+
+#: .\templates\employees\employees_reckonings_list.html:9
+#, fuzzy
+#| msgid "employee gets only a commission"
+msgid "Employees Reckonings"
+msgstr "commission only"
+
+#: .\templates\employees\employees_reckonings_list.html:29
+#, fuzzy
+#| msgid "Update employee"
+msgid "total creditor"
+msgstr "Update Employee"
+
+#: .\templates\employees\employees_reckonings_list.html:30
+#, fuzzy
+#| msgid "Update employee"
+msgid "total debitor"
+msgstr "Update Employee"
+
+#: .\templates\employees\employees_reckonings_list.html:31
+#: .\templates\reports\employee_credits_report.html:76
+#, fuzzy
+#| msgid "Create"
+msgid "final credit"
+msgstr "Create"
+
+#: .\templates\employees\index.html:29
+#: .\templates\reports\salary_path_report.html:40
+#, fuzzy
+#| msgid "Employees"
+msgid "employee id"
+msgstr "Empolyees"
+
+#: .\templates\employees\index.html:32
+#: .\templates\reports\salary_path_report.html:44
+msgid "wage"
+msgstr ""
+
+#: .\templates\employees\index.html:33
+#: .\templates\incidental_products\index.html:30
+#: .\templates\products\index.html:32 .\templates\services\index.html:32
+msgid "Branch"
+msgstr "Branch"
+
+#: .\templates\employees\print_employee_reckoning.html:68
+#: .\templates\reports\advances_deductions_report.html:60
+#: .\templates\reports\employee_credits_report.html:74
+#, fuzzy
+#| msgid "Create"
+msgid "creditor"
+msgstr "Create"
+
+#: .\templates\employees\print_employee_reckoning.html:73
+#: .\templates\reports\advances_deductions_report.html:59
+#: .\templates\reports\employee_credits_report.html:75
+msgid "debitor"
+msgstr ""
+
+#: .\templates\employees\print_employee_reckoning.html:78
+#, fuzzy
+#| msgid "commission"
+msgid "dues amount"
+msgstr "Commission"
+
+#: .\templates\employees\update.html:9
+msgid "Update employee"
+msgstr "Update Employee"
+
+#: .\templates\general_expenses_items\create.html:9
+msgid "New general expenses item"
+msgstr ""
+
+#: .\templates\general_expenses_items\delete_confirm.html:9
+msgid "Are you sure you want to delete the item "
+msgstr ""
+
+#: .\templates\general_expenses_items\index.html:30
+#: .\templates\service_providers\index.html:30
+#: .\templates\subscriptions-old\add\index.html:86
+#: .\templates\subscriptions\add\index.html:86
+#: .\templates\subscriptions\update\salon.html:32
+msgid "tax status"
+msgstr ""
+
+#: .\templates\general_expenses_items\index.html:45
+#: .\templates\service_providers\index.html:45
+msgid "vat exists"
+msgstr ""
+
+#: .\templates\general_expenses_items\index.html:45
+#: .\templates\service_providers\index.html:45
+msgid "no vat"
+msgstr ""
+
+#: .\templates\general_expenses_items\update.html:9
+msgid "Update general expenses item"
+msgstr ""
+
+#: .\templates\incidental_products\create.html:9
+#: .\templates\products\create.html:9
+msgid "New product"
+msgstr ""
+
+#: .\templates\incidental_products\delete_confirm.html:9
+#: .\templates\products\delete_confirm.html:9
+msgid "Are you sure you want to delete the product "
+msgstr ""
+
+#: .\templates\incidental_products\update.html:9
+#: .\templates\products\update.html:9
+#, fuzzy
+#| msgid "Update employee"
+msgid "Update product"
+msgstr "Update Employee"
+
+#: .\templates\incidental_purchases\create.html:30
+#: .\templates\orders\create.html:47
+#: .\templates\orders\create_debit_note.html:70
+#: .\templates\purchases\create.html:31
+#, fuzzy
+#| msgid "Update employee"
+msgid "add new product"
+msgstr "Update Employee"
+
+#: .\templates\incidental_purchases\create.html:37
+#: .\templates\purchases\create.html:38
+#, fuzzy
+#| msgid "Update employee"
+msgid "product"
+msgstr "Update Employee"
+
+#: .\templates\incidental_purchases\create.html:43
+#: .\templates\incidental_purchases\create.html:149
+#: .\templates\orders\create.html:89 .\templates\orders\create.html:223
+#: .\templates\purchases\create.html:44 .\templates\purchases\create.html:151
+msgid "click on products or services to add"
+msgstr ""
+
+#: .\templates\incidental_purchases\create.html:55
+#: .\templates\purchases\create.html:56
+#, fuzzy
+#| msgid "Update employee"
+msgid "choose provider"
+msgstr "Update Employee"
+
+#: .\templates\incidental_purchases\create.html:63
+#: .\templates\purchases\create.html:64
+msgid "choose vat status"
+msgstr ""
+
+#: .\templates\incidental_purchases\create.html:73
+#: .\templates\orders\create.html:150 .\templates\purchases\create.html:74
+msgid "place order"
+msgstr ""
+
+#: .\templates\incidental_purchases\create.html:115
+#: .\templates\incidental_purchases\create.html:121
+#: .\templates\incidental_purchases\create.html:127
+#: .\templates\incidental_purchases\create.html:138
+#: .\templates\incidental_purchases\create.html:142
+#: .\templates\incidental_purchases\create.html:178
+#: .\templates\incidental_purchases\create.html:182
+#: .\templates\incidental_purchases\create.html:208
+#: .\templates\incidental_purchases\create.html:212
+#: .\templates\orders\create.html:191 .\templates\orders\create.html:208
+#: .\templates\orders\create.html:214 .\templates\orders\create.html:264
+#: .\templates\orders\create.html:274 .\templates\orders\create.html:293
+#: .\templates\orders\create.html:299 .\templates\orders\create.html:309
+#: .\templates\orders\create.html:362 .\templates\orders\create.html:372
+#: .\templates\orders\create.html:411 .\templates\orders\create.html:421
+#: .\templates\orders\create.html:463 .\templates\orders\create.html:473
+#: .\templates\orders\create.html:512 .\templates\orders\create.html:522
+#: .\templates\orders\create.html:547 .\templates\orders\create.html:573
+#: .\templates\orders\create_debit_note.html:491
+#: .\templates\purchases\create.html:117 .\templates\purchases\create.html:123
+#: .\templates\purchases\create.html:129 .\templates\purchases\create.html:140
+#: .\templates\purchases\create.html:144 .\templates\purchases\create.html:180
+#: .\templates\purchases\create.html:184 .\templates\purchases\create.html:210
+#: .\templates\purchases\create.html:214
+msgid "vat:"
+msgstr ""
+
+#: .\templates\incidental_purchases\create.html:116
+#: .\templates\incidental_purchases\create.html:122
+#: .\templates\incidental_purchases\create.html:128
+#: .\templates\incidental_purchases\create.html:129
+#: .\templates\incidental_purchases\create.html:146
+#: .\templates\incidental_purchases\create.html:185
+#: .\templates\incidental_purchases\create.html:215
+#: .\templates\orders\create.html:192 .\templates\orders\create.html:196
+#: .\templates\orders\create.html:215 .\templates\orders\create.html:219
+#: .\templates\orders\create.html:265 .\templates\orders\create.html:275
+#: .\templates\orders\create.html:279 .\templates\orders\create.html:281
+#: .\templates\orders\create.html:300 .\templates\orders\create.html:310
+#: .\templates\orders\create.html:314 .\templates\orders\create.html:363
+#: .\templates\orders\create.html:373 .\templates\orders\create.html:377
+#: .\templates\orders\create.html:412 .\templates\orders\create.html:422
+#: .\templates\orders\create.html:426 .\templates\orders\create.html:464
+#: .\templates\orders\create.html:474 .\templates\orders\create.html:478
+#: .\templates\orders\create.html:513 .\templates\orders\create.html:523
+#: .\templates\orders\create.html:527 .\templates\orders\create.html:548
+#: .\templates\orders\create.html:552 .\templates\orders\create.html:574
+#: .\templates\orders\create.html:577
+#: .\templates\orders\create_debit_note.html:492
+#: .\templates\orders\create_debit_note.html:495
+#: .\templates\purchases\create.html:118 .\templates\purchases\create.html:124
+#: .\templates\purchases\create.html:130 .\templates\purchases\create.html:131
+#: .\templates\purchases\create.html:148 .\templates\purchases\create.html:187
+#: .\templates\purchases\create.html:217
+msgid "total:"
+msgstr ""
+
+#: .\templates\incidental_purchases\delete_confirm.html:9
+#: .\templates\purchases\delete_confirm.html:9
+msgid "Are you sure you want to delete this purchase invoice "
+msgstr ""
+
+#: .\templates\incidental_purchases\index.html:10
+#: .\templates\orders\index.html:10 .\templates\purchases\index.html:10
+#, fuzzy
+#| msgid "Create"
+msgid "Create invoice"
+msgstr "Create"
+
+#: .\templates\incidental_purchases\index.html:57
+#: .\templates\orders\deleted_orders.html:90
+#: .\templates\orders\sales_report.html:144 .\templates\purchases\index.html:57
+#: .\templates\purchases\purchases_report.html:91
+msgid "show order"
+msgstr ""
+
+#: .\templates\incidental_purchases\update.html:9
+#: .\templates\purchases\update.html:9
+#, fuzzy
+#| msgid "Update employee"
+msgid "Update purchase"
+msgstr "Update Employee"
+
+#: .\templates\invoicing\onboarding.html:13
+#: .\templates\invoicing\onboarding_template.html:13
+msgid "ZATCA Onboarding"
+msgstr ""
+
+#: .\templates\invoicing\onboarding.html:17
+msgid "You are fully onboarded to ZATCA"
+msgstr ""
+
+#: .\templates\invoicing\onboarding.html:18
+msgid "Your system is ready for real invoice reporting."
+msgstr ""
+
+#: .\templates\invoicing\onboarding.html:30
+#: .\templates\invoicing\onboarding_template.html:70
+msgid "Onboarding in progress..."
+msgstr ""
+
+#: .\templates\invoicing\onboarding.html:31
+#: .\templates\invoicing\onboarding_template.html:72
+msgid "Please wait while we complete ZATCA validation."
+msgstr ""
+
+#: .\templates\invoicing\onboarding.html:40
+#: .\templates\invoicing\onboarding_template.html:149
+msgid "Enter the OTP sent by ZATCA to complete onboarding."
+msgstr ""
+
+#: .\templates\invoicing\onboarding.html:51
+#: .\templates\invoicing\onboarding_template.html:163
+msgid "Fatoora OTP"
+msgstr ""
+
+#: .\templates\invoicing\onboarding.html:56
+#: .\templates\invoicing\onboarding_template.html:169
+msgid "Submit OTP"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:17
+msgid "You are already connected to ZATCA"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:18
+msgid "Your system is fully onboarded and ready."
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:76
+#, fuzzy
+#| msgid "Create"
+msgid "Current Status:"
+msgstr "Create"
+
+#: .\templates\invoicing\onboarding_template.html:79
+msgid "Device ID:"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:83
+msgid "Compliance CSID received"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:87
+msgid "Compliance invoices submitted"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:93
+#: .\templates\invoicing\onboarding_template.html:154
+msgid "Error:"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:100
+msgid "Refresh Status"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:105
+msgid "Onboarding Failed"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:107
+msgid "Please try again with a new OTP from ZATCA portal."
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:112
+msgid "Error Details:"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:118
+msgid "What to do:"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:119
+msgid "Go to ZATCA Fatoora portal"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:120
+msgid "Generate a new OTP"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:121
+msgid "Enter it below to retry onboarding"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:128
+msgid "New Fatoora OTP"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:131
+msgid "Enter the 6-digit OTP from ZATCA portal"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:138
+msgid "Retry Onboarding"
+msgstr ""
+
+#: .\templates\orders\create.html:69
+#: .\templates\orders\create_debit_note.html:88
+#, fuzzy
+#| msgid "Update employee"
+msgid "add new service"
+msgstr "Update Employee"
+
+#: .\templates\orders\create.html:76
+msgid "end shift"
+msgstr ""
+
+#: .\templates\orders\create.html:83
+#: .\templates\orders\create_debit_note.html:99
+msgid "product name"
+msgstr ""
+
+#: .\templates\orders\create.html:123
+#, fuzzy
+#| msgid "Update employee"
+msgid "choose representative"
+msgstr "Update Employee"
+
+#: .\templates\orders\create.html:131
+msgid "choose payment method"
+msgstr ""
+
+#: .\templates\orders\create.html:141
+#: .\templates\orders\create_debit_note.html:161
+#, fuzzy
+#| msgid "commission"
+msgid "tips_amount"
+msgstr "Commission"
+
+#: .\templates\orders\create.html:318
+msgid "click on products to add"
+msgstr ""
+
+#: .\templates\orders\create.html:584
+msgid "you must select employee for this invoice"
+msgstr ""
+
+#: .\templates\orders\create_credit_note.html:9
+#: .\templates\orders\create_credit_note.html:37
+#, fuzzy
+#| msgid "Create"
+msgid "Create Credit Note"
+msgstr "Create"
+
+#: .\templates\orders\create_credit_note.html:12
+msgid "You are about to create a credit note for invoice:"
+msgstr ""
+
+#: .\templates\orders\create_credit_note.html:13
+#, fuzzy
+#| msgid "commission"
+msgid "Total Amount:"
+msgstr "Commission"
+
+#: .\templates\orders\create_credit_note.html:19
+msgid "Reason for Credit Note"
+msgstr ""
+
+#: .\templates\orders\create_credit_note.html:26
+msgid "Enter the reason for issuing this credit note..."
+msgstr ""
+
+#: .\templates\orders\create_credit_note.html:32
+msgid ""
+"This will reverse all commissions and mark the original invoice as deleted."
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:10
+msgid "Creating Debit Note"
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:11
+msgid "Original Invoice:"
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:12
+#, fuzzy
+#| msgid "Update employee"
+msgid "Customer:"
+msgstr "Update Employee"
+
+#: .\templates\orders\create_debit_note.html:13
+#, fuzzy
+#| msgid "Employees"
+msgid "Employee:"
+msgstr "Empolyees"
+
+#: .\templates\orders\create_debit_note.html:14
+msgid "Original Total:"
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:26
+#, fuzzy
+#| msgid "id_expiration"
+msgid "Instructions:"
+msgstr "Id expiration date"
+
+#: .\templates\orders\create_debit_note.html:27
+msgid ""
+"You can only ADD new services/products or INCREASE quantities/prices of "
+"existing items. Original items are locked at their minimum values."
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:105
+msgid "Original items will appear below"
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:151
+#, fuzzy
+#| msgid "commission"
+msgid "payment method"
+msgstr "Commission"
+
+#: .\templates\orders\create_debit_note.html:159
+msgid "Discount not allowed for debit notes"
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:163
+msgid "Tips not allowed for debit notes"
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:166
+#, fuzzy
+#| msgid "commission"
+msgid "Additional Amount:"
+msgstr "Commission"
+
+#: .\templates\orders\create_debit_note.html:167
+msgid "Subtotal:"
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:168
+msgid "VAT:"
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:169
+#, fuzzy
+#| msgid "commission"
+msgid "Total Additional:"
+msgstr "Commission"
+
+#: .\templates\orders\create_debit_note.html:173
+#, fuzzy
+#| msgid "Create"
+msgid "Create Debit Note"
+msgstr "Create"
+
+#: .\templates\orders\create_debit_note.html:220
+#: .\templates\orders\create_debit_note.html:252
+msgid "Original"
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:281
+#: .\templates\orders\create_debit_note.html:328
+msgid "Cannot remove original items from debit note"
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:291
+#: .\templates\orders\create_debit_note.html:338
+msgid "New"
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:518
+msgid ""
+"No increase detected. Debit note requires additional charges (new items or "
+"price/quantity increases)."
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:523
+#, fuzzy
+#| msgid "Employees"
+msgid "Employee is required"
+msgstr "Empolyees"
+
+#: .\templates\orders\create_debit_note.html:545
+msgid "Please add at least one item"
+msgstr ""
+
+#: .\templates\orders\delete_confirm.html:9
+msgid "Are you sure you want to delete the order "
+msgstr ""
+
+#: .\templates\orders\deleted_orders.html:38 .\templates\orders\index.html:40
+#: .\templates\orders\sales_report.html:86
+#: .\templates\pdf_prints\print_sales_report.html:68
+#, fuzzy
+#| msgid "employee gets only a commission"
+msgid "employee_commission"
+msgstr "commission only"
+
+#: .\templates\orders\index.html:34
+#, fuzzy
+#| msgid "commission"
+msgid "invoice amount"
+msgstr "Commission"
+
+#: .\templates\orders\index.html:41 .\templates\orders\sales_report.html:87
+#, fuzzy
+#| msgid "product_sale_commission"
+msgid "branch_manager_commission"
+msgstr "Product sale commission (if exists)"
+
+#: .\templates\orders\index.html:42 .\templates\orders\sales_report.html:88
+#, fuzzy
+#| msgid "employee gets only a commission"
+msgid "representative_employee_commission"
+msgstr "commission only"
+
+#: .\templates\orders\index.html:115
+#, fuzzy
+#| msgid "Create"
+msgid "Credit Note"
+msgstr "Create"
+
+#: .\templates\orders\index.html:118
+msgid "Debit Note"
+msgstr ""
+
+#: .\templates\page_not_found.html:18
+msgid "The page you are looking for was not found"
+msgstr ""
+
+#: .\templates\page_not_found.html:19
+msgid "Back to Home"
+msgstr ""
+
+#: .\templates\permissions\manage.html:32
+#, fuzzy
+#| msgid "Update employee"
+msgid "select all"
+msgstr "Update Employee"
+
+#: .\templates\permissions\manage.html:69
+#, fuzzy
+#| msgid "daily target based commission"
+msgid "dashboard permissions"
+msgstr "daily target based commission"
+
+#: .\templates\providers\create.html:9
+msgid "New provider"
+msgstr ""
+
+#: .\templates\providers\delete_confirm.html:9
+#: .\templates\service_providers\delete_confirm.html:9
+msgid "Are you sure you want to delete the provider "
+msgstr ""
+
+#: .\templates\providers\index.html:9
+msgid "providers"
+msgstr ""
+
+#: .\templates\providers\update.html:9
+#, fuzzy
+#| msgid "Update employee"
+msgid "Update provider"
+msgstr "Update Employee"
+
+#: .\templates\reckoning.html:20
+#: .\templates\reports\branch_credit_progress.html:207
+msgid "reckoning"
+msgstr ""
+
+#: .\templates\reckoning.html:96 .\templates\salary_reckoning.html:90
+#: .\templates\salary_reckoning.html:99
+#, fuzzy
+#| msgid "commission"
+msgid "take deduction"
+msgstr "Commission"
+
+#: .\templates\reckoning.html:107 .\templates\salary_reckoning.html:91
+#: .\templates\salary_reckoning.html:100
+#, fuzzy
+#| msgid "Update employee"
+msgid "take advance"
+msgstr "Update Employee"
+
+#: .\templates\reckoning.html:171
+msgid ""
+"are you sure you want to save reckoning? if so, you cannot reopen last shift "
+"once you agree"
+msgstr ""
+
+#: .\templates\reckoning.html:265
+msgid "the amount that will be deducted from cashier cash is: "
+msgstr ""
+
+#: .\templates\reckoning.html:271
+msgid "the amount that will be transfered to cashier cash is: "
+msgstr ""
+
+#: .\templates\reports\advances_deductions_report.html:56
+#: .\templates\reports\employee_credits_report.html:71
+#: .\templates\subscriptions-old\view\invoice.html:245
+#: .\templates\subscriptions\view\invoice.html:293
+msgid "item"
+msgstr ""
+
+#: .\templates\reports\advances_deductions_report.html:58
+#: .\templates\reports\employee_credits_report.html:73
+#, fuzzy
+#| msgid "commission"
+msgid "advances and deductions"
+msgstr "Commission"
+
+#: .\templates\reports\advances_deductions_report.html:73
+#: .\templates\reports\employee_credits_report.html:88
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "commission reckoning"
+msgstr "Monthly commission"
+
+#: .\templates\reports\advances_deductions_report.html:75
+#: .\templates\reports\employee_credits_report.html:90
+#, fuzzy
+#| msgid "daily target based commission"
+msgid "target commission reckoning"
+msgstr "daily target based commission"
+
+#: .\templates\reports\advances_deductions_report.html:128
+#: .\templates\reports\employee_credits_report.html:250
+#, fuzzy
+#| msgid "Update"
+msgid "employee_credit_from"
+msgstr "Update"
+
+#: .\templates\reports\branch_credit_progress.html:32
+msgid "branch_credit_progress"
+msgstr ""
+
+#: .\templates\reports\branch_credit_progress.html:74
+#, fuzzy
+#| msgid "Create"
+msgid "sales credit"
+msgstr "Create"
+
+#: .\templates\reports\branch_credit_progress.html:75
+#, fuzzy
+#| msgid "Update employee"
+msgid "sales cash"
+msgstr "Update Employee"
+
+#: .\templates\reports\branch_credit_progress.html:83
+#: .\templates\reports\print_reckoning.html:77
+#, fuzzy
+#| msgid "commission"
+msgid "total deductions"
+msgstr "Commission"
+
+#: .\templates\reports\branch_credit_progress.html:84
+msgid "cash feed"
+msgstr ""
+
+#: .\templates\reports\branch_credit_progress.html:212
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "cashier current amount"
+msgstr "Monthly commission"
+
+#: .\templates\reports\branch_credit_progress.html:215
+#, fuzzy
+#| msgid "Name"
+msgid "cashier cash feed"
+msgstr "Name"
+
+#: .\templates\reports\branch_credit_progress.html:216
+msgid ""
+"you can add amount to your cashier cash and it will be deducted from branch "
+"credit"
+msgstr ""
+
+#: .\templates\reports\branch_credit_progress.html:225
+#, fuzzy
+#| msgid "Name"
+msgid "cashier cash deduct"
+msgstr "Name"
+
+#: .\templates\reports\branch_credit_progress.html:226
+msgid ""
+"you can deduct amount from your cashier cash and it will be added to branch "
+"credit"
+msgstr ""
+
+#: .\templates\reports\branch_credit_progress.html:229
+#, fuzzy
+#| msgid "commission"
+msgid "deduct_amount"
+msgstr "Commission"
+
+#: .\templates\reports\commissions_reckoning_report.html:14
+#: .\templates\reports\reckoning_report.html:14
+#: .\templates\salary_reckoning.html:40
+#, fuzzy
+#| msgid "Update employee"
+msgid "choose date"
+msgstr "Update Employee"
+
+#: .\templates\reports\commissions_reckoning_report.html:48
+#: .\templates\reports\reckoning_report.html:48
+msgid "#"
+msgstr ""
+
+#: .\templates\reports\detailed_employee_report.html:62
+msgid "service type"
+msgstr ""
+
+#: .\templates\reports\detailed_employee_report.html:118
+msgid "personal info"
+msgstr ""
+
+#: .\templates\reports\detailed_employee_report.html:149
+msgid "iqama info"
+msgstr ""
+
+#: .\templates\reports\detailed_employee_report.html:151
+#: .\templates\reports\detailed_employee_report.html:173
+#, fuzzy
+#| msgid "id_number"
+msgid "number"
+msgstr "Id number"
+
+#: .\templates\reports\detailed_employee_report.html:152
+#: .\templates\reports\detailed_employee_report.html:174
+#, fuzzy
+#| msgid "id_expiration"
+msgid "expiration_date"
+msgstr "Id expiration date"
+
+#: .\templates\reports\detailed_employee_report.html:171
+#, fuzzy
+#| msgid "health_card"
+msgid "health card info"
+msgstr "Health card"
+
+#: .\templates\reports\detailed_employee_report.html:214
+msgid "productivity info"
+msgstr ""
+
+#: .\templates\reports\detailed_employee_report.html:221
+#: .\templates\reports\employee_report.html:190
+#, fuzzy
+#| msgid "employee gets only a salary"
+msgid "employee monthly sales avarage"
+msgstr "salary only"
+
+#: .\templates\reports\detailed_employee_report.html:245
+#: .\templates\reports\employee_report.html:214
+#, fuzzy
+#| msgid "employee gets only a salary"
+msgid "employee monthly invoices avarage"
+msgstr "salary only"
+
+#: .\templates\reports\detailed_employee_report.html:268
+#, fuzzy
+#| msgid "employee gets only a salary"
+msgid "employee daily sales avarage"
+msgstr "salary only"
+
+#: .\templates\reports\detailed_employee_report.html:291
+#, fuzzy
+#| msgid "employee gets only a salary"
+msgid "employee daily invoices avarage"
+msgstr "salary only"
+
+#: .\templates\reports\detailed_employee_report.html:309
+#, fuzzy
+#| msgid "employee gets only a salary"
+msgid "employee sales info"
+msgstr "salary only"
+
+#: .\templates\reports\detailed_employee_report.html:316
+msgid "best selling service"
+msgstr ""
+
+#: .\templates\reports\detailed_employee_report.html:341
+msgid "less selling service"
+msgstr ""
+
+#: .\templates\reports\detailed_employee_report.html:366
+msgid "never selling service"
+msgstr ""
+
+#: .\templates\reports\detailed_employee_report.html:396
+msgid "All"
+msgstr ""
+
+#: .\templates\reports\detailed_employee_report.html:402
+#, fuzzy
+#| msgid "Update"
+msgid "employee_detailed_report_from"
+msgstr "Update"
+
+#: .\templates\reports\employee_credits_report.html:92
+msgid "salary entitlement"
+msgstr ""
+
+#: .\templates\reports\employee_credits_report.html:191
+#, fuzzy
+#| msgid "employee gets only a commission"
+msgid "employee reckoning"
+msgstr "commission only"
+
+#: .\templates\reports\employee_credits_report.html:201
+#, fuzzy
+#| msgid "total_income_target"
+msgid "important notice"
+msgstr "Total income target (if exists)"
+
+#: .\templates\reports\employee_credits_report.html:211
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "this employee worked for "
+msgstr "Monthly commission"
+
+#: .\templates\reports\employee_credits_report.html:211
+msgid "day/s, the amount of salary for the given days is: "
+msgstr ""
+
+#: .\templates\reports\employee_credits_report.html:212
+msgid "the system will add this amount to employee credit before reckoning"
+msgstr ""
+
+#: .\templates\reports\employee_credits_report.html:215
+#, fuzzy
+#| msgid "salary"
+msgid "no remaining salary"
+msgstr "Salary"
+
+#: .\templates\reports\employee_credits_report.html:219
+#, fuzzy
+#| msgid "total_income_commission"
+msgid "remaining commissions of the employee is: "
+msgstr "Total income commission (if exists)"
+
+#: .\templates\reports\employee_credits_report.html:222
+#, fuzzy
+#| msgid "total_income_commission"
+msgid "no remaining commissions"
+msgstr "Total income commission (if exists)"
+
+#: .\templates\reports\employee_report.html:248
+#, fuzzy
+#| msgid "Update"
+msgid "employee_report_from"
+msgstr "Update"
+
+#: .\templates\reports\print_reckoning.html:55
+msgid "financial movement"
+msgstr ""
+
+#: .\templates\reports\print_reckoning.html:62
+#, fuzzy
+#| msgid "total_income_target"
+msgid "cash income"
+msgstr "Total income target (if exists)"
+
+#: .\templates\reports\print_reckoning.html:72
+msgid "dues statement"
+msgstr ""
+
+#: .\templates\reports\print_reckoning.html:120
+msgid "the amount that will be transfered to cashier cash"
+msgstr ""
+
+#: .\templates\reports\print_reckoning.html:123
+msgid "the amount that will be deducted from cashier cash"
+msgstr ""
+
+#: .\templates\reports\print_reckoning.html:127
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "total employees dues"
+msgstr "Monthly commission"
+
+#: .\templates\reports\profit_and_loss_date.html:103
+#, fuzzy
+#| msgid "Update"
+msgid "report date"
+msgstr "Update"
+
+#: .\templates\reports\profit_and_loss_date.html:105
+msgid "report time"
+msgstr ""
+
+#: .\templates\reports\profit_and_loss_date.html:115
+msgid "revenues"
+msgstr ""
+
+#: .\templates\reports\profit_and_loss_date.html:122
+#, fuzzy
+#| msgid "Update employee"
+msgid "total credit"
+msgstr "Update Employee"
+
+#: .\templates\reports\profit_and_loss_date.html:129
+#, fuzzy
+#| msgid "Update employee"
+msgid "expenses"
+msgstr "Update Employee"
+
+#: .\templates\reports\profit_and_loss_date.html:144
+#: .\templates\reports\profit_and_loss_date.html:170
+#, fuzzy
+#| msgid "Update employee"
+msgid "total expenses"
+msgstr "Update Employee"
+
+#: .\templates\reports\profit_and_loss_date.html:148
+#, fuzzy
+#| msgid "Update employee"
+msgid "wages"
+msgstr "Update Employee"
+
+#: .\templates\reports\profit_and_loss_date.html:159
+#: .\templates\reports\profit_and_loss_date.html:174
+#, fuzzy
+#| msgid "Update employee"
+msgid "total wages"
+msgstr "Update Employee"
+
+#: .\templates\reports\profit_and_loss_date.html:163
+msgid "summary"
+msgstr ""
+
+#: .\templates\reports\profit_and_loss_date.html:177
+#, fuzzy
+#| msgid "Update employee"
+msgid "net profit"
+msgstr "Update Employee"
+
+#: .\templates\reports\profit_and_loss_date.html:189
+#, fuzzy
+#| msgid "Update employee"
+msgid "back to general report"
+msgstr "Update Employee"
+
+#: .\templates\reports\profit_and_loss_date.html:195
+msgid "please select shift from and shift to"
+msgstr ""
+
+#: .\templates\reports\profit_and_loss_date.html:226
+#: .\templates\reports\profit_and_loss_report.html:211
+msgid "profit_and_loss_report"
+msgstr ""
+
+#: .\templates\reports\profit_and_loss_report.html:92
+#, fuzzy
+#| msgid "Update employee"
+msgid "total_cash_sales"
+msgstr "Update Employee"
+
+#: .\templates\reports\profit_and_loss_report.html:93
+#, fuzzy
+#| msgid "Update employee"
+msgid "total_credit_sales"
+msgstr "Update Employee"
+
+#: .\templates\reports\profit_and_loss_report.html:97
+#, fuzzy
+#| msgid "Update employee"
+msgid "total_general_expenses"
+msgstr "Update Employee"
+
+#: .\templates\reports\profit_and_loss_report.html:98
+#, fuzzy
+#| msgid "Update employee"
+msgid "total_expenses"
+msgstr "Update Employee"
+
+#: .\templates\reports\profit_and_loss_report.html:99
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "total_commissions"
+msgstr "Monthly commission"
+
+#: .\templates\reports\profit_and_loss_report.html:100
+#, fuzzy
+#| msgid "employee gets salary and commission"
+msgid "total_paid_commissions"
+msgstr "salary and commission"
+
+#: .\templates\reports\profit_and_loss_report.html:101
+#, fuzzy
+#| msgid "total_income_commission"
+msgid "total_remaining_commissions"
+msgstr "Total income commission (if exists)"
+
+#: .\templates\reports\profit_and_loss_report.html:102
+#, fuzzy
+#| msgid "Update employee"
+msgid "total_salary"
+msgstr "Update Employee"
+
+#: .\templates\reports\profit_and_loss_report.html:103
+#, fuzzy
+#| msgid "Update employee"
+msgid "total_wages"
+msgstr "Update Employee"
+
+#: .\templates\reports\profit_and_loss_report.html:104
+#, fuzzy
+#| msgid "Update employee"
+msgid "net_profit"
+msgstr "Update Employee"
+
+#: .\templates\reports\profit_and_loss_report.html:185
+#, fuzzy
+#| msgid "Update"
+msgid "report filter"
+msgstr "Update"
+
+#: .\templates\reports\purchases_tax_report.html:16
+#: .\templates\reports\salary_path_report.html:18
+#: .\templates\reports\sales_tax_report.html:16
+msgid "select year"
+msgstr ""
+
+#: .\templates\reports\purchases_tax_report.html:23
+#: .\templates\reports\sales_tax_report.html:23
+msgid "select quarter"
+msgstr ""
+
+#: .\templates\reports\purchases_tax_report.html:25
+#: .\templates\reports\sales_tax_report.html:25
+msgid "first quarter"
+msgstr ""
+
+#: .\templates\reports\purchases_tax_report.html:26
+#: .\templates\reports\sales_tax_report.html:26
+msgid "second quarter"
+msgstr ""
+
+#: .\templates\reports\purchases_tax_report.html:27
+#: .\templates\reports\sales_tax_report.html:27
+msgid "third quarter"
+msgstr ""
+
+#: .\templates\reports\purchases_tax_report.html:28
+#: .\templates\reports\sales_tax_report.html:28
+msgid "forth quarter"
+msgstr ""
+
+#: .\templates\reports\purchases_tax_report.html:45
+#: .\templates\reports\sales_tax_report.html:44
+#: .\templates\taxable_general_expenses\create.html:43
+#: .\templates\taxable_general_expenses\index.html:32
+#, fuzzy
+#| msgid "commission"
+msgid "vat amount"
+msgstr "Commission"
+
+#: .\templates\reports\purchases_tax_report.html:115
+msgid "purchases_tax_report_for_year"
+msgstr ""
+
+#: .\templates\reports\purchases_tax_report.html:115
+#: .\templates\reports\sales_tax_report.html:111
+#, fuzzy
+#| msgid "barber"
+msgid "quarter"
+msgstr "Barber"
+
+#: .\templates\reports\salary_path_report.html:25
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "select month"
+msgstr "Monthly commission"
+
+#: .\templates\reports\salary_path_report.html:45
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "other commissions"
+msgstr "Monthly commission"
+
+#: .\templates\reports\salary_path_report.html:46
+#, fuzzy
+#| msgid "Update employee"
+msgid "total dues"
+msgstr "Update Employee"
+
+#: .\templates\reports\salary_path_report.html:49
+#, fuzzy
+#| msgid "commission"
+msgid "net amount"
+msgstr "Commission"
+
+#: .\templates\reports\salary_path_report.html:196
+msgid "salary_path_report_for_year"
+msgstr ""
+
+#: .\templates\reports\salary_path_report.html:196
+#, fuzzy
+#| msgid "commission"
+msgid "month"
+msgstr "Commission"
+
+#: .\templates\reports\sales_tax_report.html:111
+msgid "sales_tax_report_for_year"
+msgstr ""
+
+#: .\templates\reports\services_report.html:21
+#, fuzzy
+#| msgid "id_number"
+msgid "number of sale"
+msgstr "Id number"
+
+#: .\templates\reports\total_commissions_report.html:155
+#, fuzzy
+#| msgid "monthly_commission"
+msgid "total_commissions_report_from"
+msgstr "Monthly commission"
+
+#: .\templates\salary_reckoning.html:20
+msgid "salary reckoning"
+msgstr ""
+
+#: .\templates\salary_reckoning.html:20
+msgid "salaries are listed automatically by end of every month"
+msgstr ""
+
+#: .\templates\salary_reckoning.html:88 .\templates\salary_reckoning.html:96
+#, fuzzy
+#| msgid "commission"
+msgid "Enter deduction reason"
+msgstr "Commission"
+
+#: .\templates\salary_reckoning.html:108
+msgid "pay"
+msgstr ""
+
+#: .\templates\salon\branch_update.html:10
+#, fuzzy
+#| msgid "Create"
+msgid "Update Branch Address"
+msgstr "Create"
+
+#: .\templates\salon\branch_update.html:22
+#, fuzzy
+#| msgid "id_number"
+msgid "Building Number"
+msgstr "Id number"
+
+#: .\templates\salon\branch_update.html:32
+#, fuzzy
+#| msgid "Update employee"
+msgid "Postal Code"
+msgstr "Update Employee"
+
+#: .\templates\salon\salon_update.html:10
+#, fuzzy
+#| msgid "position"
+msgid "Update Salon Information"
+msgstr "Position"
+
+#: .\templates\salon\salon_update.html:19
+msgid "Enable VAT"
+msgstr ""
+
+#: .\templates\salon\salon_update.html:25
+#, fuzzy
+#| msgid "id_number"
+msgid "Vat Number"
+msgstr "Id number"
+
+#: .\templates\salon\salon_update.html:30
+#, fuzzy
+#| msgid "id_number"
+msgid "CR Number"
+msgstr "Id number"
+
+#: .\templates\salon\salon_update.html:35
+#, fuzzy
+#| msgid "id_number"
+msgid "Phone Number"
+msgstr "Id number"
+
+#: .\templates\salon_twilio\bulk_text_message.html:11
+msgid "Twilio Not Configured"
+msgstr ""
+
+#: .\templates\salon_twilio\bulk_text_message.html:13
+msgid ""
+"You must configure your Twilio WhatsApp account before sending messages."
+msgstr ""
+
+#: .\templates\salon_twilio\bulk_text_message.html:19
+msgid "Configure Twilio Now"
+msgstr ""
+
+#: .\templates\salon_twilio\bulk_text_message.html:25
+#: .\templates\whatsapp_app\send_test_message.html:10
+msgid "Send WhatsApp Message"
+msgstr ""
+
+#: .\templates\salon_twilio\bulk_text_message.html:26
+msgid "Select customers and write your message"
+msgstr ""
+
+#: .\templates\salon_twilio\bulk_text_message.html:33
+#: .\templates\whatsapp_app\send_test_message.html:22
+#: .\whatsapp_app\forms.py:172
+#, fuzzy
+#| msgid "Update employee"
+msgid "Customers"
+msgstr "Update Employee"
+
+#: .\templates\salon_twilio\twilio_config.html:9
+msgid "Twilio WhatsApp Settings"
+msgstr ""
+
+#: .\templates\salon_twilio\twilio_config.html:10
+msgid "Configure WhatsApp messaging for your salon"
+msgstr ""
+
+#: .\templates\salon_twilio\twilio_config.html:17
+msgid "Account SID"
+msgstr ""
+
+#: .\templates\salon_twilio\twilio_config.html:22
+msgid "Auth Token"
+msgstr ""
+
+#: .\templates\salon_twilio\twilio_config.html:27
+#, fuzzy
+#| msgid "id_number"
+msgid "WhatsApp Number"
+msgstr "Id number"
+
+#: .\templates\salon_twilio\twilio_config.html:34
+msgid "Enable WhatsApp Messaging"
+msgstr ""
+
+#: .\templates\salon_twilio\twilio_config.html:39
+msgid "Save"
+msgstr ""
+
+#: .\templates\service_providers\create.html:9
+#, fuzzy
+#| msgid "Update employee"
+msgid "New service provider"
+msgstr "Update Employee"
+
+#: .\templates\service_providers\index.html:9
+#, fuzzy
+#| msgid "Update employee"
+msgid "service providers"
+msgstr "Update Employee"
+
+#: .\templates\service_providers\index.html:31
+#: .\templates\subscriptions-old\add\index.html:91
+#: .\templates\subscriptions-old\add\index.html:92
+#: .\templates\subscriptions\add\index.html:91
+#: .\templates\subscriptions\add\index.html:92
+#: .\templates\subscriptions\update\salon.html:37
+#: .\templates\subscriptions\update\salon.html:38
+#, fuzzy
+#| msgid "id_number"
+msgid "tax number"
+msgstr "Id number"
+
+#: .\templates\service_providers\update.html:9
+#, fuzzy
+#| msgid "Update employee"
+msgid "Update service provider"
+msgstr "Update Employee"
+
+#: .\templates\services\create.html:9
+msgid "New service"
+msgstr ""
+
+#: .\templates\services\create.html:23
+msgid "is_price_includes_vat"
+msgstr ""
+
+#: .\templates\services\create.html:23 .\templates\services\create.html:74
+msgid "VAT Calculator"
+msgstr ""
+
+#: .\templates\services\create.html:25 .\templates\services\update.html:24
+#, fuzzy
+#| msgid "position"
+msgid "Duration"
+msgstr "Position"
+
+#: .\templates\services\create.html:80
+#, fuzzy
+#| msgid "commission"
+msgid "Enter full amount"
+msgstr "Commission"
+
+#: .\templates\services\create.html:84
+#, fuzzy
+#| msgid "commission"
+msgid "Vat amount"
+msgstr "Commission"
+
+#: .\templates\services\create.html:88
+msgid "Price excluding vat"
+msgstr ""
+
+#: .\templates\services\create.html:91
+msgid "Use this price"
+msgstr ""
+
+#: .\templates\services\delete_confirm.html:9
+msgid "Are you sure you want to delete the service "
+msgstr ""
+
+#: .\templates\services\update.html:9
+#: .\templates\taxable_general_expenses\update.html:9
+#: .\templates\untaxable_general_expenses\update.html:9
+#, fuzzy
+#| msgid "Update employee"
+msgid "Update service"
+msgstr "Update Employee"
+
+#: .\templates\site\branch_details.html:36
+#, fuzzy
+#| msgid "branch"
+msgid "Working times"
+msgstr "Branch"
+
+#: .\templates\site\branch_details.html:53
+msgid "Day"
+msgstr ""
+
+#: .\templates\site\branch_details.html:54
+msgid "From"
+msgstr ""
+
+#: .\templates\site\branch_details.html:55
+msgid "To"
+msgstr ""
+
+#: .\templates\site\branch_details.html:80
+#, fuzzy
+#| msgid "id_expiration"
+msgid "Location"
+msgstr "Id expiration date"
+
+#: .\templates\site\branches.html:41
+msgid "Browse salons list, choose and book !"
+msgstr ""
+
+#: .\templates\site\branches.html:42
+msgid ""
+"With SRB, we offer you a variant and best salons for you, enable location "
+"access and enjoy your booking"
+msgstr ""
+
+#: .\templates\start_shift.html:19
+msgid ""
+"work shift did not started yet, please click the button below to start the "
+"shift so you can create invoices"
+msgstr ""
+
+#: .\templates\start_shift.html:22
+msgid "please start the shift first"
+msgstr ""
+
+#: .\templates\start_shift.html:24
+msgid "or"
+msgstr ""
+
+#: .\templates\start_shift.html:27
+msgid "re-open last shift"
+msgstr ""
+
+#: .\templates\subscriptions-old\add\branch.html:17
+#: .\templates\subscriptions\add\branch.html:17
+#, fuzzy
+#| msgid "Create"
+msgid "Create branch"
+msgstr "Create"
+
+#: .\templates\subscriptions-old\add\branch.html:30
+#: .\templates\subscriptions-old\add\branch.html:31
+#: ⁨.\templates\subscriptions-old\add\index copy.html⁩:64
+#: .\templates\subscriptions-old\view\subscription_view.html:127
+#: .\templates\subscriptions\add\branch.html:30
+#: .\templates\subscriptions\add\branch.html:31
+#: .\templates\subscriptions\update\branch.html:30
+#: .\templates\subscriptions\update\branch.html:31
+#: .\templates\subscriptions\view\subscription_view.html:132
+#, fuzzy
+#| msgid "id_expiration"
+msgid "location"
+msgstr "Id expiration date"
+
+#: .\templates\subscriptions-old\add\branch.html:36
+#: .\templates\subscriptions\add\branch.html:36
+#: .\templates\subscriptions\update\branch.html:36
+#, fuzzy
+#| msgid "deal_type"
+msgid "gender"
+msgstr "Deal type"
+
+#: .\templates\subscriptions-old\add\branch.html:63
+#: .\templates\subscriptions-old\add\branch.html:64
+#: .\templates\subscriptions-old\view\subscription_view.html:150
+#: .\templates\subscriptions\add\branch.html:63
+#: .\templates\subscriptions\add\branch.html:64
+#: .\templates\subscriptions\update\branch.html:68
+#: .\templates\subscriptions\update\branch.html:69
+#: .\templates\subscriptions\view\subscription_view.html:155
+msgid "latitude"
+msgstr ""
+
+#: .\templates\subscriptions-old\add\branch.html:69
+#: .\templates\subscriptions-old\add\branch.html:70
+#: .\templates\subscriptions-old\view\subscription_view.html:155
+#: .\templates\subscriptions\add\branch.html:69
+#: .\templates\subscriptions\add\branch.html:70
+#: .\templates\subscriptions\update\branch.html:74
+#: .\templates\subscriptions\update\branch.html:75
+#: .\templates\subscriptions\view\subscription_view.html:160
+msgid "longitude"
+msgstr ""
+
+#: .\templates\subscriptions-old\add\cachier.html:17
+#: .\templates\subscriptions\add\cachier.html:17
+#: .\templates\subscriptions\add\cashier_new.html:17
+#, fuzzy
+#| msgid "Create"
+msgid "Create cachier"
+msgstr "Create"
+
+#: .\templates\subscriptions-old\add\cachier.html:25
+#: .\templates\subscriptions-old\add\cachier.html:26
+#: .\templates\subscriptions-old\add\manager.html:26
+#: .\templates\subscriptions-old\add\manager.html:27
+#: .\templates\subscriptions\add\cachier.html:25
+#: .\templates\subscriptions\add\cachier.html:26
+#: .\templates\subscriptions\add\cashier_new.html:25
+#: .\templates\subscriptions\add\cashier_new.html:26
+#: .\templates\subscriptions\add\manager.html:26
+#: .\templates\subscriptions\add\manager.html:27
+#: .\templates\subscriptions\add\manager_new.html:25
+#: .\templates\subscriptions\add\manager_new.html:26
+#, fuzzy
+#| msgid "id_number"
+msgid "phone number"
+msgstr "Id number"
+
+#: .\templates\subscriptions-old\add\cachier.html:44
+#: .\templates\subscriptions-old\add\manager.html:45
+#: .\templates\subscriptions\add\cachier.html:45
+#: .\templates\subscriptions\add\cashier_new.html:45
+#: .\templates\subscriptions\add\manager.html:46
+#: .\templates\subscriptions\add\manager_new.html:45
+#, fuzzy
+#| msgid "Name"
+msgid "lastname"
+msgstr "Name"
+
+#: .\templates\subscriptions-old\add\cachier.html:49
+#: .\templates\subscriptions-old\add\manager.html:50
+#: .\templates\subscriptions\add\cachier.html:50
+#: .\templates\subscriptions\add\cashier_new.html:50
+#: .\templates\subscriptions\add\manager.html:51
+#: .\templates\subscriptions\add\manager_new.html:50
+#, fuzzy
+#| msgid "Name"
+msgid "last email"
+msgstr "Name"
+
+#: .\templates\subscriptions-old\add\dates.html:15
+#: .\templates\subscriptions\add\dates.html:16
+#, fuzzy
+#| msgid "Update employee"
+msgid "choose plan"
+msgstr "Update Employee"
+
+#: .\templates\subscriptions-old\add\dates.html:30
+#: .\templates\subscriptions-old\packages\index.html:46
+#: .\templates\subscriptions-old\view\subscription_view.html:83
+#: .\templates\subscriptions\add\dates.html:33
+#: .\templates\subscriptions\packages\index.html:46
+#: .\templates\subscriptions\view\subscription_view.html:88
+msgid "days"
+msgstr ""
+
+#: .\templates\subscriptions-old\add\dates.html:31
+#: .\templates\subscriptions-old\view\invoice.html:274
+#: .\templates\subscriptions-old\view\subscription_view.html:84
+#: .\templates\subscriptions\add\dates.html:34
+#: .\templates\subscriptions\view\subscription_view.html:89
+msgid "sr"
+msgstr ""
+
+#: .\templates\subscriptions-old\add\dates.html:43
+#: .\templates\subscriptions-old\add\dates.html:44
+#: .\templates\subscriptions\add\dates.html:46
+#: .\templates\subscriptions\add\dates.html:48
+#, fuzzy
+#| msgid "Update"
+msgid "from date"
+msgstr "Update"
+
+#: .\templates\subscriptions-old\add\dates.html:102
+#: .\templates\subscriptions-old\view\invoice.html:269
+#: .\templates\subscriptions-old\view\subscription_view.html:62
+#: .\templates\subscriptions\add\dates.html:107
+#: .\templates\subscriptions\view\invoice.html:317
+#: .\templates\subscriptions\view\subscription_view.html:67
+#, fuzzy
+#| msgid "commission"
+msgid "vat_amount"
+msgstr "Commission"
+
+#: ⁨.\templates\subscriptions-old\add\index copy.html⁩:57
+#: .\templates\subscriptions-old\view\index.html:19
+#: .\templates\subscriptions\view\index.html:19
+#, fuzzy
+#| msgid "id_expiration"
+msgid "Subscriptions"
+msgstr "Id expiration date"
+
+#: ⁨.\templates\subscriptions-old\add\index copy.html⁩:65
+#: .\templates\subscriptions-old\view\index.html:41
+#: .\templates\subscriptions\view\index.html:43
+#, fuzzy
+#| msgid "id_expiration"
+msgid "subscription at"
+msgstr "Id expiration date"
+
+#: ⁨.\templates\subscriptions-old\add\index copy.html⁩:66
+#: .\templates\subscriptions-old\view\index.html:42
+#: .\templates\subscriptions\view\index.html:44
+#, fuzzy
+#| msgid "id_expiration"
+msgid "expiration at"
+msgstr "Id expiration date"
+
+#: .\templates\subscriptions-old\add\index.html:54
+#: .\templates\subscriptions\add\index.html:54
+msgid "Create subscription by :"
+msgstr ""
+
+#: .\templates\subscriptions-old\add\index.html:68
+#: .\templates\subscriptions\add\index.html:68
+#, fuzzy
+#| msgid "salon"
+msgid "new salon"
+msgstr "Salon"
+
+#: .\templates\subscriptions-old\add\index.html:103
+#: .\templates\subscriptions\add\index.html:104
+#: .\templates\subscriptions\update\salon.html:49
+#, fuzzy
+#| msgid "Update employee"
+msgid "logo"
+msgstr "Update Employee"
+
+#: .\templates\subscriptions-old\add\index.html:124
+#: .\templates\subscriptions\add\index.html:125
+msgid "existing salon"
+msgstr ""
+
+#: .\templates\subscriptions-old\add\index.html:136
+#: .\templates\subscriptions\add\index.html:137
+#, fuzzy
+#| msgid "salon"
+msgid "Salon"
+msgstr "Salon"
+
+#: .\templates\subscriptions-old\add\manager.html:18
+#: .\templates\subscriptions\add\manager.html:18
+#: .\templates\subscriptions\add\manager_new.html:17
+#, fuzzy
+#| msgid "branch"
+msgid "Create manager"
+msgstr "Branch"
+
+#: .\templates\subscriptions-old\packages\index.html:21
+#: .\templates\subscriptions\packages\index.html:21
+msgid "new package"
+msgstr ""
+
+#: .\templates\subscriptions-old\packages\index.html:41
+#: .\templates\subscriptions\packages\index.html:41
+msgid "all packages"
+msgstr ""
+
+#: .\templates\subscriptions-old\packages\index.html:61
+#: .\templates\subscriptions\packages\index.html:61
+#, fuzzy
+#| msgid "Update"
+msgid "no data"
+msgstr "Update"
+
+#: .\templates\subscriptions-old\templates\navigation.html:17
+#: .\templates\subscriptions-old\view\subscription_view.html:48
+#: .\templates\subscriptions\templates\navigation.html:17
+#: .\templates\subscriptions\view\subscription_view.html:48
+#, fuzzy
+#| msgid "id_expiration"
+msgid "add subscription"
+msgstr "Id expiration date"
+
+#: .\templates\subscriptions-old\view\index.html:146
+#: .\templates\subscriptions-old\view\subscription_view.html:371
+#: .\templates\subscriptions\view\index.html:160
+#: .\templates\subscriptions\view\subscription_view.html:367
+msgid "expired"
+msgstr ""
+
+#: .\templates\subscriptions-old\view\index.html:146
+#: .\templates\subscriptions-old\view\subscription_view.html:371
+#: .\templates\subscriptions\view\index.html:160
+#: .\templates\subscriptions\view\subscription_view.html:367
+#, fuzzy
+#| msgid "Update"
+msgid "today"
+msgstr "Update"
+
+#: .\templates\subscriptions-old\view\index.html:146
+#: .\templates\subscriptions-old\view\subscription_view.html:371
+#: .\templates\subscriptions\view\index.html:160
+#: .\templates\subscriptions\view\subscription_view.html:367
+#, fuzzy
+#| msgid "salary"
+msgid "days remaining"
+msgstr "Salary"
+
+#: .\templates\subscriptions-old\view\invoice.html:217
+#: .\templates\subscriptions\view\invoice.html:236
+#: .\templates\subscriptions\view\invoice.html:265
+#, fuzzy
+#| msgid "id_number"
+msgid "vat_number"
+msgstr "Id number"
+
+#: .\templates\subscriptions-old\view\invoice.html:253
+#: .\templates\subscriptions-old\view\subscription_view.html:273
+#: .\templates\subscriptions\view\index.html:42
+#: .\templates\subscriptions\view\invoice.html:301
+#: .\templates\subscriptions\view\subscription_view.html:278
+#, fuzzy
+#| msgid "id_expiration"
+msgid "subscription"
+msgstr "Id expiration date"
+
+#: .\templates\subscriptions-old\view\invoice.html:256
+#: .\templates\subscriptions\view\invoice.html:304
+#, fuzzy
+#| msgid "Update"
+msgid "from"
+msgstr "Update"
+
+#: .\templates\subscriptions-old\view\subscription_view.html:50
+#: .\templates\subscriptions\view\subscription_view.html:50
+#, fuzzy
+#| msgid "id_expiration"
+msgid "renew subscription"
+msgstr "Id expiration date"
+
+#: .\templates\subscriptions-old\view\subscription_view.html:108
+#: .\templates\subscriptions-old\view\subscription_view.html:182
+#: .\templates\subscriptions\view\subscription_view.html:113
+#: .\templates\subscriptions\view\subscription_view.html:187
+#, fuzzy
+#| msgid "Update"
+msgid "date from"
+msgstr "Update"
+
+#: .\templates\subscriptions-old\view\subscription_view.html:130
+#: .\templates\subscriptions\view\subscription_view.html:135
+msgid "booking status"
+msgstr ""
+
+#: .\templates\subscriptions-old\view\subscription_view.html:133
+#: .\templates\subscriptions\view\subscription_view.html:138
+msgid "yes"
+msgstr ""
+
+#: .\templates\subscriptions-old\view\subscription_view.html:135
+#: .\templates\subscriptions\view\subscription_view.html:140
+msgid "no"
+msgstr ""
+
+#: .\templates\subscriptions-old\view\subscription_view.html:141
+#: .\templates\subscriptions\view\subscription_view.html:146
+#, fuzzy
+#| msgid "deal_type"
+msgid "gender type"
+msgstr "Deal type"
+
+#: .\templates\subscriptions-old\view\subscription_view.html:158
+#: .\templates\subscriptions\view\subscription_view.html:163
+#, fuzzy
+#| msgid "commission"
+msgid "valid until"
+msgstr "Commission"
+
+#: .\templates\subscriptions-old\view\subscription_view.html:183
+#: .\templates\subscriptions\view\subscription_view.html:188
+#, fuzzy
+#| msgid "Update"
+msgid "date to"
+msgstr "Update"
+
+#: .\templates\subscriptions-old\view\subscription_view.html:184
+#: .\templates\subscriptions\view\subscription_view.html:189
+msgid "plan"
+msgstr ""
+
+#: .\templates\subscriptions-old\view\subscription_view.html:186
+#: .\templates\subscriptions\view\subscription_view.html:191
+#, fuzzy
+#| msgid "Update employee"
+msgid "tax_value"
+msgstr "Update Employee"
+
+#: .\templates\subscriptions-old\view\subscription_view.html:218
+#: .\templates\subscriptions\view\subscription_view.html:223
+msgid "pay now"
+msgstr ""
+
+#: .\templates\subscriptions-old\view\subscription_view.html:229
+#: .\templates\subscriptions\view\subscription_view.html:234
+#, fuzzy
+#| msgid "id_expiration"
+msgid "no subscriptions"
+msgstr "Id expiration date"
+
+#: .\templates\subscriptions-old\view\subscription_view.html:247
+#: .\templates\subscriptions\view\subscription_view.html:252
+#, fuzzy
+#| msgid "commission"
+msgid "payments"
+msgstr "Commission"
+
+#: .\templates\subscriptions-old\view\subscription_view.html:336
+#: .\templates\subscriptions\view\subscription_view.html:365
+#, fuzzy
+#| msgid "Update employee"
+msgid "select a plan"
+msgstr "Update Employee"
+
+#: .\templates\subscriptions-old\view\subscription_view.html:342
+#: .\templates\subscriptions\view\subscription_view.html:366
+msgid "balance : "
+msgstr ""
+
+#: .\templates\subscriptions-old\view\subscription_view.html:355
+#: .\templates\subscriptions-old\view\subscription_view.html:358
+#: .\templates\subscriptions\view\subscription_view.html:366
+#, fuzzy
+#| msgid "commission"
+msgid "invalid amount"
+msgstr "Commission"
+
+#: .\templates\subscriptions\add\branch.html:93
+#: .\templates\subscriptions\update\branch.html:101
+msgid "set location on the map"
+msgstr ""
+
+#: .\templates\subscriptions\add\branch.html:94
+#: .\templates\subscriptions\update\branch.html:102
+#, fuzzy
+#| msgid "id_expiration"
+msgid "search location"
+msgstr "Id expiration date"
+
+#: .\templates\subscriptions\add\cachier.html:27
+#: .\templates\subscriptions\add\cashier_new.html:27
+#: .\templates\subscriptions\add\index.html:99
+#: .\templates\subscriptions\add\manager.html:28
+#: .\templates\subscriptions\add\manager_new.html:27
+msgid "phone number should start from 05"
+msgstr ""
+
+#: .\templates\subscriptions\update\branch.html:17
+#: .\templates\subscriptions\update\branch.html:93
+#: .\templates\subscriptions\update\salon.html:17
+#: .\templates\subscriptions\update\salon.html:66
+#, fuzzy
+#| msgid "Update"
+msgid "update"
+msgstr "Update"
+
+#: .\templates\subscriptions\view\invoice.html:234
+msgid "first logo IT"
+msgstr ""
+
+#: .\templates\subscriptions\view\invoice.html:235
+msgid "CR"
+msgstr ""
+
+#: .\templates\subscriptions\view\invoice.html:336
+#, fuzzy
+#| msgid "commission"
+msgid "terms and conditions"
+msgstr "Commission"
+
+#: .\templates\subscriptions\view\invoice.html:339
+msgid "subscription valid for one year starting from invoice date"
+msgstr ""
+
+#: .\templates\subscriptions\view\invoice.html:342
+msgid "free support"
+msgstr ""
+
+#: .\templates\subscriptions\view\invoice.html:345
+#, fuzzy
+#| msgid "Update"
+msgid "free updates"
+msgstr "Update"
+
+#: .\templates\subscriptions\view\subscription_view.html:299
+#: .\templates\subscriptions\view\subscription_view.html:302
+#, fuzzy
+#| msgid "Create"
+msgid "update branch"
+msgstr "Create"
+
+#: .\templates\subscriptions\view\subscription_view.html:313
+#: .\templates\users\index.html:44
+msgid "salon manager"
+msgstr ""
+
+#: .\templates\subscriptions\view\subscription_view.html:317
+#, fuzzy
+#| msgid "branch"
+msgid "add manager"
+msgstr "Branch"
+
+#: .\templates\subscriptions\view\subscription_view.html:322
+#: .\templates\users\index.html:45
+#, fuzzy
+#| msgid "Update employee"
+msgid "salon cashier"
+msgstr "Update Employee"
+
+#: .\templates\subscriptions\view\subscription_view.html:326
+#, fuzzy
+#| msgid "Update employee"
+msgid "add cashier"
+msgstr "Update Employee"
+
+#: .\templates\taxable_general_expenses\create.html:9
+msgid "New taxable general expense invoice"
+msgstr ""
+
+#: .\templates\taxable_general_expenses\create.html:12
+#: .\templates\untaxable_general_expenses\create.html:12
+#, fuzzy
+#| msgid "Update employee"
+msgid "choose item"
+msgstr "Update Employee"
+
+#: .\templates\taxable_general_expenses\create.html:18
+#: .\templates\untaxable_general_expenses\create.html:18
+#, fuzzy
+#| msgid "Update employee"
+msgid "choose service provider"
+msgstr "Update Employee"
+
+#: .\templates\taxable_general_expenses\create.html:24
+#: .\templates\untaxable_general_expenses\create.html:24
+#, fuzzy
+#| msgid "Add"
+msgid "Add new"
+msgstr "Add"
+
+#: .\templates\taxable_general_expenses\delete_confirm.html:9
+#: .\templates\untaxable_general_expenses\delete_confirm.html:9
+msgid "Are you sure you want to delete the invoice "
+msgstr ""
+
+#: .\templates\taxable_general_expenses\index.html:9
+msgid "taxable general expenses"
+msgstr ""
+
+#: .\templates\taxable_general_expenses\index.html:30
+#: .\templates\untaxable_general_expenses\index.html:30
+#, fuzzy
+#| msgid "Update employee"
+msgid "service provider"
+msgstr "Update Employee"
+
+#: .\templates\taxable_general_expenses\index.html:31
+msgid "total execluding vat"
+msgstr ""
+
+#: .\templates\tenant_ai\_chat_input.html:10
+msgid ""
+"Ask something like: “Total sales last week” or “Best performing employee "
+"this month.”"
+msgstr ""
+
+#: .\templates\tenant_ai\_chat_messages.html:50
+#: .\templates\tenant_ai\_chat_messages.html:55
+msgid "Start a conversation by asking a question about your data"
+msgstr ""
+
+#: .\templates\tenant_ai\chat.html:13
+msgid "Ask AI Agent"
+msgstr ""
+
+#: .\templates\tenant_ai\chat.html:17
+msgid "Ask about sales, employees, shifts, products, and more."
+msgstr ""
+
+#: .\templates\tenant_ai\chat.html:21
+#, fuzzy
+#| msgid "commission"
+msgid "New Conversation"
+msgstr "Commission"
+
+#: .\templates\tenant_ai\chat.html:168
+#, fuzzy
+#| msgid "commission"
+msgid "Starting a new conversation..."
+msgstr "Commission"
+
+#: .\templates\tenant_ai\chat.html:182
+msgid "Failed to create session"
+msgstr ""
+
+#: .\templates\tenant_ai\chat.html:189
+msgid "New conversation started. Ask your first question about your salon data"
+msgstr ""
+
+#: .\templates\tenant_ai\chat.html:194
+msgid "Could not start a new conversation. Please try again"
+msgstr ""
+
+#: .\templates\tenant_ai\chat.html:206
+msgid "Thinking..."
+msgstr ""
+
+#: .\templates\tenant_ai\chat.html:226
+msgid "Something went wrong"
+msgstr ""
+
+#: .\templates\tenant_ai\chat.html:245
+msgid "Network or server error. Please try again."
+msgstr ""
+
+#: .\templates\tenant_ai\chat.html:298
+#, fuzzy
+#| msgid "commission"
+msgid "Start a conversation"
+msgstr "Commission"
+
+#: .\templates\untaxable_general_expenses\create.html:9
+msgid "New untaxable general expense invoice"
+msgstr ""
+
+#: .\templates\untaxable_general_expenses\index.html:9
+msgid "untaxable general expenses"
+msgstr ""
+
+#: .\templates\users\create.html:9
+#, fuzzy
+#| msgid "Update employee"
+msgid "New user"
+msgstr "Update Employee"
+
+#: .\templates\users\index.html:30
+#, fuzzy
+#| msgid "deal_type"
+msgid "type"
+msgstr "Deal type"
+
+#: .\templates\users\update.html:19
+#, fuzzy
+#| msgid "Update employee"
+msgid "Update user"
+msgstr "Update Employee"
+
+#: .\templates\users\update.html:22
+#, fuzzy
+#| msgid "Name"
+msgid "cashier role"
+msgstr "Name"
+
+#: .\templates\users\update.html:25
+msgid "salon manager role"
+msgstr ""
+
+#: .\templates\whatsapp_app\config_form.html:11
+#, fuzzy
+#| msgid "id_number"
+msgid "WhatsApp Cloud API"
+msgstr "Id number"
+
+#: .\templates\whatsapp_app\config_form.html:12
+msgid "Configure your WhatsApp Business API settings"
+msgstr ""
+
+#: .\templates\whatsapp_app\config_form.html:19
+msgid "Business ID (WABA ID)"
+msgstr ""
+
+#: .\templates\whatsapp_app\config_form.html:24 .\whatsapp_app\forms.py:25
+#, fuzzy
+#| msgid "id_number"
+msgid "Phone Number ID"
+msgstr "Id number"
+
+#: .\templates\whatsapp_app\config_form.html:29 .\whatsapp_app\forms.py:29
+msgid "Access Token"
+msgstr ""
+
+#: .\templates\whatsapp_app\config_form.html:34
+msgid "Verify Token"
+msgstr ""
+
+#: .\templates\whatsapp_app\config_form.html:41
+msgid "Activate WhatsApp Integration"
+msgstr ""
+
+#: .\templates\whatsapp_app\send_test_message.html:13
+msgid "Select customers and send them a WhatsApp message."
+msgstr ""
+
+#: .\templates\whatsapp_app\send_test_message.html:25
+msgid "Select one or more customers to send this message to."
+msgstr ""
+
+#: .\templates\whatsapp_app\send_test_message.html:40
+#: .\whatsapp_app\forms.py:176
+msgid "Message"
+msgstr ""
+
+#: .\templates\whatsapp_app\send_test_message.html:43
+msgid "This text will be sent using your predefined WhatsApp template."
+msgstr ""
+
+#: .\templates\whatsapp_app\template_create.html:10
+msgid "WhatsApp Cloud API is not configured"
+msgstr ""
+
+#: .\templates\whatsapp_app\template_create.html:12
+msgid ""
+"Please configure your WhatsApp Cloud API settings before creating templates."
+msgstr ""
+
+#: .\templates\whatsapp_app\template_create.html:18
+msgid "Config Whatsapp Business Now"
+msgstr ""
+
+#: .\templates\whatsapp_app\template_create.html:24
+msgid "Create WhatsApp Template"
+msgstr ""
+
+#: .\templates\whatsapp_app\template_create.html:25
+msgid "Add a new WhatsApp template for this salon"
+msgstr ""
+
+#: .\templates\whatsapp_app\template_create.html:32
+msgid "Template Name"
+msgstr ""
+
+#: .\templates\whatsapp_app\template_create.html:37
+msgid "Language Code"
+msgstr ""
+
+#: .\templates\whatsapp_app\template_create.html:42
+msgid "Category"
+msgstr ""
+
+#: .\templates\whatsapp_app\template_create.html:47
+msgid "Template Body"
+msgstr ""
+
+#: .\templates\whatsapp_app\template_create.html:53
+#, fuzzy
+#| msgid "branch"
+msgid "Create Template"
+msgstr "Branch"
+
+#: .\whatsapp_app\forms.py:21
+msgid "WhatsApp Business Account ID (WABA ID)"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:34
+msgid "Webhook Verify Token"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:54
+msgid "Template Name (e.g. appointment_reminder)"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:58
+msgid "Language Code (e.g. ar, en_US)"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:66
+msgid "Template body with placeholders like {{1}}, {{2}}, ..."
+msgstr ""
+
+#: .\whatsapp_app\forms.py:98
+msgid "A template with this name and language already exists for this salon."
+msgstr ""
+
+#: .\whatsapp_app\forms.py:107
+msgid "Recipient phone (with country code)"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:111
+msgid "e.g. 9665XXXXXXXX"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:117
+#, fuzzy
+#| msgid "Employees"
+msgid "Template"
+msgstr "Empolyees"
+
+#: .\whatsapp_app\forms.py:126
+msgid "{{1}}"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:129
+msgid "Value for {{1}}"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:134
+msgid "{{2}}"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:137
+msgid "Value for {{2}}"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:142
+msgid "{{3}}"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:145
+msgid "Value for {{3}}"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:150
+msgid "{{4}}"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:153
+msgid "Value for {{4}}"
+msgstr ""
+
+#: .\whatsapp_app\views.py:36
+msgid "WhatsApp Cloud API configuration saved."
+msgstr ""
+
+#: .\whatsapp_app\views.py:82
+msgid "Template created successfully in WhatsApp Cloud API."
+msgstr ""
+
+#: .\whatsapp_app\views.py:84
+msgid "Template saved locally but failed to create in WhatsApp Cloud API: "
+msgstr ""
+
+#: .\whatsapp_app\views.py:107
+msgid "WhatsApp Cloud API configuration is missing or inactive."
+msgstr ""
+
+#: .\whatsapp_app\views.py:113
+msgid "Branch not selected."
+msgstr ""
+
+#: .\whatsapp_app\views.py:145
+msgid "Message queued for "
+msgstr ""
+
+#: .\whatsapp_app\views.py:145
+#, fuzzy
+#| msgid "Update employee"
+msgid " customers"
+msgstr "Update Employee"
+
+#, fuzzy
+#~| msgid "id_number"
+#~ msgid "Recipient Phone Number"
+#~ msgstr "Id number"
+
+#, fuzzy
+#~| msgid "Update employee"
+#~ msgid "new user ? "
+#~ msgstr "Update Employee"
+
+#, fuzzy
+#~| msgid "Update"
+#~ msgid "days_report_from"
+#~ msgstr "Update"
+
+#, fuzzy
+#~| msgid "Update employee"
+#~ msgid "services_report"
+#~ msgstr "Update Employee"
+
+#, fuzzy
+#~| msgid "Update employee"
+#~ msgid "total_customers"
+#~ msgstr "Update Employee"
+
+#, fuzzy
+#~| msgid "id_expiration"
+#~ msgid "Subscription dates"
+#~ msgstr "Id expiration date"
+
+#, fuzzy
+#~| msgid "branch"
+#~ msgid "go back"
+#~ msgstr "Branch"
+
+#, fuzzy
+#~| msgid "Create"
+#~ msgid "current subscription"
+#~ msgstr "Create"
+
+#, fuzzy
+#~| msgid "Update"
+#~ msgid "Uppdate"
+#~ msgstr "Update"
+
+#, fuzzy
+#~| msgid "daily target based commission"
+#~ msgid "day target commissions reckoning"
+#~ msgstr "daily target based commission"
+
+#, fuzzy
+#~| msgid "daily target based commission"
+#~ msgid "target commission"
+#~ msgstr "daily target based commission"
+
+#, fuzzy
+#~| msgid "daily target based commission"
+#~ msgid "target commissions reckoning"
+#~ msgstr "daily target based commission"
+
+#, fuzzy
+#~| msgid "Update employee"
+#~ msgid "choose another salon"
+#~ msgstr "Update Employee"
+
+#, fuzzy
+#~| msgid "Update employee"
+#~ msgid "choose a branch"
+#~ msgstr "Update Employee"
+
+#, fuzzy
+#~| msgid "Update employee"
+#~ msgid "choose time slots"
+#~ msgstr "Update Employee"
+
+#~ msgid "employee gets only a commission"
+#~ msgstr "commission only"
+
+#~ msgid "employee gets only a salary"
+#~ msgstr "salary only"
+
+#~ msgid "employee gets salary and commission"
+#~ msgstr "salary and commission"
+
+#, fuzzy
+#~| msgid "commission"
+#~ msgid "deduction added successfully"
+#~ msgstr "Commission"
+
+#, fuzzy
+#~| msgid "commission"
+#~ msgid "deduction deleted successfully"
+#~ msgstr "Commission"
+
+#, fuzzy
+#~| msgid "commission"
+#~ msgid "advance added successfully"
+#~ msgstr "Commission"
+
+#, fuzzy
+#~| msgid "commission"
+#~ msgid "Reckoning has been saved successfully"
+#~ msgstr "Commission"
+
+#~ msgid "Salary"
+#~ msgstr "Salary"
+
+#~ msgid "monthly target based commission"
+#~ msgstr "monthly target based commission"

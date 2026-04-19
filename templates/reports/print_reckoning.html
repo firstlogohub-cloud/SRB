@@ -1,0 +1,152 @@
+{% load static %}
+{% load i18n %}
+{% load qr_code %}
+{% load mathfilters %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+	<title></title>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+</head>
+<style>
+       @font-face {font-family: MyRightToLeftFont; src: url("/home/srbappcom/mysalon/static/fonts/alfont_com_AlFont_com_helveticaneueltarabicroman1.ttf")}  
+     /*@font-face {font-family: MyRightToLeftFont; src: url("E:/srb/mysalon/static/fonts/alfont_com_AlFont_com_helveticaneueltarabicroman1.ttf")}*/
+
+  table,div,.arabic,th.arabic,p{
+    font-family: MyRightToLeftFont !important;
+  }
+  @page {
+size: letter portrait;
+  @frame content_frame {
+left: 0;
+/* width: 272px; */
+top: 0;
+height: auto;
+border:1px solid #ededed;
+padding:8px;
+margin:auto;
+}
+}
+div{
+  font-size: 10pt;
+}
+th{
+  background-color:#f0f0f0;
+  padding-bottom: 2px;
+  padding-right: 2px;
+  padding-left: 2px;
+}
+tr{
+  padding-right: 2px;
+  padding-left: 2px; 
+}
+  </style>
+<body style="text-align: center;">
+<div style="text-align: center;">
+	<img src="{{ salon.logo.path }}" style="width:120px;">
+  <div><pdf:language name="arabic"/></div>
+	<div class="arabic" style="font-size:10pt;">{% trans "reckoning report" %}</div>
+	<div class="arabic" style="font-size:10pt;">{% trans "from shift" %} {{reckoning.date_from|date:'Y-m-d'}} {% trans "to shift" %} {{reckoning.date_to|date:'Y-m-d'}}</div>
+	<div style="font-size:8pt">{{salon.name}}</div>
+	<div style="font-size:8pt">{{branch}}</div>
+
+  <hr color="#ededed">
+<div style="font-size:10pt">{% trans "financial movement" %}</div>
+<table style="margin:20px auto;" class="{% if LANGUAGE_BIDI %}rtl-table{%endif%}">
+    <tr>
+        <th>{% trans "credit" %}</th>
+        <th>{% trans "incidental purchases" %}</th>
+        <th>{% trans "products purchases" %}</th>
+        <th>{% trans "commissions" %}</th>
+        <th>{% trans "cash income" %}</th>
+    </tr>
+    <tr>
+        <td>{{credit}}</td>
+        <td>{{total_incidental_purchases}}</td>
+        <td>{{total_purchases}}</td>
+        <td>{{total_commissions}}</td>
+        <td>{{cash_income}}</td>
+    </tr>
+</table>
+<div style="font-size:10pt;margin-top:50px">{% trans "dues statement" %}</div>
+<table style="margin:20px auto;" class="{% if LANGUAGE_BIDI %}rtl-table{%endif%}">
+    <tr>
+        <th>{% trans "dues" %}</th>
+        <th>{% trans "reason" %}</th>
+        <th>{% trans "total deductions" %}</th>
+        <th>{% trans "remaining commissions" %}</th>
+        <th>{% trans "employee" %}</th>
+    </tr>
+    {% for reckoning_detail in reckoning_details %}
+    <tr>
+        <td>
+    
+          {{reckoning_detail.total_remaining|sub:reckoning_detail.total_deduction}}
+    
+        </td>
+        <td>
+
+            {% translate reckoning_detail.statement %}
+
+        </td>
+        <td>
+
+            {{reckoning_detail.total_deduction}}
+
+        </td>
+        <td>
+          {{reckoning_detail.total_remaining}}
+            
+
+        </td>
+        <td>
+            {% for employee in employees %}
+            {% if reckoning_detail.employee == employee.id %}
+            {{employee.name}}
+            {%endif%}
+            {% endfor %}
+        </td>
+
+    </tr>
+    {% endfor %}
+
+</table>
+<table style="margin:20px auto;" class="{% if LANGUAGE_BIDI %}rtl-table{%endif%}">
+  <tr>
+    
+    <th>
+      {% if reckoning.cashier_amount_result < 0 %}
+      {% trans 'the amount that will be transfered to cashier cash' %}
+      {%endif%}
+      {% if reckoning.cashier_amount_result > 0 %}
+      {% trans 'the amount that will be deducted from cashier cash' %}
+      {%endif%}
+    </th>
+    <th>{% trans "cashier_cash" %}</th>
+    <th>{% trans "total employees dues" %}</th>
+</tr>
+<tr>
+
+  <td>
+    {{reckoning.cashier_amount_result}}
+  </td>
+  <td>{{final_cashier_credit}}</td>
+  <td>
+    {{total_remaining_commissions}}
+  </td>
+</tr>
+</table>
+<table style="text-align: center;">
+    <tr>
+        <td>{% trans "cashier signature" %}</td>
+        <td>{% trans "manager signature" %}</td>
+    </tr>
+    <tr style="padding-top:15px">
+        <td>.............................</td>
+        <td>.............................</td>
+    </tr>
+</table>
+</div>
+</body>
+</html>

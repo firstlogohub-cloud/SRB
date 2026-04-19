@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>WhatsApp Templates</h1>
+
+<p><a href="{% url 'whatsapp_app:template_create' %}">Create new template</a></p>
+
+<table border="1" cellpadding="5">
+  <tr>
+    <th>Name</th>
+    <th>Language</th>
+    <th>Category</th>
+    <th>Status</th>
+    <th>Body</th>
+  </tr>
+  {% for tpl in templates %}
+  <tr>
+    <td>{{ tpl.name }}</td>
+    <td>{{ tpl.language }}</td>
+    <td>{{ tpl.get_category_display }}</td>
+    <td>{{ tpl.meta_status }}</td>
+    <td>{{ tpl.body }}</td>
+  </tr>
+  {% empty %}
+  <tr>
+    <td colspan="5">No templates yet.</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

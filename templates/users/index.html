@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% block content %}
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+         <h3 class="" style="display: inline-block;">{% trans "users" %}</h3>
+          <a href="{% url 'create_user' %}" class="btn bg-gradient-primary {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "Create" %}</a>
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+          <div class="table-responsive p-0">
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+              <span style="color:#fff">{{message}}</span>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                  <span aria-hidden="true" style="color:#fff">&times;</span>
+              </button>
+          </div>
+            {% endfor %}
+            {% endif %}
+
+            {% if users %}
+            <table class="table-striped table-hover table align-items-center mb-0" id="users">
+              <thead>
+                <tr>
+                  <th class="text-uppercase text-xs">{% trans "Name" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "type" %}</th>
+                  <th class=" text-uppercase text-xs"></th>
+
+                </tr>
+              </thead>
+              <tbody>
+{% for user in users %}
+<tr>
+    <td>
+        {{user.first_name}} {{user.last_name}}
+    </td>
+    <td>
+        {% for group in user.groups.all %}
+        <p>
+            {% if group.name == "salon manager" %}{% trans "salon manager" %}{%endif%}
+            {% if group.name == "cashier" %}{% trans "salon cashier" %}{%endif%}
+        </p>
+        {% endfor %}
+    </td>
+      <td>
+          <a href="{% url 'update_user' user.id %}" class="btn bg-gradient-info btn-sm"><i class="fa fa-pen"></i> {% trans "Edit" %}</a>
+      </td>
+  </tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+  $(document).ready(function() {
+    pdfMake.fonts = {
+                custom_font: {
+                    normal: 'custom-font.ttf',
+                    bold: 'custom-font.ttf',
+                    italics: 'custom-font.ttf',
+                    bolditalics: 'custom-font.ttf'
+                },
+            };
+    $('#users').DataTable( {
+      
+      dom: 'Bfrtip',
+      buttons: [
+      'excel',
+      {
+          extend: 'pdf',
+          exportOptions: {
+            columns:[0,1],
+        orthogonal: "{{ LANGUAGE_CODE }}"
+      },
+      
+          customize: function(doc) {
+              doc.defaultStyle.font = "custom_font";
+              // doc.content.reverse();
+              
+          },
+          
+      }
+],
+columnDefs: [
+      {
+        targets: ["_all"],
+        render: function(data, type, row) {
+          if (type === 'ar') {
+            return data.split(' ').reverse().join("  ");
+          }
+          return data;
+        }
+      }
+    ],
+    language: {
+        processing:     '{% trans "processing" %}',
+        search:         '{% trans "search" %} ',
+        lengthMenu:    '{% trans "show" %}' + '  _MENU_  ' + '{% trans "entries" %}',
+        info:           '{% trans "showing" %}' + '  _START_  ' + '{% trans "to" %}' + '  _END_  ' + '{% trans "of" %}' + '  _TOTAL_  ' + '{% trans "entries" %}',
+        infoEmpty:      "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+        infoFiltered:   "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+        infoPostFix:    "",
+        loadingRecords: "Chargement en cours...",
+        zeroRecords:    "Aucun &eacute;l&eacute;ment &agrave; afficher",
+        emptyTable:     "Aucune donnée disponible dans le tableau",
+        paginate: {
+            first:      "Premier",
+            previous:   '{% trans "previous" %}',
+            next:       '{% trans "next" %}',
+            last:       "Dernier"
+        },
+        aria: {
+            sortAscending:  ": activer pour trier la colonne par ordre croissant",
+            sortDescending: ": activer pour trier la colonne par ordre décroissant"
+        }
+    }
+} );
+
+} );
+</script>
+{% endblock %}
+
+
+
+

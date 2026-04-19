@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+         <h3 class="" style="display: inline-block;">{% trans "sales tax report" %}</h3>
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+          {% if shift_years %}
+            <form action="{% url 'sales_tax_report' %}" method="POST" style="display: -webkit-box;">
+                {% csrf_token %}
+
+                <p class="new px-3">{% trans "select year" %}</p>
+                <select name="year" id="year">
+                    {% for year in shift_years %}
+                    <option value="{{ year|date:'Y' }}" {% if year|date:"Y" == selected_year %} selected{% endif %}>{{ year|date:"Y" }}</option>
+                    {% endfor %}
+                </select>
+
+                <p class="new px-3">{% trans "select quarter" %}</p>
+                <select name="quarter" id="quarter">
+                    <option value="1" {% if selected_quarter == "1" %} selected{% endif %}>{% trans "first quarter" %}</option>
+                    <option value="2" {% if selected_quarter == "2" %} selected{% endif %}>{% trans "second quarter" %}</option>
+                    <option value="3" {% if selected_quarter == "3" %} selected{% endif %}>{% trans "third quarter" %}</option>
+                    <option value="4" {% if selected_quarter == "4" %} selected{% endif %}>{% trans "forth quarter" %}</option>
+                </select>
+
+                <button type="submit" style="line-height: 1.4;margin-right: 10px;margin-left: 10px;"><i class="fa fa-filter" aria-hidden="true"></i> {% trans "search" %}</button>
+            </form>
+            {%endif%}
+          <div class="table-responsive p-0">
+
+            {% if orders %}
+            <table class="table align-items-center mb-0" id="sales_tax">
+              <thead>
+                <tr>
+                  <th class="text-uppercase text-xs">{% trans "date" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "invoice_number" %}</th>
+                  <th class="text-uppercase text-xs ps-2">{% trans "customer" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "total_value" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "vat amount" %}</th>
+                </tr>
+              </thead>
+              <tbody>
+{% for order in orders %}
+<tr>
+    <td>
+          {{order.date_created|date:'Y-m-d | h:i A'}}
+    </td>
+    <td>
+        {{ order.invoice_no }}
+    </td>
+    <td>
+        {{ order.customer.name }}
+      </td>
+      <td>
+        {{ order.total }}
+      </td>
+
+      <td>
+        {{ order.vat_amount }}
+      </td>
+  </tr>
+{% endfor %}
+</tbody>
+<tfoot style="background-color: #cdbfef;">
+    <tr>
+    <th></th>
+    <th></th>
+    <th></th>
+    <th>{{ total_amount }}</th>
+    <th>{{ total_vat_amount }}</th>
+    </tr>
+  
+  </tfoot>
+</table>
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+  $(document).ready(function() {
+    pdfMake.fonts = {
+                custom_font: {
+                    normal: 'custom-font.ttf',
+                    bold: 'custom-font.ttf',
+                    italics: 'custom-font.ttf',
+                    bolditalics: 'custom-font.ttf'
+                },
+            };
+    $('#sales_tax').DataTable( {
+                        "order": [[ 0, "desc" ]],
+            aLengthMenu: [
+        [10, 25, 50, 100, 200, -1],
+        [10, 25, 50, 100, 200, "All"]
+    ],
+    dom: 'Blfrtips',
+    buttons: [
+      
+    {
+      extend: 'excel',
+      title:"{% trans 'sales_tax_report_for_year' %}_{{selected_year}}_{% trans 'quarter' %}_{{selected_quarter}}",
+      header:true,
+      footer:true,
+      exportOptions: {
+        columns:[0,1,2,3,4],
+    }
+    },
+    // {
+    //     extend: 'pdfHtml5',
+    //     footer: true,
+    //     orientation: 'landscape',
+    //     pageSize: 'TABLOID',
+        
+    //     exportOptions: {
+    //       columns:[0,1,2,3,4,5],
+    //       // columns: columns.reverse(),
+    //   orthogonal: "{{ LANGUAGE_CODE }}",
+      
+    // },
+    
+    //     customize: function(doc) {
+    //         doc.defaultStyle.font = "custom_font";
+    //         doc.content[1].margin = [ 100, 0, 100, 0 ];
+    //         for (var row = 0; row < doc.content[1].table.headerRows; row++) {
+    //           var header = doc.content[1].table.body[row];
+    //           for (var col = 0; col < header.length; col++) {
+    //             header[col].fillColor = '#454545';
+
+    //           }
+    //         }
+    //         // doc.content.reverse();
+            
+    //     },
+
+    // }
+],
+columnDefs: [
+    {
+      targets: ["_all"],
+      render: function(data, type, row) {
+        if (type === 'ar') {
+          return data.split(' ').reverse().join("  ");
+        }
+        return data;
+      }
+    }
+  ],
+    language: {
+        processing:     '{% trans "processing" %}',
+        search:         '{% trans "search" %} ',
+        lengthMenu:    '{% trans "show" %}' + '  _MENU_  ' + '{% trans "entries" %}',
+        info:           '{% trans "showing" %}' + '  _START_  ' + '{% trans "to" %}' + '  _END_  ' + '{% trans "of" %}' + '  _TOTAL_  ' + '{% trans "entries" %}',
+        infoEmpty:      "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+        infoFiltered:   "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+        infoPostFix:    "",
+        loadingRecords: "Chargement en cours...",
+        zeroRecords:    "Aucun &eacute;l&eacute;ment &agrave; afficher",
+        emptyTable:     "Aucune donnée disponible dans le tableau",
+        paginate: {
+            first:      "Premier",
+            previous:   '{% trans "previous" %}',
+            next:       '{% trans "next" %}',
+            last:       "Dernier"
+        },
+        aria: {
+            sortAscending:  ": activer pour trier la colonne par ordre croissant",
+            sortDescending: ": activer pour trier la colonne par ordre décroissant"
+        }
+    }
+} );
+
+} );
+</script>
+{% endblock %}
+
+
+
+

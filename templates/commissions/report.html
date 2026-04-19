@@ -1,0 +1,200 @@
+{% load static %}
+{% load i18n %}
+{% load qr_code %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% get_current_language as LANGUAGE_CODE %}
+{% load mathfilters %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+<head>
+	<title></title>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+</head>
+<style>
+
+  @media print {
+  * {page-break-before: avoid;}
+  * { margin: 0 !important; padding: 0 !important; }
+
+    @page {
+  size: 58mm 300mm portrait;
+  margin-top:0px !important;
+  padding-top:0px !important;
+  margin-bottom:0px !important;
+  padding-bottom:0px !important;
+  }
+}
+
+div{
+  font-size: 10pt;
+}
+th{
+  background-color:#f0f0f0;
+  padding-bottom: 2px;
+  padding-right: 2px;
+  padding-left: 2px;
+}
+tr{
+  padding-right: 2px;
+  padding-left: 2px; 
+}
+.txt-right{
+    text-align: right;
+}
+.txt-left{
+    text-align: left;
+}
+  </style>
+<body>
+<div style="text-align: center;width:270px" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+    
+  <div><pdf:language name="arabic"/></div>
+  <img src="{{ MEDIA_URL }}/{{user.salon.logo}}" style="width:120px;">
+  <br>
+  <table style="width:270px;text-align: center;" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+      <tr>
+        <th>{% trans "day" %}</th>
+        <th>{% trans "shift_start_datetime" %}</th>
+        <th>{% trans "shift_end_datetiem" %}</th>
+      </tr>
+      <tr>
+        <td>{% translate day %}</td>
+        <td>{{ start_shift_datetime }}</td>
+        <td>{{ end_shift_datetime }}</td>
+      </tr>
+  </table>
+  <br>
+  <br>
+  {% for employee in employees%}
+  <span>{% trans 'name' %}: {{ employee.name }}  /  {% trans 'deal_type' %}: {% if employee.deal_type == "only commission" %}{% trans 'only commission' %}{% elif  employee.deal_type == "only salary" %}{% trans 'only salary' %}{% elif  employee.deal_type == "salary and commission" %}{% trans 'salary and commission' %}{% endif %}</span>
+<table style="width:270px;text-align: center;" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+  <tr>
+    <th>{% trans 'invoice_number' %}</th>
+    <th>{% trans 'total_value' %}</th>
+    <th>{% trans 'payment_method' %}</th>
+    <th>{% trans 'commission_amount' %}</th>
+  </tr>
+  {% for order in orders %}
+  {% if order.employee_id == employee.id %}
+  <tr>
+    <td>
+      {{order.invoice_no}}
+      {% if order.tips > 0 %}
+      <br/>
+      {% trans "tips_short" %}
+      {%endif%}
+    </td>
+    <td>{{order.total_ex_vat|sub:order.tips }}
+      {% if order.tips > 0 %}
+      <br/>
+      {{order.tips}}
+      {%endif%}
+    </td>
+    <td>{% translate order.payment_method %}
+      {% if order.tips > 0 %}
+      <br/>
+      {% translate order.tips_payment_method %}
+      {%endif%}
+    </td>
+      <td>{{order.employee_commission}}</td>
+  </tr>
+  {% endif %}
+  {% endfor %}
+  <tfoot>
+      <tr>
+        <td>
+            {% for total in totals %}
+            {% if total.employee == employee.id %}
+              
+                  {{total.total_invoices}}
+              
+              {% endif %}
+            {% endfor %}
+            </td>
+           <td>
+               {% for total in totals %}
+               {% if total.employee == employee.id %}
+                 
+                     {% trans "total" %}: {{total.total_amount}}
+                 
+                 {% endif %}
+               {% endfor %}
+               </td>
+               <td>
+                   {% for total in totals %}
+                   {% if total.employee == employee.id %}
+                       {% if total.total_cash > 0.0 %}
+                       <span style="font-size:11px !important;">{% trans "cash" %}:{{total.total_cash|addition:total.total_cash_tips}}</span>
+                      {%endif%}
+                      {% if total.total_cash == 0.0 and total.total_cash_tips%}
+                       <span style="font-size:11px !important;">{% trans "cash" %}:{{total.total_cash_tips}}</span>
+                      {%endif%}
+
+                       {% if total.total_online > 0.0 %}
+                       <span style="font-size:11px !important;">{% trans "online" %}:{{total.total_online|addition:total.total_online_tips}}</span>
+                       {%endif%}
+                       {% if total.total_online == 0.0 and total.total_online_tips %}
+                       <span style="font-size:11px !important;">{% trans "online" %}:{{total.total_online_tips}}</span>
+                       {%endif%}
+
+                     
+                     {% endif %}
+                   {% endfor %}
+                    </td>
+               <td>
+        {% for total_day_commission in total_day_commissions %}
+        {% if total_day_commission.employee == employee.id %}
+          
+        {% trans "total" %}: {{total_day_commission.total_amount|floatformat}}
+          
+          {% endif %}
+        {% endfor %}
+    </td>
+      </tr>
+  </tfoot>
+</table>
+<br>
+<br>
+{% for commission in commissions %}
+{% if commission.employee == employee.id %}
+<span>{% trans "remaining" %}: {{commission.remaining_value|floatformat}} &nbsp;&nbsp;&nbsp;&nbsp;  {% trans "paid_amount" %}: {{commission.paid_value|floatformat}}</span>
+<br>
+<br>
+<span>{% trans "signature" %}: ....................................................</span>
+<br>
+<br>
+{% endif %}
+{% endfor %}
+
+
+{% endfor %}
+<table style="width:270px;" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+    <tr><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{{total_income|floatformat}}</td><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{% trans "total income" %}</td></tr>
+    <tr><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{{cash_total_amount|floatformat}}</td><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{% trans "total cash" %}</td></tr>
+    <tr><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{{online_total_amount|floatformat}}</td><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{% trans "total online" %}</td></tr>
+    <tr><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{{total_vat|floatformat}}</td><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{% trans "total vat" %}</td></tr>
+    <tr><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{{income_without_vat|floatformat}}</td><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{% trans "total income without vat" %}</td></tr>
+    <tr><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{{total_commissions|floatformat}}</td><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{% trans "total commissions" %}</td></tr>
+    <tr><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{{branch_manager_commission|floatformat}}</td><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{% trans "branch manager commission" %}</td></tr>
+    <tr><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{{total_paid_commissions|floatformat}}</td><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{% trans "total paid commissions" %}</td></tr>
+    <tr><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{{total_remaining_commissions|floatformat}}</td><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{% trans "total remaining commissions" %}</td></tr>
+    <tr><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{{total_purchases_amount|floatformat}}</td><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{% trans "total product purchases" %}</td></tr>
+    <tr><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{{total_incidental_purchases_amount|floatformat}}</td><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{% trans "total incidental purchases" %}</td></tr>
+    <tr><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{{cashier_cash|floatformat}}</td><td class="{% if LANGUAGE_BIDI %}txt-right{% else %}txt-left{% endif %}">{% trans "cashier cash" %}</td></tr>
+</table>
+<br>
+<br>
+<div>{% trans "cashier name" %}: {{cashier_name}}</div>
+<div>{% trans "cashier signature" %}: ..............................</div>
+</div>
+
+<script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+<script>
+      $(document).ready(function(){
+        window.print();
+        // $("#print-frame").remove();
+        
+    });
+</script>
+</body>
+</html>

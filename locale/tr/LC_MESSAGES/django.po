@@ -1,0 +1,5862 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-02-05 17:50+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: .\bookings\models.py:10
+msgid "week_day"
+msgstr ""
+
+#: .\bookings\models.py:11
+msgid "shift_start"
+msgstr "Dönem başı"
+
+#: .\bookings\models.py:12
+msgid "shift_end"
+msgstr "Dönem sonu"
+
+#: .\bookings\models.py:17 .\bookings\models.py:37 .\main\models-srbapp.py:329
+#: .\main\models.py:272 .\templates\advances\index.html:31
+#: .\templates\advances\print_advance.html:63
+#: .\templates\bookings\admin\index.html:36
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:18
+#: .\templates\bookings\dashboard\index.html:65
+#: .\templates\commissions\index.html:27 .\templates\deductions\index.html:31
+#: .\templates\deductions\print_deduction.html:63
+#: .\templates\employees\employees_reckonings_list.html:28
+#: .\templates\employees\print_employee_reckoning.html:63
+#: .\templates\orders\create_debit_note.html:127
+#: .\templates\orders\deleted_orders.html:31 .\templates\orders\index.html:32
+#: .\templates\orders\sales_report.html:82
+#: .\templates\pdf_prints\print_sales_report.html:64
+#: .\templates\reports\print_cashier_reckoning.html:60
+#: .\templates\reports\print_reckoning.html:79
+#: .\templates\salary_reckoning.html:60
+msgid "employee"
+msgstr "Çalışan"
+
+#: .\bookings\models.py:18 .\bookings\models.py:32 .\main\models-srbapp.py:38
+#: .\main\models-srbapp.py:57 .\main\models-srbapp.py:148
+#: .\main\models-srbapp.py:170 .\main\models-srbapp.py:202
+#: .\main\models-srbapp.py:282 .\main\models-srbapp.py:341 .\main\models.py:50
+#: .\main\models.py:67 .\main\models.py:96 .\main\models.py:117
+#: .\main\models.py:147 .\main\models.py:216 .\main\models.py:284
+#: .\templates\cashier\index.html:340 .\templates\cashier\index.html:1018
+#: .\templates\subscriptions-old\view\invoice.html:209
+#: .\templates\subscriptions\view\index.html:41
+#: .\templates\subscriptions\view\invoice.html:257
+msgid "branch"
+msgstr "Şube"
+
+#: .\bookings\models.py:25 .\bookings\models.py:41 .\main\models-srbapp.py:284
+#: .\main\models-srbapp.py:589 .\main\models.py:40 .\main\models.py:218
+#: .\main\models.py:532 .\templates\bookings\dashboard\index.html:67
+#: .\templates\employees\index.html:35
+#: .\templates\subscriptions-old\view\index.html:43
+#: .\templates\subscriptions\update\branch.html:88
+#: .\templates\subscriptions\view\index.html:45
+msgid "status"
+msgstr "Durum"
+
+#: .\bookings\models.py:33 .\main\models-srbapp.py:327 .\main\models.py:270
+#: .\templates\bookings\admin\index.html:34
+#: .\templates\bookings\dashboard\index.html:63
+#: .\templates\orders\create_debit_note.html:121
+#: .\templates\orders\deleted_orders.html:30 .\templates\orders\index.html:31
+#: .\templates\orders\sales_report.html:78
+#: .\templates\pdf_prints\print_sales_report.html:60
+#: .\templates\reports\sales_tax_report.html:42
+msgid "customer"
+msgstr "Müşteri"
+
+#: .\bookings\models.py:39 .\templates\services\index.html:31
+msgid "duration"
+msgstr "süre"
+
+#: .\bookings\models.py:40 .\main\models-srbapp.py:336 .\main\models.py:280
+#: .\templates\base-old.html:304 .\templates\base.html:378
+#: .\templates\bookings\admin\index.html:37
+#: .\templates\bookings\dashboard\index.html:66
+#: .\templates\orders\create.html:17
+#: .\templates\orders\create_debit_note.html:39
+#: .\templates\services\index.html:9 .\templates\site\branch_details.html:89
+msgid "services"
+msgstr "Hizmetler"
+
+#: .\bookings\models.py:42
+msgid "custom name"
+msgstr "müşteri adı"
+
+#: .\bookings\utils.py:159 .\subscriptions\utils.py:24
+msgid "phone number is wrong"
+msgstr "telefon numarası yanlış"
+
+#: .\bookings\utils.py:162 .\bookings\views.py:485 .\main\views.py:5942
+#: .\subscriptions\views.py:532
+msgid "Both passwords should be same"
+msgstr "Her iki şifre de aynı olmalıdır"
+
+#: .\bookings\utils.py:165 .\bookings\views.py:490 .\main\views.py:5947
+#: .\subscriptions\views.py:536
+msgid "password length be 6 or more than 6"
+msgstr "şifre uzunluğu 6 veya 6'dan fazla olmalıdır"
+
+#: .\bookings\utils.py:169 .\subscriptions\utils.py:31
+#: .\subscriptions\utils.py:47
+msgid "phone is already existing"
+msgstr "telefon zaten mevcut"
+
+#: .\bookings\utils.py:172 .\subscriptions\utils.py:34
+#: .\subscriptions\utils.py:58
+msgid "check the phone number format..!"
+msgstr "telefon numarası formatını kontrol edin..!"
+
+#: .\bookings\views.py:105
+msgid "invalid time selected, please selece start and end times"
+msgstr "geçersiz zaman seçildi, lütfen başlangıç ve bitiş saatlerini seçin"
+
+#: .\bookings\views.py:122 .\main\views.py:522
+msgid "service added successfully"
+msgstr "Hizmet başarıyla eklendi"
+
+#: .\bookings\views.py:163
+msgid "Shift updated..!"
+msgstr "Shift güncellendi..!"
+
+#: .\bookings\views.py:201
+msgid "registered successfully"
+msgstr "Kullanıcı başarıyla eklendi"
+
+#: .\bookings\views.py:237 .\templates\bookings\order\service.html:117
+msgid "select a service"
+msgstr "hizmeti seçin"
+
+#: .\bookings\views.py:252
+msgid "select a employee"
+msgstr "çalışanı seçin"
+
+#: .\bookings\views.py:276
+msgid "select a date"
+msgstr "bir tarih seç"
+
+#: .\bookings\views.py:281
+msgid "select a valid date"
+msgstr "bir tarih seç"
+
+#: .\bookings\views.py:313
+msgid ""
+"Ooooops ! the time is selected by another user. please choose another time "
+"hurry ...."
+msgstr ""
+
+#: .\bookings\views.py:347
+msgid "You have been booked"
+msgstr ""
+
+#: .\bookings\views.py:362
+msgid "booking is off today"
+msgstr ""
+
+#: .\bookings\views.py:401 .\bookings\views.py:403 .\bookings\views.py:414
+#: .\bookings\views.py:425
+msgid "Deleted"
+msgstr "Sil"
+
+#: .\bookings\views.py:424
+msgid "Server error"
+msgstr ""
+
+#: .\bookings\views.py:444
+msgid "Success"
+msgstr ""
+
+#: .\bookings\views.py:468 .\main\views.py:5925 .\subscriptions\views.py:516
+msgid "Please fill all the data"
+msgstr ""
+
+#: .\bookings\views.py:473 .\main\views.py:5930 .\subscriptions\views.py:521
+msgid "either username or email is already existing"
+msgstr ""
+
+#: .\bookings\views.py:481 .\main\views.py:5938 .\subscriptions\views.py:529
+msgid "Please fill both passwords"
+msgstr ""
+
+#: .\bookings\views.py:494 .\bookings\views.py:498 .\main\views.py:5951
+#: .\main\views.py:5955 .\subscriptions\views.py:540
+#: .\subscriptions\views.py:543
+msgid "success"
+msgstr ""
+
+#: .\bookings\views.py:518
+msgid "booking shifts still not added "
+msgstr ""
+
+#: .\invoicing\models.py:88
+msgid "Pending"
+msgstr ""
+
+#: .\invoicing\models.py:89
+#, fuzzy
+#| msgid "reports"
+msgid "Reported"
+msgstr "Raporlar"
+
+#: .\invoicing\models.py:90
+msgid "Failed"
+msgstr ""
+
+#: .\invoicing\views.py:35
+msgid "Tenant not detected."
+msgstr ""
+
+#: .\invoicing\views.py:54
+#, fuzzy
+#| msgid "order deleted successfully"
+msgid "✅ ZATCA onboarding completed successfully!"
+msgstr "Fatura başarıyla silindi"
+
+#: .\invoicing\views.py:100
+msgid "⚠️ Previous onboarding failed. Please try again with a new OTP."
+msgstr ""
+
+#: .\invoicing\views.py:127
+#, fuzzy
+#| msgid "order deleted successfully"
+msgid ""
+"🎉 ZATCA onboarding completed successfully! You can now generate compliant e-"
+"invoices."
+msgstr "Fatura başarıyla silindi"
+
+#: .\invoicing\views.py:138
+msgid "Onboarding completed but approval status is unclear. Please check logs."
+msgstr ""
+
+#: .\invoicing\views.py:146
+msgid "Onboarding failed: "
+msgstr ""
+
+#: .\invoicing\views.py:156
+msgid "Invalid OTP input. Please enter a valid 6-digit code."
+msgstr ""
+
+#: .\invoicing\views.py:171
+msgid "Enter your OTP from ZATCA portal to begin onboarding."
+msgstr ""
+
+#: .\invoicing\views.py:236
+msgid "Onboarding reset successfully. You can start fresh."
+msgstr ""
+
+#: .\main\decorators.py:23
+msgid "no groups"
+msgstr ""
+
+#: .\main\forms.py:26 .\main\forms.py:93 .\main\forms.py:111
+#: .\main\forms.py:125 .\main\forms.py:139 .\main\forms.py:197
+#: .\main\forms.py:212 .\main\models-srbapp.py:51 .\main\models-srbapp.py:145
+#: .\main\models-srbapp.py:259 .\main\models.py:61 .\main\models.py:94
+#: .\main\models.py:195 .\subscriptions\forms.py:12 .\subscriptions\forms.py:17
+#: .\templates\cashier_reckoning.html:64 .\templates\customers\index.html:30
+#: .\templates\employees\index.html:30
+#: .\templates\general_expenses_items\index.html:29
+#: .\templates\incidental_products\index.html:29
+#: .\templates\products\index.html:30 .\templates\providers\index.html:29
+#: .\templates\reckoning.html:54
+#: .\templates\reports\detailed_employee_report.html:125
+#: .\templates\reports\employee_report.html:139
+#: .\templates\reports\total_commissions_report.html:62
+#: .\templates\service_providers\index.html:29
+#: .\templates\services\create.html:12 .\templates\services\index.html:29
+#: .\templates\services\update.html:12
+#: .\templates\taxable_general_expenses\index.html:29
+#: .\templates\taxable_general_expenses\update.html:12
+#: .\templates\untaxable_general_expenses\index.html:29
+#: .\templates\untaxable_general_expenses\update.html:12
+#: .\templates\users\index.html:29
+msgid "Name"
+msgstr "Adı"
+
+#: .\main\forms.py:27 .\main\models-srbapp.py:260 .\main\models.py:196
+#: .\templates\employees\index.html:34
+msgid "id_number"
+msgstr "İkamet No."
+
+#: .\main\forms.py:33 .\main\models-srbapp.py:262 .\main\models.py:198
+msgid "health_card"
+msgstr "Sağlık kartı No."
+
+#: .\main\forms.py:126 .\main\forms.py:140 .\main\models-srbapp.py:36
+#: .\main\models-srbapp.py:137 .\main\models.py:48 .\main\models.py:86
+#: .\templates\authenticate\login.html:63
+#: .\templates\authenticate\login.html:65
+#: .\templates\bookings\register\index.html:64
+#: .\templates\customers\index.html:31 .\templates\providers\index.html:30
+#: .\templates\subscriptions-old\add\index.html:97
+#: .\templates\subscriptions-old\add\index.html:98
+#: .\templates\subscriptions-old\view\invoice.html:213
+#: .\templates\subscriptions\add\index.html:97
+#: .\templates\subscriptions\add\index.html:98
+#: .\templates\subscriptions\update\salon.html:43
+#: .\templates\subscriptions\update\salon.html:44
+#: .\templates\subscriptions\view\index.html:40
+#: .\templates\subscriptions\view\invoice.html:261
+msgid "phone"
+msgstr "Cep telefonu No."
+
+#: .\main\forms.py:148 .\main\forms.py:149
+#: .\templates\subscriptions-old\add\cachier.html:50
+#: .\templates\subscriptions-old\add\manager.html:51
+#: .\templates\subscriptions\add\cachier.html:51
+#: .\templates\subscriptions\add\cashier_new.html:51
+#: .\templates\subscriptions\add\manager.html:52
+#: .\templates\subscriptions\add\manager_new.html:51
+msgid "email"
+msgstr "E-posta"
+
+#: .\main\forms.py:153 .\main\forms.py:154
+msgid "username"
+msgstr "Kullanıcı adı"
+
+#: .\main\forms.py:158 .\main\forms.py:159
+#: .\templates\authenticate\login.html:67
+#: .\templates\authenticate\login.html:69
+#: .\templates\bookings\register\index.html:73
+#: .\templates\bookings\register\index.html:75
+#: .\templates\subscriptions-old\add\cachier.html:31
+#: .\templates\subscriptions-old\add\cachier.html:32
+#: .\templates\subscriptions-old\add\manager.html:32
+#: .\templates\subscriptions-old\add\manager.html:33
+#: .\templates\subscriptions\add\cachier.html:32
+#: .\templates\subscriptions\add\cachier.html:33
+#: .\templates\subscriptions\add\cashier_new.html:32
+#: .\templates\subscriptions\add\cashier_new.html:33
+#: .\templates\subscriptions\add\manager.html:33
+#: .\templates\subscriptions\add\manager.html:34
+#: .\templates\subscriptions\add\manager_new.html:32
+#: .\templates\subscriptions\add\manager_new.html:33
+msgid "password"
+msgstr "Şifre"
+
+#: .\main\forms.py:162 .\main\forms.py:163
+msgid "password confirmation"
+msgstr "Şifreyi Onaylayın"
+
+#: .\main\forms.py:180 .\templates\subscriptions-old\add\cachier.html:37
+#: .\templates\subscriptions-old\add\cachier.html:38
+#: .\templates\subscriptions-old\add\manager.html:38
+#: .\templates\subscriptions-old\add\manager.html:39
+#: .\templates\subscriptions\add\cachier.html:38
+#: .\templates\subscriptions\add\cachier.html:39
+#: .\templates\subscriptions\add\cashier_new.html:38
+#: .\templates\subscriptions\add\cashier_new.html:39
+#: .\templates\subscriptions\add\manager.html:39
+#: .\templates\subscriptions\add\manager.html:40
+#: .\templates\subscriptions\add\manager_new.html:38
+#: .\templates\subscriptions\add\manager_new.html:39
+msgid "first name"
+msgstr "İlk ad"
+
+#: .\main\forms.py:181 .\templates\subscriptions-old\add\cachier.html:43
+#: .\templates\subscriptions-old\add\manager.html:44
+#: .\templates\subscriptions\add\cachier.html:44
+#: .\templates\subscriptions\add\cashier_new.html:44
+#: .\templates\subscriptions\add\manager.html:45
+#: .\templates\subscriptions\add\manager_new.html:44
+msgid "last name"
+msgstr "Soyadı"
+
+#: .\main\forms.py:227
+msgid "VAT Number (15 digits)"
+msgstr ""
+
+#: .\main\forms.py:228
+#, fuzzy
+#| msgid "number"
+msgid "CR Number (10 digits)"
+msgstr "Numarası"
+
+#: .\main\forms.py:229
+#, fuzzy
+#| msgid "number"
+msgid "Phone Number (10 digits)"
+msgstr "Numarası"
+
+#: .\main\forms.py:237
+msgid "VAT number must contain digits only."
+msgstr ""
+
+#: .\main\forms.py:239
+msgid "VAT number must be exactly 15 digits."
+msgstr ""
+
+#: .\main\forms.py:248
+msgid "CR number must contain digits only."
+msgstr ""
+
+#: .\main\forms.py:250
+msgid "CR number must be exactly 10 digits."
+msgstr ""
+
+#: .\main\forms.py:259
+msgid "Phone number must contain digits only."
+msgstr ""
+
+#: .\main\forms.py:261
+msgid "Phone number must be exactly 10 digits."
+msgstr ""
+
+#: .\main\forms.py:283 .\templates\salon\branch_update.html:17
+msgid "Street Name"
+msgstr ""
+
+#: .\main\forms.py:287
+#, fuzzy
+#| msgid "id_number"
+msgid "Building Number (4 digits)"
+msgstr "İkamet No."
+
+#: .\main\forms.py:291 .\templates\salon\branch_update.html:27
+#, fuzzy
+#| msgid "Name"
+msgid "City Name"
+msgstr "Adı"
+
+#: .\main\forms.py:295
+#, fuzzy
+#| msgid "total dues"
+msgid "Postal Code (5 digits)"
+msgstr "Toplam Tahakkuk"
+
+#: .\main\forms.py:299 .\templates\salon\branch_update.html:37
+msgid "District (optional)"
+msgstr ""
+
+#: .\main\forms.py:309
+msgid "Building number must be exactly 4 digits."
+msgstr ""
+
+#: .\main\forms.py:315
+msgid "Postal code must be exactly 5 digits."
+msgstr ""
+
+#: .\main\models-srbapp.py:11 .\main\models-srbapp.py:18
+#: .\main\models-srbapp.py:52 .\main\models.py:12 .\main\models.py:62
+#: .\templates\products\index.html:29 .\templates\services\create.html:14
+#: .\templates\services\update.html:14
+#: .\templates\taxable_general_expenses\update.html:14
+#: .\templates\untaxable_general_expenses\update.html:14 .\tenants\models.py:14
+msgid "image"
+msgstr "Resim"
+
+#: .\main\models-srbapp.py:19 .\templates\subscriptions-old\add\index.html:110
+#: .\templates\subscriptions\add\index.html:111
+#: .\templates\subscriptions\update\salon.html:61 .\tenants\models.py:15
+msgid "demo"
+msgstr ""
+
+#: .\main\models-srbapp.py:35 .\main\models-srbapp.py:126
+#: .\main\models-srbapp.py:136 .\main\models-srbapp.py:603
+#: .\main\models-srbapp.py:612 .\main\models.py:47 .\main\models.py:74
+#: .\main\models.py:85 .\main\models.py:547 .\main\models.py:556
+#: .\templates\bookings\register\index.html:60
+#: .\templates\bookings\register\index.html:62
+#: .\templates\commissions\report.html:69
+#: .\templates\reports\salary_path_report.html:41
+#: .\templates\reports\services_report.html:19
+#: .\templates\subscriptions-old\add\branch.html:24
+#: .\templates\subscriptions-old\add\branch.html:25
+#: ⁨.\templates\subscriptions-old\add\index copy.html⁩:62
+#: .\templates\subscriptions-old\add\index.html:79
+#: .\templates\subscriptions-old\add\index.html:80
+#: .\templates\subscriptions-old\packages\index.html:45
+#: .\templates\subscriptions-old\view\index.html:39
+#: .\templates\subscriptions\add\branch.html:24
+#: .\templates\subscriptions\add\branch.html:25
+#: .\templates\subscriptions\add\index.html:79
+#: .\templates\subscriptions\add\index.html:80
+#: .\templates\subscriptions\packages\index.html:45
+#: .\templates\subscriptions\update\branch.html:24
+#: .\templates\subscriptions\update\branch.html:25
+#: .\templates\subscriptions\update\salon.html:24
+#: .\templates\subscriptions\update\salon.html:25
+msgid "name"
+msgstr "Ad"
+
+#: .\main\models-srbapp.py:48 .\main\models.py:59
+msgid "carton"
+msgstr "Karton"
+
+#: .\main\models-srbapp.py:49 .\main\models.py:59
+msgid "unit"
+msgstr "Tane"
+
+#: .\main\models-srbapp.py:53 .\main\models.py:63
+msgid "unit_type"
+msgstr "Birim tipi"
+
+#: .\main\models-srbapp.py:54 .\main\models.py:64
+msgid "carton_items_count"
+msgstr "Tane sayısı"
+
+#: .\main\models-srbapp.py:55 .\main\models-srbapp.py:146
+#: .\main\models-srbapp.py:356 .\main\models-srbapp.py:366 .\main\models.py:65
+#: .\main\models.py:320 .\main\models.py:333 .\templates\products\index.html:31
+msgid "sale_price"
+msgstr "Satış fiyatı"
+
+#: .\main\models-srbapp.py:138 .\main\models-srbapp.py:605 .\main\models.py:87
+#: .\main\models.py:549 .\templates\reports\purchases_tax_report.html:43
+msgid "tax_number"
+msgstr "Vergi numarası"
+
+#: .\main\models-srbapp.py:139 .\main\models-srbapp.py:169
+#: .\main\models-srbapp.py:201 .\main\models-srbapp.py:281
+#: .\main\models-srbapp.py:340 .\main\models-srbapp.py:606
+#: .\templates\bookings\settings\index.html:27
+#: ⁨.\templates\subscriptions-old\add\index copy.html⁩:63
+#: .\templates\subscriptions-old\view\index.html:40
+#: .\templates\subscriptions-old\view\invoice.html:205
+#: .\templates\subscriptions\view\index.html:39
+#: .\templates\subscriptions\view\invoice.html:253
+msgid "salon"
+msgstr "Salon"
+
+#: .\main\models-srbapp.py:157 .\main\models-srbapp.py:189 .\main\models.py:106
+#: .\main\models.py:136 .\templates\incidental_purchases\create.html:65
+#: .\templates\purchases\create.html:66
+msgid "with vat"
+msgstr "Vergi ile"
+
+#: .\main\models-srbapp.py:158 .\main\models-srbapp.py:190 .\main\models.py:106
+#: .\main\models.py:136 .\templates\incidental_purchases\create.html:67
+#: .\templates\purchases\create.html:68
+msgid "without vat"
+msgstr "Vergisiz"
+
+#: .\main\models-srbapp.py:160 .\main\models-srbapp.py:192 .\main\models.py:108
+#: .\main\models.py:138 .\templates\incidental_purchases\index.html:29
+#: .\templates\pdf_prints\print_purchases_report.html:59
+#: .\templates\purchases\index.html:29
+#: .\templates\purchases\purchases_report.html:64
+#: .\templates\reports\purchases_tax_report.html:42
+msgid "provider"
+msgstr "Tedarikçi"
+
+#: .\main\models-srbapp.py:161 .\main\models-srbapp.py:193
+#: .\main\models-srbapp.py:328 .\main\models.py:271
+msgid "user"
+msgstr "Kullanıcı"
+
+#: .\main\models-srbapp.py:162 .\main\models-srbapp.py:194
+#: .\main\models-srbapp.py:330 .\main\models.py:110 .\main\models.py:140
+#: .\main\models.py:274 .\templates\incidental_purchases\index.html:33
+#: .\templates\orders\deleted_orders.html:39 .\templates\orders\index.html:43
+#: .\templates\orders\sales_report.html:76
+#: .\templates\pdf_prints\print_purchases_report.html:58
+#: .\templates\pdf_prints\print_sales_report.html:58
+#: .\templates\purchases\index.html:33
+#: .\templates\purchases\purchases_report.html:63
+msgid "date_created"
+msgstr "Oluşturulma tarihi"
+
+#: .\main\models-srbapp.py:163 .\main\models-srbapp.py:195 .\main\models.py:111
+#: .\main\models.py:141
+msgid "vat status"
+msgstr "Vergi durumu"
+
+#: .\main\models-srbapp.py:164 .\main\models-srbapp.py:196
+#: .\main\models-srbapp.py:331 .\main\models.py:112 .\main\models.py:142
+#: .\main\models.py:275 .\templates\incidental_purchases\index.html:30
+#: .\templates\orders\deleted_orders.html:37 .\templates\orders\index.html:36
+#: .\templates\orders\sales_report.html:85
+#: .\templates\pdf_prints\print_purchases_report.html:62
+#: .\templates\pdf_prints\print_sales_report.html:67
+#: .\templates\purchases\index.html:30
+#: .\templates\purchases\purchases_report.html:67
+msgid "vat"
+msgstr "Katma değer"
+
+#: .\main\models-srbapp.py:165 .\main\models-srbapp.py:166
+#: .\main\models-srbapp.py:197 .\main\models-srbapp.py:198
+#: .\main\models-srbapp.py:332 .\main\models-srbapp.py:333 .\main\models.py:113
+#: .\main\models.py:114 .\main\models.py:143 .\main\models.py:144
+#: .\main\models.py:276 .\main\models.py:277
+#: .\templates\cashier_reckoning.html:68
+#: .\templates\commissions\report.html:118
+#: .\templates\commissions\report.html:148
+#: .\templates\incidental_purchases\index.html:32
+#: .\templates\orders\deleted_orders.html:35 .\templates\orders\index.html:39
+#: .\templates\orders\sales_report.html:83
+#: .\templates\pdf_prints\print_purchases_report.html:60
+#: .\templates\pdf_prints\print_sales_report.html:65
+#: .\templates\purchases\index.html:32
+#: .\templates\purchases\purchases_report.html:65 .\templates\reckoning.html:58
+#: .\templates\reports\profit_and_loss_report.html:160
+#: .\templates\subscriptions-old\add\dates.html:103
+#: .\templates\subscriptions-old\view\invoice.html:273
+#: .\templates\subscriptions-old\view\subscription_view.html:63
+#: .\templates\subscriptions-old\view\subscription_view.html:187
+#: .\templates\subscriptions-old\view\subscription_view.html:251
+#: .\templates\subscriptions\add\dates.html:108
+#: .\templates\subscriptions\view\invoice.html:321
+#: .\templates\subscriptions\view\subscription_view.html:68
+#: .\templates\subscriptions\view\subscription_view.html:192
+#: .\templates\subscriptions\view\subscription_view.html:256
+#: .\templates\taxable_general_expenses\create.html:49
+#: .\templates\taxable_general_expenses\index.html:33
+#: .\templates\untaxable_general_expenses\index.html:31
+msgid "total"
+msgstr "Toplam"
+
+#: .\main\models-srbapp.py:167 .\main\models-srbapp.py:199
+#: .\main\models-srbapp.py:335 .\main\models.py:115 .\main\models.py:145
+#: .\main\models.py:279 .\templates\base-old.html:312 .\templates\base.html:388
+#: .\templates\orders\create.html:22
+#: .\templates\orders\create_debit_note.html:44
+#: .\templates\products\index.html:9
+msgid "products"
+msgstr "Ürünler"
+
+#: .\main\models-srbapp.py:168 .\main\models-srbapp.py:200
+#: .\main\models-srbapp.py:337 .\main\models.py:116 .\main\models.py:146
+#: .\main\models.py:281 .\templates\incidental_purchases\create.html:69
+#: .\templates\incidental_purchases\index.html:31
+#: .\templates\orders\create.html:137
+#: .\templates\orders\create_debit_note.html:157
+#: .\templates\orders\deleted_orders.html:36 .\templates\orders\index.html:35
+#: .\templates\orders\sales_report.html:84
+#: .\templates\pdf_prints\print_purchases_report.html:61
+#: .\templates\pdf_prints\print_sales_report.html:66
+#: .\templates\purchases\create.html:70 .\templates\purchases\index.html:31
+#: .\templates\purchases\purchases_report.html:66
+msgid "discount_amount"
+msgstr "İndirim tutarı"
+
+#: .\main\models-srbapp.py:171 .\main\models-srbapp.py:203
+#: .\main\models-srbapp.py:344 .\main\models.py:118 .\main\models.py:148
+#: .\main\models.py:289
+msgid "shift"
+msgstr ""
+
+#: .\main\models-srbapp.py:177 .\main\models-srbapp.py:209
+#: .\main\models-srbapp.py:355 .\main\models-srbapp.py:365 .\main\models.py:125
+#: .\main\models.py:155 .\main\models.py:319 .\main\models.py:332
+#: .\templates\incidental_purchases\create.html:38
+#: .\templates\orders\create.html:84
+#: .\templates\orders\create_debit_note.html:100
+#: .\templates\purchases\create.html:39
+msgid "quantity"
+msgstr "Miktar"
+
+#: .\main\models-srbapp.py:178 .\main\models-srbapp.py:210 .\main\models.py:126
+#: .\main\models.py:156 .\templates\incidental_purchases\create.html:39
+#: .\templates\orders\create.html:85
+#: .\templates\orders\create_debit_note.html:101
+#: .\templates\purchases\create.html:40 .\templates\services\create.html:22
+#: .\templates\services\index.html:30 .\templates\services\update.html:22
+#: .\templates\subscriptions-old\add\dates.html:101
+#: .\templates\subscriptions-old\packages\index.html:47
+#: .\templates\subscriptions-old\view\invoice.html:247
+#: .\templates\subscriptions-old\view\invoice.html:265
+#: .\templates\subscriptions-old\view\subscription_view.html:61
+#: .\templates\subscriptions-old\view\subscription_view.html:185
+#: .\templates\subscriptions\add\dates.html:106
+#: .\templates\subscriptions\packages\index.html:47
+#: .\templates\subscriptions\view\invoice.html:295
+#: .\templates\subscriptions\view\invoice.html:313
+#: .\templates\subscriptions\view\subscription_view.html:66
+#: .\templates\subscriptions\view\subscription_view.html:190
+#: .\templates\taxable_general_expenses\update.html:22
+#: .\templates\untaxable_general_expenses\update.html:22
+msgid "price"
+msgstr "Fiyat"
+
+#: .\main\models-srbapp.py:221 .\main\models.py:167
+#: .\templates\commissions\report.html:69
+#: .\templates\reports\detailed_employee_report.html:196
+#: .\templates\reports\employee_report.html:166
+msgid "only commission"
+msgstr "sadece komisyon"
+
+#: .\main\models-srbapp.py:222 .\main\models.py:167
+#: .\templates\commissions\report.html:69
+#: .\templates\reports\detailed_employee_report.html:197
+#: .\templates\reports\employee_report.html:167
+msgid "only salary"
+msgstr "sadece maaş"
+
+#: .\main\models-srbapp.py:223 .\main\models.py:167
+#: .\templates\commissions\report.html:69
+#: .\templates\reports\detailed_employee_report.html:198
+#: .\templates\reports\employee_report.html:168
+msgid "salary and commission"
+msgstr "maaş ve komisyon"
+
+#: .\main\models-srbapp.py:231 .\main\models.py:170
+msgid "fixed commission"
+msgstr "Sabit bir komisyon"
+
+#: .\main\models-srbapp.py:237
+msgid "Employee will pay for id, heath card and insurance costs"
+msgstr ""
+"Çalışan, ikamet, sağlık kartı ve sigorta yenileme ücretini ödemekle "
+"yükümlüdür."
+
+#: .\main\models-srbapp.py:238
+msgid "Salon will pay for id, heath card and insurance costs"
+msgstr ""
+"Salon, ikamet, sağlık kartı ve sigorta yenileme ücretini ödemekle yükümlüdür."
+
+#: .\main\models-srbapp.py:246 .\main\models.py:183
+msgid "barber"
+msgstr "Berber"
+
+#: .\main\models-srbapp.py:247 .\main\models.py:184
+msgid "massage specialist"
+msgstr "Masaj terapisti"
+
+#: .\main\models-srbapp.py:248 .\main\models.py:185
+msgid "bodycare and manicare"
+msgstr "Pedikür ve manikür"
+
+#: .\main\models-srbapp.py:249 .\main\models.py:186
+msgid "labor"
+msgstr "İşçi"
+
+#: .\main\models-srbapp.py:255 .\main\models.py:193
+msgid "active"
+msgstr "Akif"
+
+#: .\main\models-srbapp.py:256 .\main\models.py:193
+msgid "inactive"
+msgstr "Pasif"
+
+#: .\main\models-srbapp.py:261 .\main\models.py:197
+msgid "id_expiration"
+msgstr "İkamet kullanma tarihi"
+
+#: .\main\models-srbapp.py:263 .\main\models.py:199
+msgid "health_card_expiration_date"
+msgstr "Sağlık kartının kullanma tarihi"
+
+#: .\main\models-srbapp.py:264 .\main\models.py:200
+#: .\templates\employees\index.html:31
+#: .\templates\reports\salary_path_report.html:42
+msgid "position"
+msgstr "Meslek"
+
+#: .\main\models-srbapp.py:265 .\main\models.py:201
+#: .\templates\commissions\report.html:69
+#: .\templates\reports\detailed_employee_report.html:193
+#: .\templates\reports\employee_report.html:163
+#: .\templates\reports\salary_path_report.html:43
+msgid "deal_type"
+msgstr "Ücret türü"
+
+#: .\main\models-srbapp.py:267 .\main\models.py:202
+#: .\templates\employees\index.html:52 .\templates\salary_reckoning.html:61
+msgid "salary"
+msgstr "Maaş"
+
+#: .\main\models-srbapp.py:268 .\main\models.py:203
+msgid "extra_commission_type"
+msgstr "Komisyon türü"
+
+#: .\main\models-srbapp.py:269 .\main\models.py:204
+msgid "fixed_commission"
+msgstr ""
+
+#: .\main\models-srbapp.py:270 .\main\models.py:205
+msgid "daily_commission"
+msgstr ""
+
+#: .\main\models-srbapp.py:271 .\main\models.py:206
+msgid "monthly_commission"
+msgstr ""
+
+#: .\main\models-srbapp.py:272 .\main\models.py:207
+msgid "daily_target"
+msgstr ""
+
+#: .\main\models-srbapp.py:273 .\main\models.py:208
+msgid "monthly_target"
+msgstr ""
+
+#: .\main\models-srbapp.py:274 .\main\models.py:209
+msgid "product_sale_commission"
+msgstr ""
+
+#: .\main\models-srbapp.py:275 .\main\models.py:210
+msgid "total_income_target"
+msgstr ""
+
+#: .\main\models-srbapp.py:276 .\main\models.py:211
+msgid "total_income_commission"
+msgstr ""
+
+#: .\main\models-srbapp.py:277 .\main\models.py:212
+msgid "id_cost"
+msgstr "Konaklama ücreti"
+
+#: .\main\models-srbapp.py:278 .\main\models.py:213
+msgid "health_card_cost"
+msgstr "Sağlık kartı maliyeti"
+
+#: .\main\models-srbapp.py:279 .\main\models.py:214
+msgid "insurance_cost"
+msgstr "Sigorta maliyeti"
+
+#: .\main\models-srbapp.py:280 .\main\models.py:215
+msgid "cost_responsible"
+msgstr "Masraflardan sorumlu"
+
+#: .\main\models-srbapp.py:334 .\main\models.py:278
+#: .\templates\commissions\report.html:74
+#: .\templates\orders\deleted_orders.html:32 .\templates\orders\index.html:33
+#: .\templates\orders\sales_report.html:79
+#: .\templates\pdf_prints\print_sales_report.html:61
+#: .\templates\reports\detailed_employee_report.html:61
+msgid "payment_method"
+msgstr "Ödeme şekli"
+
+#: .\main\models-srbapp.py:338 .\main\models.py:282
+#: .\templates\orders\deleted_orders.html:33 .\templates\orders\index.html:37
+#: .\templates\orders\sales_report.html:80
+#: .\templates\pdf_prints\print_sales_report.html:62
+msgid "tips"
+msgstr "Müşteriden bonus"
+
+#: .\main\models-srbapp.py:339 .\main\models.py:283
+#: .\templates\orders\create.html:145 .\templates\orders\deleted_orders.html:34
+#: .\templates\orders\index.html:38 .\templates\orders\sales_report.html:81
+#: .\templates\pdf_prints\print_sales_report.html:63
+msgid "tips_payment_method"
+msgstr "Bonus ödeme yöntemi"
+
+#: .\main\models-srbapp.py:343 .\main\models.py:286 .\main\models.py:288
+#: .\templates\employees\index.html:55
+#: .\templates\reports\detailed_employee_report.html:63
+msgid "commission"
+msgstr "komisyon"
+
+#: .\main\models-srbapp.py:346 .\main\models.py:291
+#: .\templates\orders\sales_report.html:89
+#: .\templates\pdf_prints\print_sales_report.html:69
+msgid "profit"
+msgstr "Kâr"
+
+#: .\main\models-srbapp.py:416 .\main\models.py:390
+msgid "start_at"
+msgstr "Başlangıç tarihi"
+
+#: .\main\models-srbapp.py:417 .\main\models.py:391
+msgid "end_at"
+msgstr "Bitiş tarihi"
+
+#: .\main\models-srbapp.py:418 .\main\models.py:392
+msgid "created_at"
+msgstr "Oluşturulma tarihi"
+
+#: .\main\models-srbapp.py:419 .\main\models.py:393
+msgid "updated_at"
+msgstr "Değiştirilme tarihi"
+
+#: .\main\models-srbapp.py:434 .\main\models-srbapp.py:451
+#: .\main\models-srbapp.py:459 .\main\models-srbapp.py:464
+#: .\main\models-srbapp.py:481 .\main\models-srbapp.py:529
+#: .\main\models-srbapp.py:566 .\main\models-srbapp.py:588
+#: .\main\models-srbapp.py:597 .\main\models-srbapp.py:628
+#: .\main\models-srbapp.py:637 .\main\models-srbapp.py:647 .\main\models.py:408
+#: .\main\models.py:427 .\main\models.py:436 .\main\models.py:442
+#: .\main\models.py:458 .\main\models.py:485 .\main\models.py:508
+#: .\main\models.py:531 .\main\models.py:542 .\main\models.py:574
+#: .\main\models.py:584 .\main\models.py:594 .\main\models.py:605
+#: .\templates\advances\index.html:30
+#: .\templates\advances\print_advance.html:58
+#: .\templates\bookings\admin\index.html:22
+#: .\templates\bookings\admin\index.html:33
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:17
+#: .\templates\bookings\dashboard\index.html:62
+#: .\templates\cashier\cashier_cash_movement.html:50
+#: .\templates\cashier\cashier_deducts.html:30
+#: .\templates\cashier\cashier_feeds.html:28
+#: .\templates\cashier\print_cashier_deduct.html:51
+#: .\templates\cashier\print_cashier_feed.html:51
+#: .\templates\commissions\index.html:31 .\templates\deductions\index.html:30
+#: .\templates\deductions\print_deduction.html:58
+#: .\templates\employees\employees_reckonings_list.html:32
+#: .\templates\employees\print_employee_reckoning.html:58
+#: .\templates\reports\advances_deductions_report.html:55
+#: .\templates\reports\branch_credit_progress.html:72
+#: .\templates\reports\commissions_reckoning_report.html:49
+#: .\templates\reports\detailed_employee_report.html:58
+#: .\templates\reports\employee_credits_report.html:70
+#: .\templates\reports\employee_report.html:56
+#: .\templates\reports\profit_and_loss_report.html:90
+#: .\templates\reports\purchases_tax_report.html:40
+#: .\templates\reports\reckoning_report.html:49
+#: .\templates\reports\sales_tax_report.html:40
+#: .\templates\subscriptions-old\view\invoice.html:233
+#: .\templates\subscriptions\view\invoice.html:281
+#: .\templates\taxable_general_expenses\index.html:34
+#: .\templates\untaxable_general_expenses\index.html:32
+msgid "date"
+msgstr "Tarih"
+
+#: .\main\models-srbapp.py:437 .\main\models.py:412
+msgid "shift_start_at"
+msgstr "Dönem başı"
+
+#: .\main\models-srbapp.py:438 .\main\models.py:413
+msgid "shift_end_at"
+msgstr "Dönem sonu"
+
+#: .\main\models-srbapp.py:439 .\main\models.py:414
+#: .\templates\reports\employee_report.html:57
+#: .\templates\reports\profit_and_loss_report.html:91
+#: .\templates\reports\total_commissions_report.html:63
+msgid "total_invoices"
+msgstr "fatura sayısı"
+
+#: .\main\models-srbapp.py:527 .\main\models-srbapp.py:564 .\main\models.py:483
+#: .\main\models.py:506
+#: .\templates\subscriptions-old\view\subscription_view.html:109
+#: .\templates\subscriptions\view\subscription_view.html:114
+msgid "date_from"
+msgstr ""
+
+#: .\main\models-srbapp.py:528 .\main\models-srbapp.py:565 .\main\models.py:484
+#: .\main\models.py:507
+msgid "date_to"
+msgstr ""
+
+#: .\main\models-srbapp.py:582 .\main\models.py:526
+#: .\templates\reports\print_cashier_reckoning.html:58
+#: .\templates\subscriptions-old\add\dates.html:66
+#: .\templates\subscriptions-old\add\dates.html:67
+#: .\templates\subscriptions-old\view\subscription_view.html:98
+#: .\templates\subscriptions-old\view\subscription_view.html:99
+#: .\templates\subscriptions-old\view\subscription_view.html:188
+#: .\templates\subscriptions-old\view\subscription_view.html:252
+#: .\templates\subscriptions-old\view\subscription_view.html:265
+#: .\templates\subscriptions\add\dates.html:70
+#: .\templates\subscriptions\add\dates.html:72
+#: .\templates\subscriptions\view\subscription_view.html:103
+#: .\templates\subscriptions\view\subscription_view.html:104
+#: .\templates\subscriptions\view\subscription_view.html:193
+#: .\templates\subscriptions\view\subscription_view.html:257
+#: .\templates\subscriptions\view\subscription_view.html:270
+msgid "paid"
+msgstr "Ödenmiş"
+
+#: .\main\models-srbapp.py:583 .\main\models.py:526
+msgid "unpaid"
+msgstr "Ödenmemiş"
+
+#: .\main\models-srbapp.py:604 .\main\models-srbapp.py:613 .\main\models.py:548
+#: .\main\models.py:557
+msgid "tax_status"
+msgstr "Servis sağlayıcı vergiye tabi midir?"
+
+#: .\main\models-srbapp.py:621 .\main\models.py:567 .\main\models.py:580
+#: .\main\models.py:590
+msgid "item name"
+msgstr "Öğe adı"
+
+#: .\main\models.py:18 .\templates\site\branch_details.html:38
+#: .\templates\subscriptions-old\add\branch.html:38
+#: .\templates\subscriptions-old\view\subscription_view.html:144
+#: .\templates\subscriptions\add\branch.html:38
+#: .\templates\subscriptions\update\branch.html:38
+#: .\templates\subscriptions\view\subscription_view.html:149
+msgid "male"
+msgstr "erkek"
+
+#: .\main\models.py:18 .\templates\site\branch_details.html:42
+#: .\templates\subscriptions-old\add\branch.html:39
+#: .\templates\subscriptions-old\view\subscription_view.html:146
+#: .\templates\subscriptions\add\branch.html:39
+#: .\templates\subscriptions\update\branch.html:39
+#: .\templates\subscriptions\view\subscription_view.html:151
+msgid "female"
+msgstr "dişi"
+
+#: .\main\models.py:31
+msgid "gender_type"
+msgstr "cinsiyet türü"
+
+#: .\main\models.py:32 .\templates\subscriptions-old\add\branch.html:45
+#: .\templates\subscriptions\add\branch.html:45
+#: .\templates\subscriptions\update\branch.html:45
+msgid "banner"
+msgstr "afiş"
+
+#: .\main\models.py:33 .\templates\subscriptions-old\add\branch.html:75
+#: .\templates\subscriptions-old\add\branch.html:76
+#: .\templates\subscriptions-old\view\invoice.html:246
+#: .\templates\subscriptions\add\branch.html:75
+#: .\templates\subscriptions\add\branch.html:76
+#: .\templates\subscriptions\update\branch.html:80
+#: .\templates\subscriptions\update\branch.html:81
+#: .\templates\subscriptions\view\invoice.html:294
+msgid "description"
+msgstr "Tanım"
+
+#: .\main\models.py:34 .\templates\subscriptions-old\add\branch.html:51
+#: .\templates\subscriptions-old\add\branch.html:52
+#: .\templates\subscriptions\add\branch.html:51
+#: .\templates\subscriptions\add\branch.html:52
+#: .\templates\subscriptions\update\branch.html:56
+#: .\templates\subscriptions\update\branch.html:57
+msgid "slug"
+msgstr ""
+
+#: .\main\models.py:35
+msgid "booking_enabled"
+msgstr "rezervasyon etkin"
+
+#: .\main\models.py:66 .\main\models.py:95
+msgid "purchase_price"
+msgstr "Alımlar ve Giderler"
+
+#: .\main\models.py:187
+msgid "branch manager"
+msgstr "Salon müdürü"
+
+#: .\main\models.py:188 .\templates\orders\create_debit_note.html:138
+msgid "representative"
+msgstr "temsilci"
+
+#: .\main\models.py:219 .\templates\bookings\settings\index.html:31
+#: .\templates\subscriptions-old\add\branch.html:58
+#: .\templates\subscriptions\add\branch.html:58
+#: .\templates\subscriptions\update\branch.html:63
+msgid "booking enabled"
+msgstr ""
+
+#: .\main\models.py:253
+#, fuzzy
+#| msgid "phone"
+msgid "one"
+msgstr "Cep telefonu No."
+
+#: .\main\models.py:254
+msgid "zero"
+msgstr ""
+
+#: .\main\models.py:273
+msgid "representative_employee"
+msgstr "temsilci"
+
+#: .\main\models.py:287
+msgid "representative_commission"
+msgstr "temsilci komisyonu"
+
+#: .\main\models.py:321 .\main\models.py:334
+msgid "discount"
+msgstr "indirim"
+
+#: .\main\models.py:322 .\main\models.py:335
+msgid "price_after_discount"
+msgstr "indirim sonrası fiyat"
+
+#: .\main\views.py:406 .\main\views.py:448
+msgid "branch can only have one branch manager"
+msgstr "şubede yalnızca bir şube müdürü bulunabilir"
+
+#: .\main\views.py:410
+msgid "employee added successfully"
+msgstr "Çalışan başarıyla eklendi"
+
+#: .\main\views.py:452
+msgid "employee updated successfully"
+msgstr "Çalışan başarıyla değiştirildi"
+
+#: .\main\views.py:472
+msgid "employee deleted successfully"
+msgstr "Çalışan başarıyla silindi"
+
+#: .\main\views.py:553
+msgid "service updated successfully"
+msgstr "Hizmet başarıyla değiştirildi"
+
+#: .\main\views.py:572
+msgid "service deleted successfully"
+msgstr "Hizmet başarıyla silindi"
+
+#: .\main\views.py:617 .\main\views.py:699
+msgid "product added successfully"
+msgstr "Ürün başarıyla eklendi"
+
+#: .\main\views.py:641 .\main\views.py:723
+msgid "product updated successfully"
+msgstr "Ürün başarıyla değiştirildi"
+
+#: .\main\views.py:644
+msgid "product not updated"
+msgstr "Bir hata var, ürün güncellenmedi"
+
+#: .\main\views.py:662 .\main\views.py:741
+msgid "product deleted successfully"
+msgstr "Ürün başarıyla silindi"
+
+#: .\main\views.py:797
+msgid "customer added successfully"
+msgstr "Müşteri başarıyla eklendi"
+
+#: .\main\views.py:821
+msgid "customer updated successfully"
+msgstr "Müşteri başarıyla değiştirildi"
+
+#: .\main\views.py:839
+msgid "customer deleted successfully"
+msgstr "Müşteri başarıyla silindi"
+
+#: .\main\views.py:884
+msgid "provider added successfully"
+msgstr "Tedarikçi başarıyla eklendi"
+
+#: .\main\views.py:908
+msgid "provider updated successfully"
+msgstr "Tedarikçi başarıyla değiştirildi"
+
+#: .\main\views.py:926
+msgid "provider deleted successfully"
+msgstr "Tedarikçi başarıyla silindi"
+
+#: .\main\views.py:1663
+#, fuzzy
+#| msgid "order deleted successfully"
+msgid "Order created successfully"
+msgstr "Fatura başarıyla silindi"
+
+#: .\main\views.py:2008
+msgid "Credit note reason is required"
+msgstr ""
+
+#: .\main\views.py:2075
+#, fuzzy
+#| msgid "order deleted successfully"
+msgid "Credit note created successfully"
+msgstr "Fatura başarıyla silindi"
+
+#: .\main\views.py:2183
+msgid "No increases detected. Debit note not created."
+msgstr ""
+
+#: .\main\views.py:2255
+#, fuzzy
+#| msgid "order deleted successfully"
+msgid "Debit note created successfully"
+msgstr "Fatura başarıyla silindi"
+
+#: .\main\views.py:2817
+msgid "order deleted successfully"
+msgstr "Fatura başarıyla silindi"
+
+#: .\main\views.py:2978
+msgid "amount entered is greater than remaining amount for this employee"
+msgstr ""
+"Miktar, çalışanın kalan miktarından fazla, lütfen daha az bir miktar veya "
+"kalan komisyon tutarına eşit bir miktar girin"
+
+#: .\main\views.py:2990
+msgid "commission amount added successfully"
+msgstr "Komisyon ödemesi başarıyla eklendi"
+
+#: .\main\views.py:2993
+msgid ""
+"you can not edit commissions because shift is closed, try to reopen the last "
+"shift to be able to edit"
+msgstr ""
+"Maalesef, çalışma süresini sona erdirdiğiniz için bugünün komisyonlarını "
+"dağıtamazsınız, değişiklik için önceki çalışma süresini yeniden açın"
+
+#: .\main\views.py:3367
+msgid ""
+"you have already end the shift, please comeback once you start a new shift"
+msgstr ""
+"Çalışma süresini daha önce bitirdiniz, lütfen bir sonraki çalışma süresinde "
+"tekrar gelin"
+
+#: .\main\views.py:4358
+msgid "deduction updated successfully"
+msgstr "İndirim başarıyla değiştirildi"
+
+#: .\main\views.py:4493
+msgid "advance updated successfully"
+msgstr "Avans başarıyla değiştirildi"
+
+#: .\main\views.py:4552
+msgid ""
+"you cannot re-open the last shift because you've already make reckoning for "
+"the shift"
+msgstr ""
+
+#: .\main\views.py:4557
+msgid "you cannot re-open the last shift, please delete cashier feed first"
+msgstr ""
+
+#: .\main\views.py:4562
+msgid "you cannot re-open the last shift, please delete cashier deduct first"
+msgstr ""
+
+#: .\main\views.py:4651
+msgid "last shift re-opened successfully"
+msgstr "Önceki çalışma süresi başarıyla yeniden açıldı"
+
+#: .\main\views.py:4654
+msgid "there is no shift to re-open"
+msgstr "Yeniden açılacak daha önce çalışma süresi yok"
+
+#: .\main\views.py:5148 .\main\views.py:5667
+msgid ""
+"there is reckonings after this reckoning you cannot delete this reckoning "
+"unless you delete every reckoning after"
+msgstr ""
+
+#: .\main\views.py:5153 .\main\views.py:5672
+msgid ""
+"there is commissions reckonings after this reckoning you cannot delete this "
+"reckoning unless you delete every commission reckoning after"
+msgstr ""
+
+#: .\main\views.py:5259
+msgid "Reckoning has been deleted successfully"
+msgstr "Tasfiye başarıyla geri alındı"
+
+#: .\main\views.py:5260
+msgid "branch credit progress has been updated"
+msgstr "Şubenin kasasındaki hesap hareketleri düzenlendi"
+
+#: .\main\views.py:5261 .\main\views.py:5738
+msgid "cashier cash progress has been updated"
+msgstr "Kasiyerin kutusundaki hesap hareketleri düzenlendi"
+
+#: .\main\views.py:5262 .\main\views.py:5739
+msgid "employee commissions has been restored"
+msgstr "Çalışan komisyonları iade edildi"
+
+#: .\main\views.py:5736
+msgid "Commission reckoning has been deleted successfully"
+msgstr "Komisyon tasfiyesi başarıyla geri alındı"
+
+#: .\main\views.py:5737
+msgid "employee credit record has been deleted"
+msgstr "Kayıt, çalışanın bakiyesinden silindi"
+
+#: .\main\views.py:5885
+msgid "you can not add more than user per group"
+msgstr "Maalesef, aynı gruba birden fazla kullanıcı ekleyemezsiniz"
+
+#: .\main\views.py:5897
+msgid "user added successfully"
+msgstr "Kullanıcı başarıyla eklendi"
+
+#: .\main\views.py:6083 .\main\views.py:6103
+msgid "salary has been paid successfully"
+msgstr "Maaş başarıyla ödendi"
+
+#: .\main\views.py:6229
+msgid "employee has been paid and turned to inactive successfully"
+msgstr "Çalışan için tasfiye yapıldı ve durumu pasif olarak değiştirildi"
+
+#: .\main\views.py:6566
+msgid "service provider added successfully"
+msgstr "Servis sağlayıcı başarıyla eklendi"
+
+#: .\main\views.py:6598
+msgid "service provider updated successfully"
+msgstr "Servis sağlayıcı başarıyla değiştirildi"
+
+#: .\main\views.py:6616
+msgid "service provider deleted successfully"
+msgstr "Servis sağlayıcı başarıyla silindi"
+
+#: .\main\views.py:6650
+msgid "general expenses item added successfully"
+msgstr "Yeni bir genel gider kalemi eklendi"
+
+#: .\main\views.py:6671
+msgid "general expenses item updated successfully"
+msgstr "Genel gider kalemi başarıyla değiştirildi"
+
+#: .\main\views.py:6686
+msgid "general expenses item deleted successfully"
+msgstr "kalem başarıyla silindi"
+
+#: .\main\views.py:6740 .\main\views.py:6811
+msgid "general expense invoice added successfully"
+msgstr ""
+
+#: .\main\views.py:6761 .\main\views.py:6832
+msgid "general expense invoice deleted successfully"
+msgstr "Genel Gider Faturası başarıyla eklendi"
+
+#: .\main\views.py:6958
+msgid ""
+"the amount is greater than cashier cash, please enter amount less or equal "
+"to cashier cash"
+msgstr ""
+"tutar kasiyer kasasından daha fazla, lütfen tutarı daha az veya eşit girin "
+"kasiyer parasına"
+
+#: .\main\views.py:7058
+msgid "cashier feed has been deleted successfully"
+msgstr "kasiyer akışı başarıyla silindi"
+
+#: .\main\views.py:7119
+#, fuzzy
+#| msgid "Reckoning has been deleted successfully"
+msgid "cashier deduct has been deleted successfully"
+msgstr "Tasfiye başarıyla geri alındı"
+
+#: .\main\views.py:7680
+#, fuzzy
+#| msgid "user updated successfully"
+msgid "cashier permissions updated successfully"
+msgstr "Kullanıcı başarıyla değiştirildi"
+
+#: .\main\views.py:7991
+#, fuzzy
+#| msgid "deduction updated successfully"
+msgid "Salon information updated successfully."
+msgstr "İndirim başarıyla değiştirildi"
+
+#: .\main\views.py:8009
+#, fuzzy
+#| msgid "deduction updated successfully"
+msgid "Branch information updated successfully."
+msgstr "İndirim başarıyla değiştirildi"
+
+#: .\members\models-srbapp.py:50 .\members\models.py:52
+#: .\templates\base-old.html:209 .\templates\base.html:246
+#: .\templates\reports\print_reckoning.html:126
+msgid "cashier_cash"
+msgstr "Kasiyer kutusu"
+
+#: .\members\views.py:14
+msgid "Invalid credentials."
+msgstr ""
+
+#: .\members\views.py:28
+msgid "No salon assigned to this account."
+msgstr ""
+
+#: .\members\views.py:33
+msgid "Salon domain not configured."
+msgstr ""
+
+#: .\mysalon\settings.py:341
+msgid "Arabic"
+msgstr "العربية"
+
+#: .\mysalon\settings.py:342
+msgid "English"
+msgstr "English"
+
+#: .\mysalon\settings.py:343
+msgid "Turkish"
+msgstr "Türkçe"
+
+#: .\salon_twilio\forms.py:20
+msgid "Twilio Account SID"
+msgstr ""
+
+#: .\salon_twilio\forms.py:24
+msgid "Twilio Auth Token"
+msgstr ""
+
+#: .\salon_twilio\forms.py:30
+msgid "WhatsApp Number (e.g. +9665xxxxxxx)"
+msgstr ""
+
+#: .\salon_twilio\forms.py:45
+msgid "WhatsApp number must start with + and include country code."
+msgstr ""
+
+#: .\salon_twilio\forms.py:49
+msgid "WhatsApp number must contain digits only after +."
+msgstr ""
+
+#: .\salon_twilio\forms.py:52
+msgid "WhatsApp number is too short."
+msgstr ""
+
+#: .\salon_twilio\forms.py:63 .\whatsapp_app\forms.py:170
+#, fuzzy
+#| msgid "customers"
+msgid "Select Customers"
+msgstr "Müşteriler"
+
+#: .\salon_twilio\forms.py:69
+msgid "Write your WhatsApp message here..."
+msgstr ""
+
+#: .\salon_twilio\forms.py:72
+#: .\templates\salon_twilio\bulk_text_message.html:38
+msgid "Message Body"
+msgstr ""
+
+#: .\salon_twilio\views.py:55
+msgid "Twilio WhatsApp configuration saved."
+msgstr ""
+
+#: .\salon_twilio\views.py:121
+msgid "WhatsApp messages are being sent"
+msgstr ""
+
+#: .\subscriptions\forms.py:13 .\subscriptions\forms.py:18
+msgid "Days"
+msgstr "günler"
+
+#: .\subscriptions\forms.py:14 .\subscriptions\forms.py:19
+msgid "Price"
+msgstr "Fiyat"
+
+#: .\subscriptions\utils.py:43
+msgid "phone number is invalid"
+msgstr ""
+
+#: .\subscriptions\utils.py:51
+msgid "email is already existing"
+msgstr ""
+
+#: .\subscriptions\utils.py:55
+msgid "username is already existing"
+msgstr ""
+
+#: .\subscriptions\views.py:188 .\subscriptions\views.py:348
+msgid "subscription created..!"
+msgstr ""
+
+#: .\subscriptions\views.py:335 .\subscriptions\views.py:413
+msgid "paying amount is greater than the total amount"
+msgstr ""
+
+#: .\subscriptions\views.py:359 .\subscriptions\views.py:377
+#: .\subscriptions\views.py:395 .\subscriptions\views.py:461
+#: .\subscriptions\views.py:499
+msgid "successfull..!"
+msgstr ""
+
+#: .\subscriptions\views.py:425
+msgid "successful..!"
+msgstr ""
+
+#: .\subscriptions\views.py:433
+#: .\templates\subscriptions-old\view\invoice.html:194
+#: .\templates\subscriptions\view\invoice.html:354
+msgid "srb"
+msgstr ""
+
+#: .\templates\advances\create.html:9
+msgid "New advance"
+msgstr "Avans ekleyin"
+
+#: .\templates\advances\create.html:12 .\templates\advances\update.html:12
+#: .\templates\deductions\create.html:12 .\templates\deductions\update.html:12
+#: .\templates\orders\create.html:115
+#: .\templates\reports\advances_deductions_report.html:26
+#: .\templates\reports\detailed_employee_report.html:28
+#: .\templates\reports\employee_credits_report.html:27
+#: .\templates\reports\employee_report.html:27
+msgid "choose employee"
+msgstr "Çalışanı seçin"
+
+#: .\templates\advances\create.html:18 .\templates\advances\update.html:18
+msgid "enter advance amount"
+msgstr "Peşin miktarını giriniz"
+
+#: .\templates\advances\create.html:20 .\templates\advances\update.html:20
+#: .\templates\reports\branch_credit_progress.html:218
+#: .\templates\reports\branch_credit_progress.html:228
+msgid "enter statement"
+msgstr "Açıklamayı girin"
+
+#: .\templates\advances\create.html:22 .\templates\base-old.html:503
+#: .\templates\base-old.html:527 .\templates\base.html:806
+#: .\templates\base.html:830 .\templates\customers\create.html:13
+#: .\templates\deductions\create.html:22 .\templates\employees\create.html:13
+#: .\templates\general_expenses_items\create.html:13
+#: .\templates\incidental_products\create.html:13
+#: .\templates\products\create.html:13 .\templates\providers\create.html:13
+#: .\templates\service_providers\create.html:13
+#: .\templates\services\create.html:62
+#: .\templates\taxable_general_expenses\create.html:28
+#: .\templates\untaxable_general_expenses\create.html:28
+#: .\templates\users\create.html:13
+msgid "Add"
+msgstr "Ekle"
+
+#: .\templates\advances\delete_confirm.html:9
+msgid "Are you sure you want to delete this advance "
+msgstr "Avansı silmek istediğinizden emin misiniz?"
+
+#: .\templates\advances\delete_confirm.html:12
+#: .\templates\customers\delete_confirm.html:12
+#: .\templates\deductions\delete_confirm.html:12
+#: .\templates\employees\delete_confirm.html:12
+#: .\templates\general_expenses_items\delete_confirm.html:12
+#: .\templates\incidental_products\delete_confirm.html:12
+#: .\templates\incidental_purchases\delete_confirm.html:12
+#: .\templates\orders\delete_confirm.html:12
+#: .\templates\products\delete_confirm.html:12
+#: .\templates\providers\delete_confirm.html:12
+#: .\templates\purchases\delete_confirm.html:12
+#: .\templates\service_providers\delete_confirm.html:12
+#: .\templates\services\delete_confirm.html:12
+#: .\templates\taxable_general_expenses\delete_confirm.html:12
+#: .\templates\untaxable_general_expenses\delete_confirm.html:12
+msgid "No"
+msgstr "Hayır"
+
+#: .\templates\advances\delete_confirm.html:13
+#: .\templates\customers\delete_confirm.html:13
+#: .\templates\deductions\delete_confirm.html:13
+#: .\templates\employees\delete_confirm.html:13
+#: .\templates\general_expenses_items\delete_confirm.html:13
+#: .\templates\incidental_products\delete_confirm.html:13
+#: .\templates\incidental_purchases\delete_confirm.html:13
+#: .\templates\orders\delete_confirm.html:13
+#: .\templates\products\delete_confirm.html:13
+#: .\templates\providers\delete_confirm.html:13
+#: .\templates\purchases\delete_confirm.html:13
+#: .\templates\service_providers\delete_confirm.html:13
+#: .\templates\services\delete_confirm.html:13
+#: .\templates\taxable_general_expenses\delete_confirm.html:13
+#: .\templates\untaxable_general_expenses\delete_confirm.html:13
+msgid "Yes"
+msgstr "Evet"
+
+#: .\templates\advances\index.html:9 .\templates\base-old.html:241
+#: .\templates\base.html:282 .\templates\reports\salary_path_report.html:48
+msgid "advances"
+msgstr "Avanslar"
+
+#: .\templates\advances\index.html:10 .\templates\customers\index.html:10
+#: .\templates\deductions\index.html:10 .\templates\employees\index.html:10
+#: .\templates\general_expenses_items\index.html:10
+#: .\templates\incidental_products\index.html:10
+#: .\templates\products\index.html:10 .\templates\providers\index.html:10
+#: .\templates\service_providers\index.html:10
+#: .\templates\services\index.html:10
+#: .\templates\subscriptions-old\view\index.html:20
+#: .\templates\subscriptions\view\index.html:20
+#: .\templates\taxable_general_expenses\index.html:10
+#: .\templates\untaxable_general_expenses\index.html:10
+#: .\templates\users\index.html:10
+msgid "Create"
+msgstr "Yenisini oluştur"
+
+#: .\templates\advances\index.html:32
+#: .\templates\advances\print_advance.html:73
+msgid "advance amount"
+msgstr "Avans değeri"
+
+#: .\templates\advances\index.html:33
+#: .\templates\advances\print_advance.html:68
+#: .\templates\cashier\cashier_deducts.html:33
+#: .\templates\cashier\cashier_feeds.html:31
+#: .\templates\cashier\print_cashier_deduct.html:66
+#: .\templates\cashier\print_cashier_feed.html:65
+#: .\templates\cashier_reckoning.html:67
+#: .\templates\deductions\print_deduction.html:68 .\templates\reckoning.html:57
+#: .\templates\salary_reckoning.html:63
+msgid "statement"
+msgstr "Açıklama"
+
+#: .\templates\advances\index.html:54
+#: .\templates\cashier\cashier_deducts.html:58
+#: .\templates\cashier\cashier_feeds.html:56
+#: .\templates\commissions\days_report.html:88
+#: .\templates\deductions\index.html:54
+#: .\templates\employees\employees_reckonings_list.html:45
+#: .\templates\orders\deleted_orders.html:91 .\templates\orders\index.html:110
+#: .\templates\orders\sales_report.html:18
+#: .\templates\purchases\purchases_report.html:13
+#: .\templates\reports\commissions_reckoning_report.html:86
+#: .\templates\reports\profit_and_loss_date.html:186
+#: .\templates\reports\reckoning_report.html:86
+#: .\templates\subscriptions-old\view\invoice.html:288
+#: .\templates\subscriptions\view\invoice.html:360
+msgid "print"
+msgstr "Yazdır"
+
+#: .\templates\advances\index.html:55 .\templates\bookings\admin\index.html:74
+#: .\templates\customers\index.html:50 .\templates\deductions\index.html:55
+#: .\templates\general_expenses_items\index.html:49
+#: .\templates\incidental_products\index.html:48
+#: .\templates\incidental_purchases\index.html:58
+#: .\templates\orders\deleted_orders.html:92 .\templates\products\index.html:59
+#: .\templates\providers\index.html:48 .\templates\purchases\index.html:58
+#: .\templates\reports\commissions_reckoning_report.html:90
+#: .\templates\reports\reckoning_report.html:90
+#: .\templates\service_providers\index.html:52
+#: .\templates\services\index.html:58
+#: .\templates\taxable_general_expenses\index.html:64
+#: .\templates\untaxable_general_expenses\index.html:55
+msgid "Delete"
+msgstr "Sil"
+
+#: .\templates\advances\index.html:70 .\templates\advances\index.html:75
+#: .\templates\advances\index.html:176
+#: .\templates\bookings\admin\index.html:118
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:83
+#: .\templates\bookings\shift\index.html:121
+#: .\templates\cashier\cashier_cash_movement.html:103
+#: .\templates\cashier\cashier_cash_movement.html:107
+#: .\templates\cashier\cashier_cash_movement.html:223
+#: .\templates\cashier\cashier_deducts.html:74
+#: .\templates\cashier\cashier_deducts.html:78
+#: .\templates\cashier\cashier_deducts.html:191
+#: .\templates\cashier\cashier_feeds.html:72
+#: .\templates\cashier\cashier_feeds.html:76
+#: .\templates\cashier\cashier_feeds.html:189
+#: .\templates\commissions\days_report.html:105
+#: .\templates\commissions\days_report.html:109
+#: .\templates\commissions\days_report.html:185
+#: .\templates\commissions\index.html:152 .\templates\customers\index.html:65
+#: .\templates\customers\index.html:69 .\templates\customers\index.html:142
+#: .\templates\deductions\index.html:70 .\templates\deductions\index.html:75
+#: .\templates\deductions\index.html:176
+#: .\templates\employees\employees_reckonings_list.html:115
+#: .\templates\employees\index.html:84 .\templates\employees\index.html:88
+#: .\templates\employees\index.html:171
+#: .\templates\general_expenses_items\index.html:81
+#: .\templates\incidental_products\index.html:80
+#: .\templates\incidental_purchases\index.html:74
+#: .\templates\incidental_purchases\index.html:78
+#: .\templates\incidental_purchases\index.html:190
+#: .\templates\orders\deleted_orders.html:120
+#: .\templates\orders\deleted_orders.html:124
+#: .\templates\orders\deleted_orders.html:243 .\templates\orders\index.html:157
+#: .\templates\orders\index.html:161 .\templates\orders\index.html:284
+#: .\templates\orders\sales_report.html:178
+#: .\templates\orders\sales_report.html:182 .\templates\products\index.html:73
+#: .\templates\products\index.html:78 .\templates\products\index.html:144
+#: .\templates\providers\index.html:63 .\templates\providers\index.html:68
+#: .\templates\providers\index.html:131 .\templates\purchases\index.html:74
+#: .\templates\purchases\index.html:78 .\templates\purchases\index.html:164
+#: .\templates\purchases\purchases_report.html:117
+#: .\templates\purchases\purchases_report.html:121
+#: .\templates\purchases\purchases_report.html:212
+#: .\templates\reports\advances_deductions_report.html:189
+#: .\templates\reports\branch_credit_progress.html:148
+#: .\templates\reports\branch_credit_progress.html:152
+#: .\templates\reports\branch_credit_progress.html:329
+#: .\templates\reports\commissions_reckoning_report.html:109
+#: .\templates\reports\commissions_reckoning_report.html:114
+#: .\templates\reports\commissions_reckoning_report.html:193
+#: .\templates\reports\detailed_employee_report.html:463
+#: .\templates\reports\employee_credits_report.html:127
+#: .\templates\reports\employee_credits_report.html:131
+#: .\templates\reports\employee_credits_report.html:283
+#: .\templates\reports\employee_report.html:309
+#: .\templates\reports\profit_and_loss_date.html:260
+#: .\templates\reports\profit_and_loss_report.html:245
+#: .\templates\reports\purchases_tax_report.html:175
+#: .\templates\reports\reckoning_report.html:109
+#: .\templates\reports\reckoning_report.html:114
+#: .\templates\reports\reckoning_report.html:193
+#: .\templates\reports\salary_path_report.html:258
+#: .\templates\reports\sales_tax_report.html:171
+#: .\templates\reports\services_report.html:63
+#: .\templates\reports\services_report.html:68
+#: .\templates\reports\services_report.html:139
+#: .\templates\reports\total_commissions_report.html:216
+#: .\templates\service_providers\index.html:67
+#: .\templates\service_providers\index.html:72
+#: .\templates\service_providers\index.html:136
+#: .\templates\services\index.html:73 .\templates\services\index.html:78
+#: .\templates\services\index.html:142
+#: .\templates\subscriptions-old\view\index.html:131
+#: .\templates\subscriptions\view\index.html:144
+#: .\templates\taxable_general_expenses\index.html:80
+#: .\templates\taxable_general_expenses\index.html:84
+#: .\templates\taxable_general_expenses\index.html:157
+#: .\templates\untaxable_general_expenses\index.html:71
+#: .\templates\untaxable_general_expenses\index.html:75
+#: .\templates\untaxable_general_expenses\index.html:149
+#: .\templates\users\index.html:120
+msgid "previous"
+msgstr "Önceki"
+
+#: .\templates\advances\index.html:94 .\templates\advances\index.html:99
+#: .\templates\advances\index.html:177
+#: .\templates\bookings\admin\index.html:119
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:84
+#: .\templates\bookings\order\branch.html:57
+#: .\templates\bookings\order\date.html:328
+#: .\templates\bookings\order\employee.html:72
+#: .\templates\bookings\order\salon.html:46
+#: .\templates\bookings\order\service.html:74
+#: .\templates\bookings\shift\index.html:122
+#: .\templates\cashier\cashier_cash_movement.html:137
+#: .\templates\cashier\cashier_cash_movement.html:141
+#: .\templates\cashier\cashier_cash_movement.html:224
+#: .\templates\cashier\cashier_deducts.html:108
+#: .\templates\cashier\cashier_deducts.html:112
+#: .\templates\cashier\cashier_deducts.html:192
+#: .\templates\cashier\cashier_feeds.html:106
+#: .\templates\cashier\cashier_feeds.html:110
+#: .\templates\cashier\cashier_feeds.html:190
+#: .\templates\commissions\days_report.html:144
+#: .\templates\commissions\days_report.html:148
+#: .\templates\commissions\days_report.html:186
+#: .\templates\commissions\index.html:153 .\templates\customers\index.html:99
+#: .\templates\customers\index.html:103 .\templates\customers\index.html:143
+#: .\templates\deductions\index.html:94 .\templates\deductions\index.html:99
+#: .\templates\deductions\index.html:177
+#: .\templates\employees\employees_reckonings_list.html:116
+#: .\templates\employees\index.html:118 .\templates\employees\index.html:122
+#: .\templates\employees\index.html:172
+#: .\templates\general_expenses_items\index.html:82
+#: .\templates\incidental_products\index.html:81
+#: .\templates\incidental_purchases\index.html:108
+#: .\templates\incidental_purchases\index.html:112
+#: .\templates\incidental_purchases\index.html:191
+#: .\templates\orders\deleted_orders.html:154
+#: .\templates\orders\deleted_orders.html:158
+#: .\templates\orders\deleted_orders.html:244 .\templates\orders\index.html:195
+#: .\templates\orders\index.html:199 .\templates\orders\index.html:285
+#: .\templates\orders\sales_report.html:217
+#: .\templates\orders\sales_report.html:221 .\templates\products\index.html:97
+#: .\templates\products\index.html:102 .\templates\products\index.html:145
+#: .\templates\providers\index.html:87 .\templates\providers\index.html:92
+#: .\templates\providers\index.html:132 .\templates\purchases\index.html:108
+#: .\templates\purchases\index.html:112 .\templates\purchases\index.html:165
+#: .\templates\purchases\purchases_report.html:156
+#: .\templates\purchases\purchases_report.html:160
+#: .\templates\purchases\purchases_report.html:213
+#: .\templates\reports\advances_deductions_report.html:190
+#: .\templates\reports\branch_credit_progress.html:182
+#: .\templates\reports\branch_credit_progress.html:186
+#: .\templates\reports\branch_credit_progress.html:330
+#: .\templates\reports\commissions_reckoning_report.html:135
+#: .\templates\reports\commissions_reckoning_report.html:140
+#: .\templates\reports\commissions_reckoning_report.html:194
+#: .\templates\reports\detailed_employee_report.html:464
+#: .\templates\reports\employee_credits_report.html:161
+#: .\templates\reports\employee_credits_report.html:165
+#: .\templates\reports\employee_credits_report.html:284
+#: .\templates\reports\employee_report.html:310
+#: .\templates\reports\profit_and_loss_date.html:261
+#: .\templates\reports\profit_and_loss_report.html:246
+#: .\templates\reports\purchases_tax_report.html:176
+#: .\templates\reports\reckoning_report.html:135
+#: .\templates\reports\reckoning_report.html:140
+#: .\templates\reports\reckoning_report.html:194
+#: .\templates\reports\salary_path_report.html:259
+#: .\templates\reports\sales_tax_report.html:172
+#: .\templates\reports\services_report.html:87
+#: .\templates\reports\services_report.html:92
+#: .\templates\reports\services_report.html:140
+#: .\templates\reports\total_commissions_report.html:217
+#: .\templates\service_providers\index.html:91
+#: .\templates\service_providers\index.html:96
+#: .\templates\service_providers\index.html:137
+#: .\templates\services\index.html:97 .\templates\services\index.html:102
+#: .\templates\services\index.html:143
+#: .\templates\subscriptions-old\add\branch.html:85
+#: .\templates\subscriptions-old\add\cachier.html:55
+#: .\templates\subscriptions-old\add\index.html:114
+#: .\templates\subscriptions-old\add\manager.html:56
+#: .\templates\subscriptions-old\view\index.html:132
+#: .\templates\subscriptions\add\branch.html:85
+#: .\templates\subscriptions\add\cachier.html:56
+#: .\templates\subscriptions\add\cashier_new.html:56
+#: .\templates\subscriptions\add\index.html:115
+#: .\templates\subscriptions\add\manager.html:57
+#: .\templates\subscriptions\add\manager_new.html:56
+#: .\templates\subscriptions\view\index.html:145
+#: .\templates\taxable_general_expenses\index.html:114
+#: .\templates\taxable_general_expenses\index.html:118
+#: .\templates\taxable_general_expenses\index.html:158
+#: .\templates\untaxable_general_expenses\index.html:105
+#: .\templates\untaxable_general_expenses\index.html:109
+#: .\templates\untaxable_general_expenses\index.html:150
+#: .\templates\users\index.html:121
+msgid "next"
+msgstr "Sonraki"
+
+#: .\templates\advances\index.html:110 .\templates\bookings\admin\index.html:83
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:51
+#: .\templates\bookings\dashboard\index.html:109
+#: .\templates\cashier\cashier_cash_movement.html:152
+#: .\templates\cashier\cashier_deducts.html:123
+#: .\templates\cashier\cashier_feeds.html:121
+#: .\templates\cashier_reckoning.html:118
+#: .\templates\commissions\days_report.html:158
+#: .\templates\commissions\index.html:79 .\templates\customers\index.html:114
+#: .\templates\deductions\index.html:110
+#: .\templates\employees\employees_reckonings_list.html:52
+#: .\templates\employees\index.html:132
+#: .\templates\general_expenses_items\index.html:56
+#: .\templates\incidental_products\index.html:55
+#: .\templates\incidental_purchases\index.html:124
+#: .\templates\orders\deleted_orders.html:169 .\templates\orders\index.html:210
+#: .\templates\orders\sales_report.html:233
+#: .\templates\pdf_prints\print_purchases_report.html:100
+#: .\templates\pdf_prints\print_sales_report.html:138
+#: .\templates\products\index.html:113 .\templates\providers\index.html:103
+#: .\templates\purchases\index.html:124
+#: .\templates\purchases\purchases_report.html:171
+#: .\templates\reckoning.html:150
+#: .\templates\reports\advances_deductions_report.html:106
+#: .\templates\reports\advances_deductions_report.html:186
+#: .\templates\reports\branch_credit_progress.html:197
+#: .\templates\reports\commissions_reckoning_report.html:151
+#: .\templates\reports\detailed_employee_report.html:108
+#: .\templates\reports\detailed_employee_report.html:460
+#: .\templates\reports\employee_credits_report.html:175
+#: .\templates\reports\employee_credits_report.html:280
+#: .\templates\reports\employee_report.html:122
+#: .\templates\reports\profit_and_loss_report.html:178
+#: .\templates\reports\purchases_tax_report.html:85
+#: .\templates\reports\reckoning_report.html:151
+#: .\templates\reports\salary_path_report.html:166
+#: .\templates\reports\sales_tax_report.html:81
+#: .\templates\reports\services_report.html:103
+#: .\templates\reports\total_commissions_report.html:126
+#: .\templates\salary_reckoning.html:117
+#: .\templates\service_providers\index.html:108
+#: .\templates\services\index.html:113
+#: .\templates\subscriptions-old\view\index.html:70
+#: .\templates\subscriptions\view\index.html:83
+#: .\templates\taxable_general_expenses\index.html:129
+#: .\templates\untaxable_general_expenses\index.html:119
+#: .\templates\users\index.html:57
+msgid "No data"
+msgstr "Veri yok"
+
+#: .\templates\advances\index.html:174 .\templates\bookings\admin\index.html:24
+#: .\templates\bookings\admin\index.html:107
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:72
+#: .\templates\bookings\shift\index.html:110
+#: .\templates\cashier\cashier_cash_movement.html:41
+#: .\templates\cashier\cashier_cash_movement.html:221
+#: .\templates\cashier\cashier_deducts.html:189
+#: .\templates\cashier\cashier_feeds.html:187
+#: .\templates\cashier_reckoning.html:42
+#: .\templates\commissions\days_report.html:49
+#: .\templates\commissions\days_report.html:183
+#: .\templates\commissions\index.html:141 .\templates\customers\index.html:140
+#: .\templates\deductions\index.html:174
+#: .\templates\employees\employees_reckonings_list.html:104
+#: .\templates\employees\index.html:169
+#: .\templates\general_expenses_items\index.html:70
+#: .\templates\incidental_products\index.html:69
+#: .\templates\incidental_purchases\index.html:188
+#: .\templates\orders\deleted_orders.html:241 .\templates\orders\index.html:282
+#: .\templates\orders\sales_report.html:64 .\templates\products\index.html:141
+#: .\templates\providers\index.html:129 .\templates\purchases\index.html:162
+#: .\templates\purchases\purchases_report.html:54
+#: .\templates\purchases\purchases_report.html:210
+#: .\templates\reckoning.html:41
+#: .\templates\reports\advances_deductions_report.html:47
+#: .\templates\reports\advances_deductions_report.html:178
+#: .\templates\reports\branch_credit_progress.html:63
+#: .\templates\reports\branch_credit_progress.html:327
+#: .\templates\reports\commissions_reckoning_report.html:21
+#: .\templates\reports\commissions_reckoning_report.html:183
+#: .\templates\reports\detailed_employee_report.html:49
+#: .\templates\reports\detailed_employee_report.html:452
+#: .\templates\reports\employee_credits_report.html:59
+#: .\templates\reports\employee_credits_report.html:272
+#: .\templates\reports\employee_report.html:48
+#: .\templates\reports\employee_report.html:298
+#: .\templates\reports\profit_and_loss_date.html:91
+#: .\templates\reports\profit_and_loss_date.html:249
+#: .\templates\reports\profit_and_loss_report.html:80
+#: .\templates\reports\profit_and_loss_report.html:234
+#: .\templates\reports\purchases_tax_report.html:31
+#: .\templates\reports\purchases_tax_report.html:164
+#: .\templates\reports\reckoning_report.html:21
+#: .\templates\reports\reckoning_report.html:183
+#: .\templates\reports\salary_path_report.html:32
+#: .\templates\reports\salary_path_report.html:247
+#: .\templates\reports\sales_tax_report.html:31
+#: .\templates\reports\sales_tax_report.html:160
+#: .\templates\reports\services_report.html:137
+#: .\templates\reports\total_commissions_report.html:53
+#: .\templates\reports\total_commissions_report.html:205
+#: .\templates\salary_reckoning.html:49
+#: .\templates\service_providers\index.html:134
+#: .\templates\services\index.html:140
+#: .\templates\subscriptions-old\view\index.html:120
+#: .\templates\subscriptions\view\index.html:133
+#: .\templates\taxable_general_expenses\index.html:155
+#: .\templates\untaxable_general_expenses\index.html:147
+#: .\templates\users\index.html:109
+msgid "search"
+msgstr "Ara"
+
+#: .\templates\advances\print_advance.html:80
+#: .\templates\commissions\report.html:163
+#: .\templates\deductions\print_deduction.html:80
+#: .\templates\employees\print_employee_reckoning.html:85
+#: .\templates\reports\print_cashier_reckoning.html:56
+#: .\templates\reports\salary_path_report.html:50
+msgid "signature"
+msgstr "Çalışan imzası"
+
+#: .\templates\advances\print_advance.html:81
+#: .\templates\cashier\print_cashier_deduct.html:79
+#: .\templates\cashier\print_cashier_feed.html:78
+#: .\templates\commissions\report.html:188
+#: .\templates\deductions\print_deduction.html:81
+#: .\templates\employees\print_employee_reckoning.html:86
+#: .\templates\reports\print_cashier_reckoning.html:95
+#: .\templates\reports\print_reckoning.html:142
+#: .\templates\reports\salary_path_report.html:212
+msgid "cashier signature"
+msgstr "Kasiyer imzası"
+
+#: .\templates\advances\update.html:9
+msgid "Update advance"
+msgstr "Avans düzenlenmesi"
+
+#: .\templates\advances\update.html:22
+#: .\templates\bookings\profile\index.html:17
+#: .\templates\bookings\settings\index.html:11
+#: .\templates\bookings\shift\index.html:11
+#: .\templates\customers\update.html:13 .\templates\deductions\update.html:22
+#: .\templates\employees\update.html:13
+#: .\templates\general_expenses_items\update.html:13
+#: .\templates\incidental_products\update.html:13
+#: .\templates\incidental_purchases\update.html:13
+#: .\templates\permissions\manage.html:101 .\templates\products\update.html:13
+#: .\templates\providers\update.html:13 .\templates\purchases\update.html:13
+#: .\templates\service_providers\update.html:13
+#: .\templates\services\update.html:63
+#: .\templates\taxable_general_expenses\update.html:25
+#: .\templates\untaxable_general_expenses\update.html:25
+#: .\templates\users\update.html:31
+msgid "Update"
+msgstr "Güncelleme"
+
+#: .\templates\authenticate\login.html:48
+#: .\templates\bookings\register\index.html:45
+msgid "welcome back"
+msgstr "Hoşgeldiniz"
+
+#: .\templates\authenticate\login.html:49
+#, fuzzy
+#| msgid "enter your username and password to login"
+msgid "enter your phone number and password to login"
+msgstr "Giriş yapmak için kullanıcı adınızı ve şifrenizi girin"
+
+#: .\templates\authenticate\login.html:72
+msgid "sign in"
+msgstr "Oturum aç"
+
+#: .\templates\authenticate\select_branch.html:49
+msgid "please select a branch to login"
+msgstr "Şube seçin"
+
+#: .\templates\authenticate\select_branch.html:63
+msgid "you have no active subscriptions"
+msgstr "aktif aboneliğiniz yok"
+
+#: .\templates\base-old.html:18 .\templates\base.html:18
+#: .\templates\pdf_prints\print_purchases_report.html:102
+#: .\templates\pdf_prints\print_sales_report.html:140
+msgid "SRB"
+msgstr "SRB Programı"
+
+#: .\templates\base-old.html:86 .\templates\base.html:89
+msgid "Barbershop Management System"
+msgstr ""
+
+#: .\templates\base-old.html:102 .\templates\base.html:119
+msgid "dashboard"
+msgstr "Kontrol Paneli"
+
+#: .\templates\base-old.html:112 .\templates\base.html:129
+#: .\templates\employees\index.html:9 .\templates\site\branch_details.html:103
+msgid "Employees"
+msgstr "Çalışanlar"
+
+#: .\templates\base-old.html:118 .\templates\base.html:135
+msgid "All employees"
+msgstr "Çalışan Listesi"
+
+#: .\templates\base-old.html:119 .\templates\base-old.html:402
+#: .\templates\base.html:136 .\templates\base.html:672
+#: .\templates\reports\employee_credits_report.html:19
+msgid "employee credit report"
+msgstr "Çalışan bakiyesi"
+
+#: .\templates\base-old.html:120 .\templates\base.html:137
+#: .\templates\reports\profit_and_loss_date.html:151
+msgid "salaries"
+msgstr "Maaşlar"
+
+#: .\templates\base-old.html:121 .\templates\base.html:138
+msgid "reckonings history"
+msgstr "Tasfiye kaydı"
+
+#: .\templates\base-old.html:123 .\templates\base.html:141
+#: .\templates\commissions\index.html:9
+#: .\templates\reports\print_reckoning.html:61
+#: .\templates\reports\profit_and_loss_date.html:155
+msgid "commissions"
+msgstr "Çalışan komisyonları"
+
+#: .\templates\base-old.html:131 .\templates\base.html:151
+#: .\templates\orders\index.html:9
+msgid "orders"
+msgstr "Satış faturaları"
+
+#: .\templates\base-old.html:140 .\templates\base.html:161
+#: .\templates\orders\deleted_orders.html:9
+msgid "deleted orders"
+msgstr "silinen siparişler"
+
+#: .\templates\base-old.html:149 .\templates\base.html:171
+msgid "pos"
+msgstr "Satış Noktası"
+
+#: .\templates\base-old.html:157 .\templates\base.html:181
+#: .\templates\customers\index.html:9
+msgid "customers"
+msgstr "Müşteriler"
+
+#: .\templates\base-old.html:165 .\templates\base.html:191
+msgid "porviders"
+msgstr "Tedarikçiler"
+
+#: .\templates\base-old.html:173 .\templates\base.html:201
+msgid "service porviders"
+msgstr "Kamu Hizmeti Sağlayıcıları"
+
+#: .\templates\base-old.html:181 .\templates\base.html:210
+#: .\templates\cashier\cashier_cash_movement.html:55
+#: .\templates\cashier\index.html:1192 .\templates\cashier\index.html:1316
+#: .\templates\reports\branch_credit_progress.html:80
+msgid "purchases"
+msgstr "Alımlar ve Giderler"
+
+#: .\templates\base-old.html:185 .\templates\base.html:215
+#: .\templates\purchases\index.html:9
+#: .\templates\reports\print_reckoning.html:60
+#: .\templates\reports\profit_and_loss_date.html:136
+msgid "products purchases"
+msgstr "Ürün Alımları"
+
+#: .\templates\base-old.html:186 .\templates\base.html:218
+#: .\templates\cashier\cashier_cash_movement.html:56
+#: .\templates\incidental_purchases\index.html:9
+#: .\templates\reports\branch_credit_progress.html:81
+#: .\templates\reports\print_reckoning.html:59
+#: .\templates\reports\profit_and_loss_date.html:132
+msgid "incidental purchases"
+msgstr "Küçük satın alımlar"
+
+#: .\templates\base-old.html:190 .\templates\base.html:224
+#: .\templates\reports\profit_and_loss_date.html:140
+msgid "general expenses"
+msgstr "Genel Giderler"
+
+#: .\templates\base-old.html:197 .\templates\base.html:231
+msgid "taxable"
+msgstr "Vergiye tabi"
+
+#: .\templates\base-old.html:198 .\templates\base.html:232
+msgid "untaxable"
+msgstr "Vergiye tabi değil"
+
+#: .\templates\base-old.html:218 .\templates\base.html:256
+msgid "branch credit"
+msgstr "Şube Kasası"
+
+#: .\templates\base-old.html:222 .\templates\base.html:260
+#: .\templates\cashier\index.html:293
+msgid "branch credit amount"
+msgstr "Kasa bakiyesi"
+
+#: .\templates\base-old.html:223 .\templates\base.html:261
+#: .\templates\cashier\cashier_feeds.html:9
+msgid "cashier feeds"
+msgstr "Kasiyer beslenme günlüğü"
+
+#: .\templates\base-old.html:224 .\templates\base.html:262
+#: .\templates\cashier\cashier_deducts.html:9
+#, fuzzy
+#| msgid "cashier feeds"
+msgid "cashier deducts"
+msgstr "Kasiyer beslenme günlüğü"
+
+#: .\templates\base-old.html:233 .\templates\base.html:272
+#: .\templates\deductions\index.html:9
+#: .\templates\reports\reckoning_report.html:53
+#: .\templates\reports\salary_path_report.html:47
+msgid "deductions"
+msgstr "İndirimler"
+
+#: .\templates\base-old.html:250 .\templates\base-old.html:392
+#: .\templates\base.html:292 .\templates\base.html:662
+msgid "reports"
+msgstr "Raporlar"
+
+#: .\templates\base-old.html:255 .\templates\base-old.html:395
+#: .\templates\base.html:298 .\templates\base.html:665
+#: .\templates\commissions\days_report.html:9
+msgid "days report"
+msgstr "Günlük raporu"
+
+#: .\templates\base-old.html:257 .\templates\base-old.html:396
+#: .\templates\base.html:301 .\templates\base.html:666
+#: .\templates\orders\sales_report.html:10
+#: .\templates\pdf_prints\print_sales_report.html:45
+msgid "sales report"
+msgstr "Satış raporu"
+
+#: .\templates\base-old.html:258 .\templates\base.html:307
+#: .\templates\pdf_prints\print_purchases_report.html:45
+#: .\templates\purchases\purchases_report.html:10
+#, fuzzy
+#| msgid "purchases tax report"
+msgid "purchases report"
+msgstr "Vergi Raporu (Alımlar)"
+
+#: .\templates\base-old.html:259 .\templates\base-old.html:397
+#: .\templates\base.html:312 .\templates\base.html:667
+#: .\templates\reports\total_commissions_report.html:9
+msgid "total commissions report"
+msgstr "Toplam komisyon raporu"
+
+#: .\templates\base-old.html:260 .\templates\base-old.html:398
+#: .\templates\base.html:315 .\templates\base.html:668
+#: .\templates\reports\employee_report.html:9
+msgid "total employee report"
+msgstr "Çalışan Raporu (Özet)"
+
+#: .\templates\base-old.html:261 .\templates\base-old.html:399
+#: .\templates\base.html:318 .\templates\base.html:669
+#: .\templates\reports\detailed_employee_report.html:10
+msgid "detailed employee report"
+msgstr "Çalışan Raporu (Ayrıntılı)"
+
+#: .\templates\base-old.html:262 .\templates\base-old.html:400
+#: .\templates\base.html:321 .\templates\base.html:670
+#: .\templates\reports\sales_tax_report.html:9
+msgid "sales tax report"
+msgstr "Vergi Raporu (Satış)"
+
+#: .\templates\base-old.html:263 .\templates\base-old.html:401
+#: .\templates\base.html:324 .\templates\base.html:671
+#: .\templates\reports\purchases_tax_report.html:9
+msgid "purchases tax report"
+msgstr "Vergi Raporu (Alımlar)"
+
+#: .\templates\base-old.html:264 .\templates\base.html:327
+#: .\templates\reports\print_reckoning.html:49
+#: .\templates\reports\reckoning_report.html:9
+msgid "reckoning report"
+msgstr "Hesap kapatma raporu"
+
+#: .\templates\base-old.html:265 .\templates\base.html:330
+#: .\templates\reports\salary_path_report.html:5
+#: .\templates\reports\salary_path_report.html:12
+msgid "salary path report"
+msgstr "Bordro raporu"
+
+#: .\templates\base-old.html:266 .\templates\base.html:333
+#: .\templates\reports\advances_deductions_report.html:19
+#, fuzzy
+#| msgid "Update deduction"
+msgid "advances and deductions report"
+msgstr "İndirimi düzenle"
+
+#: .\templates\base-old.html:269 .\templates\base.html:336
+#: .\templates\reports\commissions_reckoning_report.html:9
+#: .\templates\reports\print_cashier_reckoning.html:49
+msgid "commission reckoning report"
+msgstr "Komisyon tasfiye raporu"
+
+#: .\templates\base-old.html:274 .\templates\base-old.html:292
+#: .\templates\base.html:345 .\templates\base.html:364
+#: .\templates\bookings\settings\index.html:10
+msgid "settings"
+msgstr "Ayarlar"
+
+#: .\templates\base-old.html:282 .\templates\base-old.html:290
+#: .\templates\base.html:354 .\templates\base.html:362
+msgid "bookings"
+msgstr ""
+
+#: .\templates\base-old.html:291 .\templates\base.html:363
+#: .\templates\bookings\shift\index.html:10
+#, fuzzy
+#| msgid "shift status"
+msgid "shifts"
+msgstr "Çalışma süresi durumu"
+
+#: .\templates\base-old.html:293 .\templates\base.html:365
+#: .\templates\bookings\admin\slotes\slotes.html:14
+#, fuzzy
+#| msgid "sales"
+msgid "slotes"
+msgstr "Satışlar"
+
+#: .\templates\base-old.html:294 .\templates\base.html:366
+msgid "make booking"
+msgstr ""
+
+#: .\templates\base-old.html:295 .\templates\base.html:367
+#, fuzzy
+#| msgid "branch"
+msgid "copy branch link"
+msgstr "Şube"
+
+#: .\templates\base-old.html:320 .\templates\base.html:398
+#: .\templates\incidental_products\index.html:9
+msgid "incidental products"
+msgstr "Muhtelif Ürünler"
+
+#: .\templates\base-old.html:328 .\templates\base.html:408
+#: .\templates\general_expenses_items\index.html:9
+msgid "general expenses items"
+msgstr "Genel gider kalemleri"
+
+#: .\templates\base-old.html:337 .\templates\base.html:418
+#: .\templates\users\index.html:9
+msgid "users"
+msgstr "Kullanıcılar"
+
+#: .\templates\base-old.html:344 .\templates\base.html:508
+msgid "support"
+msgstr ""
+
+#: .\templates\base-old.html:352 .\templates\base.html:516
+#: .\templates\subscriptions-old\view\subscription_view.html:173
+#: .\templates\subscriptions\view\subscription_view.html:178
+#, fuzzy
+#| msgid "deductions"
+msgid "subscriptions"
+msgstr "İndirimler"
+
+#: .\templates\base-old.html:360 .\templates\base.html:524
+#, fuzzy
+#| msgid "deductions"
+msgid "add subscriptions"
+msgstr "İndirimler"
+
+#: .\templates\base-old.html:387
+#: .\templates\bookings\templates\navigation.html:28
+#: .\templates\subscriptions-old\templates\navigation.html:35
+#: .\templates\subscriptions\templates\navigation.html:35
+msgid "switch"
+msgstr "Değişiklik"
+
+#: .\templates\base-old.html:403 .\templates\base.html:673
+msgid "branch credit report"
+msgstr "Şube Bakiye Raporu"
+
+#: .\templates\base-old.html:411 .\templates\base.html:681
+#: .\templates\bookings\templates\navigation.html:35
+#: .\templates\subscriptions-old\templates\navigation.html:43
+#: .\templates\subscriptions\templates\navigation.html:43
+msgid "logout"
+msgstr "Çıkış yap"
+
+#: .\templates\base-old.html:466 .\templates\base.html:769
+#: .\templates\whatsapp_app\send_test_message.html:68
+msgid "search_with_phone"
+msgstr "Cep telefonu numarasına göre ara"
+
+#: .\templates\base-old.html:490 .\templates\base.html:793
+msgid "create new customer"
+msgstr "Yeni müşteri"
+
+#: .\templates\base-old.html:514 .\templates\base.html:817
+msgid "create new provider"
+msgstr "Yeni tedarikçi"
+
+#: .\templates\base.html:304 .\templates\reports\services_report.html:10
+#, fuzzy
+#| msgid "sales report"
+msgid "services report"
+msgstr "Satış raporu"
+
+#: .\templates\base.html:339 .\templates\reports\profit_and_loss_date.html:60
+#: .\templates\reports\profit_and_loss_date.html:100
+#: .\templates\reports\profit_and_loss_report.html:50
+msgid "Profit_and_loss_report"
+msgstr ""
+
+#: .\templates\base.html:426
+#, fuzzy
+#| msgid "commissions"
+msgid "permissions"
+msgstr "Çalışan komisyonları"
+
+#: .\templates\base.html:434 .\templates\salon\salon_update.html:9
+#, fuzzy
+#| msgid "salon"
+msgid "Salon Settings"
+msgstr "Salon"
+
+#: .\templates\base.html:442 .\templates\salon\branch_update.html:9
+#, fuzzy
+#| msgid "branch"
+msgid "Branch Settings"
+msgstr "Şube"
+
+#: .\templates\base.html:450
+msgid "zatca"
+msgstr ""
+
+#: .\templates\base.html:478
+#, fuzzy
+#| msgid "tax number"
+msgid "Whatsapp"
+msgstr "vergi numarası"
+
+#: .\templates\base.html:484
+msgid "Watsapp Config"
+msgstr ""
+
+#: .\templates\base.html:489 .\templates\salon_twilio\bulk_text_message.html:43
+#: .\templates\whatsapp_app\send_test_message.html:54
+msgid "Send Message"
+msgstr ""
+
+#: .\templates\base.html:490
+msgid "All Messages"
+msgstr ""
+
+#: .\templates\base.html:500
+msgid "Ask Ai"
+msgstr ""
+
+#: .\templates\base.html:529 .\templates\base.html:537
+#: .\templates\subscriptions-old\packages\index.html:14
+#: .\templates\subscriptions\packages\index.html:14
+msgid "packages"
+msgstr ""
+
+#: .\templates\base.html:706
+msgid "Developed with"
+msgstr ""
+
+#: .\templates\base.html:708
+msgid "by"
+msgstr ""
+
+#: .\templates\base.html:938
+msgid "verifying..."
+msgstr ""
+
+#: .\templates\bookings\admin\calendar_view.html:7
+#: .\templates\bookings\admin\index.html:8
+msgid "booking today"
+msgstr ""
+
+#: .\templates\bookings\admin\calendar_view.html:9
+msgid "view list"
+msgstr ""
+
+#: .\templates\bookings\admin\calendar_view.html:47
+#: .\templates\bookings\admin\index.html:46
+msgid "Booked by admin"
+msgstr ""
+
+#: .\templates\bookings\admin\calendar_view.html:56
+#: .\templates\subscriptions-old\packages\index.html:32
+#: .\templates\subscriptions\packages\index.html:32
+#: .\templates\subscriptions\update\branch.html:94
+#: .\templates\subscriptions\update\salon.html:67
+msgid "cancel"
+msgstr ""
+
+#: .\templates\bookings\admin\calendar_view.html:57
+#, fuzzy
+#| msgid "total invoices"
+msgid "to invoice"
+msgstr "fatura sayısı"
+
+#: .\templates\bookings\admin\calendar_view.html:80
+msgid "No schedule today"
+msgstr ""
+
+#: .\templates\bookings\admin\index.html:10
+msgid "calendar view"
+msgstr ""
+
+#: .\templates\bookings\admin\index.html:17
+msgid "New bookings"
+msgstr ""
+
+#: .\templates\bookings\admin\index.html:35
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:19
+#: .\templates\bookings\dashboard\index.html:64
+#, fuzzy
+#| msgid "image"
+msgid "time"
+msgstr "Resim"
+
+#: .\templates\bookings\admin\index.html:72
+#, fuzzy
+#| msgid "Create invoice"
+msgid "create invoice"
+msgstr "Fatura oluştur"
+
+#: .\templates\bookings\admin\index.html:106
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:71
+#: .\templates\bookings\shift\index.html:109
+#: .\templates\commissions\index.html:140
+#: .\templates\employees\employees_reckonings_list.html:103
+#: .\templates\general_expenses_items\index.html:69
+#: .\templates\incidental_products\index.html:68
+#: .\templates\reports\advances_deductions_report.html:177
+#: .\templates\reports\commissions_reckoning_report.html:182
+#: .\templates\reports\detailed_employee_report.html:451
+#: .\templates\reports\employee_credits_report.html:271
+#: .\templates\reports\employee_report.html:297
+#: .\templates\reports\profit_and_loss_date.html:248
+#: .\templates\reports\profit_and_loss_report.html:233
+#: .\templates\reports\purchases_tax_report.html:163
+#: .\templates\reports\reckoning_report.html:182
+#: .\templates\reports\salary_path_report.html:246
+#: .\templates\reports\sales_tax_report.html:159
+#: .\templates\reports\total_commissions_report.html:204
+#: .\templates\subscriptions-old\view\index.html:119
+#: .\templates\subscriptions\view\index.html:132
+#: .\templates\users\index.html:108
+msgid "processing"
+msgstr "İşlemde"
+
+#: .\templates\bookings\admin\index.html:108
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:73
+#: .\templates\bookings\shift\index.html:111
+#: .\templates\commissions\index.html:142
+#: .\templates\employees\employees_reckonings_list.html:105
+#: .\templates\general_expenses_items\index.html:71
+#: .\templates\incidental_products\index.html:70
+#: .\templates\products\index.html:142
+#: .\templates\reports\advances_deductions_report.html:179
+#: .\templates\reports\commissions_reckoning_report.html:184
+#: .\templates\reports\detailed_employee_report.html:453
+#: .\templates\reports\employee_credits_report.html:273
+#: .\templates\reports\employee_report.html:299
+#: .\templates\reports\profit_and_loss_date.html:250
+#: .\templates\reports\profit_and_loss_report.html:235
+#: .\templates\reports\purchases_tax_report.html:165
+#: .\templates\reports\reckoning_report.html:184
+#: .\templates\reports\salary_path_report.html:248
+#: .\templates\reports\sales_tax_report.html:161
+#: .\templates\reports\total_commissions_report.html:206
+#: .\templates\subscriptions-old\view\index.html:121
+#: .\templates\subscriptions\view\index.html:134
+#: .\templates\users\index.html:110
+msgid "show"
+msgstr "Göster"
+
+#: .\templates\bookings\admin\index.html:108
+#: .\templates\bookings\admin\index.html:109
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:73
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:74
+#: .\templates\bookings\shift\index.html:111
+#: .\templates\bookings\shift\index.html:112
+#: .\templates\commissions\index.html:142
+#: .\templates\commissions\index.html:143
+#: .\templates\employees\employees_reckonings_list.html:105
+#: .\templates\employees\employees_reckonings_list.html:106
+#: .\templates\general_expenses_items\index.html:71
+#: .\templates\general_expenses_items\index.html:72
+#: .\templates\incidental_products\index.html:70
+#: .\templates\incidental_products\index.html:71
+#: .\templates\products\index.html:142
+#: .\templates\reports\advances_deductions_report.html:179
+#: .\templates\reports\advances_deductions_report.html:180
+#: .\templates\reports\advances_deductions_report.html:181
+#: .\templates\reports\commissions_reckoning_report.html:184
+#: .\templates\reports\commissions_reckoning_report.html:185
+#: .\templates\reports\detailed_employee_report.html:453
+#: .\templates\reports\detailed_employee_report.html:454
+#: .\templates\reports\employee_credits_report.html:273
+#: .\templates\reports\employee_credits_report.html:274
+#: .\templates\reports\employee_credits_report.html:275
+#: .\templates\reports\employee_report.html:299
+#: .\templates\reports\employee_report.html:300
+#: .\templates\reports\profit_and_loss_date.html:250
+#: .\templates\reports\profit_and_loss_date.html:251
+#: .\templates\reports\profit_and_loss_report.html:235
+#: .\templates\reports\profit_and_loss_report.html:236
+#: .\templates\reports\purchases_tax_report.html:165
+#: .\templates\reports\purchases_tax_report.html:166
+#: .\templates\reports\reckoning_report.html:184
+#: .\templates\reports\reckoning_report.html:185
+#: .\templates\reports\salary_path_report.html:248
+#: .\templates\reports\salary_path_report.html:249
+#: .\templates\reports\sales_tax_report.html:161
+#: .\templates\reports\sales_tax_report.html:162
+#: .\templates\reports\total_commissions_report.html:206
+#: .\templates\reports\total_commissions_report.html:207
+#: .\templates\subscriptions-old\view\index.html:121
+#: .\templates\subscriptions-old\view\index.html:122
+#: .\templates\subscriptions\view\index.html:134
+#: .\templates\subscriptions\view\index.html:135
+#: .\templates\users\index.html:110 .\templates\users\index.html:111
+msgid "entries"
+msgstr "Giriş"
+
+#: .\templates\bookings\admin\index.html:109
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:74
+#: .\templates\bookings\shift\index.html:112
+#: .\templates\commissions\index.html:143
+#: .\templates\employees\employees_reckonings_list.html:106
+#: .\templates\general_expenses_items\index.html:72
+#: .\templates\incidental_products\index.html:71
+#: .\templates\reports\advances_deductions_report.html:180
+#: .\templates\reports\advances_deductions_report.html:181
+#: .\templates\reports\commissions_reckoning_report.html:185
+#: .\templates\reports\detailed_employee_report.html:454
+#: .\templates\reports\employee_credits_report.html:274
+#: .\templates\reports\employee_credits_report.html:275
+#: .\templates\reports\employee_report.html:300
+#: .\templates\reports\profit_and_loss_date.html:251
+#: .\templates\reports\profit_and_loss_report.html:236
+#: .\templates\reports\purchases_tax_report.html:166
+#: .\templates\reports\reckoning_report.html:185
+#: .\templates\reports\salary_path_report.html:249
+#: .\templates\reports\sales_tax_report.html:162
+#: .\templates\reports\total_commissions_report.html:207
+#: .\templates\subscriptions-old\view\index.html:122
+#: .\templates\subscriptions\view\index.html:135
+#: .\templates\users\index.html:111
+msgid "showing"
+msgstr "Göster"
+
+#: .\templates\bookings\admin\index.html:109
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:74
+#: .\templates\bookings\shift\index.html:112
+#: .\templates\commissions\index.html:143
+#: .\templates\employees\employees_reckonings_list.html:106
+#: .\templates\general_expenses_items\index.html:72
+#: .\templates\incidental_products\index.html:71
+#: .\templates\reports\advances_deductions_report.html:128
+#: .\templates\reports\advances_deductions_report.html:180
+#: .\templates\reports\advances_deductions_report.html:181
+#: .\templates\reports\commissions_reckoning_report.html:185
+#: .\templates\reports\detailed_employee_report.html:402
+#: .\templates\reports\detailed_employee_report.html:454
+#: .\templates\reports\employee_credits_report.html:250
+#: .\templates\reports\employee_credits_report.html:274
+#: .\templates\reports\employee_credits_report.html:275
+#: .\templates\reports\employee_report.html:248
+#: .\templates\reports\employee_report.html:300
+#: .\templates\reports\profit_and_loss_date.html:227
+#: .\templates\reports\profit_and_loss_date.html:251
+#: .\templates\reports\profit_and_loss_report.html:212
+#: .\templates\reports\profit_and_loss_report.html:236
+#: .\templates\reports\purchases_tax_report.html:166
+#: .\templates\reports\reckoning_report.html:185
+#: .\templates\reports\salary_path_report.html:249
+#: .\templates\reports\sales_tax_report.html:162
+#: .\templates\reports\total_commissions_report.html:155
+#: .\templates\reports\total_commissions_report.html:207
+#: .\templates\subscriptions-old\view\index.html:122
+#: .\templates\subscriptions-old\view\invoice.html:257
+#: .\templates\subscriptions\view\index.html:135
+#: .\templates\subscriptions\view\invoice.html:305
+#: .\templates\users\index.html:111
+msgid "to"
+msgstr "...’e/a"
+
+#: .\templates\bookings\admin\index.html:109
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:74
+#: .\templates\bookings\shift\index.html:112
+#: .\templates\commissions\index.html:143
+#: .\templates\employees\employees_reckonings_list.html:106
+#: .\templates\general_expenses_items\index.html:72
+#: .\templates\incidental_products\index.html:71
+#: .\templates\reports\advances_deductions_report.html:180
+#: .\templates\reports\advances_deductions_report.html:181
+#: .\templates\reports\commissions_reckoning_report.html:185
+#: .\templates\reports\detailed_employee_report.html:454
+#: .\templates\reports\employee_credits_report.html:274
+#: .\templates\reports\employee_credits_report.html:275
+#: .\templates\reports\employee_report.html:300
+#: .\templates\reports\profit_and_loss_date.html:251
+#: .\templates\reports\profit_and_loss_report.html:236
+#: .\templates\reports\purchases_tax_report.html:166
+#: .\templates\reports\reckoning_report.html:185
+#: .\templates\reports\salary_path_report.html:249
+#: .\templates\reports\sales_tax_report.html:162
+#: .\templates\reports\total_commissions_report.html:207
+#: .\templates\subscriptions-old\view\index.html:122
+#: .\templates\subscriptions\view\index.html:135
+#: .\templates\users\index.html:111
+msgid "of"
+msgstr "...’den/dan"
+
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:8
+msgid "Blocked times"
+msgstr ""
+
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:9
+#, fuzzy
+#| msgid "Back to Home"
+msgid "Block time"
+msgstr "Ana sayfaya geri dön"
+
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:29
+#, fuzzy
+#| msgid "day"
+msgid "Today"
+msgstr "Bugün"
+
+#: .\templates\bookings\admin\slotes\blocked_slotes.html:43
+msgid "Unblock"
+msgstr ""
+
+#: .\templates\bookings\admin\slotes\date.html:12
+#, fuzzy
+#| msgid "Back to Home"
+msgid "block time"
+msgstr "Ana sayfaya geri dön"
+
+#: .\templates\bookings\admin\slotes\date.html:13
+msgid "list"
+msgstr ""
+
+#: .\templates\bookings\admin\slotes\date.html:21
+#, fuzzy
+#| msgid "date"
+msgid "Date"
+msgstr "Tarih"
+
+#: .\templates\bookings\admin\slotes\date.html:25
+#, fuzzy
+#| msgid "Employees"
+msgid "Employee"
+msgstr "Çalışanlar"
+
+#: .\templates\bookings\admin\slotes\date.html:36
+#, fuzzy
+#| msgid "unit"
+msgid "submit"
+msgstr "Tane"
+
+#: .\templates\bookings\admin\slotes\slotes.html:46
+#, fuzzy
+#| msgid "branch"
+msgid "block"
+msgstr "Şube"
+
+#: .\templates\bookings\admin\slotes\slotes.html:52
+#: .\templates\bookings\order\slot.html:77
+msgid "Booking is off today"
+msgstr ""
+
+#: .\templates\bookings\admin\slotes\slotes.html:58
+#: .\templates\bookings\order\slot.html:83
+#, fuzzy
+#| msgid "choose date"
+msgid "choose another date"
+msgstr "Tarihi seçin"
+
+#: .\templates\bookings\dashboard\index.html:51
+msgid "My bookings"
+msgstr ""
+
+#: .\templates\bookings\dashboard\index.html:52
+#: .\templates\site\branch_details.html:24
+msgid "Book now"
+msgstr ""
+
+#: .\templates\bookings\dashboard\index.html:53
+msgid "clear bookings"
+msgstr ""
+
+#: .\templates\bookings\dashboard\index.html:95
+#, fuzzy
+#| msgid "phone"
+msgid "Done"
+msgstr "Cep telefonu No."
+
+#: .\templates\bookings\dashboard\index.html:97
+#, fuzzy
+#| msgid "remaining"
+msgid "Waiting"
+msgstr "Kalan"
+
+#: .\templates\bookings\dashboard\index.html:101
+#: .\templates\orders\create_credit_note.html:39
+#: .\templates\orders\create_debit_note.html:18
+msgid "Cancel"
+msgstr ""
+
+#: .\templates\bookings\order\branch.html:13
+msgid "Tap on the suitable branch"
+msgstr ""
+
+#: .\templates\bookings\order\branch.html:47
+msgid "No branches available now"
+msgstr ""
+
+#: .\templates\bookings\order\branch.html:61
+#: .\templates\bookings\order\date.html:325
+#: .\templates\bookings\order\employee.html:68
+#: .\templates\bookings\order\slot.html:67
+#: .\templates\subscriptions-old\add\branch.html:82
+#: .\templates\subscriptions-old\view\invoice.html:287
+#: .\templates\subscriptions\add\branch.html:82
+#: .\templates\subscriptions\view\invoice.html:359
+#, fuzzy
+#| msgid "branch"
+msgid "back"
+msgstr "Şube"
+
+#: .\templates\bookings\order\date.html:223
+msgid "Which date would you like to come ?"
+msgstr ""
+
+#: .\templates\bookings\order\date.html:253
+#, fuzzy
+#| msgid "day"
+msgid "sun"
+msgstr "Bugün"
+
+#: .\templates\bookings\order\date.html:254
+#, fuzzy
+#| msgid "phone"
+msgid "mon"
+msgstr "Cep telefonu No."
+
+#: .\templates\bookings\order\date.html:255
+#, fuzzy
+#| msgid "dues"
+msgid "tues"
+msgstr "Ödenecek"
+
+#: .\templates\bookings\order\date.html:256
+msgid "wed"
+msgstr ""
+
+#: .\templates\bookings\order\date.html:257
+#, fuzzy
+#| msgid "or"
+msgid "thurs"
+msgstr "Veya"
+
+#: .\templates\bookings\order\date.html:258
+#, fuzzy
+#| msgid "day"
+msgid "fri"
+msgstr "Bugün"
+
+#: .\templates\bookings\order\date.html:259
+#, fuzzy
+#| msgid "status"
+msgid "sat"
+msgstr "Durum"
+
+#: .\templates\bookings\order\employee.html:17
+#, fuzzy
+#| msgid "this employee worked for "
+msgid "Which employee you would like preffer  ?"
+msgstr "Bu çalışan bu ay"
+
+#: .\templates\bookings\order\employee.html:59
+#, fuzzy
+#| msgid "employee sales info"
+msgid "No employees available now"
+msgstr "Çalışanın satış istatistikleri"
+
+#: .\templates\bookings\order\employee.html:102
+#, fuzzy
+#| msgid "choose employee"
+msgid "select an employee"
+msgstr "Çalışanı seçin"
+
+#: .\templates\bookings\order\salon.html:13
+msgid "which salon you would like to select ?"
+msgstr ""
+
+#: .\templates\bookings\order\service.html:18
+msgid "Please tap the services you would like to do"
+msgstr ""
+
+#: .\templates\bookings\order\service.html:25
+msgid "create booking shift here"
+msgstr ""
+
+#: .\templates\bookings\order\service.html:49
+#, fuzzy
+#| msgid "SR"
+msgid "SAR"
+msgstr "SAR"
+
+#: .\templates\bookings\order\service.html:51
+msgid "minutes"
+msgstr ""
+
+#: .\templates\bookings\order\service.html:53
+#: .\templates\services\create.html:46 .\templates\services\create.html:49
+#: .\templates\services\create.html:52 .\templates\services\create.html:55
+#: .\templates\services\create.html:58 .\templates\services\update.html:48
+#: .\templates\services\update.html:51 .\templates\services\update.html:54
+#: .\templates\services\update.html:57 .\templates\services\update.html:60
+#, fuzzy
+#| msgid "or"
+msgid "hour"
+msgstr "Veya"
+
+#: .\templates\bookings\order\service.html:99
+#: .\templates\bookings\templates\booking_data.html:28
+#: .\templates\services\create.html:28 .\templates\services\create.html:31
+#: .\templates\services\create.html:34 .\templates\services\create.html:37
+#: .\templates\services\create.html:40 .\templates\services\create.html:43
+#: .\templates\services\index.html:50 .\templates\services\update.html:27
+#: .\templates\services\update.html:30 .\templates\services\update.html:33
+#: .\templates\services\update.html:36 .\templates\services\update.html:39
+#: .\templates\services\update.html:42 .\templates\services\update.html:45
+#: .\templates\subscriptions-old\templates\booking_data.html:28
+#: .\templates\subscriptions\templates\booking_data.html:28
+#, fuzzy
+#| msgid "amount"
+msgid "mnts"
+msgstr "Tutar"
+
+#: .\templates\bookings\order\service.html:105
+#: .\templates\bookings\templates\booking_data.html:38
+#: .\templates\incidental_purchases\create.html:115
+#: .\templates\incidental_purchases\create.html:116
+#: .\templates\incidental_purchases\create.html:121
+#: .\templates\incidental_purchases\create.html:122
+#: .\templates\incidental_purchases\create.html:127
+#: .\templates\incidental_purchases\create.html:128
+#: .\templates\incidental_purchases\create.html:129
+#: .\templates\incidental_purchases\create.html:138
+#: .\templates\incidental_purchases\create.html:142
+#: .\templates\incidental_purchases\create.html:146
+#: .\templates\incidental_purchases\create.html:178
+#: .\templates\incidental_purchases\create.html:182
+#: .\templates\incidental_purchases\create.html:185
+#: .\templates\incidental_purchases\create.html:208
+#: .\templates\incidental_purchases\create.html:212
+#: .\templates\incidental_purchases\create.html:215
+#: .\templates\purchases\create.html:117 .\templates\purchases\create.html:118
+#: .\templates\purchases\create.html:123 .\templates\purchases\create.html:124
+#: .\templates\purchases\create.html:129 .\templates\purchases\create.html:130
+#: .\templates\purchases\create.html:131 .\templates\purchases\create.html:140
+#: .\templates\purchases\create.html:144 .\templates\purchases\create.html:148
+#: .\templates\purchases\create.html:180 .\templates\purchases\create.html:184
+#: .\templates\purchases\create.html:187 .\templates\purchases\create.html:210
+#: .\templates\purchases\create.html:214 .\templates\purchases\create.html:217
+#: .\templates\reckoning.html:265
+#: .\templates\reports\employee_credits_report.html:211
+#: .\templates\reports\employee_credits_report.html:219
+#: .\templates\subscriptions-old\templates\booking_data.html:38
+#: .\templates\subscriptions\templates\booking_data.html:38
+#: .\templates\subscriptions\view\invoice.html:286
+#: .\templates\subscriptions\view\invoice.html:314
+#: .\templates\subscriptions\view\invoice.html:318
+#: .\templates\subscriptions\view\invoice.html:322
+#: .\templates\taxable_general_expenses\create.html:43
+#: .\templates\taxable_general_expenses\create.html:49
+msgid "SR"
+msgstr "SAR"
+
+#: .\templates\bookings\order\slot.html:17
+msgid "Which time would you like to come ?"
+msgstr ""
+
+#: .\templates\bookings\order\slot.html:56 .\templates\orders\create.html:103
+msgid "choose customer"
+msgstr "Müşteriyi seçin"
+
+#: .\templates\bookings\order\slot.html:58 .\templates\orders\create.html:105
+msgid "default customer"
+msgstr "Sanal müşteri"
+
+#: .\templates\bookings\order\slot.html:70
+#, fuzzy
+#| msgid "English"
+msgid "finish"
+msgstr "English"
+
+#: .\templates\bookings\profile\index.html:13
+#, fuzzy
+#| msgid "profit"
+msgid "Profile"
+msgstr "Kâr"
+
+#: .\templates\bookings\register\index.html:46
+#, fuzzy
+#| msgid "best selling services"
+msgid "register here for online services"
+msgstr "En çok satan hizmetler"
+
+#: .\templates\bookings\register\index.html:69
+msgid "number be like 05XXXXXXXX"
+msgstr ""
+
+#: .\templates\bookings\register\index.html:77
+#, fuzzy
+#| msgid "password"
+msgid "confirm password"
+msgstr "Şifre"
+
+#: .\templates\bookings\register\index.html:79
+#, fuzzy
+#| msgid "password"
+msgid "confirm_password"
+msgstr "Şifre"
+
+#: .\templates\bookings\register\index.html:86
+#, fuzzy
+#| msgid "creditor"
+msgid "register"
+msgstr "Alacaklı"
+
+#: .\templates\bookings\register\index.html:89
+msgid "already have account ?"
+msgstr ""
+
+#: .\templates\bookings\register\index.html:89
+#, fuzzy
+#| msgid "salon cashier"
+msgid "login here"
+msgstr "Kasiyer"
+
+#: .\templates\bookings\settings\index.html:35
+#, fuzzy
+#| msgid "Employees Reckonings"
+msgid "Employees for booking"
+msgstr "Çalışanların tasfiye kaydı"
+
+#: .\templates\bookings\settings\index.html:42
+msgid "booking is pending"
+msgstr ""
+
+#: .\templates\bookings\settings\index.html:49
+#, fuzzy
+#| msgid "branch"
+msgid "branch link"
+msgstr "Şube"
+
+#: .\templates\bookings\settings\index.html:52
+msgid "copy link"
+msgstr ""
+
+#: .\templates\bookings\settings\index.html:70
+msgid "link copied"
+msgstr ""
+
+#: .\templates\bookings\settings\index.html:70
+msgid "problem ,please copy manually"
+msgstr ""
+
+#: .\templates\bookings\shift\index.html:29
+#: .\templates\commissions\report.html:56
+msgid "day"
+msgstr "Bugün"
+
+#: .\templates\bookings\shift\index.html:30
+#, fuzzy
+#| msgid "shift status"
+msgid "shift start"
+msgstr "Çalışma süresi durumu"
+
+#: .\templates\bookings\shift\index.html:31
+#, fuzzy
+#| msgid "shift_end_at"
+msgid "shift end"
+msgstr "Dönem sonu"
+
+#: .\templates\bookings\shift\index.html:42
+#: .\templates\bookings\shift\index.html:71
+msgid "saturday"
+msgstr ""
+
+#: .\templates\bookings\shift\index.html:43
+#: .\templates\bookings\shift\index.html:72
+#, fuzzy
+#| msgid "day"
+msgid "sunday"
+msgstr "Bugün"
+
+#: .\templates\bookings\shift\index.html:44
+#: .\templates\bookings\shift\index.html:73
+#, fuzzy
+#| msgid "day"
+msgid "monday"
+msgstr "Bugün"
+
+#: .\templates\bookings\shift\index.html:45
+#: .\templates\bookings\shift\index.html:74
+#, fuzzy
+#| msgid "day"
+msgid "tuesday"
+msgstr "Bugün"
+
+#: .\templates\bookings\shift\index.html:46
+#: .\templates\bookings\shift\index.html:75
+msgid "wednesday"
+msgstr ""
+
+#: .\templates\bookings\shift\index.html:47
+#: .\templates\bookings\shift\index.html:76
+msgid "thursday"
+msgstr ""
+
+#: .\templates\bookings\shift\index.html:48
+#: .\templates\bookings\shift\index.html:77
+#, fuzzy
+#| msgid "day"
+msgid "friday"
+msgstr "Bugün"
+
+#: .\templates\bookings\templates\navigation.html:42
+#: .\templates\subscriptions-old\templates\navigation.html:49
+#: .\templates\subscriptions\templates\navigation.html:49
+#, fuzzy
+#| msgid "profit"
+msgid "profile"
+msgstr "Kâr"
+
+#: .\templates\bookings\templates\navigation.html:48
+#: .\templates\subscriptions-old\templates\navigation.html:20
+#: .\templates\subscriptions-old\templates\navigation.html:55
+#: .\templates\subscriptions\templates\navigation.html:20
+#: .\templates\subscriptions\templates\navigation.html:55
+#, fuzzy
+#| msgid "phone"
+msgid "home"
+msgstr "Cep telefonu No."
+
+#: .\templates\bookings\templates\navigation.html:55
+#: .\templates\subscriptions-old\templates\navigation.html:62
+#: .\templates\subscriptions\templates\navigation.html:62
+#: .\templates\subscriptions\view\index.html:46
+#: .\templates\subscriptions\view\subscription_view.html:56
+#, fuzzy
+#| msgid "salon cashier"
+msgid "login"
+msgstr "Kasiyer"
+
+#: .\templates\cashier\cashier_cash_movement.html:9
+msgid "cashier_cash_movement"
+msgstr "Kasiyerin kutusu hareketi"
+
+#: .\templates\cashier\cashier_cash_movement.html:10
+#: .\templates\commissions\days_report.html:10
+#: .\templates\orders\sales_report.html:12
+#: .\templates\purchases\purchases_report.html:12
+#: .\templates\reports\branch_credit_progress.html:33
+#: .\templates\reports\profit_and_loss_date.html:61
+#: .\templates\reports\total_commissions_report.html:11
+msgid "show all"
+msgstr "Hepsini Göster"
+
+#: .\templates\cashier\cashier_cash_movement.html:51
+#: .\templates\commissions\days_report.html:60
+msgid "shift_end_datetime"
+msgstr "dönem sonu"
+
+#: .\templates\cashier\cashier_cash_movement.html:52
+#: .\templates\cashier\cashier_deducts.html:31
+#: .\templates\cashier\cashier_feeds.html:29
+#: .\templates\reports\branch_credit_progress.html:73
+msgid "start credit"
+msgstr "Açılış bakiyesi"
+
+#: .\templates\cashier\cashier_cash_movement.html:53
+msgid "income"
+msgstr "Gelen"
+
+#: .\templates\cashier\cashier_cash_movement.html:53
+#: .\templates\commissions\report.html:127
+#: .\templates\commissions\report.html:130 .\templates\orders\create.html:133
+#: .\templates\orders\create.html:147
+#: .\templates\orders\create_debit_note.html:153
+#: .\templates\orders\deleted_orders.html:102
+#: .\templates\orders\deleted_orders.html:104 .\templates\orders\index.html:140
+#: .\templates\orders\index.html:142 .\templates\orders\sales_report.html:154
+#: .\templates\orders\sales_report.html:156
+#: .\templates\pdf_prints\print_sales_report.html:124
+#: .\templates\pdf_prints\print_sales_report.html:126
+#: .\templates\reports\detailed_employee_report.html:100
+msgid "cash"
+msgstr "Nakit"
+
+#: .\templates\cashier\cashier_cash_movement.html:54
+msgid "deposit/deduct"
+msgstr "Para Yatırma/Çekme"
+
+#: .\templates\cashier\cashier_cash_movement.html:57
+#: .\templates\cashier\index.html:383 .\templates\cashier\index.html:410
+#: .\templates\cashier\index.html:708 .\templates\cashier\index.html:1068
+#: .\templates\reports\branch_credit_progress.html:78
+msgid "paid commissions"
+msgstr "Ödenen komisyonlar"
+
+#: .\templates\cashier\cashier_cash_movement.html:58
+#: .\templates\reports\branch_credit_progress.html:82
+#: .\templates\reports\print_reckoning.html:58
+msgid "credit"
+msgstr "Bakiye"
+
+#: .\templates\cashier\cashier_cash_movement.html:162
+#: .\templates\cashier_reckoning.html:20
+msgid "reckoning commissions"
+msgstr "Komisyon tasfiyesi"
+
+#: .\templates\cashier\cashier_deducts.html:32
+#: .\templates\cashier\cashier_feeds.html:30
+#: .\templates\cashier\print_cashier_deduct.html:61
+#: .\templates\cashier\print_cashier_feed.html:61
+#: .\templates\subscriptions-old\view\invoice.html:237
+#: .\templates\subscriptions\view\invoice.html:285
+msgid "amount"
+msgstr "Tutar"
+
+#: .\templates\cashier\cashier_deducts.html:34
+#: .\templates\cashier\cashier_feeds.html:32
+#: .\templates\cashier\print_cashier_deduct.html:71
+#: .\templates\cashier\print_cashier_feed.html:70
+#: .\templates\reports\branch_credit_progress.html:85
+msgid "final_credit"
+msgstr "Kapanış bakiyesi"
+
+#: .\templates\cashier\cashier_deducts.html:59
+#: .\templates\cashier\cashier_feeds.html:57
+#: .\templates\subscriptions-old\packages\index.html:33
+#: .\templates\subscriptions\packages\index.html:33
+#, fuzzy
+#| msgid "Delete"
+msgid "delete"
+msgstr "Sil"
+
+#: .\templates\cashier\index.html:50
+msgid "current day"
+msgstr "Kasa bakiyesi"
+
+#: .\templates\cashier\index.html:55
+msgid "current month"
+msgstr "Kasa bakiyesi"
+
+#: .\templates\cashier\index.html:60 .\templates\cashier\index.html:363
+msgid "overall"
+msgstr "etraflı"
+
+#: .\templates\cashier\index.html:71 .\templates\cashier\index.html:468
+#: .\templates\cashier\index.html:759
+msgid "total report"
+msgstr "Toplam aidat"
+
+#: .\templates\cashier\index.html:75 .\templates\cashier\index.html:472
+msgid "sales and purchases overview"
+msgstr "Satış ve Satın Alma Özeti"
+
+#: .\templates\cashier\index.html:87 .\templates\cashier\index.html:484
+msgid "best selling services"
+msgstr "En çok satan hizmetler"
+
+#: .\templates\cashier\index.html:106 .\templates\cashier\index.html:500
+#: .\templates\cashier\index.html:766
+#: .\templates\reports\profit_and_loss_report.html:94
+msgid "total_sales"
+msgstr "Toplam satış"
+
+#: .\templates\cashier\index.html:129 .\templates\cashier\index.html:523
+#: .\templates\cashier\index.html:789
+msgid "total credit sales"
+msgstr "Bugünkü Toplam Satış (Ağ)"
+
+#: .\templates\cashier\index.html:152 .\templates\cashier\index.html:546
+#: .\templates\cashier\index.html:812
+msgid "total cash sales"
+msgstr "Bugünün toplam satışları (Nakit)"
+
+#: .\templates\cashier\index.html:175 .\templates\cashier\index.html:569
+#: .\templates\cashier\index.html:835
+msgid "total sales invoices"
+msgstr "fatura sayısı"
+
+#: .\templates\cashier\index.html:202 .\templates\cashier\index.html:594
+#: .\templates\cashier\index.html:860
+#: .\templates\reports\profit_and_loss_report.html:96
+msgid "total_purchases"
+msgstr "Toplam satın alma"
+
+#: .\templates\cashier\index.html:228 .\templates\cashier\index.html:620
+#: .\templates\cashier\index.html:886
+#: .\templates\reports\profit_and_loss_report.html:95
+msgid "total_incidental_purchases"
+msgstr "Toplam küçük satın alımlar"
+
+#: .\templates\cashier\index.html:250 .\templates\cashier\index.html:642
+#: .\templates\cashier\index.html:908
+#, fuzzy
+#| msgid "taxable general expenses"
+msgid "total general expenses"
+msgstr "Vergilendirilebilir genel giderler"
+
+#: .\templates\cashier\index.html:271 .\templates\cashier\index.html:663
+#: .\templates\cashier\index.html:930
+msgid "total profit"
+msgstr "toplam kar"
+
+#: .\templates\cashier\index.html:314
+#, fuzzy
+#| msgid "cashier cash feed"
+msgid "cashier cash amount"
+msgstr "Kasiyer kutusunun yeniden doldurulması"
+
+#: .\templates\cashier\index.html:340 .\templates\cashier\index.html:1018
+msgid "opened"
+msgstr "Açık"
+
+#: .\templates\cashier\index.html:342 .\templates\cashier\index.html:1020
+msgid "closed"
+msgstr "Kapalı"
+
+#: .\templates\cashier\index.html:363 .\templates\cashier\index.html:681
+#: .\templates\cashier\index.html:1041
+msgid "Sales wise employees"
+msgstr "Satış konusunda bilgili çalışanlar"
+
+#: .\templates\cashier\index.html:375 .\templates\cashier\index.html:396
+#: .\templates\cashier\index.html:694 .\templates\cashier\index.html:1054
+#: .\templates\reports\branch_credit_progress.html:76
+#: .\templates\reports\profit_and_loss_date.html:126
+#: .\templates\reports\profit_and_loss_date.html:166
+#: .\templates\reports\services_report.html:20
+msgid "total sales"
+msgstr "Toplam satış"
+
+#: .\templates\cashier\index.html:380 .\templates\cashier\index.html:404
+#: .\templates\cashier\index.html:702 .\templates\cashier\index.html:953
+#: .\templates\cashier\index.html:1062
+#: .\templates\commissions\days_report.html:63
+#: .\templates\commissions\report.html:177
+#: .\templates\reports\branch_credit_progress.html:77
+#: .\templates\reports\employee_report.html:59
+#: .\templates\reports\total_commissions_report.html:65
+msgid "total commissions"
+msgstr "Toplam komisyonlar"
+
+#: .\templates\cashier\index.html:386 .\templates\cashier\index.html:416
+#: .\templates\cashier\index.html:714 .\templates\cashier\index.html:1074
+#: .\templates\reports\branch_credit_progress.html:79
+#: .\templates\reports\print_reckoning.html:78
+msgid "remaining commissions"
+msgstr "Kalan komisyon"
+
+#: .\templates\cashier\index.html:434
+#, fuzzy
+#| msgid "New employee"
+msgid "best employee"
+msgstr "Yeni çalışan"
+
+#: .\templates\cashier\index.html:445 .\templates\cashier\index.html:742
+#: .\templates\cashier\index.html:1102
+msgid "with total sales"
+msgstr "Toplam satışlarda"
+
+#: .\templates\cashier\index.html:731
+msgid "employee of the month"
+msgstr "Ayın elemanı"
+
+#: .\templates\cashier\index.html:974 .\templates\commissions\report.html:179
+msgid "total paid commissions"
+msgstr "Toplam ödenen komisyonlar"
+
+#: .\templates\cashier\index.html:995 .\templates\commissions\report.html:180
+msgid "total remaining commissions"
+msgstr "Toplam Kalan Komisyon"
+
+#: .\templates\cashier\index.html:1091
+msgid "employee of the day"
+msgstr "günün çalışanı"
+
+#: .\templates\cashier\index.html:1119
+msgid "cashiers_cash"
+msgstr "kasiyer nakit"
+
+#: .\templates\cashier\index.html:1185 .\templates\cashier\index.html:1303
+msgid "sales"
+msgstr "Satışlar"
+
+#: .\templates\cashier\print_cashier_deduct.html:56
+#: .\templates\cashier\print_cashier_feed.html:56
+#: .\templates\reports\advances_deductions_report.html:57
+#: .\templates\reports\employee_credits_report.html:72
+msgid "current credit"
+msgstr "mevcut kredi"
+
+#: .\templates\cashier\print_cashier_deduct.html:80
+#: .\templates\cashier\print_cashier_feed.html:79
+#: .\templates\reports\print_reckoning.html:143
+#: .\templates\reports\salary_path_report.html:212
+msgid "manager signature"
+msgstr "Salon yöneticisi imzası"
+
+#: .\templates\cashier_reckoning.html:28 .\templates\reckoning.html:27
+#: .\templates\reports\advances_deductions_report.html:33
+#: .\templates\reports\commissions_reckoning_report.html:50
+#: .\templates\reports\detailed_employee_report.html:35
+#: .\templates\reports\employee_report.html:34
+#: .\templates\reports\print_cashier_reckoning.html:50
+#: .\templates\reports\print_reckoning.html:50
+#: .\templates\reports\profit_and_loss_date.html:77
+#: .\templates\reports\profit_and_loss_date.html:109
+#: .\templates\reports\profit_and_loss_report.html:66
+#: .\templates\reports\reckoning_report.html:50
+msgid "from shift"
+msgstr ""
+
+#: .\templates\cashier_reckoning.html:35 .\templates\reckoning.html:34
+#: .\templates\reports\advances_deductions_report.html:40
+#: .\templates\reports\commissions_reckoning_report.html:51
+#: .\templates\reports\detailed_employee_report.html:42
+#: .\templates\reports\employee_report.html:41
+#: .\templates\reports\print_cashier_reckoning.html:50
+#: .\templates\reports\print_reckoning.html:50
+#: .\templates\reports\profit_and_loss_date.html:84
+#: .\templates\reports\profit_and_loss_date.html:111
+#: .\templates\reports\profit_and_loss_report.html:73
+#: .\templates\reports\reckoning_report.html:51
+msgid "to shift"
+msgstr ""
+
+#: .\templates\cashier_reckoning.html:65 .\templates\reckoning.html:55
+#: .\templates\reports\commissions_reckoning_report.html:52
+#: .\templates\reports\print_cashier_reckoning.html:59
+#: .\templates\reports\print_reckoning.html:75
+#: .\templates\reports\reckoning_report.html:52
+msgid "dues"
+msgstr "Ödenecek"
+
+#: .\templates\cashier_reckoning.html:66 .\templates\reckoning.html:56
+#: .\templates\salary_reckoning.html:62
+msgid "dues_cut"
+msgstr "İndirim"
+
+#: .\templates\cashier_reckoning.html:69 .\templates\reckoning.html:59
+msgid "amount to pay"
+msgstr "ödenecek tutar"
+
+#: .\templates\cashier_reckoning.html:70 .\templates\commissions\index.html:30
+#: .\templates\commissions\report.html:160 .\templates\reckoning.html:60
+#: .\templates\reckoning.html:101 .\templates\reckoning.html:112
+#: .\templates\reports\advances_deductions_report.html:101
+#: .\templates\reports\commissions_reckoning_report.html:54
+#: .\templates\reports\employee_report.html:61
+#: .\templates\reports\print_cashier_reckoning.html:57
+#: .\templates\reports\reckoning_report.html:54
+#: .\templates\reports\total_commissions_report.html:67
+#: .\templates\salary_reckoning.html:64
+#: .\templates\subscriptions-old\view\subscription_view.html:253
+#: .\templates\subscriptions\view\subscription_view.html:258
+msgid "remaining"
+msgstr "Kalan"
+
+#: .\templates\cashier_reckoning.html:116 .\templates\reckoning.html:148
+#: .\templates\salon\branch_update.html:42
+#: .\templates\salon\salon_update.html:40
+#: .\templates\subscriptions-old\add\dates.html:73
+#: .\templates\subscriptions-old\packages\index.html:30
+#: .\templates\subscriptions-old\view\subscription_view.html:115
+#: .\templates\subscriptions\add\dates.html:79
+#: .\templates\subscriptions\packages\index.html:30
+#: .\templates\subscriptions\view\subscription_view.html:120
+#: .\templates\whatsapp_app\config_form.html:46
+msgid "save"
+msgstr "Kaydet"
+
+#: .\templates\commissions\days_report.html:34
+#: .\templates\purchases\purchases_report.html:38
+#: .\templates\reports\total_commissions_report.html:37
+msgid "من الفترة"
+msgstr ""
+
+#: .\templates\commissions\days_report.html:46
+#: .\templates\purchases\purchases_report.html:50
+#: .\templates\reports\total_commissions_report.html:49
+msgid "إلى الفترة"
+msgstr ""
+
+#: .\templates\commissions\days_report.html:59
+#: .\templates\commissions\report.html:57
+msgid "shift_start_datetime"
+msgstr "dönem başı"
+
+#: .\templates\commissions\days_report.html:61
+msgid "total invoices"
+msgstr "fatura sayısı"
+
+#: .\templates\commissions\days_report.html:62
+#: .\templates\commissions\report.html:172
+#: .\templates\reports\employee_report.html:58
+#: .\templates\reports\total_commissions_report.html:64
+msgid "total income"
+msgstr "Toplam gelir"
+
+#: .\templates\commissions\index.html:9 .\templates\commissions\report.html:183
+msgid "cashier cash"
+msgstr "Kasa bakiyesi"
+
+#: .\templates\commissions\index.html:28 .\templates\commissions\report.html:75
+msgid "commission_amount"
+msgstr "Komisyon"
+
+#: .\templates\commissions\index.html:29
+#: .\templates\commissions\report.html:160
+#: .\templates\reports\commissions_reckoning_report.html:53
+#: .\templates\reports\employee_report.html:60
+#: .\templates\reports\total_commissions_report.html:66
+msgid "paid_amount"
+msgstr "Ödenen"
+
+#: .\templates\commissions\index.html:32
+msgid "commission_pay"
+msgstr "komisyon ödemesi"
+
+#: .\templates\commissions\index.html:60 .\templates\commissions\index.html:64
+#: .\templates\commissions\index.html:67
+#: .\templates\reports\branch_credit_progress.html:217
+#: .\templates\reports\branch_credit_progress.html:227
+#: .\templates\taxable_general_expenses\create.html:25
+#: .\templates\untaxable_general_expenses\create.html:25
+msgid "enter amount"
+msgstr "Tutarı girin"
+
+#: .\templates\commissions\index.html:61 .\templates\commissions\index.html:65
+#: .\templates\commissions\index.html:68
+#: .\templates\reports\branch_credit_progress.html:219
+msgid "add_amount"
+msgstr "Tutarı ekleyin"
+
+#: .\templates\commissions\index.html:86
+msgid ""
+"you can start add commission amount to your employees from this screen, then "
+"click on the button below to end the shift and generate commissions report "
+"to be signed by your employees"
+msgstr ""
+"Yukarıdaki tabloyu kullanarak bugün komisyon dağıtımına "
+"başlayabilirsiniz,komisyon dağıtımını tamamladıktan sonra aşağıdaki düğmeye "
+"basarak günlüğü kapatabilir ve komisyon raporunu çalışanlar tarafından "
+"imzalanmak üzere çıkarabilirsiniz"
+
+#: .\templates\commissions\index.html:87
+msgid ""
+"Note, the above table is showing only the commissions from start shift date "
+"until now"
+msgstr ""
+"Not, yukarıdaki tablo, yalnızca çalışma süresinin son başlangıcından şu ana "
+"kadar olan komisyonları gösterir"
+
+#: .\templates\commissions\index.html:90
+msgid "end the shift and generate report"
+msgstr "Çalışma süresini sona erdirip komisyon raporu düzenle"
+
+#: .\templates\commissions\index.html:102 .\templates\reckoning.html:165
+msgid "confirmation"
+msgstr "Onayla"
+
+#: .\templates\commissions\index.html:108
+msgid ""
+"are you sure you want to close this day worktime and generate daily report "
+"for commissions? please notice that you can not perform any invoices any "
+"more until you open a new worktime"
+msgstr ""
+"Bugünkü çalışma süresini kapatmak ve günlük komisyon raporunu düzenlemek "
+"istediğinizden emin misiniz? Yeni bir çalışma süresine başlayana kadar "
+"herhangi bir sipariş veremeyeceğinizi veya herhangi bir fatura "
+"düzenleyemeyeceğinizi unutmayın"
+
+#: .\templates\commissions\index.html:111 .\templates\reckoning.html:172
+#: .\templates\reports\employee_credits_report.html:228
+msgid "agree"
+msgstr "Tamam"
+
+#: .\templates\commissions\report.html:58
+msgid "shift_end_datetiem"
+msgstr "Çalışma süresinin sonu"
+
+#: .\templates\commissions\report.html:72
+#: .\templates\orders\deleted_orders.html:29 .\templates\orders\index.html:30
+#: .\templates\orders\sales_report.html:77
+#: .\templates\pdf_prints\print_sales_report.html:59
+#: .\templates\reports\detailed_employee_report.html:59
+#: .\templates\reports\purchases_tax_report.html:41
+#: .\templates\reports\sales_tax_report.html:41
+#: .\templates\subscriptions-old\view\invoice.html:229
+#: .\templates\subscriptions\view\invoice.html:277
+msgid "invoice_number"
+msgstr "Fatura numarası"
+
+#: .\templates\commissions\report.html:73
+#: .\templates\reports\detailed_employee_report.html:60
+#: .\templates\reports\purchases_tax_report.html:44
+#: .\templates\reports\sales_tax_report.html:43
+msgid "total_value"
+msgstr "Değer"
+
+#: .\templates\commissions\report.html:84
+msgid "tips_short"
+msgstr "Bonus"
+
+#: .\templates\commissions\report.html:134
+#: .\templates\commissions\report.html:137 .\templates\orders\create.html:135
+#: .\templates\orders\create.html:149
+#: .\templates\orders\create_debit_note.html:155
+#: .\templates\orders\deleted_orders.html:102
+#: .\templates\orders\deleted_orders.html:104 .\templates\orders\index.html:140
+#: .\templates\orders\index.html:142 .\templates\orders\sales_report.html:154
+#: .\templates\orders\sales_report.html:156
+#: .\templates\pdf_prints\print_sales_report.html:124
+#: .\templates\pdf_prints\print_sales_report.html:126
+#: .\templates\reports\detailed_employee_report.html:100
+msgid "online"
+msgstr "ağ"
+
+#: .\templates\commissions\report.html:173
+#: .\templates\reports\profit_and_loss_date.html:118
+msgid "total cash"
+msgstr "Toplam nakit"
+
+#: .\templates\commissions\report.html:174
+msgid "total online"
+msgstr "Toplam ağ"
+
+#: .\templates\commissions\report.html:175
+msgid "total vat"
+msgstr "Toplam katma değer vergisi"
+
+#: .\templates\commissions\report.html:176
+msgid "total income without vat"
+msgstr "Vergi sonrası toplam gelir"
+
+#: .\templates\commissions\report.html:178
+#, fuzzy
+#| msgid "salon manager"
+msgid "branch manager commission"
+msgstr "Salon müdürü"
+
+#: .\templates\commissions\report.html:181
+msgid "total product purchases"
+msgstr "Toplam ürün alımları"
+
+#: .\templates\commissions\report.html:182
+msgid "total incidental purchases"
+msgstr "Toplam küçük satın alımlar"
+
+#: .\templates\commissions\report.html:187
+msgid "cashier name"
+msgstr "Kasiyer adı"
+
+#: .\templates\customers\create.html:9
+msgid "New customer"
+msgstr "Yeni müşteri"
+
+#: .\templates\customers\delete_confirm.html:9
+msgid "Are you sure you want to delete the customer "
+msgstr "Müşteriyi silmek istediğinizden emin misiniz?"
+
+#: .\templates\customers\index.html:29
+msgid "ID"
+msgstr "Numarası"
+
+#: .\templates\customers\index.html:49 .\templates\employees\index.html:69
+#: .\templates\general_expenses_items\index.html:48
+#: .\templates\incidental_products\index.html:47
+#: .\templates\products\index.html:58 .\templates\providers\index.html:47
+#: .\templates\service_providers\index.html:51
+#: .\templates\services\index.html:57 .\templates\users\index.html:50
+msgid "Edit"
+msgstr "Değişiklik"
+
+#: .\templates\customers\update.html:9
+msgid "Update customer"
+msgstr "Müşteri verilerini güncelle"
+
+#: .\templates\deductions\create.html:9
+msgid "New deduction"
+msgstr "İndirim ekle"
+
+#: .\templates\deductions\create.html:18 .\templates\deductions\update.html:18
+msgid "enter deduction amount"
+msgstr "İndirim tutarını girin"
+
+#: .\templates\deductions\create.html:20 .\templates\deductions\update.html:20
+msgid "enter reason"
+msgstr "İndirim nedenini girin"
+
+#: .\templates\deductions\delete_confirm.html:9
+msgid "Are you sure you want to delete this deduction "
+msgstr "İndirimi silmek istediğinizden emin misiniz?"
+
+#: .\templates\deductions\index.html:32
+#: .\templates\deductions\print_deduction.html:73
+msgid "deduction amount"
+msgstr "İndirim tutarı"
+
+#: .\templates\deductions\index.html:33
+#: .\templates\reports\print_reckoning.html:76
+msgid "reason"
+msgstr "Nedeni"
+
+#: .\templates\deductions\update.html:9
+msgid "Update deduction"
+msgstr "İndirimi düzenle"
+
+#: .\templates\employees\create.html:9
+msgid "New employee"
+msgstr "Yeni çalışan"
+
+#: .\templates\employees\delete_confirm.html:9
+msgid "Are you sure you want to delete the employee "
+msgstr "Çalışanı silmek istediğinizden emin misiniz?"
+
+#: .\templates\employees\employees_reckonings_list.html:9
+msgid "Employees Reckonings"
+msgstr "Çalışanların tasfiye kaydı"
+
+#: .\templates\employees\employees_reckonings_list.html:29
+msgid "total creditor"
+msgstr "Toplam aidat"
+
+#: .\templates\employees\employees_reckonings_list.html:30
+msgid "total debitor"
+msgstr "Toplam borçlar"
+
+#: .\templates\employees\employees_reckonings_list.html:31
+#: .\templates\reports\employee_credits_report.html:76
+msgid "final credit"
+msgstr "Kapanış bakiyesi"
+
+#: .\templates\employees\index.html:29
+#: .\templates\reports\salary_path_report.html:40
+msgid "employee id"
+msgstr "Çalışan Kodu"
+
+#: .\templates\employees\index.html:32
+#: .\templates\reports\salary_path_report.html:44
+msgid "wage"
+msgstr "Ücret"
+
+#: .\templates\employees\index.html:33
+#: .\templates\incidental_products\index.html:30
+#: .\templates\products\index.html:32 .\templates\services\index.html:32
+msgid "Branch"
+msgstr "Şube"
+
+#: .\templates\employees\print_employee_reckoning.html:68
+#: .\templates\reports\advances_deductions_report.html:60
+#: .\templates\reports\employee_credits_report.html:74
+msgid "creditor"
+msgstr "Alacaklı"
+
+#: .\templates\employees\print_employee_reckoning.html:73
+#: .\templates\reports\advances_deductions_report.html:59
+#: .\templates\reports\employee_credits_report.html:75
+msgid "debitor"
+msgstr "Borçlu"
+
+#: .\templates\employees\print_employee_reckoning.html:78
+msgid "dues amount"
+msgstr "Ödenecek"
+
+#: .\templates\employees\update.html:9
+msgid "Update employee"
+msgstr "Çalışan verilerini güncelle"
+
+#: .\templates\general_expenses_items\create.html:9
+msgid "New general expenses item"
+msgstr "Yeni bir genel gider kalemi"
+
+#: .\templates\general_expenses_items\delete_confirm.html:9
+msgid "Are you sure you want to delete the item "
+msgstr "Öğeyi silmek istediğinizden emin misiniz?"
+
+#: .\templates\general_expenses_items\index.html:30
+#: .\templates\service_providers\index.html:30
+#: .\templates\subscriptions-old\add\index.html:86
+#: .\templates\subscriptions\add\index.html:86
+#: .\templates\subscriptions\update\salon.html:32
+msgid "tax status"
+msgstr "Vergi durumu"
+
+#: .\templates\general_expenses_items\index.html:45
+#: .\templates\service_providers\index.html:45
+msgid "vat exists"
+msgstr "Aktif"
+
+#: .\templates\general_expenses_items\index.html:45
+#: .\templates\service_providers\index.html:45
+msgid "no vat"
+msgstr "Pasif"
+
+#: .\templates\general_expenses_items\update.html:9
+msgid "Update general expenses item"
+msgstr "Genel gideri güncelle"
+
+#: .\templates\incidental_products\create.html:9
+#: .\templates\products\create.html:9
+msgid "New product"
+msgstr "Yeni ürün"
+
+#: .\templates\incidental_products\delete_confirm.html:9
+#: .\templates\products\delete_confirm.html:9
+msgid "Are you sure you want to delete the product "
+msgstr "Ürünü silmek istediğinizden emin misiniz?"
+
+#: .\templates\incidental_products\update.html:9
+#: .\templates\products\update.html:9
+msgid "Update product"
+msgstr "Ürün verilerini güncelle"
+
+#: .\templates\incidental_purchases\create.html:30
+#: .\templates\orders\create.html:47
+#: .\templates\orders\create_debit_note.html:70
+#: .\templates\purchases\create.html:31
+msgid "add new product"
+msgstr "Yeni bir ürün ekle"
+
+#: .\templates\incidental_purchases\create.html:37
+#: .\templates\purchases\create.html:38
+msgid "product"
+msgstr "Ürün"
+
+#: .\templates\incidental_purchases\create.html:43
+#: .\templates\incidental_purchases\create.html:149
+#: .\templates\orders\create.html:89 .\templates\orders\create.html:223
+#: .\templates\purchases\create.html:44 .\templates\purchases\create.html:151
+msgid "click on products or services to add"
+msgstr "Siparişe eklemek için ürünlere veya hizmetlere tıklayın"
+
+#: .\templates\incidental_purchases\create.html:55
+#: .\templates\purchases\create.html:56
+msgid "choose provider"
+msgstr "Tedarikçi seçin"
+
+#: .\templates\incidental_purchases\create.html:63
+#: .\templates\purchases\create.html:64
+msgid "choose vat status"
+msgstr "Vergi durumunu seçin"
+
+#: .\templates\incidental_purchases\create.html:73
+#: .\templates\orders\create.html:150 .\templates\purchases\create.html:74
+msgid "place order"
+msgstr "Faturayı düzenle"
+
+#: .\templates\incidental_purchases\create.html:115
+#: .\templates\incidental_purchases\create.html:121
+#: .\templates\incidental_purchases\create.html:127
+#: .\templates\incidental_purchases\create.html:138
+#: .\templates\incidental_purchases\create.html:142
+#: .\templates\incidental_purchases\create.html:178
+#: .\templates\incidental_purchases\create.html:182
+#: .\templates\incidental_purchases\create.html:208
+#: .\templates\incidental_purchases\create.html:212
+#: .\templates\orders\create.html:191 .\templates\orders\create.html:208
+#: .\templates\orders\create.html:214 .\templates\orders\create.html:264
+#: .\templates\orders\create.html:274 .\templates\orders\create.html:293
+#: .\templates\orders\create.html:299 .\templates\orders\create.html:309
+#: .\templates\orders\create.html:362 .\templates\orders\create.html:372
+#: .\templates\orders\create.html:411 .\templates\orders\create.html:421
+#: .\templates\orders\create.html:463 .\templates\orders\create.html:473
+#: .\templates\orders\create.html:512 .\templates\orders\create.html:522
+#: .\templates\orders\create.html:547 .\templates\orders\create.html:573
+#: .\templates\orders\create_debit_note.html:491
+#: .\templates\purchases\create.html:117 .\templates\purchases\create.html:123
+#: .\templates\purchases\create.html:129 .\templates\purchases\create.html:140
+#: .\templates\purchases\create.html:144 .\templates\purchases\create.html:180
+#: .\templates\purchases\create.html:184 .\templates\purchases\create.html:210
+#: .\templates\purchases\create.html:214
+msgid "vat:"
+msgstr ""
+
+#: .\templates\incidental_purchases\create.html:116
+#: .\templates\incidental_purchases\create.html:122
+#: .\templates\incidental_purchases\create.html:128
+#: .\templates\incidental_purchases\create.html:129
+#: .\templates\incidental_purchases\create.html:146
+#: .\templates\incidental_purchases\create.html:185
+#: .\templates\incidental_purchases\create.html:215
+#: .\templates\orders\create.html:192 .\templates\orders\create.html:196
+#: .\templates\orders\create.html:215 .\templates\orders\create.html:219
+#: .\templates\orders\create.html:265 .\templates\orders\create.html:275
+#: .\templates\orders\create.html:279 .\templates\orders\create.html:281
+#: .\templates\orders\create.html:300 .\templates\orders\create.html:310
+#: .\templates\orders\create.html:314 .\templates\orders\create.html:363
+#: .\templates\orders\create.html:373 .\templates\orders\create.html:377
+#: .\templates\orders\create.html:412 .\templates\orders\create.html:422
+#: .\templates\orders\create.html:426 .\templates\orders\create.html:464
+#: .\templates\orders\create.html:474 .\templates\orders\create.html:478
+#: .\templates\orders\create.html:513 .\templates\orders\create.html:523
+#: .\templates\orders\create.html:527 .\templates\orders\create.html:548
+#: .\templates\orders\create.html:552 .\templates\orders\create.html:574
+#: .\templates\orders\create.html:577
+#: .\templates\orders\create_debit_note.html:492
+#: .\templates\orders\create_debit_note.html:495
+#: .\templates\purchases\create.html:118 .\templates\purchases\create.html:124
+#: .\templates\purchases\create.html:130 .\templates\purchases\create.html:131
+#: .\templates\purchases\create.html:148 .\templates\purchases\create.html:187
+#: .\templates\purchases\create.html:217
+msgid "total:"
+msgstr "Toplam"
+
+#: .\templates\incidental_purchases\delete_confirm.html:9
+#: .\templates\purchases\delete_confirm.html:9
+msgid "Are you sure you want to delete this purchase invoice "
+msgstr "Faturayı silmek istediğinizden emin misiniz?"
+
+#: .\templates\incidental_purchases\index.html:10
+#: .\templates\orders\index.html:10 .\templates\purchases\index.html:10
+msgid "Create invoice"
+msgstr "Fatura oluştur"
+
+#: .\templates\incidental_purchases\index.html:57
+#: .\templates\orders\deleted_orders.html:90
+#: .\templates\orders\sales_report.html:144 .\templates\purchases\index.html:57
+#: .\templates\purchases\purchases_report.html:91
+msgid "show order"
+msgstr "Faturayı görüntüle"
+
+#: .\templates\incidental_purchases\update.html:9
+#: .\templates\purchases\update.html:9
+msgid "Update purchase"
+msgstr "Fatura bilgilerini güncelle"
+
+#: .\templates\invoicing\onboarding.html:13
+#: .\templates\invoicing\onboarding_template.html:13
+msgid "ZATCA Onboarding"
+msgstr ""
+
+#: .\templates\invoicing\onboarding.html:17
+msgid "You are fully onboarded to ZATCA"
+msgstr ""
+
+#: .\templates\invoicing\onboarding.html:18
+msgid "Your system is ready for real invoice reporting."
+msgstr ""
+
+#: .\templates\invoicing\onboarding.html:30
+#: .\templates\invoicing\onboarding_template.html:70
+msgid "Onboarding in progress..."
+msgstr ""
+
+#: .\templates\invoicing\onboarding.html:31
+#: .\templates\invoicing\onboarding_template.html:72
+msgid "Please wait while we complete ZATCA validation."
+msgstr ""
+
+#: .\templates\invoicing\onboarding.html:40
+#: .\templates\invoicing\onboarding_template.html:149
+msgid "Enter the OTP sent by ZATCA to complete onboarding."
+msgstr ""
+
+#: .\templates\invoicing\onboarding.html:51
+#: .\templates\invoicing\onboarding_template.html:163
+msgid "Fatoora OTP"
+msgstr ""
+
+#: .\templates\invoicing\onboarding.html:56
+#: .\templates\invoicing\onboarding_template.html:169
+#, fuzzy
+#| msgid "unit"
+msgid "Submit OTP"
+msgstr "Tane"
+
+#: .\templates\invoicing\onboarding_template.html:17
+msgid "You are already connected to ZATCA"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:18
+msgid "Your system is fully onboarded and ready."
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:76
+#, fuzzy
+#| msgid "current day"
+msgid "Current Status:"
+msgstr "Kasa bakiyesi"
+
+#: .\templates\invoicing\onboarding_template.html:79
+msgid "Device ID:"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:83
+msgid "Compliance CSID received"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:87
+msgid "Compliance invoices submitted"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:93
+#: .\templates\invoicing\onboarding_template.html:154
+msgid "Error:"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:100
+#, fuzzy
+#| msgid "shift status"
+msgid "Refresh Status"
+msgstr "Çalışma süresi durumu"
+
+#: .\templates\invoicing\onboarding_template.html:105
+msgid "Onboarding Failed"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:107
+msgid "Please try again with a new OTP from ZATCA portal."
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:112
+msgid "Error Details:"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:118
+msgid "What to do:"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:119
+msgid "Go to ZATCA Fatoora portal"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:120
+msgid "Generate a new OTP"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:121
+msgid "Enter it below to retry onboarding"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:128
+msgid "New Fatoora OTP"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:131
+msgid "Enter the 6-digit OTP from ZATCA portal"
+msgstr ""
+
+#: .\templates\invoicing\onboarding_template.html:138
+msgid "Retry Onboarding"
+msgstr ""
+
+#: .\templates\orders\create.html:69
+#: .\templates\orders\create_debit_note.html:88
+msgid "add new service"
+msgstr "Yeni bir hizmet ekle"
+
+#: .\templates\orders\create.html:76
+msgid "end shift"
+msgstr "Çalışma süresini son erdir"
+
+#: .\templates\orders\create.html:83
+#: .\templates\orders\create_debit_note.html:99
+msgid "product name"
+msgstr "Ürün/Hizmet"
+
+#: .\templates\orders\create.html:123
+#, fuzzy
+#| msgid "choose date"
+msgid "choose representative"
+msgstr "Tarihi seçin"
+
+#: .\templates\orders\create.html:131
+msgid "choose payment method"
+msgstr "Ödeme yönteminizi seçin"
+
+#: .\templates\orders\create.html:141
+#: .\templates\orders\create_debit_note.html:161
+msgid "tips_amount"
+msgstr "bonus değeri"
+
+#: .\templates\orders\create.html:318
+msgid "click on products to add"
+msgstr "Siparişe eklemek için ürünlere tıklayın"
+
+#: .\templates\orders\create.html:584
+msgid "you must select employee for this invoice"
+msgstr "Faturayı düzenlemeden önce bir çalışan seçmelisiniz"
+
+#: .\templates\orders\create_credit_note.html:9
+#: .\templates\orders\create_credit_note.html:37
+#, fuzzy
+#| msgid "Create invoice"
+msgid "Create Credit Note"
+msgstr "Fatura oluştur"
+
+#: .\templates\orders\create_credit_note.html:12
+msgid "You are about to create a credit note for invoice:"
+msgstr ""
+
+#: .\templates\orders\create_credit_note.html:13
+#, fuzzy
+#| msgid "amount"
+msgid "Total Amount:"
+msgstr "Tutar"
+
+#: .\templates\orders\create_credit_note.html:19
+msgid "Reason for Credit Note"
+msgstr ""
+
+#: .\templates\orders\create_credit_note.html:26
+msgid "Enter the reason for issuing this credit note..."
+msgstr ""
+
+#: .\templates\orders\create_credit_note.html:32
+msgid ""
+"This will reverse all commissions and mark the original invoice as deleted."
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:10
+msgid "Creating Debit Note"
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:11
+msgid "Original Invoice:"
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:12
+#, fuzzy
+#| msgid "customers"
+msgid "Customer:"
+msgstr "Müşteriler"
+
+#: .\templates\orders\create_debit_note.html:13
+#, fuzzy
+#| msgid "Employees"
+msgid "Employee:"
+msgstr "Çalışanlar"
+
+#: .\templates\orders\create_debit_note.html:14
+msgid "Original Total:"
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:26
+#, fuzzy
+#| msgid "deductions"
+msgid "Instructions:"
+msgstr "İndirimler"
+
+#: .\templates\orders\create_debit_note.html:27
+msgid ""
+"You can only ADD new services/products or INCREASE quantities/prices of "
+"existing items. Original items are locked at their minimum values."
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:105
+msgid "Original items will appear below"
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:151
+#, fuzzy
+#| msgid "payment_method"
+msgid "payment method"
+msgstr "Ödeme şekli"
+
+#: .\templates\orders\create_debit_note.html:159
+msgid "Discount not allowed for debit notes"
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:163
+msgid "Tips not allowed for debit notes"
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:166
+#, fuzzy
+#| msgid "deduction amount"
+msgid "Additional Amount:"
+msgstr "İndirim tutarı"
+
+#: .\templates\orders\create_debit_note.html:167
+#, fuzzy
+#| msgid "total:"
+msgid "Subtotal:"
+msgstr "Toplam"
+
+#: .\templates\orders\create_debit_note.html:168
+msgid "VAT:"
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:169
+#, fuzzy
+#| msgid "total deductions"
+msgid "Total Additional:"
+msgstr "Kesintiler"
+
+#: .\templates\orders\create_debit_note.html:173
+#, fuzzy
+#| msgid "Create invoice"
+msgid "Create Debit Note"
+msgstr "Fatura oluştur"
+
+#: .\templates\orders\create_debit_note.html:220
+#: .\templates\orders\create_debit_note.html:252
+msgid "Original"
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:281
+#: .\templates\orders\create_debit_note.html:328
+msgid "Cannot remove original items from debit note"
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:291
+#: .\templates\orders\create_debit_note.html:338
+msgid "New"
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:518
+msgid ""
+"No increase detected. Debit note requires additional charges (new items or "
+"price/quantity increases)."
+msgstr ""
+
+#: .\templates\orders\create_debit_note.html:523
+#, fuzzy
+#| msgid "employee id"
+msgid "Employee is required"
+msgstr "Çalışan Kodu"
+
+#: .\templates\orders\create_debit_note.html:545
+msgid "Please add at least one item"
+msgstr ""
+
+#: .\templates\orders\delete_confirm.html:9
+msgid "Are you sure you want to delete the order "
+msgstr "Siparişi silmek istediğinizden emin misiniz?"
+
+#: .\templates\orders\deleted_orders.html:38 .\templates\orders\index.html:40
+#: .\templates\orders\sales_report.html:86
+#: .\templates\pdf_prints\print_sales_report.html:68
+msgid "employee_commission"
+msgstr "Çalışan komisyonu"
+
+#: .\templates\orders\index.html:34
+#, fuzzy
+#| msgid "net amount"
+msgid "invoice amount"
+msgstr "Net"
+
+#: .\templates\orders\index.html:41 .\templates\orders\sales_report.html:87
+#, fuzzy
+#| msgid "salon manager"
+msgid "branch_manager_commission"
+msgstr "Salon müdürü"
+
+#: .\templates\orders\index.html:42 .\templates\orders\sales_report.html:88
+#, fuzzy
+#| msgid "employee_commission"
+msgid "representative_employee_commission"
+msgstr "Çalışan komisyonu"
+
+#: .\templates\orders\index.html:115
+#, fuzzy
+#| msgid "creditor"
+msgid "Credit Note"
+msgstr "Alacaklı"
+
+#: .\templates\orders\index.html:118
+msgid "Debit Note"
+msgstr ""
+
+#: .\templates\page_not_found.html:18
+msgid "The page you are looking for was not found"
+msgstr "Erişmeye çalıştığınız sayfa mevcut değil"
+
+#: .\templates\page_not_found.html:19
+msgid "Back to Home"
+msgstr "Ana sayfaya geri dön"
+
+#: .\templates\permissions\manage.html:32
+#, fuzzy
+#| msgid "select quarter"
+msgid "select all"
+msgstr "Çeyreği seçin"
+
+#: .\templates\permissions\manage.html:69
+#, fuzzy
+#| msgid "total commissions"
+msgid "dashboard permissions"
+msgstr "Toplam komisyonlar"
+
+#: .\templates\providers\create.html:9
+msgid "New provider"
+msgstr "Yeni tedarikçi"
+
+#: .\templates\providers\delete_confirm.html:9
+#: .\templates\service_providers\delete_confirm.html:9
+msgid "Are you sure you want to delete the provider "
+msgstr "Tedarikçiyi silmek istediğinizden emin misiniz?"
+
+#: .\templates\providers\index.html:9
+msgid "providers"
+msgstr "Tedarikçiler"
+
+#: .\templates\providers\update.html:9
+msgid "Update provider"
+msgstr "Tedarikçi verilerini güncelleyin"
+
+#: .\templates\reckoning.html:20
+#: .\templates\reports\branch_credit_progress.html:207
+msgid "reckoning"
+msgstr "Hesap kapatma"
+
+#: .\templates\reckoning.html:96 .\templates\salary_reckoning.html:90
+#: .\templates\salary_reckoning.html:99
+msgid "take deduction"
+msgstr "İndirim ödenmesi"
+
+#: .\templates\reckoning.html:107 .\templates\salary_reckoning.html:91
+#: .\templates\salary_reckoning.html:100
+msgid "take advance"
+msgstr "Avans ödenmesi"
+
+#: .\templates\reckoning.html:171
+msgid ""
+"are you sure you want to save reckoning? if so, you cannot reopen last shift "
+"once you agree"
+msgstr ""
+"Hesap vermekten kaçınmak istediğinizden emin misiniz? eğer öyleyse, son "
+"vardiyayı yeniden açamazsınız bir kere kabul edersen"
+
+#: .\templates\reckoning.html:265
+msgid "the amount that will be deducted from cashier cash is: "
+msgstr "Kasadan çekilecek tutar: "
+
+#: .\templates\reckoning.html:271
+msgid "the amount that will be transfered to cashier cash is: "
+msgstr "Kasaya yatırılacak tutar: "
+
+#: .\templates\reports\advances_deductions_report.html:56
+#: .\templates\reports\employee_credits_report.html:71
+#: .\templates\subscriptions-old\view\invoice.html:245
+#: .\templates\subscriptions\view\invoice.html:293
+msgid "item"
+msgstr "Öğe"
+
+#: .\templates\reports\advances_deductions_report.html:58
+#: .\templates\reports\employee_credits_report.html:73
+#, fuzzy
+#| msgid "Update deduction"
+msgid "advances and deductions"
+msgstr "İndirimi düzenle"
+
+#: .\templates\reports\advances_deductions_report.html:73
+#: .\templates\reports\employee_credits_report.html:88
+#, fuzzy
+#| msgid "commission reckoning report"
+msgid "commission reckoning"
+msgstr "Komisyon tasfiye raporu"
+
+#: .\templates\reports\advances_deductions_report.html:75
+#: .\templates\reports\employee_credits_report.html:90
+#, fuzzy
+#| msgid "total commissions"
+msgid "target commission reckoning"
+msgstr "Toplam komisyonlar"
+
+#: .\templates\reports\advances_deductions_report.html:128
+#: .\templates\reports\employee_credits_report.html:250
+msgid "employee_credit_from"
+msgstr ""
+
+#: .\templates\reports\branch_credit_progress.html:32
+msgid "branch_credit_progress"
+msgstr "Şubenin kasasındaki hesap hareketleri"
+
+#: .\templates\reports\branch_credit_progress.html:74
+msgid "sales credit"
+msgstr "Satışlar (ağ)"
+
+#: .\templates\reports\branch_credit_progress.html:75
+msgid "sales cash"
+msgstr "Satışlar (nakit)"
+
+#: .\templates\reports\branch_credit_progress.html:83
+#: .\templates\reports\print_reckoning.html:77
+msgid "total deductions"
+msgstr "Kesintiler"
+
+#: .\templates\reports\branch_credit_progress.html:84
+msgid "cash feed"
+msgstr "Para yatırma işlemleri"
+
+#: .\templates\reports\branch_credit_progress.html:212
+#, fuzzy
+#| msgid "branch credit amount"
+msgid "cashier current amount"
+msgstr "Kasa bakiyesi"
+
+#: .\templates\reports\branch_credit_progress.html:215
+msgid "cashier cash feed"
+msgstr "Kasiyer kutusunun yeniden doldurulması"
+
+#: .\templates\reports\branch_credit_progress.html:216
+msgid ""
+"you can add amount to your cashier cash and it will be deducted from branch "
+"credit"
+msgstr ""
+"Hesapları kapatmadan kasiyerin kutusunun bakiyesine bir miktar "
+"yatırabilirsiniz, şube kasasının bakiyesinden düşülecektir."
+
+#: .\templates\reports\branch_credit_progress.html:225
+#, fuzzy
+#| msgid "cashier cash feed"
+msgid "cashier cash deduct"
+msgstr "Kasiyer kutusunun yeniden doldurulması"
+
+#: .\templates\reports\branch_credit_progress.html:226
+#, fuzzy
+#| msgid ""
+#| "you can add amount to your cashier cash and it will be deducted from "
+#| "branch credit"
+msgid ""
+"you can deduct amount from your cashier cash and it will be added to branch "
+"credit"
+msgstr ""
+"Hesapları kapatmadan kasiyerin kutusunun bakiyesine bir miktar "
+"yatırabilirsiniz, şube kasasının bakiyesinden düşülecektir."
+
+#: .\templates\reports\branch_credit_progress.html:229
+#, fuzzy
+#| msgid "deduction amount"
+msgid "deduct_amount"
+msgstr "İndirim tutarı"
+
+#: .\templates\reports\commissions_reckoning_report.html:14
+#: .\templates\reports\reckoning_report.html:14
+#: .\templates\salary_reckoning.html:40
+msgid "choose date"
+msgstr "Tarihi seçin"
+
+#: .\templates\reports\commissions_reckoning_report.html:48
+#: .\templates\reports\reckoning_report.html:48
+msgid "#"
+msgstr ""
+
+#: .\templates\reports\detailed_employee_report.html:62
+msgid "service type"
+msgstr "Servis tipi"
+
+#: .\templates\reports\detailed_employee_report.html:118
+msgid "personal info"
+msgstr "Kişisel bilgiler"
+
+#: .\templates\reports\detailed_employee_report.html:149
+msgid "iqama info"
+msgstr "İkamet bilgileri"
+
+#: .\templates\reports\detailed_employee_report.html:151
+#: .\templates\reports\detailed_employee_report.html:173
+msgid "number"
+msgstr "Numarası"
+
+#: .\templates\reports\detailed_employee_report.html:152
+#: .\templates\reports\detailed_employee_report.html:174
+msgid "expiration_date"
+msgstr "Bitiş tarihi"
+
+#: .\templates\reports\detailed_employee_report.html:171
+msgid "health card info"
+msgstr "Sağlık kartı bilgileri"
+
+#: .\templates\reports\detailed_employee_report.html:214
+msgid "productivity info"
+msgstr "Üretim istatistikleri"
+
+#: .\templates\reports\detailed_employee_report.html:221
+#: .\templates\reports\employee_report.html:190
+msgid "employee monthly sales avarage"
+msgstr "Ortalama aylık gelir"
+
+#: .\templates\reports\detailed_employee_report.html:245
+#: .\templates\reports\employee_report.html:214
+msgid "employee monthly invoices avarage"
+msgstr "Ortalama aylık fatura sayısı"
+
+#: .\templates\reports\detailed_employee_report.html:268
+msgid "employee daily sales avarage"
+msgstr "Ortalama günlük gelir"
+
+#: .\templates\reports\detailed_employee_report.html:291
+msgid "employee daily invoices avarage"
+msgstr "Ortalama günlük fatura sayısı"
+
+#: .\templates\reports\detailed_employee_report.html:309
+msgid "employee sales info"
+msgstr "Çalışanın satış istatistikleri"
+
+#: .\templates\reports\detailed_employee_report.html:316
+msgid "best selling service"
+msgstr "En çok satan hizmet"
+
+#: .\templates\reports\detailed_employee_report.html:341
+msgid "less selling service"
+msgstr "En düşük satan hizmet"
+
+#: .\templates\reports\detailed_employee_report.html:366
+msgid "never selling service"
+msgstr "Hiç satılmamış hizmetler"
+
+#: .\templates\reports\detailed_employee_report.html:396
+msgid "All"
+msgstr "Tümü"
+
+#: .\templates\reports\detailed_employee_report.html:402
+msgid "employee_detailed_report_from"
+msgstr ""
+
+#: .\templates\reports\employee_credits_report.html:92
+#, fuzzy
+#| msgid "salary reckoning"
+msgid "salary entitlement"
+msgstr "Bordro hesaplarının kapatılması"
+
+#: .\templates\reports\employee_credits_report.html:191
+msgid "employee reckoning"
+msgstr "Çalışan hesaplarının kapatılması"
+
+#: .\templates\reports\employee_credits_report.html:201
+msgid "important notice"
+msgstr "Önemli notlar"
+
+#: .\templates\reports\employee_credits_report.html:211
+msgid "this employee worked for "
+msgstr "Bu çalışan bu ay"
+
+#: .\templates\reports\employee_credits_report.html:211
+msgid "day/s, the amount of salary for the given days is: "
+msgstr ""
+"gün(ler) çalıştı ve belirtilen gün sayısı için tutarında maaş almaya hak "
+"kazandı "
+
+#: .\templates\reports\employee_credits_report.html:212
+msgid "the system will add this amount to employee credit before reckoning"
+msgstr "Sistem, bu maaşı tasfiyeden önce çalışanın bakiyesine kaydedecektir"
+
+#: .\templates\reports\employee_credits_report.html:215
+msgid "no remaining salary"
+msgstr "kalan maaş yok"
+
+#: .\templates\reports\employee_credits_report.html:219
+msgid "remaining commissions of the employee is: "
+msgstr "Bu çalışanın komisyonlarının geri kalanı"
+
+#: .\templates\reports\employee_credits_report.html:222
+msgid "no remaining commissions"
+msgstr "Bu çalışanın komisyonları kalmadı"
+
+#: .\templates\reports\employee_report.html:248
+msgid "employee_report_from"
+msgstr ""
+
+#: .\templates\reports\print_reckoning.html:55
+msgid "financial movement"
+msgstr "Mali hareket"
+
+#: .\templates\reports\print_reckoning.html:62
+msgid "cash income"
+msgstr "Nakit gelir"
+
+#: .\templates\reports\print_reckoning.html:72
+msgid "dues statement"
+msgstr "Tahakkuk fişi"
+
+#: .\templates\reports\print_reckoning.html:120
+#, fuzzy
+#| msgid "the amount that will be transfered to cashier cash is: "
+msgid "the amount that will be transfered to cashier cash"
+msgstr "Kasaya yatırılacak tutar: "
+
+#: .\templates\reports\print_reckoning.html:123
+#, fuzzy
+#| msgid "the amount that will be deducted from cashier cash is: "
+msgid "the amount that will be deducted from cashier cash"
+msgstr "Kasadan çekilecek tutar: "
+
+#: .\templates\reports\print_reckoning.html:127
+#, fuzzy
+#| msgid "total employee report"
+msgid "total employees dues"
+msgstr "Çalışan Raporu (Özet)"
+
+#: .\templates\reports\profit_and_loss_date.html:103
+#, fuzzy
+#| msgid "No data"
+msgid "report date"
+msgstr "Veri yok"
+
+#: .\templates\reports\profit_and_loss_date.html:105
+#, fuzzy
+#| msgid "reports"
+msgid "report time"
+msgstr "Raporlar"
+
+#: .\templates\reports\profit_and_loss_date.html:115
+msgid "revenues"
+msgstr ""
+
+#: .\templates\reports\profit_and_loss_date.html:122
+#, fuzzy
+#| msgid "total creditor"
+msgid "total credit"
+msgstr "Toplam aidat"
+
+#: .\templates\reports\profit_and_loss_date.html:129
+#, fuzzy
+#| msgid "taxable general expenses"
+msgid "expenses"
+msgstr "Vergilendirilebilir genel giderler"
+
+#: .\templates\reports\profit_and_loss_date.html:144
+#: .\templates\reports\profit_and_loss_date.html:170
+#, fuzzy
+#| msgid "taxable general expenses"
+msgid "total expenses"
+msgstr "Vergilendirilebilir genel giderler"
+
+#: .\templates\reports\profit_and_loss_date.html:148
+#, fuzzy
+#| msgid "wage"
+msgid "wages"
+msgstr "Ücret"
+
+#: .\templates\reports\profit_and_loss_date.html:159
+#: .\templates\reports\profit_and_loss_date.html:174
+#, fuzzy
+#| msgid "total_sales"
+msgid "total wages"
+msgstr "Toplam satış"
+
+#: .\templates\reports\profit_and_loss_date.html:163
+msgid "summary"
+msgstr ""
+
+#: .\templates\reports\profit_and_loss_date.html:177
+#, fuzzy
+#| msgid "profit"
+msgid "net profit"
+msgstr "Kâr"
+
+#: .\templates\reports\profit_and_loss_date.html:189
+#, fuzzy
+#| msgid "total report"
+msgid "back to general report"
+msgstr "Toplam aidat"
+
+#: .\templates\reports\profit_and_loss_date.html:195
+#, fuzzy
+#| msgid "please select a branch to login"
+msgid "please select shift from and shift to"
+msgstr "Şube seçin"
+
+#: .\templates\reports\profit_and_loss_date.html:226
+#: .\templates\reports\profit_and_loss_report.html:211
+msgid "profit_and_loss_report"
+msgstr ""
+
+#: .\templates\reports\profit_and_loss_report.html:92
+#, fuzzy
+#| msgid "total cash sales"
+msgid "total_cash_sales"
+msgstr "Bugünün toplam satışları (Nakit)"
+
+#: .\templates\reports\profit_and_loss_report.html:93
+#, fuzzy
+#| msgid "total credit sales"
+msgid "total_credit_sales"
+msgstr "Bugünkü Toplam Satış (Ağ)"
+
+#: .\templates\reports\profit_and_loss_report.html:97
+#, fuzzy
+#| msgid "taxable general expenses"
+msgid "total_general_expenses"
+msgstr "Vergilendirilebilir genel giderler"
+
+#: .\templates\reports\profit_and_loss_report.html:98
+#, fuzzy
+#| msgid "taxable general expenses"
+msgid "total_expenses"
+msgstr "Vergilendirilebilir genel giderler"
+
+#: .\templates\reports\profit_and_loss_report.html:99
+#, fuzzy
+#| msgid "total commissions"
+msgid "total_commissions"
+msgstr "Toplam komisyonlar"
+
+#: .\templates\reports\profit_and_loss_report.html:100
+#, fuzzy
+#| msgid "total paid commissions"
+msgid "total_paid_commissions"
+msgstr "Toplam ödenen komisyonlar"
+
+#: .\templates\reports\profit_and_loss_report.html:101
+#, fuzzy
+#| msgid "total remaining commissions"
+msgid "total_remaining_commissions"
+msgstr "Toplam Kalan Komisyon"
+
+#: .\templates\reports\profit_and_loss_report.html:102
+#, fuzzy
+#| msgid "total_sales"
+msgid "total_salary"
+msgstr "Toplam satış"
+
+#: .\templates\reports\profit_and_loss_report.html:103
+#, fuzzy
+#| msgid "total_sales"
+msgid "total_wages"
+msgstr "Toplam satış"
+
+#: .\templates\reports\profit_and_loss_report.html:104
+#, fuzzy
+#| msgid "profit"
+msgid "net_profit"
+msgstr "Kâr"
+
+#: .\templates\reports\profit_and_loss_report.html:185
+#, fuzzy
+#| msgid "No data"
+msgid "report filter"
+msgstr "Veri yok"
+
+#: .\templates\reports\purchases_tax_report.html:16
+#: .\templates\reports\salary_path_report.html:18
+#: .\templates\reports\sales_tax_report.html:16
+msgid "select year"
+msgstr "Yılı seçin"
+
+#: .\templates\reports\purchases_tax_report.html:23
+#: .\templates\reports\sales_tax_report.html:23
+msgid "select quarter"
+msgstr "Çeyreği seçin"
+
+#: .\templates\reports\purchases_tax_report.html:25
+#: .\templates\reports\sales_tax_report.html:25
+msgid "first quarter"
+msgstr "İlk çeyrek"
+
+#: .\templates\reports\purchases_tax_report.html:26
+#: .\templates\reports\sales_tax_report.html:26
+msgid "second quarter"
+msgstr "İkinci çeyrek"
+
+#: .\templates\reports\purchases_tax_report.html:27
+#: .\templates\reports\sales_tax_report.html:27
+msgid "third quarter"
+msgstr "Üçüncü çeyrek"
+
+#: .\templates\reports\purchases_tax_report.html:28
+#: .\templates\reports\sales_tax_report.html:28
+msgid "forth quarter"
+msgstr "Dördüncü çeyrek"
+
+#: .\templates\reports\purchases_tax_report.html:45
+#: .\templates\reports\sales_tax_report.html:44
+#: .\templates\taxable_general_expenses\create.html:43
+#: .\templates\taxable_general_expenses\index.html:32
+msgid "vat amount"
+msgstr "Vergi"
+
+#: .\templates\reports\purchases_tax_report.html:115
+msgid "purchases_tax_report_for_year"
+msgstr ""
+
+#: .\templates\reports\purchases_tax_report.html:115
+#: .\templates\reports\sales_tax_report.html:111
+msgid "quarter"
+msgstr ""
+
+#: .\templates\reports\salary_path_report.html:25
+msgid "select month"
+msgstr "Ayı seçin"
+
+#: .\templates\reports\salary_path_report.html:45
+msgid "other commissions"
+msgstr "Diğer komisyonlar"
+
+#: .\templates\reports\salary_path_report.html:46
+msgid "total dues"
+msgstr "Toplam Tahakkuk"
+
+#: .\templates\reports\salary_path_report.html:49
+msgid "net amount"
+msgstr "Net"
+
+#: .\templates\reports\salary_path_report.html:196
+msgid "salary_path_report_for_year"
+msgstr ""
+
+#: .\templates\reports\salary_path_report.html:196
+msgid "month"
+msgstr ""
+
+#: .\templates\reports\sales_tax_report.html:111
+msgid "sales_tax_report_for_year"
+msgstr ""
+
+#: .\templates\reports\services_report.html:21
+msgid "number of sale"
+msgstr "Numarası"
+
+#: .\templates\reports\total_commissions_report.html:155
+msgid "total_commissions_report_from"
+msgstr ""
+
+#: .\templates\salary_reckoning.html:20
+msgid "salary reckoning"
+msgstr "Bordro hesaplarının kapatılması"
+
+#: .\templates\salary_reckoning.html:20
+msgid "salaries are listed automatically by end of every month"
+msgstr "Maaşlar her ayın sonunda otomatik olarak eklenir"
+
+#: .\templates\salary_reckoning.html:88 .\templates\salary_reckoning.html:96
+msgid "Enter deduction reason"
+msgstr "İndirim nedenini girin"
+
+#: .\templates\salary_reckoning.html:108
+msgid "pay"
+msgstr "Ödeme"
+
+#: .\templates\salon\branch_update.html:10
+#, fuzzy
+#| msgid "Create invoice"
+msgid "Update Branch Address"
+msgstr "Fatura oluştur"
+
+#: .\templates\salon\branch_update.html:22
+#, fuzzy
+#| msgid "id_number"
+msgid "Building Number"
+msgstr "İkamet No."
+
+#: .\templates\salon\branch_update.html:32
+#, fuzzy
+#| msgid "total dues"
+msgid "Postal Code"
+msgstr "Toplam Tahakkuk"
+
+#: .\templates\salon\salon_update.html:10
+#, fuzzy
+#| msgid "confirmation"
+msgid "Update Salon Information"
+msgstr "Onayla"
+
+#: .\templates\salon\salon_update.html:19
+msgid "Enable VAT"
+msgstr ""
+
+#: .\templates\salon\salon_update.html:25
+#, fuzzy
+#| msgid "tax number"
+msgid "Vat Number"
+msgstr "vergi numarası"
+
+#: .\templates\salon\salon_update.html:30
+#, fuzzy
+#| msgid "number"
+msgid "CR Number"
+msgstr "Numarası"
+
+#: .\templates\salon\salon_update.html:35
+#, fuzzy
+#| msgid "number"
+msgid "Phone Number"
+msgstr "Numarası"
+
+#: .\templates\salon_twilio\bulk_text_message.html:11
+msgid "Twilio Not Configured"
+msgstr ""
+
+#: .\templates\salon_twilio\bulk_text_message.html:13
+msgid ""
+"You must configure your Twilio WhatsApp account before sending messages."
+msgstr ""
+
+#: .\templates\salon_twilio\bulk_text_message.html:19
+msgid "Configure Twilio Now"
+msgstr ""
+
+#: .\templates\salon_twilio\bulk_text_message.html:25
+#: .\templates\whatsapp_app\send_test_message.html:10
+msgid "Send WhatsApp Message"
+msgstr ""
+
+#: .\templates\salon_twilio\bulk_text_message.html:26
+msgid "Select customers and write your message"
+msgstr ""
+
+#: .\templates\salon_twilio\bulk_text_message.html:33
+#: .\templates\whatsapp_app\send_test_message.html:22
+#: .\whatsapp_app\forms.py:172
+#, fuzzy
+#| msgid "customers"
+msgid "Customers"
+msgstr "Müşteriler"
+
+#: .\templates\salon_twilio\twilio_config.html:9
+msgid "Twilio WhatsApp Settings"
+msgstr ""
+
+#: .\templates\salon_twilio\twilio_config.html:10
+msgid "Configure WhatsApp messaging for your salon"
+msgstr ""
+
+#: .\templates\salon_twilio\twilio_config.html:17
+msgid "Account SID"
+msgstr ""
+
+#: .\templates\salon_twilio\twilio_config.html:22
+msgid "Auth Token"
+msgstr ""
+
+#: .\templates\salon_twilio\twilio_config.html:27
+#, fuzzy
+#| msgid "tax number"
+msgid "WhatsApp Number"
+msgstr "vergi numarası"
+
+#: .\templates\salon_twilio\twilio_config.html:34
+msgid "Enable WhatsApp Messaging"
+msgstr ""
+
+#: .\templates\salon_twilio\twilio_config.html:39
+msgid "Save"
+msgstr ""
+
+#: .\templates\service_providers\create.html:9
+msgid "New service provider"
+msgstr "Yeni servis sağlayıcı"
+
+#: .\templates\service_providers\index.html:9
+msgid "service providers"
+msgstr "Servis Sağlayıcı Güncellenmesi"
+
+#: .\templates\service_providers\index.html:31
+#: .\templates\subscriptions-old\add\index.html:91
+#: .\templates\subscriptions-old\add\index.html:92
+#: .\templates\subscriptions\add\index.html:91
+#: .\templates\subscriptions\add\index.html:92
+#: .\templates\subscriptions\update\salon.html:37
+#: .\templates\subscriptions\update\salon.html:38
+msgid "tax number"
+msgstr "vergi numarası"
+
+#: .\templates\service_providers\update.html:9
+msgid "Update service provider"
+msgstr ""
+
+#: .\templates\services\create.html:9
+msgid "New service"
+msgstr "Yeni hizmet"
+
+#: .\templates\services\create.html:23
+msgid "is_price_includes_vat"
+msgstr ""
+
+#: .\templates\services\create.html:23 .\templates\services\create.html:74
+msgid "VAT Calculator"
+msgstr ""
+
+#: .\templates\services\create.html:25 .\templates\services\update.html:24
+msgid "Duration"
+msgstr "Onayla"
+
+#: .\templates\services\create.html:80
+#, fuzzy
+#| msgid "enter amount"
+msgid "Enter full amount"
+msgstr "Tutarı girin"
+
+#: .\templates\services\create.html:84
+#, fuzzy
+#| msgid "vat amount"
+msgid "Vat amount"
+msgstr "Vergi"
+
+#: .\templates\services\create.html:88
+#, fuzzy
+#| msgid "total execluding vat"
+msgid "Price excluding vat"
+msgstr "Vergisiz toplam"
+
+#: .\templates\services\create.html:91
+msgid "Use this price"
+msgstr ""
+
+#: .\templates\services\delete_confirm.html:9
+msgid "Are you sure you want to delete the service "
+msgstr "Hizmeti silmek istediğinizden emin misiniz?"
+
+#: .\templates\services\update.html:9
+#: .\templates\taxable_general_expenses\update.html:9
+#: .\templates\untaxable_general_expenses\update.html:9
+msgid "Update service"
+msgstr "Servis verilerini güncelle"
+
+#: .\templates\site\branch_details.html:36
+msgid "Working times"
+msgstr "Ana sayfaya geri dön"
+
+#: .\templates\site\branch_details.html:53
+msgid "Day"
+msgstr "Bugün"
+
+#: .\templates\site\branch_details.html:54
+msgid "From"
+msgstr "itibaren"
+
+#: .\templates\site\branch_details.html:55
+msgid "To"
+msgstr "ile"
+
+#: .\templates\site\branch_details.html:80
+msgid "Location"
+msgstr "konum"
+
+#: .\templates\site\branches.html:41
+msgid "Browse salons list, choose and book !"
+msgstr ""
+
+#: .\templates\site\branches.html:42
+msgid ""
+"With SRB, we offer you a variant and best salons for you, enable location "
+"access and enjoy your booking"
+msgstr ""
+
+#: .\templates\start_shift.html:19
+msgid ""
+"work shift did not started yet, please click the button below to start the "
+"shift so you can create invoices"
+msgstr ""
+"Çalışma süresi henüz başlamadı, faturalar düzenlenip sistemle işlem "
+"yapabilmeniz için aşağıdaki düğmeye basarak yeni bir çalışma süresini "
+"başlatabilir veya herhangi bir değişiklik yapmak için önceki çalışma "
+"süresini yeniden açabilirsiniz"
+
+#: .\templates\start_shift.html:22
+msgid "please start the shift first"
+msgstr "Yeni bir çalışma süresini başlat"
+
+#: .\templates\start_shift.html:24
+msgid "or"
+msgstr "Veya"
+
+#: .\templates\start_shift.html:27
+msgid "re-open last shift"
+msgstr "Önceki süreyi yeniden aç"
+
+#: .\templates\subscriptions-old\add\branch.html:17
+#: .\templates\subscriptions\add\branch.html:17
+#, fuzzy
+#| msgid "Create invoice"
+msgid "Create branch"
+msgstr "Fatura oluştur"
+
+#: .\templates\subscriptions-old\add\branch.html:30
+#: .\templates\subscriptions-old\add\branch.html:31
+#: ⁨.\templates\subscriptions-old\add\index copy.html⁩:64
+#: .\templates\subscriptions-old\view\subscription_view.html:127
+#: .\templates\subscriptions\add\branch.html:30
+#: .\templates\subscriptions\add\branch.html:31
+#: .\templates\subscriptions\update\branch.html:30
+#: .\templates\subscriptions\update\branch.html:31
+#: .\templates\subscriptions\view\subscription_view.html:132
+#, fuzzy
+#| msgid "carton"
+msgid "location"
+msgstr "Karton"
+
+#: .\templates\subscriptions-old\add\branch.html:36
+#: .\templates\subscriptions\add\branch.html:36
+#: .\templates\subscriptions\update\branch.html:36
+#, fuzzy
+#| msgid "deal_type"
+msgid "gender"
+msgstr "Ücret türü"
+
+#: .\templates\subscriptions-old\add\branch.html:63
+#: .\templates\subscriptions-old\add\branch.html:64
+#: .\templates\subscriptions-old\view\subscription_view.html:150
+#: .\templates\subscriptions\add\branch.html:63
+#: .\templates\subscriptions\add\branch.html:64
+#: .\templates\subscriptions\update\branch.html:68
+#: .\templates\subscriptions\update\branch.html:69
+#: .\templates\subscriptions\view\subscription_view.html:155
+msgid "latitude"
+msgstr ""
+
+#: .\templates\subscriptions-old\add\branch.html:69
+#: .\templates\subscriptions-old\add\branch.html:70
+#: .\templates\subscriptions-old\view\subscription_view.html:155
+#: .\templates\subscriptions\add\branch.html:69
+#: .\templates\subscriptions\add\branch.html:70
+#: .\templates\subscriptions\update\branch.html:74
+#: .\templates\subscriptions\update\branch.html:75
+#: .\templates\subscriptions\view\subscription_view.html:160
+msgid "longitude"
+msgstr ""
+
+#: .\templates\subscriptions-old\add\cachier.html:17
+#: .\templates\subscriptions\add\cachier.html:17
+#: .\templates\subscriptions\add\cashier_new.html:17
+#, fuzzy
+#| msgid "Create invoice"
+msgid "Create cachier"
+msgstr "Fatura oluştur"
+
+#: .\templates\subscriptions-old\add\cachier.html:25
+#: .\templates\subscriptions-old\add\cachier.html:26
+#: .\templates\subscriptions-old\add\manager.html:26
+#: .\templates\subscriptions-old\add\manager.html:27
+#: .\templates\subscriptions\add\cachier.html:25
+#: .\templates\subscriptions\add\cachier.html:26
+#: .\templates\subscriptions\add\cashier_new.html:25
+#: .\templates\subscriptions\add\cashier_new.html:26
+#: .\templates\subscriptions\add\manager.html:26
+#: .\templates\subscriptions\add\manager.html:27
+#: .\templates\subscriptions\add\manager_new.html:25
+#: .\templates\subscriptions\add\manager_new.html:26
+#, fuzzy
+#| msgid "number"
+msgid "phone number"
+msgstr "Numarası"
+
+#: .\templates\subscriptions-old\add\cachier.html:44
+#: .\templates\subscriptions-old\add\manager.html:45
+#: .\templates\subscriptions\add\cachier.html:45
+#: .\templates\subscriptions\add\cashier_new.html:45
+#: .\templates\subscriptions\add\manager.html:46
+#: .\templates\subscriptions\add\manager_new.html:45
+#, fuzzy
+#| msgid "last name"
+msgid "lastname"
+msgstr "Soyadı"
+
+#: .\templates\subscriptions-old\add\cachier.html:49
+#: .\templates\subscriptions-old\add\manager.html:50
+#: .\templates\subscriptions\add\cachier.html:50
+#: .\templates\subscriptions\add\cashier_new.html:50
+#: .\templates\subscriptions\add\manager.html:51
+#: .\templates\subscriptions\add\manager_new.html:50
+#, fuzzy
+#| msgid "email"
+msgid "last email"
+msgstr "E-posta"
+
+#: .\templates\subscriptions-old\add\dates.html:15
+#: .\templates\subscriptions\add\dates.html:16
+#, fuzzy
+#| msgid "choose date"
+msgid "choose plan"
+msgstr "Tarihi seçin"
+
+#: .\templates\subscriptions-old\add\dates.html:30
+#: .\templates\subscriptions-old\packages\index.html:46
+#: .\templates\subscriptions-old\view\subscription_view.html:83
+#: .\templates\subscriptions\add\dates.html:33
+#: .\templates\subscriptions\packages\index.html:46
+#: .\templates\subscriptions\view\subscription_view.html:88
+#, fuzzy
+#| msgid "day"
+msgid "days"
+msgstr "Bugün"
+
+#: .\templates\subscriptions-old\add\dates.html:31
+#: .\templates\subscriptions-old\view\invoice.html:274
+#: .\templates\subscriptions-old\view\subscription_view.html:84
+#: .\templates\subscriptions\add\dates.html:34
+#: .\templates\subscriptions\view\subscription_view.html:89
+#, fuzzy
+#| msgid "user"
+msgid "sr"
+msgstr "Kullanıcı"
+
+#: .\templates\subscriptions-old\add\dates.html:43
+#: .\templates\subscriptions-old\add\dates.html:44
+#: .\templates\subscriptions\add\dates.html:46
+#: .\templates\subscriptions\add\dates.html:48
+#, fuzzy
+#| msgid "No data"
+msgid "from date"
+msgstr "Veri yok"
+
+#: .\templates\subscriptions-old\add\dates.html:102
+#: .\templates\subscriptions-old\view\invoice.html:269
+#: .\templates\subscriptions-old\view\subscription_view.html:62
+#: .\templates\subscriptions\add\dates.html:107
+#: .\templates\subscriptions\view\invoice.html:317
+#: .\templates\subscriptions\view\subscription_view.html:67
+#, fuzzy
+#| msgid "vat amount"
+msgid "vat_amount"
+msgstr "Vergi"
+
+#: ⁨.\templates\subscriptions-old\add\index copy.html⁩:57
+#: .\templates\subscriptions-old\view\index.html:19
+#: .\templates\subscriptions\view\index.html:19
+#, fuzzy
+#| msgid "deductions"
+msgid "Subscriptions"
+msgstr "İndirimler"
+
+#: ⁨.\templates\subscriptions-old\add\index copy.html⁩:65
+#: .\templates\subscriptions-old\view\index.html:41
+#: .\templates\subscriptions\view\index.html:43
+#, fuzzy
+#| msgid "deductions"
+msgid "subscription at"
+msgstr "İndirimler"
+
+#: ⁨.\templates\subscriptions-old\add\index copy.html⁩:66
+#: .\templates\subscriptions-old\view\index.html:42
+#: .\templates\subscriptions\view\index.html:44
+#, fuzzy
+#| msgid "expiration_date"
+msgid "expiration at"
+msgstr "Bitiş tarihi"
+
+#: .\templates\subscriptions-old\add\index.html:54
+#: .\templates\subscriptions\add\index.html:54
+msgid "Create subscription by :"
+msgstr ""
+
+#: .\templates\subscriptions-old\add\index.html:68
+#: .\templates\subscriptions\add\index.html:68
+#, fuzzy
+#| msgid "salon"
+msgid "new salon"
+msgstr "Salon"
+
+#: .\templates\subscriptions-old\add\index.html:103
+#: .\templates\subscriptions\add\index.html:104
+#: .\templates\subscriptions\update\salon.html:49
+#, fuzzy
+#| msgid "logout"
+msgid "logo"
+msgstr "Çıkış yap"
+
+#: .\templates\subscriptions-old\add\index.html:124
+#: .\templates\subscriptions\add\index.html:125
+msgid "existing salon"
+msgstr ""
+
+#: .\templates\subscriptions-old\add\index.html:136
+#: .\templates\subscriptions\add\index.html:137
+#, fuzzy
+#| msgid "salon"
+msgid "Salon"
+msgstr "Salon"
+
+#: .\templates\subscriptions-old\add\manager.html:18
+#: .\templates\subscriptions\add\manager.html:18
+#: .\templates\subscriptions\add\manager_new.html:17
+#, fuzzy
+#| msgid "salon manager"
+msgid "Create manager"
+msgstr "Salon müdürü"
+
+#: .\templates\subscriptions-old\packages\index.html:21
+#: .\templates\subscriptions\packages\index.html:21
+msgid "new package"
+msgstr ""
+
+#: .\templates\subscriptions-old\packages\index.html:41
+#: .\templates\subscriptions\packages\index.html:41
+msgid "all packages"
+msgstr ""
+
+#: .\templates\subscriptions-old\packages\index.html:61
+#: .\templates\subscriptions\packages\index.html:61
+#, fuzzy
+#| msgid "No data"
+msgid "no data"
+msgstr "Veri yok"
+
+#: .\templates\subscriptions-old\templates\navigation.html:17
+#: .\templates\subscriptions-old\view\subscription_view.html:48
+#: .\templates\subscriptions\templates\navigation.html:17
+#: .\templates\subscriptions\view\subscription_view.html:48
+#, fuzzy
+#| msgid "deductions"
+msgid "add subscription"
+msgstr "İndirimler"
+
+#: .\templates\subscriptions-old\view\index.html:146
+#: .\templates\subscriptions-old\view\subscription_view.html:371
+#: .\templates\subscriptions\view\index.html:160
+#: .\templates\subscriptions\view\subscription_view.html:367
+msgid "expired"
+msgstr ""
+
+#: .\templates\subscriptions-old\view\index.html:146
+#: .\templates\subscriptions-old\view\subscription_view.html:371
+#: .\templates\subscriptions\view\index.html:160
+#: .\templates\subscriptions\view\subscription_view.html:367
+#, fuzzy
+#| msgid "day"
+msgid "today"
+msgstr "Bugün"
+
+#: .\templates\subscriptions-old\view\index.html:146
+#: .\templates\subscriptions-old\view\subscription_view.html:371
+#: .\templates\subscriptions\view\index.html:160
+#: .\templates\subscriptions\view\subscription_view.html:367
+#, fuzzy
+#| msgid "remaining"
+msgid "days remaining"
+msgstr "Kalan"
+
+#: .\templates\subscriptions-old\view\invoice.html:217
+#: .\templates\subscriptions\view\invoice.html:236
+#: .\templates\subscriptions\view\invoice.html:265
+#, fuzzy
+#| msgid "tax_number"
+msgid "vat_number"
+msgstr "Vergi numarası"
+
+#: .\templates\subscriptions-old\view\invoice.html:253
+#: .\templates\subscriptions-old\view\subscription_view.html:273
+#: .\templates\subscriptions\view\index.html:42
+#: .\templates\subscriptions\view\invoice.html:301
+#: .\templates\subscriptions\view\subscription_view.html:278
+#, fuzzy
+#| msgid "deductions"
+msgid "subscription"
+msgstr "İndirimler"
+
+#: .\templates\subscriptions-old\view\invoice.html:256
+#: .\templates\subscriptions\view\invoice.html:304
+#, fuzzy
+#| msgid "No data"
+msgid "from"
+msgstr "Veri yok"
+
+#: .\templates\subscriptions-old\view\subscription_view.html:50
+#: .\templates\subscriptions\view\subscription_view.html:50
+#, fuzzy
+#| msgid "deductions"
+msgid "renew subscription"
+msgstr "İndirimler"
+
+#: .\templates\subscriptions-old\view\subscription_view.html:108
+#: .\templates\subscriptions-old\view\subscription_view.html:182
+#: .\templates\subscriptions\view\subscription_view.html:113
+#: .\templates\subscriptions\view\subscription_view.html:187
+#, fuzzy
+#| msgid "date"
+msgid "date from"
+msgstr "Tarih"
+
+#: .\templates\subscriptions-old\view\subscription_view.html:130
+#: .\templates\subscriptions\view\subscription_view.html:135
+#, fuzzy
+#| msgid "shift status"
+msgid "booking status"
+msgstr "Çalışma süresi durumu"
+
+#: .\templates\subscriptions-old\view\subscription_view.html:133
+#: .\templates\subscriptions\view\subscription_view.html:138
+#, fuzzy
+#| msgid "Yes"
+msgid "yes"
+msgstr "Evet"
+
+#: .\templates\subscriptions-old\view\subscription_view.html:135
+#: .\templates\subscriptions\view\subscription_view.html:140
+msgid "no"
+msgstr ""
+
+#: .\templates\subscriptions-old\view\subscription_view.html:141
+#: .\templates\subscriptions\view\subscription_view.html:146
+#, fuzzy
+#| msgid "deal_type"
+msgid "gender type"
+msgstr "Ücret türü"
+
+#: .\templates\subscriptions-old\view\subscription_view.html:158
+#: .\templates\subscriptions\view\subscription_view.html:163
+msgid "valid until"
+msgstr ""
+
+#: .\templates\subscriptions-old\view\subscription_view.html:183
+#: .\templates\subscriptions\view\subscription_view.html:188
+#, fuzzy
+#| msgid "date"
+msgid "date to"
+msgstr "Tarih"
+
+#: .\templates\subscriptions-old\view\subscription_view.html:184
+#: .\templates\subscriptions\view\subscription_view.html:189
+msgid "plan"
+msgstr ""
+
+#: .\templates\subscriptions-old\view\subscription_view.html:186
+#: .\templates\subscriptions\view\subscription_view.html:191
+#, fuzzy
+#| msgid "total_value"
+msgid "tax_value"
+msgstr "Değer"
+
+#: .\templates\subscriptions-old\view\subscription_view.html:218
+#: .\templates\subscriptions\view\subscription_view.html:223
+#, fuzzy
+#| msgid "pay"
+msgid "pay now"
+msgstr "Ödeme"
+
+#: .\templates\subscriptions-old\view\subscription_view.html:229
+#: .\templates\subscriptions\view\subscription_view.html:234
+#, fuzzy
+#| msgid "deductions"
+msgid "no subscriptions"
+msgstr "İndirimler"
+
+#: .\templates\subscriptions-old\view\subscription_view.html:247
+#: .\templates\subscriptions\view\subscription_view.html:252
+#, fuzzy
+#| msgid "amount"
+msgid "payments"
+msgstr "Tutar"
+
+#: .\templates\subscriptions-old\view\subscription_view.html:336
+#: .\templates\subscriptions\view\subscription_view.html:365
+#, fuzzy
+#| msgid "select quarter"
+msgid "select a plan"
+msgstr "Çeyreği seçin"
+
+#: .\templates\subscriptions-old\view\subscription_view.html:342
+#: .\templates\subscriptions\view\subscription_view.html:366
+msgid "balance : "
+msgstr ""
+
+#: .\templates\subscriptions-old\view\subscription_view.html:355
+#: .\templates\subscriptions-old\view\subscription_view.html:358
+#: .\templates\subscriptions\view\subscription_view.html:366
+#, fuzzy
+#| msgid "net amount"
+msgid "invalid amount"
+msgstr "Net"
+
+#: .\templates\subscriptions\add\branch.html:93
+#: .\templates\subscriptions\update\branch.html:101
+msgid "set location on the map"
+msgstr ""
+
+#: .\templates\subscriptions\add\branch.html:94
+#: .\templates\subscriptions\update\branch.html:102
+#, fuzzy
+#| msgid "carton"
+msgid "search location"
+msgstr "Karton"
+
+#: .\templates\subscriptions\add\cachier.html:27
+#: .\templates\subscriptions\add\cashier_new.html:27
+#: .\templates\subscriptions\add\index.html:99
+#: .\templates\subscriptions\add\manager.html:28
+#: .\templates\subscriptions\add\manager_new.html:27
+msgid "phone number should start from 05"
+msgstr ""
+
+#: .\templates\subscriptions\update\branch.html:17
+#: .\templates\subscriptions\update\branch.html:93
+#: .\templates\subscriptions\update\salon.html:17
+#: .\templates\subscriptions\update\salon.html:66
+#, fuzzy
+#| msgid "Update"
+msgid "update"
+msgstr "Güncelleme"
+
+#: .\templates\subscriptions\view\invoice.html:234
+msgid "first logo IT"
+msgstr ""
+
+#: .\templates\subscriptions\view\invoice.html:235
+msgid "CR"
+msgstr ""
+
+#: .\templates\subscriptions\view\invoice.html:336
+#, fuzzy
+#| msgid "Update deduction"
+msgid "terms and conditions"
+msgstr "İndirimi düzenle"
+
+#: .\templates\subscriptions\view\invoice.html:339
+msgid "subscription valid for one year starting from invoice date"
+msgstr ""
+
+#: .\templates\subscriptions\view\invoice.html:342
+#, fuzzy
+#| msgid "reports"
+msgid "free support"
+msgstr "Raporlar"
+
+#: .\templates\subscriptions\view\invoice.html:345
+#, fuzzy
+#| msgid "Update"
+msgid "free updates"
+msgstr "Güncelleme"
+
+#: .\templates\subscriptions\view\subscription_view.html:299
+#: .\templates\subscriptions\view\subscription_view.html:302
+#, fuzzy
+#| msgid "Create invoice"
+msgid "update branch"
+msgstr "Fatura oluştur"
+
+#: .\templates\subscriptions\view\subscription_view.html:313
+#: .\templates\users\index.html:44
+msgid "salon manager"
+msgstr "Salon müdürü"
+
+#: .\templates\subscriptions\view\subscription_view.html:317
+#, fuzzy
+#| msgid "salon manager"
+msgid "add manager"
+msgstr "Salon müdürü"
+
+#: .\templates\subscriptions\view\subscription_view.html:322
+#: .\templates\users\index.html:45
+msgid "salon cashier"
+msgstr "Kasiyer"
+
+#: .\templates\subscriptions\view\subscription_view.html:326
+#, fuzzy
+#| msgid "salon cashier"
+msgid "add cashier"
+msgstr "Kasiyer"
+
+#: .\templates\taxable_general_expenses\create.html:9
+msgid "New taxable general expense invoice"
+msgstr "Vergilendirilebilir genel gider faturası"
+
+#: .\templates\taxable_general_expenses\create.html:12
+#: .\templates\untaxable_general_expenses\create.html:12
+msgid "choose item"
+msgstr "Öğeyi seç"
+
+#: .\templates\taxable_general_expenses\create.html:18
+#: .\templates\untaxable_general_expenses\create.html:18
+msgid "choose service provider"
+msgstr "Servis sağlayıcıyı seçin"
+
+#: .\templates\taxable_general_expenses\create.html:24
+#: .\templates\untaxable_general_expenses\create.html:24
+msgid "Add new"
+msgstr "Yeni ekle"
+
+#: .\templates\taxable_general_expenses\delete_confirm.html:9
+#: .\templates\untaxable_general_expenses\delete_confirm.html:9
+msgid "Are you sure you want to delete the invoice "
+msgstr ""
+
+#: .\templates\taxable_general_expenses\index.html:9
+msgid "taxable general expenses"
+msgstr "Vergilendirilebilir genel giderler"
+
+#: .\templates\taxable_general_expenses\index.html:30
+#: .\templates\untaxable_general_expenses\index.html:30
+msgid "service provider"
+msgstr ""
+
+#: .\templates\taxable_general_expenses\index.html:31
+msgid "total execluding vat"
+msgstr "Vergisiz toplam"
+
+#: .\templates\tenant_ai\_chat_input.html:10
+msgid ""
+"Ask something like: “Total sales last week” or “Best performing employee "
+"this month.”"
+msgstr ""
+
+#: .\templates\tenant_ai\_chat_messages.html:50
+#: .\templates\tenant_ai\_chat_messages.html:55
+msgid "Start a conversation by asking a question about your data"
+msgstr ""
+
+#: .\templates\tenant_ai\chat.html:13
+msgid "Ask AI Agent"
+msgstr ""
+
+#: .\templates\tenant_ai\chat.html:17
+msgid "Ask about sales, employees, shifts, products, and more."
+msgstr ""
+
+#: .\templates\tenant_ai\chat.html:21
+#, fuzzy
+#| msgid "New deduction"
+msgid "New Conversation"
+msgstr "İndirim ekle"
+
+#: .\templates\tenant_ai\chat.html:168
+#, fuzzy
+#| msgid "New deduction"
+msgid "Starting a new conversation..."
+msgstr "İndirim ekle"
+
+#: .\templates\tenant_ai\chat.html:182
+msgid "Failed to create session"
+msgstr ""
+
+#: .\templates\tenant_ai\chat.html:189
+msgid "New conversation started. Ask your first question about your salon data"
+msgstr ""
+
+#: .\templates\tenant_ai\chat.html:194
+msgid "Could not start a new conversation. Please try again"
+msgstr ""
+
+#: .\templates\tenant_ai\chat.html:206
+msgid "Thinking..."
+msgstr ""
+
+#: .\templates\tenant_ai\chat.html:226
+msgid "Something went wrong"
+msgstr ""
+
+#: .\templates\tenant_ai\chat.html:245
+msgid "Network or server error. Please try again."
+msgstr ""
+
+#: .\templates\tenant_ai\chat.html:298
+#, fuzzy
+#| msgid "New deduction"
+msgid "Start a conversation"
+msgstr "İndirim ekle"
+
+#: .\templates\untaxable_general_expenses\create.html:9
+msgid "New untaxable general expense invoice"
+msgstr "Vergiye tabi olmayan genel gider faturası"
+
+#: .\templates\untaxable_general_expenses\index.html:9
+msgid "untaxable general expenses"
+msgstr "Vergiye tabi olmayan genel giderler"
+
+#: .\templates\users\create.html:9
+msgid "New user"
+msgstr "Yeni kullanıcı"
+
+#: .\templates\users\index.html:30
+msgid "type"
+msgstr "Tip"
+
+#: .\templates\users\update.html:19
+msgid "Update user"
+msgstr "Kullanıcı verilerini güncelle"
+
+#: .\templates\users\update.html:22
+msgid "cashier role"
+msgstr "Kasiyer"
+
+#: .\templates\users\update.html:25
+msgid "salon manager role"
+msgstr "Salon müdürü"
+
+#: .\templates\whatsapp_app\config_form.html:11
+#, fuzzy
+#| msgid "tax number"
+msgid "WhatsApp Cloud API"
+msgstr "vergi numarası"
+
+#: .\templates\whatsapp_app\config_form.html:12
+msgid "Configure your WhatsApp Business API settings"
+msgstr ""
+
+#: .\templates\whatsapp_app\config_form.html:19
+msgid "Business ID (WABA ID)"
+msgstr ""
+
+#: .\templates\whatsapp_app\config_form.html:24 .\whatsapp_app\forms.py:25
+#, fuzzy
+#| msgid "number"
+msgid "Phone Number ID"
+msgstr "Numarası"
+
+#: .\templates\whatsapp_app\config_form.html:29 .\whatsapp_app\forms.py:29
+msgid "Access Token"
+msgstr ""
+
+#: .\templates\whatsapp_app\config_form.html:34
+msgid "Verify Token"
+msgstr ""
+
+#: .\templates\whatsapp_app\config_form.html:41
+msgid "Activate WhatsApp Integration"
+msgstr ""
+
+#: .\templates\whatsapp_app\send_test_message.html:13
+msgid "Select customers and send them a WhatsApp message."
+msgstr ""
+
+#: .\templates\whatsapp_app\send_test_message.html:25
+msgid "Select one or more customers to send this message to."
+msgstr ""
+
+#: .\templates\whatsapp_app\send_test_message.html:40
+#: .\whatsapp_app\forms.py:176
+msgid "Message"
+msgstr ""
+
+#: .\templates\whatsapp_app\send_test_message.html:43
+msgid "This text will be sent using your predefined WhatsApp template."
+msgstr ""
+
+#: .\templates\whatsapp_app\template_create.html:10
+msgid "WhatsApp Cloud API is not configured"
+msgstr ""
+
+#: .\templates\whatsapp_app\template_create.html:12
+msgid ""
+"Please configure your WhatsApp Cloud API settings before creating templates."
+msgstr ""
+
+#: .\templates\whatsapp_app\template_create.html:18
+msgid "Config Whatsapp Business Now"
+msgstr ""
+
+#: .\templates\whatsapp_app\template_create.html:24
+msgid "Create WhatsApp Template"
+msgstr ""
+
+#: .\templates\whatsapp_app\template_create.html:25
+msgid "Add a new WhatsApp template for this salon"
+msgstr ""
+
+#: .\templates\whatsapp_app\template_create.html:32
+msgid "Template Name"
+msgstr ""
+
+#: .\templates\whatsapp_app\template_create.html:37
+msgid "Language Code"
+msgstr ""
+
+#: .\templates\whatsapp_app\template_create.html:42
+msgid "Category"
+msgstr ""
+
+#: .\templates\whatsapp_app\template_create.html:47
+msgid "Template Body"
+msgstr ""
+
+#: .\templates\whatsapp_app\template_create.html:53
+#, fuzzy
+#| msgid "salon manager"
+msgid "Create Template"
+msgstr "Salon müdürü"
+
+#: .\whatsapp_app\forms.py:21
+msgid "WhatsApp Business Account ID (WABA ID)"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:34
+msgid "Webhook Verify Token"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:54
+msgid "Template Name (e.g. appointment_reminder)"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:58
+msgid "Language Code (e.g. ar, en_US)"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:66
+msgid "Template body with placeholders like {{1}}, {{2}}, ..."
+msgstr ""
+
+#: .\whatsapp_app\forms.py:98
+msgid "A template with this name and language already exists for this salon."
+msgstr ""
+
+#: .\whatsapp_app\forms.py:107
+msgid "Recipient phone (with country code)"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:111
+msgid "e.g. 9665XXXXXXXX"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:117
+#, fuzzy
+#| msgid "employee"
+msgid "Template"
+msgstr "Çalışan"
+
+#: .\whatsapp_app\forms.py:126
+msgid "{{1}}"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:129
+msgid "Value for {{1}}"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:134
+msgid "{{2}}"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:137
+msgid "Value for {{2}}"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:142
+msgid "{{3}}"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:145
+msgid "Value for {{3}}"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:150
+msgid "{{4}}"
+msgstr ""
+
+#: .\whatsapp_app\forms.py:153
+msgid "Value for {{4}}"
+msgstr ""
+
+#: .\whatsapp_app\views.py:36
+msgid "WhatsApp Cloud API configuration saved."
+msgstr ""
+
+#: .\whatsapp_app\views.py:82
+msgid "Template created successfully in WhatsApp Cloud API."
+msgstr ""
+
+#: .\whatsapp_app\views.py:84
+msgid "Template saved locally but failed to create in WhatsApp Cloud API: "
+msgstr ""
+
+#: .\whatsapp_app\views.py:107
+msgid "WhatsApp Cloud API configuration is missing or inactive."
+msgstr ""
+
+#: .\whatsapp_app\views.py:113
+msgid "Branch not selected."
+msgstr ""
+
+#: .\whatsapp_app\views.py:145
+msgid "Message queued for "
+msgstr ""
+
+#: .\whatsapp_app\views.py:145
+#, fuzzy
+#| msgid "customers"
+msgid " customers"
+msgstr "Müşteriler"
+
+#, fuzzy
+#~| msgid "number"
+#~ msgid "Recipient Phone Number"
+#~ msgstr "Numarası"
+
+#, fuzzy
+#~| msgid "New user"
+#~ msgid "new user ? "
+#~ msgstr "Yeni kullanıcı"
+
+#~ msgid "services_report"
+#~ msgstr "Hizmetler"
+
+#~ msgid "total_customers"
+#~ msgstr "Kayıtlı müşteri sayısı"
+
+#, fuzzy
+#~| msgid "total sales"
+#~ msgid "total sale"
+#~ msgstr "Toplam satış"
+
+#, fuzzy
+#~| msgid "deductions"
+#~ msgid "Subscription dates"
+#~ msgstr "İndirimler"
+
+#, fuzzy
+#~| msgid "date"
+#~ msgid "to date"
+#~ msgstr "Tarih"
+
+#, fuzzy
+#~| msgid "branch"
+#~ msgid "go back"
+#~ msgstr "Şube"
+
+#, fuzzy
+#~| msgid "deductions"
+#~ msgid "current subscription"
+#~ msgstr "İndirimler"
+
+#, fuzzy
+#~| msgid "statement"
+#~ msgid "statemnt"
+#~ msgstr "Açıklama"
+
+#, fuzzy
+#~| msgid "Update"
+#~ msgid "Uppdate"
+#~ msgstr "Güncelleme"
+
+#, fuzzy
+#~| msgid "total commissions"
+#~ msgid "day target commissions reckoning"
+#~ msgstr "Toplam komisyonlar"
+
+#~ msgid "no invoices for this employee today"
+#~ msgstr "Bugün bu çalışanın faturası yok"
+
+#, fuzzy
+#~| msgid "total commissions"
+#~ msgid "target commission"
+#~ msgstr "Toplam komisyonlar"
+
+#, fuzzy
+#~| msgid "total commissions"
+#~ msgid "target commissions reckoning"
+#~ msgstr "Toplam komisyonlar"
+
+#, fuzzy
+#~| msgid "choose vat status"
+#~ msgid "choose another salon"
+#~ msgstr "Vergi durumunu seçin"
+
+#, fuzzy
+#~| msgid "choose date"
+#~ msgid "choose a date"
+#~ msgstr "Tarihi seçin"
+
+#, fuzzy
+#~| msgid "choose vat status"
+#~ msgid "choose a branch"
+#~ msgstr "Vergi durumunu seçin"
+
+#, fuzzy
+#~| msgid "choose service provider"
+#~ msgid "choose services"
+#~ msgstr "Servis sağlayıcıyı seçin"
+
+#, fuzzy
+#~| msgid "choose vat status"
+#~ msgid "choose time slots"
+#~ msgstr "Vergi durumunu seçin"

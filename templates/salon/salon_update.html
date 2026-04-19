@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card">
+        <div class="card-body">
+
+            <h3 class="text-center mb-3 fst">{% trans "Salon Settings" %}</h3>
+            <p class="text-muted text-center">{% trans "Update Salon Information" %}</p>
+            <hr class="horizontal dark mt-0">
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="form-check form-switch mb-3">
+                    {{ form.tax_status }}
+                    <label class="form-check-label ms-2" for="taxStatusSwitch">
+                        {% trans "Enable VAT" %}
+                    </label>
+                </div>
+
+
+                <div class="mb-3">
+                    <label class="form-label">{% trans "Vat Number" %}</label>
+                    {{ form.tax_number }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">{% trans "CR Number" %}</label>
+                    {{ form.cr_number }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">{% trans "Phone Number" %}</label>
+                    {{ form.phone }}
+                </div>
+
+                <button type="submit" class="btn bg-gradient-info mb-0 mt-5 w-100">
+                    {% trans "save" %}
+                </button>
+            </form>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% block content %}  
+<section>
+  <div class="page-header">
+    <div class="container" style="margin-left: 0px;margin-right: 0px;">
+       
+      <div class="row">            
+        <div class="col-xl-12 col-lg-12 col-md-12 d-flex flex-column">
+          <div class="card card-plain mt-5 {% if LANGUAGE_BIDI %}dir-rtl{%endif%}" >
+            <div class="card-header pb-0 text-left bg-transparent">
+              <div>
+                <h1 class="font-weight-bolder text-center pb-4">{% trans 'packages' %}</h1>                
+              </div>
+              {% include "bookings/templates/booked.html" %}    
+            </div>
+            <div class="card-body p-0">
+             <div class="row">
+              <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12 col-lg-4 p-3" style="background-color: #f7f7f7;">
+                <h3 class="font-weight-bolder">{% trans 'new package' %}</h3>
+                <hr>
+                <form  action="{% if save %}{% url 'subscription_packages' %}{% else %}{% url 'packages_edit' id=package_id %} {% endif %}" method="POST" >
+                    {% csrf_token %}  
+                <div class="row">
+                    {{package_form}}
+                    
+                    <div class="col-12 mt-4">
+                      <div class="form-group">                        
+                        <button type="submit" class="btn btn-sm btn-primary {% if LANGUAGE_BIDI %}float-right{% else %}float-left{% endif %}">{% trans "save" %} </button>
+                        {% if not save %}
+                        <a href="{% url 'subscription_packages' %}" class="mx-1 btn btn-sm btn-info {% if LANGUAGE_BIDI %}float-right{% else %}float-left{% endif %}">{% trans "cancel" %}</a>
+                        <button type="button" onclick="confirm('{% url 'packages_delete' id=package_id %}')"  class="mx-1 btn btn-sm btn-danger {% if LANGUAGE_BIDI %}float-right{% else %}float-left{% endif %}">{% trans "delete" %}</button>
+                        {% endif %}
+                    </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+              <div class="col-md-8 col-lg-8 col-sm-12 col-xs-12 col-lg-8 p-3" style="background-color: #f7f7f7">
+                <h3 class="font-weight-bolder">{% trans 'all packages' %}</h3>
+                <hr>
+                <table class="table" >
+                   <thead>
+                    <th>{% trans 'name' %}</th>
+                    <th>{% trans 'days' %}</th>
+                    <th>{% trans 'price' %}</th>
+                   </thead>
+                   <tbody>
+                    {% if packages %}
+                    {% for package in packages %}
+                    <tr>
+                        <td><u><a class="text-dark" href="{% url 'packages_edit' id=package.id %}">{{ package.name }}</a></u></td>
+                        <td>{{ package.days }}</td>
+                        <td>{{ package.price }}</td>
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                        <td colspan="3" class="trext-center">
+                            {% trans 'no data' %}
+                        </td>
+                    </tr>
+                    {% endif %}
+                   </tbody>
+                </table>
+              </div>       
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function confirm(url){
+  Swal.fire({
+    title: 'هل انت متأكد من الحذف..؟',
+    icon: 'question',
+    iconHtml: '؟',
+    confirmButtonText: 'نعم',
+    cancelButtonText: 'لا',
+    showCancelButton: true,
+    showCloseButton: true
+  }).then((result) => {
+    if (result.isConfirmed) {
+     window.location = url;
+    }
+  })
+}
+</script>
+{% endblock %}

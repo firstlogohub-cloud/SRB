@@ -1,0 +1,74 @@
+{% extends 'bookings/templates/main.html' %}
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% block content %}  
+<section>
+  <div class="page-header">
+    <div class="container">
+      <div class="row">            
+        <div class="col-xl-12 col-lg-12 col-md-12 d-flex flex-column mx-auto">
+          <div class="card card-plain mt-5 {% if LANGUAGE_BIDI %}dir-rtl{%endif%}" style="background: rgb(255 255 255 / 80%);">
+            <div class="card-header pb-0 text-left bg-transparent">
+              <div style="text-align: center;">
+                <h3 class="font-weight-bolder text-info">{% trans 'Tap on the suitable branch' %}</h3>                
+              </div>    
+            </div>
+            <div class="card-body">
+                <form action="{% url 'select_branch' %}" method="POST">
+                    {% csrf_token %}
+                {% if branches %}
+               <div class="row">                    
+                {% for branch in branches %}                    
+                <div class="col-xl-4 col-md-4 col-sm-6 col-xs-12 mb-xl-0 mb-4 pb-4">
+                    <input type="radio" required name="branch" value="{{branch.id}}" id="{{branch.id}}" class="service-image" />
+                    <label class="service-image border border-secondary border-0" for="{{branch.id}}">
+                        <div class="card">
+                            <div class="card-body p-1 py-3">
+                              <div class="row">
+                                <div class="col-12">
+                                  <div class="numbers">
+                                    <h5 class="font-weight-bolder mb-0">
+                                      {{branch.name}}
+                                    </h5>
+                                    <p class="text-sm mb-0 text-capitalize font-weight-bold">{{branch.location}}</p>
+                                  </div>
+                                </div>
+                                
+                              </div>
+                            </div>
+                          </div>
+                    </label>                        
+                  </div>
+                  {% endfor %}                      
+               </div>
+               {% else %} 
+                <div class="alert alert-primary alert-dismissible fade show text-center mt-5 mb-5" role="alert">
+                  <span class="alert-icon"><i class="ni ni-scissors text-white h4"></i></span>
+                  <span class="alert-text text-white text-center h5">---- {% trans 'No branches available now' %} ---- </span>
+                  <span class="alert-icon"><i class="ni ni-scissors text-white h4"></i></span>
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+                {% endif %}
+               <div class="row"> 
+                {% if branches %}
+                 <div class="col-md-6 col-sm-6 col-xs-6 m-auto">
+                   <button type="submit" class="btn btn-primary btn-lg w-100 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}"><-- {% trans "next" %}</button>
+                  </div>
+                  {% endif %}
+                 <div class="col-md-6 col-sm-6 col-xs-6 m-auto">
+                  <a href="{% url 'select_salon' %}" class="btn btn-primary btn-lg w-100 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}" role="button" aria-pressed="true">{% trans "back" %} --></a>
+                  </div>
+               </div>
+               </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-4 col-lg-5 col-md-6 d-flex flex-column mx-auto">              
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

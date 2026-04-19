@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% load static %}
+{% block content %}
+<section>
+  <div class="page-header">
+    <div class="container" style="margin-left: 0px">
+       
+      <div class="row">            
+        <div class="col-xl-12 col-lg-12 col-md-12 d-flex flex-column mx-auto">
+          <div class="card card-plain mt-5 {% if LANGUAGE_BIDI %}dir-rtl{%endif%}">
+            
+            <div class="card-body p-0">                           
+               <div class="row">
+                <div class="col-xl-5 col-md-5 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4" style="border-radius: 30px ;background-color: #f3f3f3;" >
+                    <h2 class="font-weight-bolder text-info text-center p-3">{% trans 'update' %}</h2> 
+                    {% include "bookings/templates/booked.html" %}    
+                    <form enctype="multipart/form-data" action="{% url 'update_salon' id=salon.id %}" method="POST" >
+                        {% csrf_token %}                    
+                        <div class="row">                      
+                        <div class="col-12">
+                          <div class="form-group">
+                            <label for="name" class="p-0 m-0">{% trans 'name' %}</label>
+                            <input required value="{{salon.name}}" type="text" name="name" class="form-control" id="name" placeholder="{% trans 'name' %}">
+                          </div>
+                        </div>
+                        
+                        <div class="col-12">
+                          <div class="form-check form-switch">
+                            <input {% if salon.tax_status %} checked {% endif %} class="form-check-input" name="tax_status" type="checkbox" id="tax_status">
+                            <label class="form-check-label" for="tax_status">{% trans 'tax status' %}</label>
+                          </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label for="tax_number" class="p-0 m-0">{% trans 'tax number' %}</label>
+                                <input value="{{ salon.tax_number }}" type="number" id="tax_number" class="form-control" name="tax_number" placeholder="{% trans 'tax number' %}">
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-group">
+                              <label for="phone" class="p-0 m-0">{% trans 'phone' %}</label>
+                              <input type="number" value="{{ salon.phone }}" required class="form-control" name="phone" placeholder="{% trans 'phone' %}">
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-group">
+                              <label for="banner" class="p-0 m-0">{% trans 'logo' %}</label><br>
+                              <input type="file" name="logo" accept="image/*" id="logo">
+                              {% if salon.logo %}
+                              <p class="mt-2">
+                                  <img class="w-50" src="{{ MEDIA_URL }}{{ salon.logo }}" alt="">
+                              </p>
+                              {% endif %}
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check form-switch">
+                              <input class="form-check-input" name="demo" {% if salon.demo %} checked {% endif %} type="checkbox" id="demo">
+                              <label class="form-check-label" for="demo">{% trans 'demo' %}</label>
+                            </div>
+                          </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary btn-lg  p-2 {% if LANGUAGE_BIDI %}float-right{% else %}float-left{% endif %}">{% trans "update" %} </button>
+                                <a class="btn btn-danger p-2 mx-2" href="{% url 'support_dashboard' %}">{% trans 'cancel' %}</a>
+                            </div>                
+                        </div>
+                      </div>
+                      </form>
+                </div>               
+               </div>               
+            </div>
+          </div>
+        </div>        
+      </div>
+    </div>
+  </div>
+</section>
+<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+<script>
+    $(function(){$("#tax_status").click(function(){$(this).is(":checked")?($("#tax_number").removeAttr("disabled"),$("#tax_number").focus()):$("#tax_number").attr("disabled","disabled")})});
+</script>
+{% endblock %}

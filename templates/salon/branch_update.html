@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card" style="width: 700px;">
+        <div class="card-body">
+
+            <h3 class="text-center mb-3 fst">{% trans "Branch Settings" %}</h3>
+            <p class="text-muted text-center">{% trans "Update Branch Address" %}</p>
+            <hr class="horizontal dark mt-0">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">{% trans "Street Name" %}</label>
+                    {{ form.street_name }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">{% trans "Building Number" %}</label>
+                    {{ form.building_number }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">{% trans "City Name" %}</label>
+                    {{ form.city_name }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">{% trans "Postal Code" %}</label>
+                    {{ form.postal_code }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">{% trans "District (optional)" %}</label>
+                    {{ form.city_subdivision }}
+                </div>
+
+                <button type="submit" class="btn bg-gradient-info mb-0 mt-5 w-100">
+                    {% trans "save" %}
+                </button>
+            </form>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

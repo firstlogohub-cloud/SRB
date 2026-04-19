@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% block content %}
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+         <h3 class="" style="display: inline-block;">{% trans "Employees Reckonings" %}</h3>
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+          <div class="table-responsive p-0">
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+              <span style="color:#fff">{{message}}</span>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                  <span aria-hidden="true" style="color:#fff">&times;</span>
+              </button>
+          </div>
+            {% endfor %}
+            {% endif %}
+
+            {% if employees_reckonings %}
+            <table class="table align-items-center mb-0" id="employees">
+              <thead>
+                <tr>
+                  <th class="text-uppercase text-xs">{% trans "employee" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "total creditor" %}</th>
+                  <th class="text-uppercase text-xs ps-2">{% trans "total debitor" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "final credit" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "date" %}</th>
+                  <th class=" text-uppercase text-xs"></th>
+                </tr>
+              </thead>
+              <tbody>
+{% for employee_reckoning in employees_reckonings %}
+<tr>
+  <td>{{employee_reckoning.employee.name}}</td>
+  <td>{{employee_reckoning.total_creditor}}</td>
+  <td>{{employee_reckoning.total_debitor}}</td>
+  <td>{{employee_reckoning.final_credit}}</td>
+  <td>{{employee_reckoning.date_created|date:'Y-m-d | h:i A'}}</td>
+  <td>
+    <a href="{% url 'print_employee_reckoning' employee_reckoning.id %}" class="btn btn-primary btn-sm" target="_blank"><i class="fa fa-file-pdf"></i> {% trans "print" %}</a>
+  </td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+  $(document).ready(function() {
+    pdfMake.fonts = {
+                custom_font: {
+                    normal: 'custom-font.ttf',
+                    bold: 'custom-font.ttf',
+                    italics: 'custom-font.ttf',
+                    bolditalics: 'custom-font.ttf'
+                },
+            };
+    $('#employees').DataTable( {
+      
+      dom: 'Bfrtip',
+      buttons: [
+      'excel',
+      {
+          extend: 'pdf',
+          exportOptions: {
+            columns:[0,1,2,3,4],
+        orthogonal: "{{ LANGUAGE_CODE }}"
+      },
+      
+          customize: function(doc) {
+              doc.defaultStyle.font = "custom_font";
+              // doc.content.reverse();
+              
+          },
+          
+      }
+],
+columnDefs: [
+      {
+        targets: ["_all"],
+        render: function(data, type, row) {
+          if (type === 'ar') {
+            return data.split(' ').reverse().join("  ");
+          }
+          return data;
+        }
+      }
+    ],
+    language: {
+        processing:     '{% trans "processing" %}',
+        search:         '{% trans "search" %} ',
+        lengthMenu:    '{% trans "show" %}' + '  _MENU_  ' + '{% trans "entries" %}',
+        info:           '{% trans "showing" %}' + '  _START_  ' + '{% trans "to" %}' + '  _END_  ' + '{% trans "of" %}' + '  _TOTAL_  ' + '{% trans "entries" %}',
+        infoEmpty:      "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+        infoFiltered:   "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+        infoPostFix:    "",
+        loadingRecords: "Chargement en cours...",
+        zeroRecords:    "Aucun &eacute;l&eacute;ment &agrave; afficher",
+        emptyTable:     "Aucune donnée disponible dans le tableau",
+        paginate: {
+            first:      "Premier",
+            previous:   '{% trans "previous" %}',
+            next:       '{% trans "next" %}',
+            last:       "Dernier"
+        },
+        aria: {
+            sortAscending:  ": activer pour trier la colonne par ordre croissant",
+            sortDescending: ": activer pour trier la colonne par ordre décroissant"
+        }
+    }
+} );
+
+} );
+</script>
+{% endblock %}
+
+
+
+

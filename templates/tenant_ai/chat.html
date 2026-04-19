@@ -1,0 +1,303 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+{% get_current_language as LANGUAGE_CODE %}
+{% block content %}
+<div class="container py-4" id="ai-chat-root">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                <div class="d-flex mb-2">
+                    <h3 class="mb-0">{%trans "Ask AI Agent" %}</h3>
+                    <img src="{{ MEDIA_URL }}icons/ai-stars2.svg" class="svgimg colored mx-1"  />
+                    </div>
+                    <small class="text-muted">
+                    {%trans "Ask about sales, employees, shifts, products, and more." %}
+                    </small>
+                </div>
+                <button id="newSessionBtn" class="btn btn-outline-primary btn-sm">
+                    {%trans "New Conversation" %}
+                </button>
+            </div>
+
+            <!-- Chat Card -->
+            <div class="center-box">
+            <div class="animated-border-box-glow"></div>
+            <div class="card yellow-border animated-border-box">
+                <div class="card-body d-flex flex-column" style="height: 70vh;">
+                    <!-- Messages -->
+                    <div id="chatMessages"
+                         class="flex-grow-1 overflow-auto mb-3 text-center"
+                         style="border: 1px solid #f0f0f0; border-radius: 12px; padding: .75rem;">
+                        {% include "tenant_ai/_chat_messages.html" %}
+                    </div>
+
+                    <!-- Status / errors -->
+                    <div id="chatStatus" class="mb-2" style="min-height: 1.2rem;">
+                        <!-- Filled by JS -->
+                    </div>
+
+                    <!-- Input -->
+                    {% include "tenant_ai/_chat_input.html" %}
+                </div>
+            </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    const isRTL = "{{ LANGUAGE_CODE }}" === "ar";
+    const apiBase = "{{ request.build_absolute_uri|slice:':-1' }}"; // crude, adjust if needed
+    const newSessionBtn = document.getElementById("newSessionBtn");
+    const chatMessagesEl = document.getElementById("chatMessages");
+    const chatStatusEl = document.getElementById("chatStatus");
+    const messageForm = document.getElementById("chatMessageForm");
+    const messageInput = document.getElementById("chatMessageInput");
+
+    const sendBtn = document.getElementById("chatSendBtn");
+
+    let currentSessionId = null;
+    let isLoading = false;
+
+    messageInput.addEventListener("keydown", function (e) {
+    // Submit on Enter
+    if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault(); // prevent newline
+        if (!isLoading) {
+            const content = messageInput.value.trim();
+            if (content) {
+                sendMessage(content);
+            }
+        }
+        messageInput.value = "";
+    }
+});
+
+
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== "") {
+            const cookies = document.cookie.split(";");
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + "=")) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+    function getCSRFToken() {
+    const input = document.querySelector(
+        'input[name="csrfmiddlewaretoken"]'
+    );
+    return input ? input.value : null;
+    }
+
+
+
+    function setStatus(message, type = "muted") {
+        if (!message) {
+            chatStatusEl.innerHTML = "";
+            return;
+        }
+        chatStatusEl.innerHTML = `<small class="text-${type}">${message}</small>`;
+    }
+
+    function appendMessage(role, content, createdAt) {
+    const wrapper = document.createElement("div");
+    wrapper.classList.add("d-flex", "mb-3");
+
+    const isUser = role === "user";
+
+    // RTL or LTR direction
+    wrapper.dir = isRTL ? "rtl" : "ltr";
+
+    // Alignment
+    wrapper.classList.add(isUser ? "justify-content-start" : "justify-content-end");
+    wrapper.classList.add("gap-2");
+
+    // Avatar
+    const avatar = document.createElement("img");
+    avatar.src = isUser ? "{{ request.session.salon_logo }}" : "{% static 'img/logo.svg' %}";
+    avatar.className = "avatar-img p-1 chat-avatar";
+    avatar.style.width = "32px";
+    avatar.style.height = "32px";
+
+    // Bubble
+    const bubble = document.createElement("div");
+    bubble.className = `p-2 rounded-3 ${isUser ? "bg-gradient-info primary-chat" : "bg-light secondary-chat"}`;
+    bubble.style.maxWidth = "75%";
+
+    bubble.innerHTML = `
+        <div class="small">${content}</div>
+        <div class="text-muted small mt-1" style="font-size: 0.70rem;">
+            ${createdAt ? new Date(createdAt).toLocaleTimeString() : ""}
+        </div>
+    `;
+
+    // Append in correct order
+    if (isUser) {
+        wrapper.appendChild(avatar);
+        wrapper.appendChild(bubble);
+    } else {
+        wrapper.appendChild(bubble);
+        wrapper.appendChild(avatar);
+    }
+
+    chatMessagesEl.appendChild(wrapper);
+    chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+}
+
+
+    function appendSystemMessage(content) {
+        const wrapper = document.createElement("div");
+        wrapper.classList.add("mb-2", "text-center");
+        wrapper.innerHTML = `<small class="text-secondary">${content}</small>`;
+        chatMessagesEl.appendChild(wrapper);
+        chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+    }
+
+    async function createSession() {
+        setStatus('{% trans "Starting a new conversation..." %}', "secondary");
+        isLoading = true;
+        try {
+            const response = await fetch("/ai/sessions/", {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": getCSRFToken(),
+                },
+                body: JSON.stringify({}),
+            });
+
+            if (!response.ok) {
+                throw new Error("{% trans 'Failed to create session' %}");
+            }
+
+            const data = await response.json();
+            currentSessionId = data.id;
+
+            chatMessagesEl.innerHTML = "";
+            appendSystemMessage("{% trans 'New conversation started. Ask your first question about your salon data' %}");
+            setStatus(null);
+
+        } catch (err) {
+            console.error(err);
+            setStatus("{% trans 'Could not start a new conversation. Please try again' %}", "danger");
+        } finally {
+            isLoading = false;
+        }
+    }
+
+    async function sendMessage(content) {
+        if (!currentSessionId) {
+            await createSession();
+            if (!currentSessionId) return;
+        }
+
+        setStatus("{% trans 'Thinking...' %}", "secondary");
+        isLoading = true;
+        sendBtn.disabled = true;
+        messageInput.disabled = true;
+
+        appendMessage("user", content, new Date().toISOString());
+
+        try {
+            showTypingIndicator();
+            const response = await fetch(`/ai/sessions/${currentSessionId}/messages/`, {
+                method: "POST",
+                credentials: "same-origin", 
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": getCSRFToken(),
+                },
+                body: JSON.stringify({ message: content }),
+            });
+
+            if (!response.ok) {
+                let errorText = "{% trans 'Something went wrong' %}";
+                try {
+                    const errData = await response.json();
+                    errorText = errData.detail || errData.error || errorText;
+                } catch (e) {
+                    // ignore
+                }
+                appendSystemMessage("⚠ " + errorText);
+                setStatus(errorText, "danger");
+                return;
+            }
+
+            const data = await response.json();
+            const assistant = data.assistant_message;
+            removeTypingIndicator();
+            appendMessage("assistant", assistant.content, assistant.created_at);
+            setStatus(null);
+        } catch (err) {
+            console.error(err);
+            setStatus("{% trans 'Network or server error. Please try again.' %}", "danger");
+        } finally {
+            isLoading = false;
+            sendBtn.disabled = false;
+            messageInput.disabled = false;
+            messageInput.value = "";
+            messageInput.focus();
+        }
+    }
+
+    // Event listeners
+    newSessionBtn.addEventListener("click", function() {
+        if (isLoading) return;
+        currentSessionId = null;
+        createSession();
+    });
+
+    messageForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+        if (isLoading) return;
+        const content = messageInput.value.trim();
+        if (!content) return;
+        sendMessage(content);
+    });
+
+    function showTypingIndicator() {
+    removeTypingIndicator();
+
+    const indicator = document.createElement("div");
+    indicator.id = "typingIndicator";
+    indicator.className = "d-flex mb-3";
+    indicator.dir = isRTL ? "rtl" : "ltr";
+
+    indicator.innerHTML = `
+        <div class="typing-indicator d-flex gap-1">
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+        </div>
+    `;
+
+    chatMessagesEl.appendChild(indicator);
+    chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+}
+
+function removeTypingIndicator() {
+    const el = document.getElementById("typingIndicator");
+    if (el) el.remove();
+}
+
+
+    // Initial system hint
+    appendSystemMessage(
+        "{% trans 'Start a conversation' %}"
+    );
+})();
+</script>
+
+{% endblock %}

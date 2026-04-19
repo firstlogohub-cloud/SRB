@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<style>
+    /* #progresses_paginate{
+        position: absolute;
+    left: 10px;
+    right: 10px;
+    }
+    #progresses_filter{
+        position: absolute;
+    left: 10px;
+    } */
+</style>
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+         <h3 class="" style="display: inline-block;">{% trans "salary reckoning" %} </h3><span style="color:#ffffff;">  {% trans "salaries are listed automatically by end of every month" %} </span>
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+                    {% csrf_token %}
+          <div class="table-responsive p-0">
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+              <span style="color:#fff">{{message}}</span>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                  <span aria-hidden="true" style="color:#fff">&times;</span>
+              </button>
+          </div>
+            {% endfor %}
+            {% endif %}
+
+            {% if dates %}
+            <form action="{% url 'salary_reckoning' %}" method="POST" style="display: -webkit-box;">
+                {% csrf_token %}
+                <div style="display: flex; gap: 10px; align-items: flex-end;">
+                <p class="new px-3">{% trans "choose date" %}</p>
+                <div>
+                <select class="form-control" name="date" id="from">
+                    {% for date in dates %}
+                    <option value="{{ date.date__date|date:'Y-m-d' }}">{{ date.date__date }}</option>
+                    {% endfor %}
+                </select>
+                </div>
+                <div>
+                <button type="submit" class="btn bg-gradient-info btn-sm" style="line-height: 1.4;margin-right: 10px;margin-left: 10px;"><i class="fa fa-filter" aria-hidden="true"></i> {% trans "search" %}</button>
+                </div>
+            </div>
+            </form>
+            {% endif %}
+
+            {% if salaries %}
+
+            <table class="table-striped table-hover table align-items-center mb-0 table-responsive" id="reckoning">
+              <thead>
+                <tr>
+                  <th class=" text-uppercase text-xs">{% trans "employee" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "salary" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "dues_cut" %}</th>
+                  <th class="text-uppercase text-xs ps-2">{% trans "statement" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "remaining" %}</th>
+                  <th class=" text-uppercase text-xs"></th>
+                </tr>
+              </thead>
+              <tbody>
+{% for salary in salaries %}
+
+<tr>
+    
+
+    <td>
+        <p class="text-xs mb-0">{{salary.employee.name}}</p>
+      </td>
+      <td>
+
+        <p class="salary-{{salary.id}} text-xs mb-0">{{salary.amount}}</p>
+        <input type="hidden" name="salaries[]" value="{{salary.amount}}">
+
+    </td>
+    <td>
+            
+            <form id="salary-{{salary.id}}" action="{% url 'update_salary' salary.id %}" method="POST">
+                {% csrf_token %}
+            <input type="number" name="deduction" min="0" step=".01" value="0" id="deduction-{{salary.id}}" data-id="{{salary.id}}" class="deduction-input form-control w-50" >
+            <!-- <input type="text" name="statement" class="form-control w-50" placeholder="{% trans 'Enter deduction reason' %}" /> -->
+            <!-- <select name="statement" id="statement-{{salary.id}}" class="form-control statement w-50">
+                <option value="take deduction">{% trans "take deduction" %}</option>
+                <option value="take advance">{% trans "take advance" %}</option>
+            </select> -->
+        </form>
+    </td>
+    <td>
+        <!--<input type="text" form="salary-{{salary.id}}" name="statement" class="form-control w-50" placeholder="{% trans 'Enter deduction reason' %}" />-->
+                <select name="statement" form="salary-{{salary.id}}" class="form-control">
+          <option value="-">-</option>
+            <option value="take deduction">{% trans "take deduction" %}</option>
+            <option value="take advance">{% trans "take advance" %}</option>
+        </select>
+    </td>
+      <td>
+        <p class="remaining-{{salary.id}} text-xs mb-0">{{ salary.amount }}</p>
+      </td>
+
+      <td>
+        <button form="salary-{{salary.id}}" type="submit" class="btn btn-primary">{% trans "pay" %}</button>
+      </td>
+
+  </tr>
+
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+  <div class="col-12">
+    <div id="result" style="text-align: center;background:#ffecec;padding: 10px;display: none;"></div>
+  </div>
+
+</div>
+
+<script>
+    $(document).on('keyup change','.deduction-input', function() {
+        var salary_id = $(this).data('id');
+        var salary =  parseFloat($("p.salary-"+salary_id).html());
+        var deduction = parseFloat($(this).val());
+        var total_deductions=0;
+
+        if($(this).val() != ""){
+            remaining = parseFloat(salary - deduction)
+            $("p.remaining-"+salary_id).html(parseFloat(remaining).toFixed(2));
+        }
+    });
+
+</script>
+
+{% endblock %}
+
+
+
+

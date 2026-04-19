@@ -1,0 +1,13 @@
+{% load static %}
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% get_current_language as LANGUAGE_CODE %}
+{% include "subscriptions/templates/header.html" %}
+{% include "subscriptions/templates/navigation.html" %}
+  <main class="main-content  mt-0" style="overflow:visible !important;">
+    {% block content %}
+    {% endblock %}
+  </main>
+  {% include "subscriptions/templates/footer.html" %}  
+</body>
+</html>

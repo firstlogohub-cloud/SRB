@@ -1,0 +1,283 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load mathfilters %}
+{% load humanize l10n %}
+{% block content %}
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+          <h3 class="" style="display: inline-block;">{% trans "sales report" %}</h3>&nbsp;&nbsp;
+          <div style="display: flex; gap: 10px; align-items: flex-end;">
+          <a href="{% url 'sales_report' %}" class="btn btn-primary btn-sm">{% trans "show all" %}</a>
+          <a href="#" onclick="openprint(this)"
+  
+   data-from="{% if selected_from_shift %}{{ selected_from_shift.id }}{% else %}{{ first_shift.id }}{% endif %}"
+   data-to="{% if selected_to_shift %}{{ selected_to_shift.id }}{% else %}{{ last_shift.id }}{% endif %}"
+   data-url="{% url 'print_sales_report' %}"
+   class="btn bg-gradient-info btn-sm">{% trans "print" %}</a>
+   </div>
+
+        {% if selected_from_shift %}
+           <input type="hidden" id="selected_first_shift" value="{{selected_from_shift.start_at|date:'Y-m-d'}}">
+        {%else%}
+           <input type="hidden" id="selected_first_shift" value="{{first_shift.start_at|date:'Y-m-d'}}">
+        {%endif%}
+        {% if selected_to_shift %}
+        <input type="hidden" id="selected_last_shift" value="{{selected_to_shift.end_at|date:'Y-m-d'}}">
+        {%else%}
+        <input type="hidden" id="selected_last_shift" value="{{last_shift.start_at|date:'Y-m-d'}}">
+         {%endif%}
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+<form action="{% url 'sales_report' %}" method="POST" style="display: -webkit-box;">
+    {% csrf_token %}
+
+<div style="display: flex; gap: 10px; align-items: flex-end;">
+    <input
+        type="text"
+        name="from_datetime"
+        id="from_datetime"
+        class="form-control"
+        style="width: 200px;"
+        {% if from_datetime %}
+            value="{{ from_datetime }}"
+        {% endif %}
+        placeholder="من الفترة"
+        required
+    >
+
+    <input
+        type="text"
+        name="to_datetime"
+        id="to_datetime"
+        class="form-control"
+        style="width: 200px;"
+        {% if to_datetime %}
+            value="{{ to_datetime }}"
+        {% endif %}
+        placeholder="إلى الفترة"
+        required
+    >
+    
+    <button type="submit" class="btn bg-gradient-info btn-sm" style="line-height: 1.4">
+        <i class="fa fa-filter" aria-hidden="true"></i> {% trans "search" %}
+    </button>
+</div>
+
+</form>
+
+
+          {% if orders %}
+          <div class="table-responsive">
+          <table class="table-striped table-hover table align-items-center mb-0" id="sales">
+            <thead>
+              <tr>
+                <th class=" text-uppercase text-xs">{% trans "date_created" %}</th>
+                <th class="text-uppercase text-xs">{% trans "invoice_number" %}</th>
+                <th class="text-uppercase text-xs ps-2">{% trans "customer" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "payment_method" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "tips" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "tips_payment_method" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "employee" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "total" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "discount_amount" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "vat" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "employee_commission" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "branch_manager_commission" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "representative_employee_commission" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "profit" %}</th>
+                <th class=" text-uppercase text-xs"></th>
+              </tr>
+            </thead>
+            <tbody>
+{% for order in page_obj %}
+<tr>
+
+<td>
+  {{order.date_created|date:'Y-m-d | h:i A'}}
+</td>
+  <td>
+      {{order.invoice_no}}
+  </td>
+  <td>
+    {{order.customer.name}}
+</td>
+<td>
+  {% translate order.payment_method %}
+</td>
+<td>
+  {{order.tips}}
+</td>
+<td>
+  {% if order.tips > 0 %}
+  {% trans order.tips_payment_method %}
+  {%else%}
+  -
+  {%endif%}
+</td>
+<td>
+  {{order.employee.name}}
+</td>
+<td>
+ {{order.total_ex_vat|sub:order.tips}}
+</td>
+<td>
+  {{order.discount}}
+</td>
+<td>
+ {{order.vat_amount}}
+</td>
+<td>
+  {{order.employee_commission}}
+</td>
+<td>
+  {{order.branch_manager_commission}}
+</td>
+<td>
+  {{order.representative_commission}}
+</td>
+<td>
+ {{order.profit}}
+</td>
+<td>
+  <a href="{% url 'get_print' order.id %}" class="btn bg-gradient-info btn-sm" target="_blank"><i class="fa fa-file-pdf"></i> {% trans "show order" %}</a>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+<tfoot style="background-color: #cdbfef;">
+  <th></th>
+  <th>{{invoices_count}}</th>
+  <th></th>
+  <th>
+      {% if total_cash %}{%trans "cash" %}<br /> {{total_cash|floatformat:2|intcomma}}{% endif %} {% if total_credit %}<br /> {%trans "online" %} <br /> {{total_credit|floatformat:2|intcomma}} {% endif %}
+  </th>
+  <th>{%trans "cash" %}<br /> {% if total_cash_tips %} {{total_cash_tips|floatformat:2|intcomma}} {%else%}0{% endif %} <br /> {%trans "online" %}<br /> {% if total_credit_tips %} {{total_credit_tips|floatformat:2|intcomma}} {%else%}0{% endif %}</th>
+  <th></th>
+  <th></th>
+    <th>{{total_sales|floatformat:2|intcomma}}</th>
+  <th>{{total_discount|floatformat:2|intcomma}}</th>
+  <th>{{total_vat|floatformat:2|intcomma}}</th>
+  <th>{{total_commissions|floatformat:2|intcomma}}</th>
+  <th>{{ total_profit|floatformat:2|intcomma }}</th>
+
+</tfoot>
+</table>
+
+{% if page_obj %}
+<div class="pagination mt-3">
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+
+            {# Previous button #}
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link"
+                       href="?page={{ page_obj.previous_page_number }}{{ extra_params }}">
+                        {% trans "previous" %}
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">{% trans "previous" %}</span></li>
+            {% endif %}
+
+            {# First page #}
+            {% if page_obj.number > 3 %}
+                <li class="page-item"><a class="page-link" href="?page=1{{ extra_params }}">1</a></li>
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+            {% endif %}
+
+            {# Page window around current page #}
+            {% for num in page_obj.paginator.page_range %}
+                {% if num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+                    {% if num == page_obj.number %}
+                        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                    {% else %}
+                        <li class="page-item"><a class="page-link" href="?page={{ num }}{{ extra_params }}">{{ num }}</a></li>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+
+            {# Last page #}
+            {% if page_obj.number < page_obj.paginator.num_pages|add:"-2" %}
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{{ extra_params }}">
+                        {{ page_obj.paginator.num_pages }}
+                    </a>
+                </li>
+            {% endif %}
+
+            {# Next button #}
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link"
+                       href="?page={{ page_obj.next_page_number }}{{ extra_params }}">
+                        {% trans "next" %}
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">{% trans "next" %}</span></li>
+            {% endif %}
+
+        </ul>
+    </nav>
+</div>
+{% endif %}
+
+
+
+</div>
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+
+</div>
+
+</div>
+</div>
+</div>
+</div>
+{% if messages %}
+{% for message in messages %}
+{% endfor %}
+{% endif %}
+
+<script>
+function openprint(element){
+    var url = $(element).data("url");
+    var from_shift = $(element).data("from");
+    var to_shift = $(element).data("to");
+
+    $("<iframe id='print-sales-report'>")
+        .hide()
+        .attr("src", url + "?from_shift=" + from_shift + "&to_shift=" + to_shift)
+        .appendTo("body");
+}
+
+  </script>
+<script>
+const isArabic = "{{ LANGUAGE_CODE|slice:':2' }}" === "ar";
+
+flatpickr("#from_datetime", {
+    enableTime: true,
+    dateFormat: "Y-m-d h:i K", // 12-hour with AM/PM
+    time_24hr: false,
+    locale: isArabic ? "ar" : "default",
+});
+
+flatpickr("#to_datetime", {
+    enableTime: true,
+    dateFormat: "Y-m-d h:i K",
+    time_24hr: false,
+    locale: isArabic ? "ar" : "default",
+});
+</script>
+
+
+{% endblock %}
+
+
+
+

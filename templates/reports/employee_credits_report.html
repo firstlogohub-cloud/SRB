@@ -1,0 +1,326 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+          <span style="color:#fff">{{message}}</span>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+              <span aria-hidden="true" style="color:#fff">&times;</span>
+          </button>
+      </div>
+        {% endfor %}
+        {% endif %}
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+         <h3 class="" style="display: inline-block;">{% trans "employee credit report" %}</h3>
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+          {% if shifts %}
+            <form action="{% url 'employee_credits' %}" method="POST" style="display: -webkit-box;">
+                {% csrf_token %}
+                    <div style="display: flex; gap: 10px; align-items: flex-end;">
+                <div>
+                <p class="new px-3">{% trans "choose employee" %}</p>
+                <select name="employee" id="from" class="form-control">
+                    {% for employee in employees %}
+                    <option value="{{ employee.id }}" {% if employee.id == selected_employee.id %} selected{% endif %}>{{ employee.name }}</option>
+                    {% endfor %}
+                </select>
+                </div>
+
+    <!-- From datetime -->
+
+    <div>
+        <input type="text"
+               name="from_datetime"
+               id="from_datetime"
+               class="form-control"
+               style="width: 200px;"
+               {% if from_datetime %}value="{{ from_datetime }}"{% endif %}
+               placeholder="من الفترة"
+               required>
+    </div>
+
+    <!-- To datetime -->
+    <div>
+        <input type="text"
+               name="to_datetime"
+               id="to_datetime"
+               class="form-control"
+               style="width: 200px;"
+               {% if to_datetime %}value="{{ to_datetime }}"{% endif %}
+               placeholder="إلى الفترة"
+               required>
+    </div>
+                    <button type="submit" class="btn bg-gradient-info btn-sm" style="line-height: 1.4;margin-right: 10px;margin-left: 10px;"><i class="fa fa-filter" aria-hidden="true"></i> {% trans "search" %}</button>
+
+    </div>
+
+            </form>
+          <div class="table-responsive p-0">
+
+            
+            <table class="table align-items-center mb-0" id="commissions_report">
+              <thead>
+                <tr>
+                  <th class="text-uppercase text-xs">{% trans "date" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "item" %}</th>
+                  <th class="text-uppercase text-xs ps-2">{% trans "current credit" %}</th>
+                  <th class="text-uppercase text-xs ps-2">{% trans "advances and deductions" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "creditor" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "debitor" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "final credit" %}</th>
+                </tr>
+              </thead>
+              <tbody>
+{% for employee_credit in page_obj %}
+<tr class="{% if employee_credit.advances_and_deductions > 0 %} green-td{%endif%}{% if employee_credit.deduction or employee_credit.advance %} red-td{%endif%}">
+    <td>
+        <p class="text-xs mb-0">{{employee_credit.date|date:'Y-m-d | h:i A'}}</p>
+    </td>
+    <td>
+        <p class="text-xs mb-0">
+          {% if employee_credit.item == "commission reckoning" %}
+          {% trans "commission reckoning" %}
+          {% elif employee_credit.item == "target commission reckoning" %}
+          {% trans "target commission reckoning" %}
+          {% elif employee_credit.item == "salary entitlement" %}
+          {% trans "salary entitlement" %}
+          {% else %}
+          {% translate employee_credit.item %}
+          {%endif%}
+
+        </p>
+    </td>
+    <td>
+       <p class="{% if employee_credit.current_credit > 0 %} green-paint{%else%}red-paint{%endif%} text-xs mb-0">{{ employee_credit.current_credit }}</p>
+      </td>
+    <td>
+        <p class="{% if employee_credit.advances_and_deductions > 0 %} red-paint{%endif%} text-xs mb-0">{{ employee_credit.advances_and_deductions }}</p>
+      </td>
+      <td>
+        <p class="{% if employee_credit.creditor > 0 %} green-paint{%endif%} text-xs mb-0">{{ employee_credit.creditor }}</p>
+      </td>
+      <td>
+        <p class="{% if employee_credit.debitor > 0 %} red-paint{%endif%} text-xs mb-0">{{ employee_credit.debitor }}</p>
+      </td>
+      <td>
+        <p class="{% if employee_credit.final_credit > 0 %} green-paint{%else%}red-paint{%endif%} text-xs mb-0">{{ employee_credit.final_credit }}</p>
+      </td>
+  </tr>
+{% endfor %}
+</tbody>
+
+</table>
+{% if page_obj %}
+<div class="pagination mt-3">
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                        {% trans "previous" %}
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">{% trans "previous" %}</span></li>
+            {% endif %}
+
+            {% if page_obj.number > 3 %}
+                <li class="page-item"><a class="page-link" href="?page=1">1</a></li>
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+                {% if num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+                    {% if num == page_obj.number %}
+                        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                    {% else %}
+                        <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.number < page_obj.paginator.num_pages|add:"-2" %}
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">
+                        {{ page_obj.paginator.num_pages }}
+                    </a>
+                </li>
+            {% endif %}
+
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+                        {% trans "next" %}
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">{% trans "next" %}</span></li>
+            {% endif %}
+
+        </ul>
+    </nav>
+</div>
+{% endif %}
+
+
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+
+</div>
+</div>
+</div>
+</div>
+</div>
+{% if selected_employee %}
+{% if selected_employee.status == "active" %}
+<div style="text-align: center;">
+  <form id="employee_reckoning" action="{% url 'employee_reckoning' selected_employee.id %}" method="POST">
+    {% csrf_token %}
+    <input type="hidden" name="selected_employee" value="{{selected_employee.id}}">
+    <input type="hidden" name="remaining_commissions" value="{{remaining_commissions}}">
+    <input type="hidden" name="calculated_salary" value="{{calculated_salary}}">
+    <button type="button" class="btn bg-gradient-info mb-0" onclick="openconfirmation()"><i class="fa fa-hand-holding-usd" aria-hidden="true"></i>  {% trans 'employee reckoning' %}</button>
+  </form>
+</div>
+{%endif%}
+{%endif%}
+    <!-- Modal confirm employee reckoning-->
+    <div class="modal fade" id="confirm_emp_reckoning" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="staticBackdropLabel" style="color: #000000;font-weight: normal;">{% trans "important notice" %}</h5>
+            <button type="button" id="close-btn-confirm" class="close" data-dismiss="modal" aria-label="Close" style="color: #000000">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body" style="background-color: #f9f9f9;">
+            
+            <ul>
+              {% if calculated_salary > 0 %}
+              <li>
+                {% trans "this employee worked for " %} <span class="red-txt">{{number_of_work_days}}</span> {% trans "day/s, the amount of salary for the given days is: " %} <span class="red-txt">{{calculated_salary|floatformat}} {% trans "SR" %}</span>, 
+                {% trans "the system will add this amount to employee credit before reckoning" %}
+              </li>
+              {%else%}
+              <li>{% trans "no remaining salary" %}</li>
+              {% endif %}
+              {% if remaining_commissions > 0 %}
+              <li>
+                {% trans "remaining commissions of the employee is: " %}<span class="red-txt">{{remaining_commissions}} {% trans "SR" %}</span>
+              </li>
+              {%else%}
+              <li>{% trans "no remaining commissions" %}</li>
+              {% endif %}
+            </ul>
+            
+          </div>
+          <div class="modal-footer">
+            <button type="submit" form="employee_reckoning" class="btn btn-secondary">{% trans "agree" %}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Modal end-->
+<script>
+  function openconfirmation(){
+      $('#confirm_emp_reckoning').modal('show');
+  }
+</script>
+<script>
+  $(document).ready(function() {
+    $('#commissions_report').DataTable( {
+      "paging": false,
+      "info": false,
+      "ordering": false,
+    dom: 'Blfrtips',
+    buttons: [
+      
+    {
+      extend: 'excel',
+      title:"{% trans 'employee_credit_from' %}_{{selected_from_shift.start_at|date:'Y-m-d'}}_{% trans 'to' %}_{{selected_to_shift.start_at|date:'Y-m-d'}}",
+      messageTop:'{{selected_employee}}',
+      header:true,
+      footer:true,
+      exportOptions: {
+        columns:[0,1,2,3,4,5],
+    }
+    },
+],
+columnDefs: [
+    {
+      targets: ["_all"],
+      render: function(data, type, row) {
+        if (type === 'ar') {
+          return data.split(' ').reverse().join("  ");
+        }
+        return data;
+      }
+    }
+  ],
+    language: {
+        processing:     '{% trans "processing" %}',
+        search:         '{% trans "search" %} ',
+        lengthMenu:    '{% trans "show" %}' + '  _MENU_  ' + '{% trans "entries" %}',
+        info:           '{% trans "showing" %}' + '  _START_  ' + '{% trans "to" %}' + '  _END_  ' + '{% trans "of" %}' + '  _TOTAL_  ' + '{% trans "entries" %}',
+        infoEmpty:      '{% trans "showing" %}' + '  0  ' + '{% trans "to" %}' + '  0  ' + '{% trans "of" %}' + '  0  ' + '{% trans "entries" %}',
+        infoFiltered:   "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+        infoPostFix:    "",
+        loadingRecords: "Chargement en cours...",
+        zeroRecords:    "Aucun &eacute;l&eacute;ment &agrave; afficher",
+        emptyTable:     "{% trans 'No data' %}",
+        paginate: {
+            first:      "Premier",
+            previous:   '{% trans "previous" %}',
+            next:       '{% trans "next" %}',
+            last:       "Dernier"
+        },
+        aria: {
+            sortAscending:  ": activer pour trier la colonne par ordre croissant",
+            sortDescending: ": activer pour trier la colonne par ordre décroissant"
+        }
+    }
+} );
+
+} );
+</script>
+<script>
+        $("td").each(function() {
+              if($(this).text().trim().length < 1)
+                {$(this).text("-");}
+});
+</script>
+
+<script>
+const isArabic = "{{ LANGUAGE_CODE|slice:':2' }}" === "ar";
+
+flatpickr("#from_datetime", {
+    enableTime: true,
+    dateFormat: "Y-m-d h:i K",
+    time_24hr: false,
+    locale: isArabic ? "ar" : "default",
+    rtl: isArabic,
+});
+
+flatpickr("#to_datetime", {
+    enableTime: true,
+    dateFormat: "Y-m-d h:i K",
+    time_24hr: false,
+    locale: isArabic ? "ar" : "default",
+    rtl: isArabic,
+});
+</script>
+{% endblock %}
+
+
+
+

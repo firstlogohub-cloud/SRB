@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+<div class="row">
+    <div class="col-12 mt-5 mb-8 text-center">
+        <h1 class="text-center font-weight-bolder">
+            {% trans 'booking today' %}
+        </h1>
+        <a href="{% url 'booking_list' %}" class="btn btn-primary btn-lg active p-3 mt-1" role="button" aria-pressed="true">{% trans 'view list' %}</a>
+    </div>
+</div>
+{% if slotes %}
+<div class="row">
+    <div class="col-12">
+        <div class="card bg-white">
+            <div class="table-responsive">
+              <table class="table align-items-center mb-0 table-bordered">
+                  <thead>
+                      <tr>
+                          <th></th>
+                          {% if employees %}
+                          {% for emp in employees %}
+                          <th>{{ emp.1 }}</th>
+                          {% endfor %}
+                          {% endif %}
+                      </tr>
+                  </thead>
+                <tbody>                
+                {% for slot in slotes %} 
+                    <tr>
+                        <td width="10%" align="center"><h4 class="font-weight-bolder">{{slot|date:'h:i'}}</h4>
+                           <small class="text-secondary"> {{slot|date:'A'}}</small>
+                        </td>
+                        {% with index=forloop.counter0 %}
+                        {% if employees %}
+                          {% for emp in employees %}
+                          <td>                            
+                            {% for key, value in schedules.items %}
+                            {% if key == index %}
+                            {% if value %}
+                                {%  for  v in value %}
+                                {% if v.employee.id == emp.0 %}
+                                <div class="alert bg-gray p-2 text-center" style="background: {{ colours | random }};" role="alert">
+                                 
+                                   <p class="mb-0">
+                                    {% if v.custom_name  %}
+                                    <i title="{% trans "Booked by admin" %}" class="ni ni-circle-08"></i>
+                                    {% endif %}
+                                    {{v.customer.name }}
+                                  </p> 
+                                   <p class="mb-0 font-weight-bolder">{{ v.schedule_start|date:'h:i' }}  -  {{ v.schedule_end|date:'h:i' }}</p>
+                                   {% for service in v.service.all %}
+                                    <p class="mb-0">{{ service}}</p>
+                                    {% endfor %}
+                                    <div class="mt-2">
+                                      <a class="text-center p-1 mt-2" style="background:red;color:#fff" onclick="confirm('{% url 'delete_booking' id=v.id return_url='booking_index' %}')" href="javascript:void(0);">{% trans "cancel" %}</a>
+                                      <a class="text-center p-1 mt-2" style="background:green;color:#fff"  href="{% url 'create_order' v.id %}">{% trans "to invoice" %}</a>
+                                    </div>
+                                  </div>                                    
+                                {% endif %}
+                                {% endfor %}
+                            {% endif %}
+                            {% endif %}
+                            {% endfor %}                           
+                          </td>
+                          {% endfor %}
+                          {% endif %}
+                          {% endwith %}
+                    </tr>
+                {% endfor %}                 
+                </tbody>
+              </table>
+            </div>
+          </div>
+    </div>
+</div>
+{% else %}
+<div class="row">
+    <div class="col-12 p-5 m-auto">
+        <h1 class="text-center">{% trans 'No schedule today' %}</h1>
+    </div>
+</div>
+                
+{% endif %} 
+</div>
+{% if messages %}
+{% for message in messages %}
+
+{% endfor %}
+{% endif %}
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function confirm(url){
+  Swal.fire({
+    title: 'هل انت متأكد من الحذف..؟',
+    icon: 'question',
+    iconHtml: '؟',
+    confirmButtonText: 'نعم',
+    cancelButtonText: 'لا',
+    showCancelButton: true,
+    showCloseButton: true
+  }).then((result) => {
+    if (result.isConfirmed) {
+     window.location = url;
+    }
+  })
+}
+</script>
+{% endblock %}
+
+
+
+

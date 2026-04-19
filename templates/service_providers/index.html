@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+          <h3 class="" style="display: inline-block;">{% trans "service providers" %}</h3>
+          <a href="{% url 'create_service_provider' %}" class="btn bg-gradient-primary {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "Create" %}</a>
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+          <div class="table-responsive p-0">
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+              <span style="color:#fff">{{message}}</span>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                  <span aria-hidden="true" style="color:#fff">&times;</span>
+              </button>
+          </div>
+            {% endfor %}
+            {% endif %}
+
+            {% if providers %}
+            <table class="table-striped table-hover table align-items-center mb-0" id="providers">
+              <thead>
+                <tr>
+                  <th class="text-uppercase text-xs">{% trans "Name" %}</th>
+                  <th class="text-uppercase text-xs ps-2">{% trans "tax status" %}</th>
+                  <th class="text-uppercase text-xs ps-2">{% trans "tax number" %}</th>
+                  <th class=" text-uppercase text-xs"></th>
+                </tr>
+              </thead>
+              <tbody>
+{% for provider in page_obj %}
+<tr>
+    <td>
+      <div class="d-flex flex-column justify-content-center">
+        <p class="text-xs mb-0">{{ provider.name }}</p>
+      </div>
+    </td>
+
+    <td>
+        <p class="text-xs mb-0">{% if provider.tax_status == True %}{% trans "vat exists" %}{%else%}{% trans "no vat" %}{%endif%}</p>
+      </td>
+      <td>
+        <p class="text-xs mb-0">{{provider.tax_number}}</p>
+      </td>
+      <td>
+          <a href="{% url 'update_service_provider' provider.id %}" class="btn bg-gradient-info btn-sm"><i class="fa fa-pen"></i> {% trans "Edit" %}</a>
+          <a href="{% url 'delete_service_provider' provider.id %}" class="btn bg-gradient-danger btn-sm"><i class="fa fa-trash"></i> {% trans "Delete" %}</a>
+      </td>
+  </tr>
+{% endfor %}
+</tbody>
+</table>
+
+{% if page_obj %}
+<div class="pagination mt-3">
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                        {% trans "previous" %}
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">{% trans "previous" %}</span>
+                </li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+                {% if num == page_obj.number %}
+                    <li class="page-item active">
+                        <span class="page-link">{{ num }}</span>
+                    </li>
+                {% else %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+                        {% trans "next" %}
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">{% trans "next" %}</span>
+                </li>
+            {% endif %}
+
+        </ul>
+    </nav>
+</div>
+{% endif %}
+
+
+
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+  $(document).ready(function() {
+$('#providers').DataTable({
+    paging: false,
+    info: false,
+    responsive: true,
+    dom: 'Blfrtip',
+    buttons: [
+        {
+            extend: 'excel',
+            title: 'Service_Providers_List',
+            exportOptions: {
+                columns: [0,1,2]  // adjust based on your table columns
+            }
+        }
+    ],
+    language: {
+        search: '{% trans "search" %}',
+        paginate: {
+            previous: '{% trans "previous" %}',
+            next: '{% trans "next" %}'
+        }
+    }
+});
+
+
+
+
+} );
+</script>
+
+{% endblock %}
+
+
+
+

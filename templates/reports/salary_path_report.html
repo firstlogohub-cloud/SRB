@@ -1,0 +1,281 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load mathfilters %}
+{% block title%}
+{% trans "salary path report" %}
+{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+         <h3 class="" style="display: inline-block;">{% trans "salary path report" %}</h3>
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+            <form action="{% url 'salary_path_report' %}" method="POST" style="display: -webkit-box;">
+                {% csrf_token %}
+
+                <p class="new px-3">{% trans "select year" %}</p>
+                <select name="year" id="year">
+                    {% for year in salary_years %}
+                    <option value="{{ year }}">{{ year }}</option>
+                    {% endfor %}
+                </select>
+
+                <p class="new px-3">{% trans "select month" %}</p>
+                <select name="month" id="month">
+                    {% for month in salary_months %}
+                    <option value="{{ month }}">{{ month }}</option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit" style="line-height: 1.4;margin-right: 10px;margin-left: 10px;"><i class="fa fa-filter" aria-hidden="true"></i> {% trans "search" %}</button>
+            </form>
+          <div class="table-responsive p-0">
+
+            {% if emp_salaries %}
+            <table class="table align-items-center mb-0" id="sales_tax">
+              <thead>
+                <tr>
+                  <th class="text-uppercase text-xs">{% trans "employee id" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "name" %}</th>
+                  <th class="text-uppercase text-xs ps-2">{% trans "position" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "deal_type" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "wage" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "other commissions" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "total dues" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "deductions" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "advances" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "net amount" %}</th>
+                  <th class=" text-uppercase text-xs" style="display: none;">{% trans "signature" %}</th>
+                </tr>
+              </thead>
+              <tbody>
+
+
+{% for employee in employees %}
+<tr>
+    <td>
+        {{ employee.id }}
+    </td>
+    <td>
+        {{ employee.name }}
+    </td>
+    <td>
+        {% translate employee.position %}
+      </td>
+      <td>
+        {% translate employee.deal_type %}
+      </td>
+
+      <td>
+        {% if employee.deal_type == "only salary" or employee.deal_type == "salary and commission" %}
+        {% for emp_salary in emp_salaries %}
+        {% if emp_salary.employee == employee.id %}
+        {{ emp_salary.wage }}
+        {% endif %}
+        {% endfor %}
+        {%endif%}
+
+        {% if employee.deal_type == "only commission"  %}
+        {% for commission in commissions %}
+        {% if commission.employee == employee.id %}
+        {{ commission.total_remaining }}
+        {% endif %}
+        {% endfor %}
+        {%endif%}
+      </td>
+      <td>
+        {% if employee.deal_type == "salary and commission" or employee.deal_type == "only salary" %}
+        {% for commission in commissions %}
+        {% if commission.employee == employee.id %}
+        {{ commission.total_remaining }}
+        {% endif %}
+        {% endfor %}
+        {%endif%}
+      </td>
+      <td>
+        {% for key, value in total_dues_dict.items %}
+        {% if key == employee.id %}
+        {{value}}
+        {% endif %}
+        {% endfor %}
+      </td>
+      <td>
+          <!--{% for deduction in deductions %}-->
+          <!--{% if deduction.employee == employee.id %}-->
+          <!--{{ deduction.total_deductions }}-->
+          <!--{% endif %}-->
+          <!--{%endfor%}-->
+        {% for key, value in total_emp_deduction_amount.items %}
+        {% if key == employee.id %}
+        {{value}}
+        {% endif %}
+        {% endfor %} 
+      </td>
+      <td>
+          
+
+        <!--{% for salary_advance in salary_advance_deductions %}-->
+        <!--{% if salary_advance.employee == employee.id %}-->
+        <!--{{ salary_advance.total_deductions}}-->
+        <!--{% endif %}-->
+        <!--{%endfor%}  -->
+        
+        <!--{% for advance in advances %}-->
+        <!--{% if advance.employee == employee.id %}-->
+        <!--{{ advance.total_advances }}-->
+        <!--{% endif %}-->
+        <!--{%endfor%}-->
+        {% for key, value in total_emp_advance_deduction_amount.items %}
+        {% if key == employee.id %}
+        {{value}}
+        {% endif %}
+        {% endfor %} 
+        
+    </td>
+    <td>
+        {% for key, value in net_amount_dict.items %}
+        {% if key == employee.id %}
+        {{value}}
+        {% endif %}
+        {% endfor %}  
+    </td>
+    <td style="display: none;">.......................</td>
+  </tr>
+{% endfor %}
+</tbody>
+<tfoot style="background-color: #cdbfef;">
+    <tr>
+    <th></th>
+    <th></th>
+    <th></th>
+    <th>{{ total_amount }}</th>
+    <th>{{ foot_total_dues }}</th>
+    <th>{{foot_total_commissions_for_salary_emps}}</th>
+    <th>{{foot_total_dues}}</th>
+    <th>{{foot_total_deductions}}</th>
+    <th>{{foot_total_advances}}</th>
+    <th>{{foot_total_net}}</th>
+    </tr>
+  
+  </tfoot>
+</table>
+
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+
+</div>
+</div>
+</div>
+</div>
+</div>
+<input id="logo" type="hidden" name="logo" value="{{MEDIA_URL}}{{ salon.logo }}">
+
+<style>
+    h1{
+        font-size:15pt !important;
+    }
+</style>
+<script>
+  $(document).ready(function() {
+    pdfMake.fonts = {
+                custom_font: {
+                    normal: 'custom-font.ttf',
+                    bold: 'custom-font.ttf',
+                    italics: 'custom-font.ttf',
+                    bolditalics: 'custom-font.ttf'
+                },
+            };
+    $('#sales_tax').DataTable( {
+      dom: 'Bfrtip',
+      buttons: [
+        {
+          extend: 'excel',
+          title:"{% trans 'salary_path_report_for_year' %}_{{selected_year}}_{% trans 'month' %}_{{selected_month}}",
+          header:true,
+          footer:true,
+          exportOptions: {
+            columns:[0,1,2,3,4,5,6,7,8,9],
+        }
+        },
+      { extend: 'print',
+       footer: true,
+       customize: function ( win ) {
+                    $(win.document.body)
+                        .prepend(
+                            '<br /><div class="row" style="width:100%;text-aling:center"><div class="col-md-12" style="text-align:center;"><img src="{{ salon.logo.path }}" /></div></div>'
+                        );
+                    $(win.document.body)
+                        .append(
+                            '<br /><div class="row" style="width:100%;text-aling:center"><div class="col-md-6">{% trans "manager signature" %}: ..............................</div><div class="col-md-6">{% trans "cashier signature" %}: ..............................</div></div>'
+                        );
+                    $(win.document.body).css('direction', 'rtl');
+                    // $(win.document.body).css('font-family', 'custom_font');
+                }
+       },
+      // {
+          
+      //     extend: 'pdf',
+      //     exportOptions: {
+      //       columns:[0,1,2,3,4,5],
+      //   orthogonal: "{{ LANGUAGE_CODE }}"
+      // },
+      
+      //     customize: function(doc) {
+      //         doc.defaultStyle.font = "custom_font";
+      //         // doc.content.reverse();
+              
+      //     },
+          
+      // }
+],
+columnDefs: [
+      {
+        targets: ["_all"],
+        render: function(data, type, row) {
+          if (type === 'ar') {
+            return data.split(' ').reverse().join("  ");
+          }
+          return data;
+        }
+      }
+    ],
+    language: {
+        processing:     '{% trans "processing" %}',
+        search:         '{% trans "search" %} ',
+        lengthMenu:    '{% trans "show" %}' + '  _MENU_  ' + '{% trans "entries" %}',
+        info:           '{% trans "showing" %}' + '  _START_  ' + '{% trans "to" %}' + '  _END_  ' + '{% trans "of" %}' + '  _TOTAL_  ' + '{% trans "entries" %}',
+        infoEmpty:      "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+        infoFiltered:   "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+        infoPostFix:    "",
+        loadingRecords: "Chargement en cours...",
+        zeroRecords:    "Aucun &eacute;l&eacute;ment &agrave; afficher",
+        emptyTable:     "Aucune donnée disponible dans le tableau",
+        paginate: {
+            first:      "Premier",
+            previous:   '{% trans "previous" %}',
+            next:       '{% trans "next" %}',
+            last:       "Dernier"
+        },
+        aria: {
+            sortAscending:  ": activer pour trier la colonne par ordre croissant",
+            sortDescending: ": activer pour trier la colonne par ordre décroissant"
+        }
+    }
+} );
+
+} );
+</script>
+<script>
+    $("td").each(function() {
+          if($(this).text().trim().length < 1)
+            {$(this).text(0);}
+});
+</script>
+{% endblock %}
+
+
+
+

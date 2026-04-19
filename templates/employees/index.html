@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% block content %}
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+         <h3 class="" style="display: inline-block;">{% trans "Employees" %}</h3>
+          <a href="{% url 'create_employee' %}" class="btn bg-gradient-primary {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "Create" %}</a>
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+          <div class="table-responsive p-0">
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+              <span style="color:#fff">{{message}}</span>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                  <span aria-hidden="true" style="color:#fff">&times;</span>
+              </button>
+          </div>
+            {% endfor %}
+            {% endif %}
+
+            {% if employees %}
+            <table class="table align-items-center mb-0" id="employees">
+              <thead>
+                <tr>
+                  <th class="text-uppercase text-xs">{% trans "employee id" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "Name" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "position" %}</th>
+                  <th class="text-uppercase text-xs ps-2">{% trans "wage" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "Branch" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "id_number" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "status" %}</th>
+                  <th class=" text-uppercase text-xs"></th>
+
+                </tr>
+              </thead>
+              <tbody>
+{% for employee in page_obj %}
+<tr class="{%if employee.status == 'inactive' %}red-cash{%endif%}">
+  <td>{{ employee.id }}</td>
+    <td>
+        {{employee.name}}
+    </td>
+    <td>
+   {% translate employee.position %}
+    </td>
+    <td>
+      {% if employee.salary %}
+      {% trans "salary" %}: {{employee.salary}}
+      {% endif %}
+      {% if employee.deal_type == "salary and commission" or employee.deal_type == "only commission" %}
+      {% trans "commission" %}: {{employee.fixed_commission}}%
+      {% endif %}
+      </td>
+      <td>
+        {{employee.branch.name}}
+      </td>
+
+      <td>
+        {{employee.id_number}}
+      </td>
+      <td>
+        {% translate employee.status %}
+      </td>
+      <td>
+          <a href="{% url 'update_employee' employee.id %}" class="btn bg-gradient-info btn-sm"><i class="fa fa-pen"></i> {% trans "Edit" %}</a>
+      </td>
+  </tr>
+{% endfor %}
+</tbody>
+</table>
+
+{% if page_obj %}
+<div class="pagination mt-3">
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                        {% trans "previous" %}
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">{% trans "previous" %}</span></li>
+            {% endif %}
+
+            {% if page_obj.number > 3 %}
+                <li class="page-item"><a class="page-link" href="?page=1">1</a></li>
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+                {% if num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+                    {% if num == page_obj.number %}
+                        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                    {% else %}
+                        <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.number < page_obj.paginator.num_pages|add:"-2" %}
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">
+                        {{ page_obj.paginator.num_pages }}
+                    </a>
+                </li>
+            {% endif %}
+
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+                        {% trans "next" %}
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">{% trans "next" %}</span></li>
+            {% endif %}
+
+        </ul>
+    </nav>
+</div>
+{% endif %}
+
+
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+  $(document).ready(function() {
+    pdfMake.fonts = {
+                custom_font: {
+                    normal: 'custom-font.ttf',
+                    bold: 'custom-font.ttf',
+                    italics: 'custom-font.ttf',
+                    bolditalics: 'custom-font.ttf'
+                },
+            };
+$(document).ready(function() {
+    $('#employees').DataTable({
+        paging: false,          // Django handles pagination
+        info: false,
+        lengthChange: false,    // prevents 500-page overflow
+        responsive: true,
+        ordering: true,
+        dom: 'Blfrtip',
+        buttons: [
+            {
+                extend: 'excel',
+                title: 'Employees_List',
+                exportOptions: {
+                    columns: ':visible'
+                }
+            }
+        ],
+        language: {
+            search: '{% trans "search" %}',
+            paginate: {
+                previous: '{% trans "previous" %}',
+                next: '{% trans "next" %}'
+            }
+        }
+    });
+});
+
+
+} );
+</script>
+{% endblock %}
+
+
+
+

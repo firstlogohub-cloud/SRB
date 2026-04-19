@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+    <div class="card px-4 py-4">
+    <div class="col-xl-6 col-lg-6 col-md-6 col-xs-12">
+        <h3 class="mb-4">{% trans "New general expenses item" %}</h3>
+        <form action="" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "Add" %}</button>
+    </form>
+    </div>
+</div>
+    </div>
+</div>
+
+<script>
+    function check_unit_type() {
+ if($(this).val() == 'carton') {
+     $('#id_carton_items_count').show(); //hide field
+     $('#id_carton_items_count').prev().show(); //hide label also
+     
+ } else{
+     $('#id_carton_items_count').hide(); //hide field
+     $('#id_carton_items_count').prev().hide(); //hide label also
+ }
+}
+
+ $(document).ready(function() {
+     //initial unit type
+ $('#id_unit_type').change(check_unit_type);
+ check_unit_type.call($('#id_unit_type').get(0));
+});
+
+</script>
+{% endblock %}
+

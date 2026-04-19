@@ -1,0 +1,212 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load mathfilters %}
+{% block content %}
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+          <span style="color:#fff">{{message}}</span>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+              <span aria-hidden="true" style="color:#fff">&times;</span>
+          </button>
+      </div>
+        {% endfor %}
+        {% endif %}
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+         <h3 class="" style="display: inline-block;">{% trans "advances and deductions report" %}</h3>
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+          {% if shifts %}
+            <form action="{% url 'advances_deductions_report' %}" method="POST" style="display: -webkit-box;">
+                {% csrf_token %}
+
+                <p class="new px-3">{% trans "choose employee" %}</p>
+                <select name="employee" id="from">
+                    {% for employee in employees %}
+                    <option value="{{ employee.id }}" {% if employee.id == selected_employee.id %} selected{% endif %}>{{ employee.name }}</option>
+                    {% endfor %}
+                </select>
+
+                <p class="new px-3">{% trans "from shift" %}</p>
+                <select name="from_shift" id="from">
+                    {% for shift in shifts %}
+                    <option value="{{ shift.id }}" {% if shift.id == selected_from_shift.id %} selected{% endif %}>{{ shift.start_at|date }}</option>
+                    {% endfor %}
+                </select>
+
+                <p class="new px-3">{% trans "to shift" %}</p>
+                <select name="to_shift" id="to">
+                    {% for shift in shifts %}
+                    <option value="{{ shift.id }}" {% if shift.id == selected_to_shift.id %} selected{% endif %}>{{ shift.start_at|date }}</option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit" style="line-height: 1.4;margin-right: 10px;margin-left: 10px;"><i class="fa fa-filter" aria-hidden="true"></i> {% trans "search" %}</button>
+            </form>
+          <div class="table-responsive p-0">
+
+            
+            <table class="table align-items-center mb-0" id="commissions_report">
+              <thead>
+                <tr>
+                  <th class="text-uppercase text-xs">{% trans "date" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "item" %}</th>
+                  <!-- <th class="text-uppercase text-xs ps-2">{% trans "current credit" %}</th> -->
+                  <!-- <th class="text-uppercase text-xs ps-2">{% trans "advances and deductions" %}</th> -->
+                  <th class=" text-uppercase text-xs">{% trans "debitor" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "creditor" %}</th>
+                  <th class=" text-uppercase text-xs"></th>
+                </tr>
+              </thead>
+              <tbody>
+{% for employee_credit in employee_credits %}
+<tr class="{% if employee_credit.advances_and_deductions > 0 %} green-td{%endif%}{% if employee_credit.deduction or employee_credit.advance %} red-td{%endif%}">
+    <td>
+        <p class="text-xs mb-0">{{employee_credit.date|date:'Y-m-d | h:i A'}}</p>
+    </td>
+    <td>
+        <p class="text-xs mb-0">
+          {% if employee_credit.item == "commission reckoning" %}
+          {% trans "commission reckoning" %}
+          {% elif employee_credit.item == "target commission reckoning" %}
+          {% trans "target commission reckoning" %}
+          {% else %}
+          {% translate employee_credit.item %}
+          {%endif%}
+
+        </p>
+    </td>
+    <td>
+      <p class="{% if employee_credit.debitor > 0 %} red-paint{%endif%} text-xs mb-0">{{ employee_credit.debitor }}</p>
+    </td>
+    <td>
+        <p class="{% if employee_credit.advances_and_deductions > 0 %} red-paint{%endif%} text-xs mb-0">{{ employee_credit.advances_and_deductions }}</p>
+      </td>
+      <td>
+        <p class="{% if employee_credit.final_credit > 0 %} green-paint{%else%}red-paint{%endif%} text-xs mb-0">
+        </p>
+      </td>
+  </tr>
+{% endfor %}
+</tbody>
+{%if foot_total_creditor%}
+<tfoot style="background:#fff;">
+  <td></td>
+  <td></td>
+  <td><b>{{foot_total_debitor}}</b></td>
+  <td><b>{{foot_total_creditor}}</b></td>
+  <td><b>{%trans "remaining"%}: {{foot_total_debitor|sub:foot_total_creditor}}</b></td>
+</tfoot>
+{%endif%}
+</table>
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  $(document).ready(function() {
+    $('#commissions_report').DataTable( {
+      "ordering": false,
+      "order": [[ 0, "desc" ]],
+        aLengthMenu: [
+        [10,25, 50, 100, 200, -1],
+        [10,25, 50, 100, 200, "All"]
+    ],
+    dom: 'Blfrtips',
+    buttons: [
+      
+    {
+      extend: 'excel',
+      title:"{% trans 'employee_credit_from' %}_{{selected_from_shift.start_at|date:'Y-m-d'}}_{% trans 'to' %}_{{selected_to_shift.start_at|date:'Y-m-d'}}",
+      messageTop:'{{selected_employee}}',
+      header:true,
+      footer:true,
+      exportOptions: {
+        columns:[0,1,2,3,4],
+    }
+    },
+    // {
+    //     extend: 'pdfHtml5',
+    //     footer: true,
+    //     orientation: 'landscape',
+    //     pageSize: 'TABLOID',
+        
+    //     exportOptions: {
+    //       columns:[0,1,2,3,4,5],
+    //       // columns: columns.reverse(),
+    //   orthogonal: "{{ LANGUAGE_CODE }}",
+      
+    // },
+    
+    //     customize: function(doc) {
+    //         doc.defaultStyle.font = "custom_font";
+    //         doc.content[1].margin = [ 100, 0, 100, 0 ];
+    //         for (var row = 0; row < doc.content[1].table.headerRows; row++) {
+    //           var header = doc.content[1].table.body[row];
+    //           for (var col = 0; col < header.length; col++) {
+    //             header[col].fillColor = '#454545';
+
+    //           }
+    //         }
+    //         // doc.content.reverse();
+            
+    //     },
+
+    // }
+],
+columnDefs: [
+    {
+      targets: ["_all"],
+      render: function(data, type, row) {
+        if (type === 'ar') {
+          return data.split(' ').reverse().join("  ");
+        }
+        return data;
+      }
+    }
+  ],
+    language: {
+        processing:     '{% trans "processing" %}',
+        search:         '{% trans "search" %} ',
+        lengthMenu:    '{% trans "show" %}' + '  _MENU_  ' + '{% trans "entries" %}',
+        info:           '{% trans "showing" %}' + '  _START_  ' + '{% trans "to" %}' + '  _END_  ' + '{% trans "of" %}' + '  _TOTAL_  ' + '{% trans "entries" %}',
+        infoEmpty:      '{% trans "showing" %}' + '  0  ' + '{% trans "to" %}' + '  0  ' + '{% trans "of" %}' + '  0  ' + '{% trans "entries" %}',
+        infoFiltered:   "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+        infoPostFix:    "",
+        loadingRecords: "Chargement en cours...",
+        zeroRecords:    "Aucun &eacute;l&eacute;ment &agrave; afficher",
+        emptyTable:     "{% trans 'No data' %}",
+        paginate: {
+            first:      "Premier",
+            previous:   '{% trans "previous" %}',
+            next:       '{% trans "next" %}',
+            last:       "Dernier"
+        },
+        aria: {
+            sortAscending:  ": activer pour trier la colonne par ordre croissant",
+            sortDescending: ": activer pour trier la colonne par ordre décroissant"
+        }
+    }
+} );
+
+} );
+</script>
+<!-- <script>
+        $("td").each(function() {
+              if($(this).text().trim().length < 1)
+                {$(this).text("-");}
+});
+</script> -->
+{% endblock %}
+
+
+
+

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="container mt-4">
+  <h1>Invoice {{ invoice.invoice_number }}</h1>
+  <p>Order ID: {{ invoice.order.id }}</p>
+  <p>Status: {{ invoice.get_zatca_status_display }}</p>
+  <p>Total (incl. VAT): {{ invoice.total_including_vat }} {{ invoice.currency }}</p>
+
+  <h3 class="mt-4">QR data (base64)</h3>
+  <code style="word-wrap: break-word; white-space: pre-wrap;">{{ invoice.qr_data }}</code>
+
+  <h3 class="mt-4">ZATCA response</h3>
+  <pre>{{ invoice.zatca_response_body }}</pre>
+
+  <h3 class="mt-4">XML</h3>
+  <pre style="max-height: 400px; overflow: auto;">{{ invoice.xml_string }}</pre>
+</div>
+{% endblock %}

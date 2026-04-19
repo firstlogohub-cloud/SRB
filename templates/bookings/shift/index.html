@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+<div class="row">
+    <form action="{% url 'update_shift' %}" method="POST">
+        {% csrf_token %}
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+          <h3 class="" style="display: inline-block;">{% trans "shifts" %}</h3>
+          <button type="submit" class="btn bg-gradient-primary {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "Update" %}</button>
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+          <div class="table-responsive p-0">
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+              <span style="color:#fff">{{message}}</span>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                  <span aria-hidden="true" style="color:#fff">&times;</span>
+              </button>
+          </div>
+            {% endfor %}
+            {% endif %}     
+                
+            <table class="table-striped table-hover table align-items-center mb-0" id="services">
+              <thead>
+                <tr>
+                  <th class="text-uppercase text-xs">{% trans "day" %}</th>
+                  <th class="text-uppercase text-xs ps-2">{% trans "shift start" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "shift end" %}</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+{% if shifts %}  
+{% for shift in shifts %}
+<tr>
+    <td>
+      <div class="d-flex flex-column justify-content-center">       
+            <select name="day[]" required class="form-control border-0">
+                <option value="saturday" {% if shift.week_day == "saturday" %} selected {% endif %}>{% trans 'saturday' %}</option>
+                <option value="sunday" {% if shift.week_day == "sunday" %} selected {% endif %}>{% trans 'sunday' %}</option>
+                <option value="monday" {% if shift.week_day == "monday" %} selected {% endif %}>{% trans 'monday' %}</option>
+                <option value="tuesday" {% if shift.week_day == "tuesday" %} selected {% endif %}>{% trans 'tuesday' %}</option>
+                <option value="wednesday" {% if shift.week_day == "wednesday" %} selected {% endif %}>{% trans 'wednesday' %}</option>
+                <option value="thursday" {% if shift.week_day == "thursday" %} selected {% endif %}>{% trans 'thursday' %}</option>
+                <option value="friday" {% if shift.week_day == "friday" %} selected {% endif %}>{% trans 'friday' %}</option>
+            </select>        
+      </div>
+    </td>
+    <td>
+        <input type="time" required class="form-control border-0" name="shift_start[]" value="{{ shift.shift_start|time:'H:i' }}" />
+    </td>
+    <td>
+        <input type="time" required class="form-control border-0" name="shift_end[]" value="{{ shift.shift_end|time:'H:i' }}" />
+    </td> 
+    <td>
+        <a href="javascript:void(0);" class="delete-row text-danger"><i
+                class="fa fa-trash"></i></a>
+        &nbsp; <a href="javascript:void(0);" class="new-row"><i
+                class="fa fa-plus"></i></a>
+    </td>     
+  </tr>
+{% endfor %}
+{% else %}
+<tr>
+  <td>
+    <div class="d-flex flex-column justify-content-center">       
+          <select name="day[]" required class="form-control border-0">
+              <option value="saturday">{% trans 'saturday' %}</option>
+              <option value="sunday">{% trans 'sunday' %}</option>
+              <option value="monday">{% trans 'monday' %}</option>
+              <option value="tuesday">{% trans 'tuesday' %}</option>
+              <option value="wednesday">{% trans 'wednesday' %}</option>
+              <option value="thursday">{% trans 'thursday' %}</option>
+              <option value="friday">{% trans 'friday' %}</option>
+          </select>        
+    </div>
+  </td>
+  <td>
+      <input type="time" required class="form-control border-0" name="shift_start[]" />
+  </td>
+  <td>
+      <input type="time" required class="form-control border-0" name="shift_end[]" />
+  </td> 
+  <td>
+      <a href="javascript:void(0);" class="delete-row text-danger"><i
+              class="fa fa-trash"></i></a>
+      &nbsp; <a href="javascript:void(0);" class="new-row"><i
+              class="fa fa-plus"></i></a>
+  </td>     
+</tr>
+{% endif %}
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+</form>
+<script>
+  $(document).ready(function() {
+    $('#services').DataTable( {
+      "lengthMenu": [[10,20, 50, 100, -1], [10,20, 50, 100, "All"]],
+    language: {
+        processing:     '{% trans "processing" %}',
+        search:         '{% trans "search" %} ',
+        lengthMenu:    '{% trans "show" %}' + '  _MENU_  ' + '{% trans "entries" %}',
+        info:           '{% trans "showing" %}' + '  _START_  ' + '{% trans "to" %}' + '  _END_  ' + '{% trans "of" %}' + '  _TOTAL_  ' + '{% trans "entries" %}',
+        infoEmpty:      "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+        infoFiltered:   "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+        infoPostFix:    "",
+        loadingRecords: "Chargement en cours...",
+        zeroRecords:    "Aucun &eacute;l&eacute;ment &agrave; afficher",
+        emptyTable:     "Aucune donnée disponible dans le tableau",
+        paginate: {
+            first:      "Premier",
+            previous:   '{% trans "previous" %}',
+            next:       '{% trans "next" %}',
+            last:       "Dernier"
+        },
+        aria: {
+            sortAscending:  ": activer pour trier la colonne par ordre croissant",
+            sortDescending: ": activer pour trier la colonne par ordre décroissant"
+        }
+    }
+} );
+} );
+/**  Insert a row ***/
+$('body').on('click', '.new-row', function() {        
+    var $curRow = $(this).closest('tr');    
+    $newRow     = $curRow.clone(true);
+    $newRow.find('input:text').val('');
+    $curRow.after($newRow);
+})
+    /**  Delete a row ***/
+$('body').on('click', '.delete-row', function() {        
+    $(this).closest("tr").remove();
+})
+</script>
+{% endblock %}
+
+
+
+

@@ -1,0 +1,372 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% block content %}  
+{% load static %}
+{% load mathfilters %}
+<style>
+  .bind-total{
+    cursor: pointer;
+  }
+  .progress{
+    height: 15px !important;
+  }
+  .progress-bar{
+    height: 15px !important;
+    font-size: 12px;
+    color: black;
+  }
+</style>
+<section>
+  <div class="page-header">
+    <div class="container">
+       
+      <div class="row">            
+        <div class="col-xl-8 col-lg-8 col-md-8 d-flex flex-column">
+          <div class="card card-plain mt-5 {% if LANGUAGE_BIDI %}dir-rtl{%endif%} border" >
+            <div class="card-header pb-0 text-left bg-transparent">             
+              {% include "bookings/templates/booked.html" %}    
+            </div>
+            <div class="card-body pb-5 ">
+             <div class="row p-4">
+              {% if branch.salon %}
+              {% if branch.salon.logo %}
+              <p class="font-weight-bolder text-primary text-center p-0 m-0">
+                <img width="100" src="{{ MEDIA_URL }}/{{ branch.salon.logo }}" alt="">
+              </p>
+              {% endif %}
+              {% endif %} 
+                <h1 class="font-weight-bolder text-primary text-center">{{ branch.name }}</h1>                    
+                <h5 class="font-weight-bolder text-secondary text-center">
+                  {% if branch.salon %}
+                  {{ branch.salon.name }}
+                  {%endif%}
+                </h5>
+                  <p class="py-2 text-center">
+                    <a class="btn btn-primary" data-bs-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
+                      {%  if branch.date_to == None and  branch.date_to == Null %}
+                      {% trans 'add subscription' %}
+                      {% else %}
+                      {% trans 'renew subscription' %}
+                      {% endif %}
+                    </a>
+                  </p>
+                  <p class="py-2 text-center">
+                    {%if manager is not None%}
+                    <a class="btn btn-primary btn-sm"  href="{% url 'login_as' manager.id %}" >{% trans "login" %}</a>
+                    {%endif%}
+                  </p>
+                  <div class="collapse" id="collapseExample">
+                    <div class="card card-body p-2" style="background-color: #f0f0f0">
+                      <form action="{% url 'renew_subscription' %}" method="post">
+                        {% csrf_token %} 
+                      <div class="row">  
+                        <table>
+                          <tr>
+                            <td align="center">{% trans "price" %}</td>
+                            <td align="center">{% trans "vat_amount" %}</td>
+                            <td align="center">{% trans "total" %}</td>
+                          </tr>
+                          <tr>
+                            <td id="price" align="center"></td>
+                            <td id="tax" align="center"></td>
+                            <td id="total" align="center"></td>
+                          </tr>
+                        </table>      
+                                                
+                        {% for plan in plans %}
+                        <div class="col-xl-4 col-md-4 col-lg-4 col-sm-12 col-xs-12 mb-xl-0 mt-2">
+                          <input type="radio" required data-price="{{plan.price}}" name="plan" value="{{plan.id}}" id="{{plan.id}}" class="service-image invisible" />
+                          <label class="service-image border border-secondary border-0" for="{{plan.id}}">
+                              <div class="card bg-white">
+                                  <div class="card-body p-1 py-3">
+                                    <div class="row">
+                                      <div class="col-12">
+                                        <div class="numbers">
+                                          <h5 class="font-weight-bolder mb-0">
+                                            <h5 class="text-info text-center mb-0">{{plan.name}}</h5> 
+                                            <p class="p-0 m-0"><span class="h2 font-weight-bolder">{{plan.days}}</span> <span>{% trans 'days' %}</span></p>
+                                            <p class="p-0 m-0">{{plan.price}} {% trans 'sr' %}</p>
+                                          </h5>
+                                        </div>
+                                      </div>                                   
+                                    </div>
+                                  </div>
+                                </div>
+                          </label>
+                        </div>
+                        {% endfor %}
+                      </div>
+                      <div class="row"> 
+                          <div class="col-xl-6 col-md-6 col-lg-6 col-sm-12 col-xs-12 mb-xl-0 mt-2">                          
+                            <div class="form-group">
+                              <label for="to_date" class="p-0 m-0">{% trans 'paid' %}</label>
+                              <input required type="number" value="0" step="0.01" id="paid" name="paid" class="form-control w-100" id="paid" placeholder="{% trans 'paid' %}">
+                              <input type="hidden" name="tax_amount" id="tax_amount" />
+                              <input type="hidden" name="branch_id" value="{{ branch.id }}">
+                              <input type="hidden" name="salon_id" value="{{ branch.salon.id }}">
+                            </div>
+                          </div>
+                          {% if flag %}  
+                          <div class="col-xl-6 col-md-6 col-lg-6 col-sm-12 col-xs-12 mb-xl-0 mt-2">                          
+                            <div class="form-group">
+                              <label class="p-0 m-0" for="date_from">{% trans 'date from' %}</label>
+                              <input required type="date" class="form-control" name="date_from" id="date_from" placeholder="{% trans 'date_from' %}">
+                            </div>
+                          </div>
+                          {% endif %}
+                          <!-- </div> -->
+                          <div class="col-12">
+                            <button class="btn btn-primary" onclick="return validate();" type="submit">{% trans 'save' %}</button>
+                          </div>               
+                      </div>
+                    </form>  
+                    </div>                 
+                    </div>
+                  </div>
+                <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12 p-4">
+                <div class="table-responsive">
+                  <table class="table table-hover align-items-center mb-0">                    
+                  <tbody>                    
+                  <tr>
+                      <td><h6 class="font-weight-bolder">{% trans 'location' %}</h6>
+                      <span class="text-secondary">{{ branch.location }}</span>
+                      </td>
+                      <td ><h6 class="font-weight-bolder">{% trans 'booking status' %}</h6>
+                      <span class="text-secondary">
+                        {% if branch.booking_status %}
+                        {% trans 'yes' %}
+                        {% else %}
+                        {% trans 'no' %}
+                        {% endif %}
+                      </span>
+                      </td>
+                  </tr>
+                  <tr>
+                    <td ><h6 class="font-weight-bolder">{% trans 'gender type' %}</h6>
+                      <span class="text-secondary">
+                        {% if branch.gender_type == 'm' %}
+                        {% trans 'male' %}
+                        {% else %}
+                        {% trans 'female' %}
+                        {% endif %}
+                      </span>
+                      </td>
+                      <td ><h6 class="font-weight-bolder">{% trans 'latitude' %}</h6>
+                        <span class="text-secondary">{{ branch.lat }}</span>
+                      </td>
+                  </tr>
+                  <tr>
+                    <td ><h6 class="font-weight-bolder">{% trans 'longitude' %}</h6>
+                      <span class="text-secondary">{{ branch.longt }}</span>
+                    </td> 
+                    <td  colspan="2"><h6 class="font-weight-bolder">{% trans 'valid until' %}</h6>
+                      <span class="text-secondary">
+                        {% if branch.date_to %}
+                        {{ branch.date_to }}
+                        {% else %}
+                        {{ '....' }}
+                        {% endif %}
+                      </span>
+                    </td>                  
+                  </tr>
+              </tbody>
+                  </table>
+              </div>
+              </div> 
+              <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12 px-4">
+                <h5 class="font-weight-bolder text-primary">{% trans 'subscriptions' %} </h5>
+              </div> 
+              <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12 px-4">
+                {% if  subscriptions.count > 0 %}
+                <div class="table-responsive">
+                <table class="table w-100">
+                  <thead class="thead-light">
+                    <tr>
+                      <th scope="col">#</th>
+                      <th scope="col">{% trans 'date from' %}</th>
+                      <th scope="col">{% trans 'date to' %}</th>
+                      <th scope="col">{% trans 'plan' %}</th>                      
+                      <th scope="col">{% trans 'price' %}</th>
+                      <th scope="col">{% trans 'tax_value' %}</th>
+                      <th scope="col">{% trans 'total' %}</th>
+                      <th scope="col">{% trans 'paid' %}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for subscription in subscriptions %}
+                    <tr>
+                      <td>{{ forloop.counter }}</td>
+                      <td>
+                        <a class="font-weight-bolder text-dark text-decoration-underline" onclick="openprint(this)" data-url="{% url 'subscription_invoice' subscription.id %}" href="javascript:void(0);" >
+                          {% if subscription.date_from %}
+                        {{ subscription.date_from }}
+                        {% endif %}
+                        {% if subscription.support %}
+                        <br>
+                        <small style="font-size: 12px">{{ subscription.support.first_name }}</small>
+                        {% endif %}
+                        </a>
+                      </td>
+                      <td>{{ subscription.date_to }}</td>
+                      <td>{{ subscription.package.name }}</td>
+                      <td>{{ subscription.price|floatformat:2 }}</td>
+                      <td>{{ subscription.tax|floatformat:2 }}</td>
+                      <td>{{ subscription.total|floatformat:2 }}</td>
+                      <td>
+                        {{ subscription.paid }}
+                        {% if subscription.total <= subscription.paid %}
+                        <i class="ni ni-check-bold text-success"></i>
+                        {% else %}
+                        <br>
+                        <small>
+                          <a class="link-info" onclick="makePayment('{{ subscription.total }}','{{ subscription.paid }}','{{ subscription.id }}')" href="javascript:void(0);">{% trans 'pay now' %}</a>
+                        </small>
+                        {% endif %}
+                      </td>
+                      
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+                {% else %}
+                  <span>{% trans 'no subscriptions' %}</span>
+                {% endif %}
+              </div>
+             </div>               
+            </div>
+          </div>
+        
+        <div class="col-xl-4 col-lg-4 col-md-4 d-flex flex-column mx-auto">
+          
+          <div class="row">
+            <div class="col-xl-12 col-lg-12 col-md-12 d-flex flex-column mx-auto">
+              <div class="card card-plain mt-5 {% if LANGUAGE_BIDI %}dir-rtl{%endif%} border" >
+                <div class="card-header pb-0 text-left bg-transparent">             
+                  <!-- <h1 class="font-weight-bolder text-primary text-center">Emily Figueroa</h1> -->
+                </div>
+                <div class="card-body pb-5 ">
+                 <div class="row">
+                  <div class="col-12">
+                    <h3 class="font-weight-bolder text-primary text-center pb-4">{% trans "payments" as rel %}{{ rel|upper }}</h3>
+                    {% if branch.date_to != Null   %}
+                    <table class="w-100">
+                      <tr>
+                        <td align="center">{% trans 'total' %}</td>
+                        <td align="center">{% trans 'paid' %}</td>
+                        <td align="center">{% trans 'remaining' %}</td>
+                      </tr>
+                      <tr>
+                        <td align="center"><h4 class="font-weight-bolder text-primary text-center">{{ sub_total_due|floatformat:2 }}</h4></td>
+                        <td align="center"><h4 class="font-weight-bolder text-primary text-center">{{ sub_total_paid|floatformat:2 }}</h4></td>
+                        <td align="center"><h4 class="font-weight-bolder text-primary text-center">{{ sub_total_due|sub:sub_total_paid|floatformat:2 }}</h4></td>
+                      </tr>
+                      {% if sub_total_due > 0 %}
+                      <tr>
+                        <td colspan="3">
+                          <div class="progress">
+                            <div class="progress-bar progress-bar-striped bg-success mt-0" role="progressbar" style="width: {{ sub_total_paid|div:sub_total_due|mul:100|floatformat:'0' }}%;"  aria-valuemin="0" aria-valuemax="100">
+                              {{ sub_total_paid|div:sub_total_due|mul:100|floatformat:'0' }}% {% trans 'paid' %}
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                      {% endif %}                     
+                      <tr>
+                        <td colspan="3">
+                          <h3 class="font-weight-bolder text-primary text-center pt-5">{% trans "subscription" as rel %}{{ rel|upper }}</h3>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colspan="3" id="status_bar"></td>
+                      </tr>
+                    </table>
+                    {% else %}
+                      <table class="w-100">
+                        <tr>
+                          <td class="2" align="center">
+                            <a data-bs-toggle="collapse" href="#collapseExample"  aria-expanded="false" aria-controls="collapseExample">
+                              <img src="{{ MEDIA_URL }}images/tears.gif" class="w-100" alt="" >
+                            </a>
+                          </td>
+                        </tr>
+                        
+                      </table>
+                    {% endif %}
+                  </div>
+                  <div class="col-12 pt-5">
+                    <!-- <h3 class="font-weight-bolder text-primary text-center pb-4">{% trans "update branch" as rel %}{{ rel|upper }}</h3> -->
+                    <p class="py-2 text-center">
+                      <a class="btn btn-primary"  href="{% url 'update_branch' branch.slug %}" >
+                        {% trans 'update branch' %}
+                      </a>
+                    </p>
+                  </div>
+                  
+                 </div>
+                 
+                 <div class="row">
+                  <div class="col-12 text-center">
+                    {% if manager != None  %}
+                    <a class="btn btn-primary btn-sm"  href="{% url 'update_subscription_user' manager.id %}" >
+                      {% trans "salon manager" as rel %}{{ rel|upper }}
+                    </a>
+                    {% else %}
+                     <a class="btn btn-primary btn-sm"  href="{% url 'add_manager_if_not_exist' branch.id %}" >
+                      {% trans 'add manager' %}
+                    </a>
+                    {% endif %}
+                    {% if cachier is not None  %}
+                    <a class="btn btn-primary btn-sm"  href="{% url 'update_subscription_user' cachier.id %}" >
+                      {% trans "salon cashier" as rel %}{{ rel|upper }}
+                    </a>
+                    {% else %}
+                     <a class="btn btn-primary btn-sm"  href="{% url 'add_cashier_if_not_exist' branch.id %}" >
+                      {% trans 'add cashier' %}
+                    </a>
+                    {% endif %}
+                  </div>
+                </div>
+                 
+                </div>
+              </div>
+            </div>
+            <div class="col-xl-12 col-lg-12 col-md-12 d-flex flex-column mx-auto">
+              <form id="reckoning_form" action="{% url 'subscription_payment' %}" method="post" >
+                {% csrf_token %}
+                <input type="hidden" id="reck_total" name="total">
+                <input type="hidden" id="reck_paid" name="paid">
+                <input type="hidden" id="reck_subscription_id" name="subscription_id">
+                <input type="hidden" value="{{ branch.id }}" name="reck_branch_id">
+              </form>
+            </div>          
+          </div> 
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  function openprint(element){
+    var url = $(element).data("url");
+
+    $("<iframe id='print-frame'>")                             // create a new iframe element
+        .hide()                               // make it invisible
+        .attr("src", url) // point the iframe to the page you want to print
+        .appendTo("body"); 
+  }
+  </script>
+<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+$(document).ready(function(){var t=parseInt("{{ tax_percent }}");$("input:radio").change(function(){$("#paid").val(""),price=Number($(this).data("price")).toFixed(1),vat=Number(price*(t/100)).toFixed(1),total=(Number(vat)+parseFloat(price)).toFixed(1),$("#price").html('<span class="h5 font-weight-bolder" >'+price+"</span>"),$("#tax").html('<span class="h5 font-weight-bolder" >'+vat+"</span>"),$("#total").html('<span class="h3 font-weight-bolder bind-total" >'+total+"</span>"),$("#paid").attr("max",total),$("#tax_amount").val(vat)}),$("body").on("click",".bind-total",function(){$("#paid").val($(this).html())}),loadStatusBar()});
+function validate(){return!($('input[name="plan"]:checked').length<1)||(Swal.fire({position:"top-end",icon:"error",title:'{% trans "select a plan" %}',showConfirmButton:!1,timer:1500}),!1)}
+function makePayment(a,e,t){$("#reck_total").val(a),$("#reck_subscription_id").val(t),Swal.fire({text:'{% trans "balance : " %}'+(a-e),input:"number",showCancelButton:!0,inputValue:a-e,inputAttributes:{min:1,max:a-e},inputValidator:n=>new Promise(t=>{$("#reck_paid").val(n),Number(n)>Number(a-e)||""==n?t('{% trans "invalid amount" %}'):$("#reckoning_form").submit()})}).then(function(t){t.value&&$("#total").val()})}
+function loadStatusBar(){var a,e='{{ branch.date_to|date:"Y-m-d" }}';sub_days=parseInt(getDateDiffs(e,'{{ branch.date_from|date:"Y-m-d" }}')),a=(new Date).toISOString().slice(0,10),remaining_days=parseInt(getDateDiffs(e,a)),status_label=remaining_days<0?(percent=100,bg_color="bg-danger",remaining_days=0,'{% trans "expired" %}'):0==remaining_days?(percent=1,bg_color="bg-danger",'{% trans "today" %}'):(percent=parseInt(remaining_days/sub_days*100),bg_color=getBgColor(percent),remaining_days+' {% trans "days remaining" %}'),document.getElementById("status_bar").innerHTML='<div class="progress w-100 bg-muted"><div class="mt-0 progress-bar '+bg_color+'" role="progressbar" style="width: '+percent+'%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">'+percent+'%</div></div><small style="font-size:12px">'+status_label+"</small>"}
+function getDateDiffs(e,t){return e<t?-1:(e=new Date(e),t=new Date(t),e=Math.abs(t-e),Math.ceil(e/864e5))}
+function getBgColor(g){switch(!(bg="")){case 70<=g:bg="bg-success";break;case 40<=g&&g<70:bg="bg-info";break;case 20<=g&&g<40:bg="bg-warning";break;default:bg="bg-danger"}return bg}
+ 
+</script>
+{% endblock %}

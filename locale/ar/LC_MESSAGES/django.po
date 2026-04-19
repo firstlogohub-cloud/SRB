@@ -1,0 +1,5775 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-08 04:56+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#: bookings/models.py:10
+msgid "week_day"
+msgstr "اليوم"
+
+#: bookings/models.py:11
+msgid "shift_start"
+msgstr "بداية الفترة"
+
+#: bookings/models.py:12
+msgid "shift_end"
+msgstr "نهاية الفترة"
+
+#: bookings/models.py:17 bookings/models.py:37 main/models-srbapp.py:329
+#: main/models.py:272 templates/advances/index.html:31
+#: templates/advances/print_advance.html:63
+#: templates/bookings/admin/index.html:36
+#: templates/bookings/admin/slotes/blocked_slotes.html:18
+#: templates/bookings/dashboard/index.html:65
+#: templates/commissions/index.html:27 templates/deductions/index.html:31
+#: templates/deductions/print_deduction.html:63
+#: templates/employees/employees_reckonings_list.html:28
+#: templates/employees/print_employee_reckoning.html:63
+#: templates/orders/create_debit_note.html:127
+#: templates/orders/deleted_orders.html:31 templates/orders/index.html:32
+#: templates/orders/sales_report.html:82
+#: templates/pdf_prints/print_sales_report.html:64
+#: templates/reports/print_cashier_reckoning.html:60
+#: templates/reports/print_reckoning.html:79 templates/salary_reckoning.html:60
+msgid "employee"
+msgstr "الموظف"
+
+#: bookings/models.py:18 bookings/models.py:32 main/models-srbapp.py:38
+#: main/models-srbapp.py:57 main/models-srbapp.py:148 main/models-srbapp.py:170
+#: main/models-srbapp.py:202 main/models-srbapp.py:282
+#: main/models-srbapp.py:341 main/models.py:50 main/models.py:67
+#: main/models.py:96 main/models.py:117 main/models.py:147 main/models.py:216
+#: main/models.py:284 templates/cashier/index.html:340
+#: templates/cashier/index.html:1018
+#: templates/subscriptions-old/view/invoice.html:209
+#: templates/subscriptions/view/index.html:44
+#: templates/subscriptions/view/invoice.html:257
+msgid "branch"
+msgstr "الفرع"
+
+#: bookings/models.py:25 bookings/models.py:41 main/models-srbapp.py:284
+#: main/models-srbapp.py:589 main/models.py:40 main/models.py:218
+#: main/models.py:532 templates/bookings/dashboard/index.html:67
+#: templates/employees/index.html:35
+#: templates/subscriptions-old/view/index.html:43
+#: templates/subscriptions/update/branch.html:88
+#: templates/subscriptions/view/index.html:48
+msgid "status"
+msgstr "الحالة"
+
+#: bookings/models.py:33 main/models-srbapp.py:327 main/models.py:270
+#: templates/bookings/admin/index.html:34
+#: templates/bookings/dashboard/index.html:63
+#: templates/orders/create_debit_note.html:121
+#: templates/orders/deleted_orders.html:30 templates/orders/index.html:31
+#: templates/orders/sales_report.html:78
+#: templates/pdf_prints/print_sales_report.html:60
+#: templates/reports/sales_tax_report.html:42
+msgid "customer"
+msgstr "العميل"
+
+#: bookings/models.py:39 templates/services/index.html:31
+msgid "duration"
+msgstr "المدة"
+
+#: bookings/models.py:40 main/models-srbapp.py:336 main/models.py:280
+#: templates/base-old.html:304 templates/base.html:381
+#: templates/bookings/admin/index.html:37
+#: templates/bookings/dashboard/index.html:66 templates/orders/create.html:17
+#: templates/orders/create_debit_note.html:39 templates/services/index.html:9
+#: templates/site/branch_details.html:89
+msgid "services"
+msgstr "الخدمات"
+
+#: bookings/models.py:42
+msgid "custom name"
+msgstr "اسم العميل"
+
+#: bookings/utils.py:159 subscriptions/utils.py:26
+msgid "phone number is wrong"
+msgstr "رقم الجوال خاطئ"
+
+#: bookings/utils.py:162 bookings/views.py:485 main/views.py:5966
+#: subscriptions/views.py:733
+msgid "Both passwords should be same"
+msgstr "يجب أن تتطابق كلمة المرور مع التأكيد"
+
+#: bookings/utils.py:165 bookings/views.py:490 main/views.py:5971
+#: subscriptions/views.py:737
+msgid "password length be 6 or more than 6"
+msgstr "كلمة المرور يجب أن تكون 6 خانات أو أكثر"
+
+#: bookings/utils.py:169 subscriptions/utils.py:33 subscriptions/utils.py:49
+msgid "phone is already existing"
+msgstr "رقم الجوال مسجل بالفعل"
+
+#: bookings/utils.py:172 subscriptions/utils.py:36 subscriptions/utils.py:60
+msgid "check the phone number format..!"
+msgstr "تأكد من صيغة رقم الجوال"
+
+#: bookings/views.py:105
+msgid "invalid time selected, please selece start and end times"
+msgstr "من فضلك قم باختيار وقت البداية والنهاية"
+
+#: bookings/views.py:122 main/views.py:522
+msgid "service added successfully"
+msgstr "تم إضافة الخدمة بنجاح"
+
+#: bookings/views.py:163
+msgid "Shift updated..!"
+msgstr "تم تعديل المواعيد"
+
+#: bookings/views.py:201
+msgid "registered successfully"
+msgstr "تم التسجيل بنجاح"
+
+#: bookings/views.py:237 templates/bookings/order/service.html:117
+msgid "select a service"
+msgstr "اختر الخدمة المطلوبة"
+
+#: bookings/views.py:252
+msgid "select a employee"
+msgstr "اختر الموظف"
+
+#: bookings/views.py:276
+msgid "select a date"
+msgstr "اختر التاريخ"
+
+#: bookings/views.py:281
+msgid "select a valid date"
+msgstr "اختر تاريخ صحيح"
+
+#: bookings/views.py:313
+msgid ""
+"Ooooops ! the time is selected by another user. please choose another time "
+"hurry ...."
+msgstr "هذا الموعد تم حجزه من قبل مستخدم آخر، الرجاء اختيار وقت آخر"
+
+#: bookings/views.py:347
+msgid "You have been booked"
+msgstr "تم حجز الموعد بنجاح"
+
+#: bookings/views.py:362
+msgid "booking is off today"
+msgstr "لاتوجد مواعيد متاحة لليوم"
+
+#: bookings/views.py:401 bookings/views.py:403 bookings/views.py:414
+#: bookings/views.py:425
+msgid "Deleted"
+msgstr "تم الحذف بنجاح"
+
+#: bookings/views.py:424
+msgid "Server error"
+msgstr "خطأ في الخادم"
+
+#: bookings/views.py:444
+msgid "Success"
+msgstr "تم بنجاح"
+
+#: bookings/views.py:468 main/views.py:5949 subscriptions/views.py:717
+msgid "Please fill all the data"
+msgstr "الرجاء تعبئة كل البيانات"
+
+#: bookings/views.py:473 main/views.py:5954 subscriptions/views.py:722
+msgid "either username or email is already existing"
+msgstr "اسم المستخدم أو الإيميل مسجل بالفعل"
+
+#: bookings/views.py:481 main/views.py:5962 subscriptions/views.py:730
+msgid "Please fill both passwords"
+msgstr "من فضلك أدخل كلمة المرور والتأكيد"
+
+#: bookings/views.py:494 bookings/views.py:498 main/views.py:5975
+#: main/views.py:5979 subscriptions/views.py:741 subscriptions/views.py:744
+msgid "success"
+msgstr "تم بنجاح"
+
+#: bookings/views.py:518
+msgid "booking shifts still not added "
+msgstr ""
+
+#: invoicing/models.py:88
+msgid "Pending"
+msgstr ""
+
+#: invoicing/models.py:89
+#, fuzzy
+#| msgid "reports"
+msgid "Reported"
+msgstr "التقارير"
+
+#: invoicing/models.py:90
+msgid "Failed"
+msgstr ""
+
+#: invoicing/views.py:35
+msgid "Tenant not detected."
+msgstr ""
+
+#: invoicing/views.py:54
+#, fuzzy
+#| msgid "ZATCA onboarding completed successfully."
+msgid "✅ ZATCA onboarding completed successfully!"
+msgstr ""
+"تم ربط الفوترة الالكترونية بنجاح، يمكنك الآن مزامنة فواتيرك الضريبية بشكل "
+"آلي فور إصدارها"
+
+#: invoicing/views.py:77
+#, python-brace-format
+msgid "Onboarding in progress: {config.onboarding_status}"
+msgstr ""
+
+#: invoicing/views.py:100
+msgid "⚠️ Previous onboarding failed. Please try again with a new OTP."
+msgstr ""
+
+#: invoicing/views.py:127
+#, fuzzy
+#| msgid "ZATCA onboarding completed successfully."
+msgid ""
+"🎉 ZATCA onboarding completed successfully! You can now generate compliant e-"
+"invoices."
+msgstr ""
+"تم ربط الفوترة الالكترونية بنجاح، يمكنك الآن مزامنة فواتيرك الضريبية بشكل "
+"آلي فور إصدارها"
+
+#: invoicing/views.py:138
+msgid "Onboarding completed but approval status is unclear. Please check logs."
+msgstr ""
+
+#: invoicing/views.py:146
+msgid "Onboarding failed: "
+msgstr ""
+
+#: invoicing/views.py:156
+msgid "Invalid OTP input. Please enter a valid 6-digit code."
+msgstr ""
+
+#: invoicing/views.py:171
+#, fuzzy
+#| msgid "Enter the OTP sent by ZATCA to complete onboarding."
+msgid "Enter your OTP from ZATCA portal to begin onboarding."
+msgstr "قم بإدخال رمز التحقق المكون من 6 أرقام من منصة فاتورة "
+
+#: invoicing/views.py:236
+msgid "Onboarding reset successfully. You can start fresh."
+msgstr ""
+
+#: main/decorators.py:23
+#, fuzzy
+#| msgid "group"
+msgid "no groups"
+msgstr "مجموعة المستخدم"
+
+#: main/forms.py:26 main/forms.py:93 main/forms.py:111 main/forms.py:125
+#: main/forms.py:139 main/forms.py:197 main/forms.py:212
+#: main/models-srbapp.py:51 main/models-srbapp.py:145 main/models-srbapp.py:259
+#: main/models.py:61 main/models.py:94 main/models.py:195
+#: subscriptions/forms.py:12 subscriptions/forms.py:17
+#: templates/cashier_reckoning.html:64 templates/customers/index.html:30
+#: templates/employees/index.html:30
+#: templates/general_expenses_items/index.html:29
+#: templates/incidental_products/index.html:29 templates/products/index.html:30
+#: templates/providers/index.html:29 templates/reckoning.html:54
+#: templates/reports/detailed_employee_report.html:125
+#: templates/reports/employee_report.html:139
+#: templates/reports/total_commissions_report.html:62
+#: templates/service_providers/index.html:29 templates/services/create.html:12
+#: templates/services/index.html:29 templates/services/update.html:12
+#: templates/taxable_general_expenses/index.html:29
+#: templates/taxable_general_expenses/update.html:12
+#: templates/untaxable_general_expenses/index.html:29
+#: templates/untaxable_general_expenses/update.html:12
+#: templates/users/index.html:29
+msgid "Name"
+msgstr "الاسم"
+
+#: main/forms.py:27 main/models-srbapp.py:260 main/models.py:196
+#: templates/employees/index.html:34
+msgid "id_number"
+msgstr "رقم الإقامة"
+
+#: main/forms.py:33 main/models-srbapp.py:262 main/models.py:198
+msgid "health_card"
+msgstr "رقم الكرت الصحي"
+
+#: main/forms.py:126 main/forms.py:140 main/models-srbapp.py:36
+#: main/models-srbapp.py:137 main/models.py:48 main/models.py:86
+#: templates/authenticate/login.html:63 templates/authenticate/login.html:65
+#: templates/bookings/register/index.html:64 templates/customers/index.html:31
+#: templates/providers/index.html:30
+#: templates/subscriptions-old/add/index.html:97
+#: templates/subscriptions-old/add/index.html:98
+#: templates/subscriptions-old/view/invoice.html:213
+#: templates/subscriptions/add/index.html:97
+#: templates/subscriptions/add/index.html:98
+#: templates/subscriptions/update/salon.html:43
+#: templates/subscriptions/update/salon.html:44
+#: templates/subscriptions/view/index.html:43
+#: templates/subscriptions/view/invoice.html:261
+msgid "phone"
+msgstr "رقم الجوال"
+
+#: main/forms.py:148 main/forms.py:149
+#: templates/subscriptions-old/add/cachier.html:50
+#: templates/subscriptions-old/add/manager.html:51
+#: templates/subscriptions/add/cachier.html:51
+#: templates/subscriptions/add/cashier_new.html:51
+#: templates/subscriptions/add/manager.html:52
+#: templates/subscriptions/add/manager_new.html:51
+msgid "email"
+msgstr "البريد الالكتروني"
+
+#: main/forms.py:153 main/forms.py:154
+msgid "username"
+msgstr "اسم المستخدم"
+
+#: main/forms.py:158 main/forms.py:159 templates/authenticate/login.html:67
+#: templates/authenticate/login.html:69
+#: templates/bookings/register/index.html:73
+#: templates/bookings/register/index.html:75
+#: templates/subscriptions-old/add/cachier.html:31
+#: templates/subscriptions-old/add/cachier.html:32
+#: templates/subscriptions-old/add/manager.html:32
+#: templates/subscriptions-old/add/manager.html:33
+#: templates/subscriptions/add/cachier.html:32
+#: templates/subscriptions/add/cachier.html:33
+#: templates/subscriptions/add/cashier_new.html:32
+#: templates/subscriptions/add/cashier_new.html:33
+#: templates/subscriptions/add/manager.html:33
+#: templates/subscriptions/add/manager.html:34
+#: templates/subscriptions/add/manager_new.html:32
+#: templates/subscriptions/add/manager_new.html:33
+msgid "password"
+msgstr "كلمة المرور"
+
+#: main/forms.py:162 main/forms.py:163
+msgid "password confirmation"
+msgstr "تأكيد كلمة المرور"
+
+#: main/forms.py:180 templates/subscriptions-old/add/cachier.html:37
+#: templates/subscriptions-old/add/cachier.html:38
+#: templates/subscriptions-old/add/manager.html:38
+#: templates/subscriptions-old/add/manager.html:39
+#: templates/subscriptions/add/cachier.html:38
+#: templates/subscriptions/add/cachier.html:39
+#: templates/subscriptions/add/cashier_new.html:38
+#: templates/subscriptions/add/cashier_new.html:39
+#: templates/subscriptions/add/manager.html:39
+#: templates/subscriptions/add/manager.html:40
+#: templates/subscriptions/add/manager_new.html:38
+#: templates/subscriptions/add/manager_new.html:39
+msgid "first name"
+msgstr "الاسم الأول"
+
+#: main/forms.py:181 templates/subscriptions-old/add/cachier.html:43
+#: templates/subscriptions-old/add/manager.html:44
+#: templates/subscriptions/add/cachier.html:44
+#: templates/subscriptions/add/cashier_new.html:44
+#: templates/subscriptions/add/manager.html:45
+#: templates/subscriptions/add/manager_new.html:44
+msgid "last name"
+msgstr "الاسم الأخير"
+
+#: main/forms.py:227
+msgid "VAT Number (15 digits)"
+msgstr "الرقم الضريبي (15 رقم)"
+
+#: main/forms.py:228
+msgid "CR Number (10 digits)"
+msgstr "رقم السجل التجاري (10 أرقام)"
+
+#: main/forms.py:229
+msgid "Phone Number (10 digits)"
+msgstr "رقم الجوال (10 أرقام)"
+
+#: main/forms.py:237
+msgid "VAT number must contain digits only."
+msgstr "الرقم الضريبي يجب أن يحتوي أرقام فقط"
+
+#: main/forms.py:239
+msgid "VAT number must be exactly 15 digits."
+msgstr "الرقم الضريبي يجب أن يكون 15 رقم"
+
+#: main/forms.py:248
+msgid "CR number must contain digits only."
+msgstr "رقم السجل التجاري يجب أن يحتوي أرقام فقط"
+
+#: main/forms.py:250
+msgid "CR number must be exactly 10 digits."
+msgstr "رقم السجل التجاري يجب أن يكون 10 أرقام"
+
+#: main/forms.py:259
+msgid "Phone number must contain digits only."
+msgstr "رقم الجوال يجب أن يحتوي أرقام فقط"
+
+#: main/forms.py:261
+msgid "Phone number must be exactly 10 digits."
+msgstr "رقم الجوال يجب أن يكون 10 أرقام"
+
+#: main/forms.py:283 templates/salon/branch_update.html:17
+msgid "Street Name"
+msgstr "اسم الشارع"
+
+#: main/forms.py:287
+msgid "Building Number (4 digits)"
+msgstr "رقم المبنى (4 أرقام)"
+
+#: main/forms.py:291 templates/salon/branch_update.html:27
+msgid "City Name"
+msgstr "المدينة"
+
+#: main/forms.py:295
+msgid "Postal Code (5 digits)"
+msgstr "الرمز البريدي (5 أرقام)"
+
+#: main/forms.py:299 templates/salon/branch_update.html:37
+msgid "District (optional)"
+msgstr "اسم الحي (اختياري)"
+
+#: main/forms.py:309
+msgid "Building number must be exactly 4 digits."
+msgstr "رقم المبنى يجب أن يتكون من 4 أرقام فقط"
+
+#: main/forms.py:315
+msgid "Postal code must be exactly 5 digits."
+msgstr "الرمز البريدي يجب أن يتكون من 5 أرقام"
+
+#: main/models-srbapp.py:11 main/models-srbapp.py:18 main/models-srbapp.py:52
+#: main/models.py:12 main/models.py:62 templates/products/index.html:29
+#: templates/services/create.html:14 templates/services/update.html:14
+#: templates/taxable_general_expenses/update.html:14
+#: templates/untaxable_general_expenses/update.html:14 tenants/models.py:14
+msgid "image"
+msgstr "الصورة"
+
+#: main/models-srbapp.py:19 templates/subscriptions-old/add/index.html:110
+#: templates/subscriptions/add/index.html:111
+#: templates/subscriptions/update/salon.html:61 tenants/models.py:15
+msgid "demo"
+msgstr "تجربة"
+
+#: main/models-srbapp.py:35 main/models-srbapp.py:126 main/models-srbapp.py:136
+#: main/models-srbapp.py:603 main/models-srbapp.py:612 main/models.py:47
+#: main/models.py:74 main/models.py:85 main/models.py:547 main/models.py:556
+#: templates/bookings/register/index.html:60
+#: templates/bookings/register/index.html:62
+#: templates/commissions/report.html:69
+#: templates/reports/salary_path_report.html:41
+#: templates/reports/services_report.html:19
+#: templates/subscriptions-old/add/branch.html:24
+#: templates/subscriptions-old/add/branch.html:25
+#: templates/subscriptions-old/add/index copy.html:62
+#: templates/subscriptions-old/add/index.html:79
+#: templates/subscriptions-old/add/index.html:80
+#: templates/subscriptions-old/packages/index.html:45
+#: templates/subscriptions-old/view/index.html:39
+#: templates/subscriptions/add/branch.html:24
+#: templates/subscriptions/add/branch.html:25
+#: templates/subscriptions/add/index.html:79
+#: templates/subscriptions/add/index.html:80
+#: templates/subscriptions/packages/index.html:45
+#: templates/subscriptions/update/branch.html:24
+#: templates/subscriptions/update/branch.html:25
+#: templates/subscriptions/update/salon.html:24
+#: templates/subscriptions/update/salon.html:25
+msgid "name"
+msgstr "الاسم"
+
+#: main/models-srbapp.py:48 main/models.py:59
+msgid "carton"
+msgstr "كرتون"
+
+#: main/models-srbapp.py:49 main/models.py:59
+msgid "unit"
+msgstr "حبة"
+
+#: main/models-srbapp.py:53 main/models.py:63
+msgid "unit_type"
+msgstr "نوع الوحدة"
+
+#: main/models-srbapp.py:54 main/models.py:64
+msgid "carton_items_count"
+msgstr "عدد الحبات"
+
+#: main/models-srbapp.py:55 main/models-srbapp.py:146 main/models-srbapp.py:356
+#: main/models-srbapp.py:366 main/models.py:65 main/models.py:320
+#: main/models.py:333 templates/products/index.html:31
+msgid "sale_price"
+msgstr "سعر البيع"
+
+#: main/models-srbapp.py:138 main/models-srbapp.py:605 main/models.py:87
+#: main/models.py:549 templates/reports/purchases_tax_report.html:43
+msgid "tax_number"
+msgstr "الرقم الضريبي"
+
+#: main/models-srbapp.py:139 main/models-srbapp.py:169
+#: main/models-srbapp.py:201 main/models-srbapp.py:281
+#: main/models-srbapp.py:340 main/models-srbapp.py:606
+#: templates/bookings/settings/index.html:27
+#: templates/subscriptions-old/add/index copy.html:63
+#: templates/subscriptions-old/view/index.html:40
+#: templates/subscriptions-old/view/invoice.html:205
+#: templates/subscriptions/view/index.html:42
+#: templates/subscriptions/view/invoice.html:253
+msgid "salon"
+msgstr "الصالون"
+
+#: main/models-srbapp.py:157 main/models-srbapp.py:189 main/models.py:106
+#: main/models.py:136 templates/incidental_purchases/create.html:65
+#: templates/purchases/create.html:66
+msgid "with vat"
+msgstr "مع ضريبة"
+
+#: main/models-srbapp.py:158 main/models-srbapp.py:190 main/models.py:106
+#: main/models.py:136 templates/incidental_purchases/create.html:67
+#: templates/purchases/create.html:68
+msgid "without vat"
+msgstr "بدون ضريبة"
+
+#: main/models-srbapp.py:160 main/models-srbapp.py:192 main/models.py:108
+#: main/models.py:138 templates/incidental_purchases/index.html:29
+#: templates/pdf_prints/print_purchases_report.html:59
+#: templates/purchases/index.html:29
+#: templates/purchases/purchases_report.html:64
+#: templates/reports/purchases_tax_report.html:42
+msgid "provider"
+msgstr "المورد"
+
+#: main/models-srbapp.py:161 main/models-srbapp.py:193
+#: main/models-srbapp.py:328 main/models.py:271
+msgid "user"
+msgstr "المستخدم"
+
+#: main/models-srbapp.py:162 main/models-srbapp.py:194
+#: main/models-srbapp.py:330 main/models.py:110 main/models.py:140
+#: main/models.py:274 templates/incidental_purchases/index.html:33
+#: templates/orders/deleted_orders.html:39 templates/orders/index.html:43
+#: templates/orders/sales_report.html:76
+#: templates/pdf_prints/print_purchases_report.html:58
+#: templates/pdf_prints/print_sales_report.html:58
+#: templates/purchases/index.html:33
+#: templates/purchases/purchases_report.html:63
+msgid "date_created"
+msgstr "تاريخ الإنشاء"
+
+#: main/models-srbapp.py:163 main/models-srbapp.py:195 main/models.py:111
+#: main/models.py:141
+msgid "vat status"
+msgstr "حالة الضريبة"
+
+#: main/models-srbapp.py:164 main/models-srbapp.py:196
+#: main/models-srbapp.py:331 main/models.py:112 main/models.py:142
+#: main/models.py:275 templates/incidental_purchases/index.html:30
+#: templates/orders/deleted_orders.html:37 templates/orders/index.html:36
+#: templates/orders/sales_report.html:85
+#: templates/pdf_prints/print_purchases_report.html:62
+#: templates/pdf_prints/print_sales_report.html:67
+#: templates/purchases/index.html:30
+#: templates/purchases/purchases_report.html:67
+msgid "vat"
+msgstr "القيمة المضافة"
+
+#: main/models-srbapp.py:165 main/models-srbapp.py:166
+#: main/models-srbapp.py:197 main/models-srbapp.py:198
+#: main/models-srbapp.py:332 main/models-srbapp.py:333 main/models.py:113
+#: main/models.py:114 main/models.py:143 main/models.py:144 main/models.py:276
+#: main/models.py:277 templates/cashier_reckoning.html:68
+#: templates/commissions/report.html:118 templates/commissions/report.html:148
+#: templates/incidental_purchases/index.html:32
+#: templates/orders/deleted_orders.html:35 templates/orders/index.html:39
+#: templates/orders/sales_report.html:83
+#: templates/pdf_prints/print_purchases_report.html:60
+#: templates/pdf_prints/print_sales_report.html:65
+#: templates/purchases/index.html:32
+#: templates/purchases/purchases_report.html:65 templates/reckoning.html:58
+#: templates/reports/profit_and_loss_report.html:160
+#: templates/subscriptions-old/add/dates.html:103
+#: templates/subscriptions-old/view/invoice.html:273
+#: templates/subscriptions-old/view/subscription_view.html:63
+#: templates/subscriptions-old/view/subscription_view.html:187
+#: templates/subscriptions-old/view/subscription_view.html:251
+#: templates/subscriptions/add/dates.html:108
+#: templates/subscriptions/view/invoice.html:321
+#: templates/subscriptions/view/subscription_view.html:68
+#: templates/subscriptions/view/subscription_view.html:192
+#: templates/subscriptions/view/subscription_view.html:256
+#: templates/taxable_general_expenses/create.html:49
+#: templates/taxable_general_expenses/index.html:33
+#: templates/untaxable_general_expenses/index.html:31
+msgid "total"
+msgstr "المجموع"
+
+#: main/models-srbapp.py:167 main/models-srbapp.py:199
+#: main/models-srbapp.py:335 main/models.py:115 main/models.py:145
+#: main/models.py:279 templates/base-old.html:312 templates/base.html:391
+#: templates/orders/create.html:22 templates/orders/create_debit_note.html:44
+#: templates/products/index.html:9
+msgid "products"
+msgstr "المنتجات"
+
+#: main/models-srbapp.py:168 main/models-srbapp.py:200
+#: main/models-srbapp.py:337 main/models.py:116 main/models.py:146
+#: main/models.py:281 templates/incidental_purchases/create.html:69
+#: templates/incidental_purchases/index.html:31
+#: templates/orders/create.html:137 templates/orders/create_debit_note.html:157
+#: templates/orders/deleted_orders.html:36 templates/orders/index.html:35
+#: templates/orders/sales_report.html:84
+#: templates/pdf_prints/print_purchases_report.html:61
+#: templates/pdf_prints/print_sales_report.html:66
+#: templates/purchases/create.html:70 templates/purchases/index.html:31
+#: templates/purchases/purchases_report.html:66
+msgid "discount_amount"
+msgstr "مبلغ الخصم (إن وجد)"
+
+#: main/models-srbapp.py:171 main/models-srbapp.py:203
+#: main/models-srbapp.py:344 main/models.py:118 main/models.py:148
+#: main/models.py:289
+#, fuzzy
+#| msgid "to shift"
+msgid "shift"
+msgstr "إلى تاريخ"
+
+#: main/models-srbapp.py:177 main/models-srbapp.py:209
+#: main/models-srbapp.py:355 main/models-srbapp.py:365 main/models.py:125
+#: main/models.py:155 main/models.py:319 main/models.py:332
+#: templates/incidental_purchases/create.html:38
+#: templates/orders/create.html:84 templates/orders/create_debit_note.html:100
+#: templates/purchases/create.html:39
+msgid "quantity"
+msgstr "الكمية"
+
+#: main/models-srbapp.py:178 main/models-srbapp.py:210 main/models.py:126
+#: main/models.py:156 templates/incidental_purchases/create.html:39
+#: templates/orders/create.html:85 templates/orders/create_debit_note.html:101
+#: templates/purchases/create.html:40 templates/services/create.html:22
+#: templates/services/index.html:30 templates/services/update.html:22
+#: templates/subscriptions-old/add/dates.html:101
+#: templates/subscriptions-old/packages/index.html:47
+#: templates/subscriptions-old/view/invoice.html:247
+#: templates/subscriptions-old/view/invoice.html:265
+#: templates/subscriptions-old/view/subscription_view.html:61
+#: templates/subscriptions-old/view/subscription_view.html:185
+#: templates/subscriptions/add/dates.html:106
+#: templates/subscriptions/packages/index.html:47
+#: templates/subscriptions/view/invoice.html:295
+#: templates/subscriptions/view/invoice.html:313
+#: templates/subscriptions/view/subscription_view.html:66
+#: templates/subscriptions/view/subscription_view.html:190
+#: templates/taxable_general_expenses/update.html:22
+#: templates/untaxable_general_expenses/update.html:22
+msgid "price"
+msgstr "السعر"
+
+#: main/models-srbapp.py:221 main/models.py:167
+#: templates/commissions/report.html:69
+#: templates/reports/detailed_employee_report.html:196
+#: templates/reports/employee_report.html:166
+msgid "only commission"
+msgstr "عمولة"
+
+#: main/models-srbapp.py:222 main/models.py:167
+#: templates/commissions/report.html:69
+#: templates/reports/detailed_employee_report.html:197
+#: templates/reports/employee_report.html:167
+msgid "only salary"
+msgstr "راتب"
+
+#: main/models-srbapp.py:223 main/models.py:167
+#: templates/commissions/report.html:69
+#: templates/reports/detailed_employee_report.html:198
+#: templates/reports/employee_report.html:168
+msgid "salary and commission"
+msgstr "راتب وعمولة"
+
+#: main/models-srbapp.py:231 main/models.py:170
+msgid "fixed commission"
+msgstr "عمولة ثابتة"
+
+#: main/models-srbapp.py:237
+msgid "Employee will pay for id, heath card and insurance costs"
+msgstr "الموظف مسؤول من دفع قيمة التجديد للإقامة، الكرت الصحي والتأمين"
+
+#: main/models-srbapp.py:238
+msgid "Salon will pay for id, heath card and insurance costs"
+msgstr "الصالون مسؤول من دفع قيمة التجديد للإقامة، الكرت الصحي والتأمين"
+
+#: main/models-srbapp.py:246 main/models.py:183
+msgid "barber"
+msgstr "حلاق"
+
+#: main/models-srbapp.py:247 main/models.py:184
+msgid "massage specialist"
+msgstr "أخصائي مساج"
+
+#: main/models-srbapp.py:248 main/models.py:185
+msgid "bodycare and manicare"
+msgstr "بوديكير و مونيكير"
+
+#: main/models-srbapp.py:249 main/models.py:186
+msgid "labor"
+msgstr "عامل"
+
+#: main/models-srbapp.py:255 main/models.py:193
+msgid "active"
+msgstr "مفعل"
+
+#: main/models-srbapp.py:256 main/models.py:193
+msgid "inactive"
+msgstr "معطل"
+
+#: main/models-srbapp.py:261 main/models.py:197
+msgid "id_expiration"
+msgstr "تاريخ انتهاء الإقامة"
+
+#: main/models-srbapp.py:263 main/models.py:199
+msgid "health_card_expiration_date"
+msgstr "تاريخ انتهاء الكرت الصحي"
+
+#: main/models-srbapp.py:264 main/models.py:200
+#: templates/employees/index.html:31
+#: templates/reports/salary_path_report.html:42
+msgid "position"
+msgstr "الوظيفة"
+
+#: main/models-srbapp.py:265 main/models.py:201
+#: templates/commissions/report.html:69
+#: templates/reports/detailed_employee_report.html:193
+#: templates/reports/employee_report.html:163
+#: templates/reports/salary_path_report.html:43
+msgid "deal_type"
+msgstr "نوع الأجر"
+
+#: main/models-srbapp.py:267 main/models.py:202
+#: templates/employees/index.html:52 templates/salary_reckoning.html:61
+msgid "salary"
+msgstr "الراتب"
+
+#: main/models-srbapp.py:268 main/models.py:203
+msgid "extra_commission_type"
+msgstr "نوع العمولة"
+
+#: main/models-srbapp.py:269 main/models.py:204
+msgid "fixed_commission"
+msgstr "العمولة الثابتة"
+
+#: main/models-srbapp.py:270 main/models.py:205
+msgid "daily_commission"
+msgstr "العمولة اليومية"
+
+#: main/models-srbapp.py:271 main/models.py:206
+msgid "monthly_commission"
+msgstr "العمولة الشهرية"
+
+#: main/models-srbapp.py:272 main/models.py:207
+msgid "daily_target"
+msgstr "الهدف اليومي"
+
+#: main/models-srbapp.py:273 main/models.py:208
+msgid "monthly_target"
+msgstr "الهدف الشهري"
+
+#: main/models-srbapp.py:274 main/models.py:209
+msgid "product_sale_commission"
+msgstr "عمولة بيع المنتج (إن وجدت)"
+
+#: main/models-srbapp.py:275 main/models.py:210
+msgid "total_income_target"
+msgstr "حد مجموع الدخل (إن وجد)"
+
+#: main/models-srbapp.py:276 main/models.py:211
+msgid "total_income_commission"
+msgstr "عمولة مجموع الدخل (إن وجدت)"
+
+#: main/models-srbapp.py:277 main/models.py:212
+msgid "id_cost"
+msgstr "تكلفة الإقامة"
+
+#: main/models-srbapp.py:278 main/models.py:213
+msgid "health_card_cost"
+msgstr "تكلفة الكرت الصحي"
+
+#: main/models-srbapp.py:279 main/models.py:214
+msgid "insurance_cost"
+msgstr "تكلفة التأمين"
+
+#: main/models-srbapp.py:280 main/models.py:215
+msgid "cost_responsible"
+msgstr "المسؤول من التكاليف"
+
+#: main/models-srbapp.py:334 main/models.py:278
+#: templates/commissions/report.html:74 templates/orders/deleted_orders.html:32
+#: templates/orders/index.html:33 templates/orders/sales_report.html:79
+#: templates/pdf_prints/print_sales_report.html:61
+#: templates/reports/detailed_employee_report.html:61
+msgid "payment_method"
+msgstr "طريقة الدفع"
+
+#: main/models-srbapp.py:338 main/models.py:282
+#: templates/orders/deleted_orders.html:33 templates/orders/index.html:37
+#: templates/orders/sales_report.html:80
+#: templates/pdf_prints/print_sales_report.html:62
+msgid "tips"
+msgstr "مكافأة من العميل"
+
+#: main/models-srbapp.py:339 main/models.py:283
+#: templates/orders/create.html:145 templates/orders/deleted_orders.html:34
+#: templates/orders/index.html:38 templates/orders/sales_report.html:81
+#: templates/pdf_prints/print_sales_report.html:63
+msgid "tips_payment_method"
+msgstr "طريقة دفع المكافأة"
+
+#: main/models-srbapp.py:343 main/models.py:286 main/models.py:288
+#: templates/employees/index.html:55
+#: templates/reports/detailed_employee_report.html:63
+msgid "commission"
+msgstr "العمولة"
+
+#: main/models-srbapp.py:346 main/models.py:291
+#: templates/orders/sales_report.html:89
+#: templates/pdf_prints/print_sales_report.html:69
+msgid "profit"
+msgstr "الربح"
+
+#: main/models-srbapp.py:416 main/models.py:390
+msgid "start_at"
+msgstr "البداية"
+
+#: main/models-srbapp.py:417 main/models.py:391
+msgid "end_at"
+msgstr "النهاية"
+
+#: main/models-srbapp.py:418 main/models.py:392
+msgid "created_at"
+msgstr "تاريخ الإنشاء"
+
+#: main/models-srbapp.py:419 main/models.py:393
+msgid "updated_at"
+msgstr "تاريخ التعديل"
+
+#: main/models-srbapp.py:434 main/models-srbapp.py:451
+#: main/models-srbapp.py:459 main/models-srbapp.py:464
+#: main/models-srbapp.py:481 main/models-srbapp.py:529
+#: main/models-srbapp.py:566 main/models-srbapp.py:588
+#: main/models-srbapp.py:597 main/models-srbapp.py:628
+#: main/models-srbapp.py:637 main/models-srbapp.py:647 main/models.py:408
+#: main/models.py:427 main/models.py:436 main/models.py:442 main/models.py:458
+#: main/models.py:485 main/models.py:508 main/models.py:531 main/models.py:542
+#: main/models.py:574 main/models.py:584 main/models.py:594 main/models.py:605
+#: templates/advances/index.html:30 templates/advances/print_advance.html:58
+#: templates/bookings/admin/index.html:22
+#: templates/bookings/admin/index.html:33
+#: templates/bookings/admin/slotes/blocked_slotes.html:17
+#: templates/bookings/dashboard/index.html:62
+#: templates/cashier/cashier_cash_movement.html:50
+#: templates/cashier/cashier_deducts.html:30
+#: templates/cashier/cashier_feeds.html:28
+#: templates/cashier/print_cashier_deduct.html:51
+#: templates/cashier/print_cashier_feed.html:51
+#: templates/commissions/index.html:31 templates/deductions/index.html:30
+#: templates/deductions/print_deduction.html:58
+#: templates/employees/employees_reckonings_list.html:32
+#: templates/employees/print_employee_reckoning.html:58
+#: templates/reports/advances_deductions_report.html:55
+#: templates/reports/branch_credit_progress.html:72
+#: templates/reports/commissions_reckoning_report.html:49
+#: templates/reports/detailed_employee_report.html:58
+#: templates/reports/employee_credits_report.html:70
+#: templates/reports/employee_report.html:56
+#: templates/reports/profit_and_loss_report.html:90
+#: templates/reports/purchases_tax_report.html:40
+#: templates/reports/reckoning_report.html:49
+#: templates/reports/sales_tax_report.html:40
+#: templates/subscriptions-old/view/invoice.html:233
+#: templates/subscriptions/view/invoice.html:281
+#: templates/taxable_general_expenses/index.html:34
+#: templates/untaxable_general_expenses/index.html:32
+msgid "date"
+msgstr "التاريخ"
+
+#: main/models-srbapp.py:437 main/models.py:412
+msgid "shift_start_at"
+msgstr "بداية الفترة"
+
+#: main/models-srbapp.py:438 main/models.py:413
+msgid "shift_end_at"
+msgstr "نهاية الفترة"
+
+#: main/models-srbapp.py:439 main/models.py:414
+#: templates/reports/employee_report.html:57
+#: templates/reports/profit_and_loss_report.html:91
+#: templates/reports/total_commissions_report.html:63
+msgid "total_invoices"
+msgstr "إجمالي الفواتير"
+
+#: main/models-srbapp.py:527 main/models-srbapp.py:564 main/models.py:483
+#: main/models.py:506
+#: templates/subscriptions-old/view/subscription_view.html:109
+#: templates/subscriptions/view/subscription_view.html:114
+msgid "date_from"
+msgstr "من تاريخ"
+
+#: main/models-srbapp.py:528 main/models-srbapp.py:565 main/models.py:484
+#: main/models.py:507
+msgid "date_to"
+msgstr "حتى تاريخ"
+
+#: main/models-srbapp.py:582 main/models.py:526
+#: templates/reports/print_cashier_reckoning.html:58
+#: templates/subscriptions-old/add/dates.html:66
+#: templates/subscriptions-old/add/dates.html:67
+#: templates/subscriptions-old/view/subscription_view.html:98
+#: templates/subscriptions-old/view/subscription_view.html:99
+#: templates/subscriptions-old/view/subscription_view.html:188
+#: templates/subscriptions-old/view/subscription_view.html:252
+#: templates/subscriptions-old/view/subscription_view.html:265
+#: templates/subscriptions/add/dates.html:70
+#: templates/subscriptions/add/dates.html:72
+#: templates/subscriptions/view/subscription_view.html:103
+#: templates/subscriptions/view/subscription_view.html:104
+#: templates/subscriptions/view/subscription_view.html:193
+#: templates/subscriptions/view/subscription_view.html:257
+#: templates/subscriptions/view/subscription_view.html:270
+msgid "paid"
+msgstr "المدفوع"
+
+#: main/models-srbapp.py:583 main/models.py:526
+msgid "unpaid"
+msgstr "غير مدفوع"
+
+#: main/models-srbapp.py:604 main/models-srbapp.py:613 main/models.py:548
+#: main/models.py:557
+msgid "tax_status"
+msgstr "هل مقدم الخدمة خاضع للضريبة"
+
+#: main/models-srbapp.py:621 main/models.py:567 main/models.py:580
+#: main/models.py:590
+msgid "item name"
+msgstr "اسم العنصر"
+
+#: main/models.py:18 templates/site/branch_details.html:38
+#: templates/subscriptions-old/add/branch.html:38
+#: templates/subscriptions-old/view/subscription_view.html:144
+#: templates/subscriptions/add/branch.html:38
+#: templates/subscriptions/update/branch.html:38
+#: templates/subscriptions/view/subscription_view.html:149
+msgid "male"
+msgstr "رجالي"
+
+#: main/models.py:18 templates/site/branch_details.html:42
+#: templates/subscriptions-old/add/branch.html:39
+#: templates/subscriptions-old/view/subscription_view.html:146
+#: templates/subscriptions/add/branch.html:39
+#: templates/subscriptions/update/branch.html:39
+#: templates/subscriptions/view/subscription_view.html:151
+msgid "female"
+msgstr "نسائي"
+
+#: main/models.py:31
+msgid "gender_type"
+msgstr "الجنس"
+
+#: main/models.py:32 templates/subscriptions-old/add/branch.html:45
+#: templates/subscriptions/add/branch.html:45
+#: templates/subscriptions/update/branch.html:45
+msgid "banner"
+msgstr "البانر"
+
+#: main/models.py:33 templates/subscriptions-old/add/branch.html:75
+#: templates/subscriptions-old/add/branch.html:76
+#: templates/subscriptions-old/view/invoice.html:246
+#: templates/subscriptions/add/branch.html:75
+#: templates/subscriptions/add/branch.html:76
+#: templates/subscriptions/update/branch.html:80
+#: templates/subscriptions/update/branch.html:81
+#: templates/subscriptions/view/invoice.html:294
+msgid "description"
+msgstr "الوصف"
+
+#: main/models.py:34 templates/subscriptions-old/add/branch.html:51
+#: templates/subscriptions-old/add/branch.html:52
+#: templates/subscriptions/add/branch.html:51
+#: templates/subscriptions/add/branch.html:52
+#: templates/subscriptions/update/branch.html:56
+#: templates/subscriptions/update/branch.html:57
+msgid "slug"
+msgstr "الرابط الفرعي"
+
+#: main/models.py:35
+msgid "booking_enabled"
+msgstr "تفعيل الحجز"
+
+#: main/models.py:66 main/models.py:95
+msgid "purchase_price"
+msgstr "سعر الشراء"
+
+#: main/models.py:187
+msgid "branch manager"
+msgstr "مدير فرع"
+
+#: main/models.py:188 templates/orders/create_debit_note.html:138
+msgid "representative"
+msgstr "مندوب"
+
+#: main/models.py:219 templates/bookings/settings/index.html:31
+#: templates/subscriptions-old/add/branch.html:58
+#: templates/subscriptions/add/branch.html:58
+#: templates/subscriptions/update/branch.html:63
+msgid "booking enabled"
+msgstr "حالة الحجز"
+
+#: main/models.py:253
+#, fuzzy
+#| msgid "phone"
+msgid "one"
+msgstr "رقم الجوال"
+
+#: main/models.py:254
+msgid "zero"
+msgstr ""
+
+#: main/models.py:273
+msgid "representative_employee"
+msgstr "مندوب"
+
+#: main/models.py:287
+msgid "representative_commission"
+msgstr "عمولة المندوب"
+
+#: main/models.py:321 main/models.py:334
+#, fuzzy
+#| msgid "discount_amount"
+msgid "discount"
+msgstr "مبلغ الخصم (إن وجد)"
+
+#: main/models.py:322 main/models.py:335
+msgid "price_after_discount"
+msgstr "الملبغ بعد الخصم"
+
+#: main/permissions_translations_keys.py:3
+msgid "employee_credit"
+msgstr "رصيد الموظف"
+
+#: main/permissions_translations_keys.py:4
+msgid "employees_list"
+msgstr "قائمة الموظفين"
+
+#: main/permissions_translations_keys.py:5
+msgid "employee_reckoning"
+msgstr "تصفية الموظف"
+
+#: main/permissions_translations_keys.py:6
+msgid "employees_commissions"
+msgstr "عمولات الموظفين"
+
+#: main/permissions_translations_keys.py:7
+msgid "sales_invoices"
+msgstr "فواتير المبيعات"
+
+#: main/permissions_translations_keys.py:8
+msgid "service_providors"
+msgstr "الموردون"
+
+#: main/permissions_translations_keys.py:9
+msgid "general_service_providors"
+msgstr "مقدمو الخدمات العامة"
+
+#: main/permissions_translations_keys.py:10
+msgid "products_purchases"
+msgstr "مشتريات المنتجات"
+
+#: main/permissions_translations_keys.py:11
+msgid "incidental_purchases"
+msgstr "المشتريات النثرية"
+
+#: main/permissions_translations_keys.py:12
+msgid "cashier_cash_progress"
+msgstr "صندوق الكاشير"
+
+#: main/permissions_translations_keys.py:13
+msgid "days_report"
+msgstr "تقرير اليوميات"
+
+#: main/permissions_translations_keys.py:14
+msgid "sales_report"
+msgstr "تقرير المبيعات"
+
+#: main/permissions_translations_keys.py:15
+msgid "total_employee_report"
+msgstr "تقرير الموظف الإجمالي"
+
+#: main/permissions_translations_keys.py:16
+msgid "detailed_employee_report"
+msgstr "تقرير الموظف المفصل"
+
+#: main/permissions_translations_keys.py:17
+msgid "sales_tax_report"
+msgstr "تقرير الضريبة للمبيعات"
+
+#: main/permissions_translations_keys.py:18
+msgid "purchases_tax_report"
+msgstr "تقرير الضريبة للمشتريات"
+
+#: main/permissions_translations_keys.py:19
+msgid "reckoning_report"
+msgstr "تقرير إقفال الحسابات"
+
+#: main/permissions_translations_keys.py:20
+msgid "salary_path_report"
+msgstr "تقرير مسير الرواتب"
+
+#: main/permissions_translations_keys.py:21
+msgid "deductions_and_advances_report"
+msgstr "تقرير الخصومات والسلفيات"
+
+#: main/permissions_translations_keys.py:22
+msgid "commissions_reckoning_report"
+msgstr "تقرير تصفية العمولات"
+
+#: main/permissions_translations_keys.py:23
+msgid "services_report"
+msgstr "تقرير الخدمات"
+
+#: main/permissions_translations_keys.py:24
+msgid "products_purchases_report"
+msgstr "تقرير مشتريات المنتجات"
+
+#: main/permissions_translations_keys.py:25
+msgid "general_expenses"
+msgstr "المصروفات العمومية"
+
+#: main/permissions_translations_keys.py:26
+msgid "total_commissions_report"
+msgstr "تقرير إجمالي العمولات"
+
+#: main/permissions_translations_keys.py:27
+msgid "incidental_products"
+msgstr "المنتجات النثرية"
+
+#: main/permissions_translations_keys.py:28
+msgid "general_expenses_items"
+msgstr "بنود المصاريف العمومية"
+
+#: main/permissions_translations_keys.py:29
+msgid "dashboard_today_overall"
+msgstr "التقرير الإجمالي لليوم"
+
+#: main/permissions_translations_keys.py:30
+msgid "dashboard_today_employees_sales"
+msgstr "إجمالي مبيعات الموظفين لليوم"
+
+#: main/permissions_translations_keys.py:31
+msgid "dashboard_today_employee_of_day"
+msgstr "موظف اليوم"
+
+#: main/permissions_translations_keys.py:32
+msgid "dashboard_this_month_overall"
+msgstr "التقرير الإجمالي للشهر الحالي"
+
+#: main/permissions_translations_keys.py:33
+msgid "dashboard_this_month_employees_sales"
+msgstr "إجمالي مبيعات الموظفين للشهر الحالي"
+
+#: main/permissions_translations_keys.py:34
+msgid "dashboard_this_month_employee_of_month"
+msgstr "موظف الشهر"
+
+#: main/permissions_translations_keys.py:35
+msgid "dashboard_overall"
+msgstr "التقرير الإجمالي الكلي"
+
+#: main/permissions_translations_keys.py:36
+msgid "dashboard_employees_sales"
+msgstr "إجمالي مبيعات الموظفين الكلي"
+
+#: main/permissions_translations_keys.py:37
+msgid "dashboard_best_employee"
+msgstr "الموظف الأفضل"
+
+#: main/views.py:406 main/views.py:448
+msgid "branch can only have one branch manager"
+msgstr "لايمكن إضافة أكثر من مدير فرع للفرع الواحد"
+
+#: main/views.py:410
+msgid "employee added successfully"
+msgstr "تم إضافة الموظف بنجاح"
+
+#: main/views.py:452
+msgid "employee updated successfully"
+msgstr "تم تعديل الموظف بنجاح"
+
+#: main/views.py:472
+msgid "employee deleted successfully"
+msgstr "تم حذف الموظف بنجاح"
+
+#: main/views.py:553
+msgid "service updated successfully"
+msgstr "تم تعديل الخدمة بنجاح"
+
+#: main/views.py:572
+msgid "service deleted successfully"
+msgstr "تم حذف الخدمة بنجاح"
+
+#: main/views.py:617 main/views.py:699
+msgid "product added successfully"
+msgstr "تم إضافة المنتج بنجاح"
+
+#: main/views.py:641 main/views.py:723
+msgid "product updated successfully"
+msgstr "تم تعديل المنتج بنجاح"
+
+#: main/views.py:644
+msgid "product not updated"
+msgstr "هنالك خطأ، لم يتم تحديث المنتج"
+
+#: main/views.py:662 main/views.py:741
+msgid "product deleted successfully"
+msgstr "تم حذف المنتج بنجاح"
+
+#: main/views.py:797
+msgid "customer added successfully"
+msgstr "تم إضافة العميل بنجاح"
+
+#: main/views.py:821
+msgid "customer updated successfully"
+msgstr "تم تعديل العميل بنجاح"
+
+#: main/views.py:839
+msgid "customer deleted successfully"
+msgstr "تم حذف العميل بنجاح"
+
+#: main/views.py:884
+msgid "provider added successfully"
+msgstr "تم إضافة المورد بنجاح"
+
+#: main/views.py:908
+msgid "provider updated successfully"
+msgstr "تم تعديل المورد بنجاح"
+
+#: main/views.py:926
+msgid "provider deleted successfully"
+msgstr "تم حذف المورد بنجاح"
+
+#: main/views.py:2005
+#, fuzzy
+#| msgid "You are about to create a credit note for invoice:"
+msgid ""
+"You are not allowed to create credit note since you are not connected to "
+"ZATCA"
+msgstr "أنت على وشك إنشاء إشعار دائن للفاتورة رقم:"
+
+#: main/views.py:2020
+msgid "Credit note reason is required"
+msgstr "يرجى كتابة سبب إشعار دائن"
+
+#: main/views.py:2087
+msgid "Credit note created successfully"
+msgstr "تم إنشاء إشعار دائن بنجاح"
+
+#: main/views.py:2108
+#, fuzzy
+#| msgid "You are already connected to ZATCA"
+msgid ""
+"You are not allowed to create debit note since you are not connected to ZATCA"
+msgstr "متصل بالفعل"
+
+#: main/views.py:2207
+msgid "No increases detected. Debit note not created."
+msgstr "لايوجد تغيير في السعر، إشعار مدين لم يتم إنشاءه"
+
+#: main/views.py:2279
+msgid "Debit note created successfully"
+msgstr "تم إنشاء إشعار مدين بنجاح"
+
+#: main/views.py:2841
+msgid "order deleted successfully"
+msgstr "تم حذف الطلب بنجاح"
+
+#: main/views.py:3002
+msgid "amount entered is greater than remaining amount for this employee"
+msgstr ""
+"المبلغ أكبر من المبلغ المتبقي للموظف، من فضلك أدخل مبلغ أقل أو يساوي المبلغ "
+"المتبقي للعمولة"
+
+#: main/views.py:3014
+msgid "commission amount added successfully"
+msgstr "تم إضافة الدفعة من العمولة بنجاح"
+
+#: main/views.py:3017
+msgid ""
+"you can not edit commissions because shift is closed, try to reopen the last "
+"shift to be able to edit"
+msgstr ""
+"عذراً، لايمكنك توزيع عمولات اليوم حيث أنك قد قمت مسبقاً بإنهاء فترة العمل، قم "
+"بإعادة فتح الفترة السابقة للتعديل"
+
+#: main/views.py:3391
+msgid ""
+"you have already end the shift, please comeback once you start a new shift"
+msgstr ""
+"لقد قمت مسبقاً بإنهاء فترة العمل، الرجاء العودة مجدداً خلال فترة العمل القادمة"
+
+#: main/views.py:4382
+msgid "deduction updated successfully"
+msgstr "تم تعديل الخصم بنجاح"
+
+#: main/views.py:4517
+msgid "advance updated successfully"
+msgstr "تم تعديل السلفة بنجاح"
+
+#: main/views.py:4576
+msgid ""
+"you cannot re-open the last shift because you've already make reckoning for "
+"the shift"
+msgstr ""
+"عذراً، لايمكنك إعادة فتح الفترة السابقة نظراً لوجود عملية إقفال حسابات قد تمت "
+"بعد إغلاق فترة العمل"
+
+#: main/views.py:4581
+msgid "you cannot re-open the last shift, please delete cashier feed first"
+msgstr ""
+"عذرا لايمكنك إعادة فتح الفترة، الرجاء حذف تغذية الكاشير التي تمت خلال أو بعد "
+"الفترة لتتمكن من إعادة الفتح"
+
+#: main/views.py:4586
+msgid "you cannot re-open the last shift, please delete cashier deduct first"
+msgstr ""
+"عذرا لايمكنك إعادة فتح الفترة، الرجاء حذف عملية سحب الكاشير التي تمت خلال أو "
+"بعد الفترة لتتمكن من إعادة الفتح"
+
+#: main/views.py:4675
+msgid "last shift re-opened successfully"
+msgstr "تم إعادة فتح فترة العمل السابقة بنجاح"
+
+#: main/views.py:4678
+msgid "there is no shift to re-open"
+msgstr "لاتوجد فترة عمل سابقة لإعادة فتحها"
+
+#: main/views.py:5172 main/views.py:5691
+msgid ""
+"there is reckonings after this reckoning you cannot delete this reckoning "
+"unless you delete every reckoning after"
+msgstr ""
+"من فضلك قم بحذف جميع الإقفالات التي تمت بعد هذا الإقفال قبل أن تتمكن من حذف "
+"هذا الإقفال"
+
+#: main/views.py:5177 main/views.py:5696
+msgid ""
+"there is commissions reckonings after this reckoning you cannot delete this "
+"reckoning unless you delete every commission reckoning after"
+msgstr ""
+"يجب حذف تصفيات العمولات التي تمت بعد هذا الأقفال قبل أن تتمكن من حذف هذا "
+"الإقفال"
+
+#: main/views.py:5283
+msgid "Reckoning has been deleted successfully"
+msgstr "تم عكس التصفية بنجاح"
+
+#: main/views.py:5284
+msgid "branch credit progress has been updated"
+msgstr "تم تعديل حركة رصيد صندوق الفرع"
+
+#: main/views.py:5285 main/views.py:5762
+msgid "cashier cash progress has been updated"
+msgstr "تم تعديل حركة رصيد صندوق الكاشير"
+
+#: main/views.py:5286 main/views.py:5763
+msgid "employee commissions has been restored"
+msgstr "تم استرجاع عمولات الموظف"
+
+#: main/views.py:5760
+msgid "Commission reckoning has been deleted successfully"
+msgstr "تم عكس تصفية العمولات بنجاح"
+
+#: main/views.py:5761
+msgid "employee credit record has been deleted"
+msgstr "تم حذف السجل من رصيد الموظف"
+
+#: main/views.py:5909
+msgid "you can not add more than user per group"
+msgstr "عذراً، لايمكنك إضافة أكثر من مستخدم في نفس المجموعة"
+
+#: main/views.py:5921
+msgid "user added successfully"
+msgstr "تم إضافة المستخدم بنجاح"
+
+#: main/views.py:6107
+msgid "salary has been paid successfully"
+msgstr "تم دفع الراتب بنجاح"
+
+#: main/views.py:6233
+msgid "employee has been paid and turned to inactive successfully"
+msgstr "تم تصفية الموظف وتغيير حالته إلى غير فعال"
+
+#: main/views.py:6570
+msgid "service provider added successfully"
+msgstr "تم إضافة مقدم الخدمة بنجاح"
+
+#: main/views.py:6602
+msgid "service provider updated successfully"
+msgstr "تم تعديل مقدم الخدمة بنجاح"
+
+#: main/views.py:6620
+msgid "service provider deleted successfully"
+msgstr "تم حذف مقدم الخدمة بنجاح"
+
+#: main/views.py:6654
+msgid "general expenses item added successfully"
+msgstr "تم إضافة بند مصاريف عمومية جديد"
+
+#: main/views.py:6675
+msgid "general expenses item updated successfully"
+msgstr "تم تعديل بند المصاريف العمومية بنجاح"
+
+#: main/views.py:6690
+msgid "general expenses item deleted successfully"
+msgstr "تم حذف البند بنجاح"
+
+#: main/views.py:6744 main/views.py:6815
+msgid "general expense invoice added successfully"
+msgstr "تم إضافة فاتورة مصاريف عمومية بنجاح"
+
+#: main/views.py:6765 main/views.py:6836
+msgid "general expense invoice deleted successfully"
+msgstr "تم حذف الفاتورة بنجاح"
+
+#: main/views.py:6962
+msgid ""
+"the amount is greater than cashier cash, please enter amount less or equal "
+"to cashier cash"
+msgstr ""
+"المبلغ المراد سحبه أكبر من رصيد الكاشير الحالي، من فضلك قم بإدخال مبلغ أقل "
+"أو يساوي رصيد الكاشير"
+
+#: main/views.py:7062
+#, fuzzy
+#| msgid "Reckoning has been deleted successfully"
+msgid "cashier feed has been deleted successfully"
+msgstr "تم عكس التصفية بنجاح"
+
+#: main/views.py:7123
+#, fuzzy
+#| msgid "Reckoning has been deleted successfully"
+msgid "cashier deduct has been deleted successfully"
+msgstr "تم عكس التصفية بنجاح"
+
+#: main/views.py:7684
+#, fuzzy
+#| msgid "user updated successfully"
+msgid "cashier permissions updated successfully"
+msgstr "تم تعديل المستخدم بنجاح"
+
+#: main/views.py:7995
+msgid "Salon information updated successfully."
+msgstr "تم تعديل معلومات الصالون بنجاح"
+
+#: main/views.py:8013
+msgid "Branch information updated successfully."
+msgstr "تم تعديل معلومات الفرع بنجاح"
+
+#: members/models-srbapp.py:50 members/models.py:52 templates/base-old.html:209
+#: templates/base.html:249 templates/reports/print_reckoning.html:126
+msgid "cashier_cash"
+msgstr "صندوق الكاشير"
+
+#: members/views.py:20
+msgid "Invalid credentials."
+msgstr "معلومات الدخول غير صحيحة"
+
+#: members/views.py:34 subscriptions/views.py:760
+msgid "No salon assigned to this account."
+msgstr "لايوجد صالون مرتبط بهذا الحساب"
+
+#: members/views.py:39 subscriptions/views.py:766
+msgid "Salon domain not configured."
+msgstr "الدومين الخاص بالصالون غير مهيأ"
+
+#: mysalon/settings.py:344
+msgid "Arabic"
+msgstr "العربية"
+
+#: mysalon/settings.py:345
+msgid "English"
+msgstr "الإنجليزية"
+
+#: mysalon/settings.py:346
+msgid "Turkish"
+msgstr "التركية"
+
+#: salon_twilio/forms.py:20
+msgid "Twilio Account SID"
+msgstr ""
+
+#: salon_twilio/forms.py:24
+msgid "Twilio Auth Token"
+msgstr ""
+
+#: salon_twilio/forms.py:30
+msgid "WhatsApp Number (e.g. +9665xxxxxxx)"
+msgstr ""
+
+#: salon_twilio/forms.py:45
+msgid "WhatsApp number must start with + and include country code."
+msgstr "رقم الجوال يجب أن يكون بعلامة + ورمز الدولة"
+
+#: salon_twilio/forms.py:49
+msgid "WhatsApp number must contain digits only after +."
+msgstr "رقم الجوال يجب أن يحتوي على أرقام بعد علامة +"
+
+#: salon_twilio/forms.py:52
+msgid "WhatsApp number is too short."
+msgstr "رقم الواتساب قصير جداً"
+
+#: salon_twilio/forms.py:63 whatsapp_app/forms.py:170
+msgid "Select Customers"
+msgstr "اختر العملاء"
+
+#: salon_twilio/forms.py:69
+msgid "Write your WhatsApp message here..."
+msgstr "اكتب رسالتك هنا"
+
+#: salon_twilio/forms.py:72 templates/salon_twilio/bulk_text_message.html:38
+msgid "Message Body"
+msgstr "محتوى الرسالة"
+
+#: salon_twilio/views.py:55
+msgid "Twilio WhatsApp configuration saved."
+msgstr "تم حفظ إعدادات الواتساب"
+
+#: salon_twilio/views.py:121
+msgid "WhatsApp messages are being sent"
+msgstr "جاري إرسال رسائل الواتساب"
+
+#: subscriptions/forms.py:13 subscriptions/forms.py:18
+msgid "Days"
+msgstr "عدد الأيام"
+
+#: subscriptions/forms.py:14 subscriptions/forms.py:19
+msgid "Price"
+msgstr "السعر"
+
+#: subscriptions/utils.py:45
+msgid "phone number is invalid"
+msgstr "رقم الجوال خاطئ"
+
+#: subscriptions/utils.py:53
+#, fuzzy
+#| msgid "either phone or email is already existing"
+msgid "email is already existing"
+msgstr "رقم الجوال أو الإيميل مسجل بالفعل"
+
+#: subscriptions/utils.py:57
+#, fuzzy
+#| msgid "either phone or email is already existing"
+msgid "username is already existing"
+msgstr "رقم الجوال أو الإيميل مسجل بالفعل"
+
+#: subscriptions/views.py:281 subscriptions/views.py:505
+msgid "Branch not found in any tenant."
+msgstr ""
+
+#: subscriptions/views.py:298 subscriptions/views.py:530
+msgid "subscription created..!"
+msgstr "تم إنشاء الاشتراك بنجاح"
+
+#: subscriptions/views.py:514 subscriptions/views.py:597
+#, fuzzy
+#| msgid "paying amount is grteater than the total amount"
+msgid "paying amount is greater than the total amount"
+msgstr "من فضلك قم بإدخال مبلغ أقل من أو يساوي المبلغ المطلوب"
+
+#: subscriptions/views.py:543 subscriptions/views.py:561
+#: subscriptions/views.py:579 subscriptions/views.py:655
+#: subscriptions/views.py:699
+msgid "successfull..!"
+msgstr "تم بنجاح"
+
+#: subscriptions/views.py:609
+#, fuzzy
+#| msgid "successfull..!"
+msgid "successful..!"
+msgstr "تم بنجاح"
+
+#: subscriptions/views.py:617 templates/subscriptions-old/view/invoice.html:194
+#: templates/subscriptions/view/invoice.html:354
+msgid "srb"
+msgstr "نظام سرب"
+
+#: templates/advances/create.html:9
+msgid "New advance"
+msgstr "إضافة سلفة"
+
+#: templates/advances/create.html:12 templates/advances/update.html:12
+#: templates/deductions/create.html:12 templates/deductions/update.html:12
+#: templates/orders/create.html:115
+#: templates/reports/advances_deductions_report.html:26
+#: templates/reports/detailed_employee_report.html:28
+#: templates/reports/employee_credits_report.html:27
+#: templates/reports/employee_report.html:27
+msgid "choose employee"
+msgstr "اختر الموظف"
+
+#: templates/advances/create.html:18 templates/advances/update.html:18
+msgid "enter advance amount"
+msgstr "أدخل مبلغ السلفة"
+
+#: templates/advances/create.html:20 templates/advances/update.html:20
+#: templates/reports/branch_credit_progress.html:218
+#: templates/reports/branch_credit_progress.html:228
+msgid "enter statement"
+msgstr "أدخل البيان"
+
+#: templates/advances/create.html:22 templates/base-old.html:503
+#: templates/base-old.html:527 templates/base.html:809 templates/base.html:833
+#: templates/customers/create.html:13 templates/deductions/create.html:22
+#: templates/employees/create.html:13
+#: templates/general_expenses_items/create.html:13
+#: templates/incidental_products/create.html:13
+#: templates/products/create.html:13 templates/providers/create.html:13
+#: templates/service_providers/create.html:13 templates/services/create.html:62
+#: templates/taxable_general_expenses/create.html:28
+#: templates/untaxable_general_expenses/create.html:28
+#: templates/users/create.html:13
+msgid "Add"
+msgstr "إضافة"
+
+#: templates/advances/delete_confirm.html:9
+msgid "Are you sure you want to delete this advance "
+msgstr "هل أنت متأكد من رغبتك في حذف السلفة "
+
+#: templates/advances/delete_confirm.html:12
+#: templates/customers/delete_confirm.html:12
+#: templates/deductions/delete_confirm.html:12
+#: templates/employees/delete_confirm.html:12
+#: templates/general_expenses_items/delete_confirm.html:12
+#: templates/incidental_products/delete_confirm.html:12
+#: templates/incidental_purchases/delete_confirm.html:12
+#: templates/orders/delete_confirm.html:12
+#: templates/products/delete_confirm.html:12
+#: templates/providers/delete_confirm.html:12
+#: templates/purchases/delete_confirm.html:12
+#: templates/service_providers/delete_confirm.html:12
+#: templates/services/delete_confirm.html:12
+#: templates/taxable_general_expenses/delete_confirm.html:12
+#: templates/untaxable_general_expenses/delete_confirm.html:12
+msgid "No"
+msgstr "لا"
+
+#: templates/advances/delete_confirm.html:13
+#: templates/customers/delete_confirm.html:13
+#: templates/deductions/delete_confirm.html:13
+#: templates/employees/delete_confirm.html:13
+#: templates/general_expenses_items/delete_confirm.html:13
+#: templates/incidental_products/delete_confirm.html:13
+#: templates/incidental_purchases/delete_confirm.html:13
+#: templates/orders/delete_confirm.html:13
+#: templates/products/delete_confirm.html:13
+#: templates/providers/delete_confirm.html:13
+#: templates/purchases/delete_confirm.html:13
+#: templates/service_providers/delete_confirm.html:13
+#: templates/services/delete_confirm.html:13
+#: templates/taxable_general_expenses/delete_confirm.html:13
+#: templates/untaxable_general_expenses/delete_confirm.html:13
+msgid "Yes"
+msgstr "نعم"
+
+#: templates/advances/index.html:9 templates/base-old.html:241
+#: templates/base.html:285 templates/reports/salary_path_report.html:48
+msgid "advances"
+msgstr "السلفيات"
+
+#: templates/advances/index.html:10 templates/customers/index.html:10
+#: templates/deductions/index.html:10 templates/employees/index.html:10
+#: templates/general_expenses_items/index.html:10
+#: templates/incidental_products/index.html:10 templates/products/index.html:10
+#: templates/providers/index.html:10 templates/service_providers/index.html:10
+#: templates/services/index.html:10
+#: templates/subscriptions-old/view/index.html:20
+#: templates/subscriptions/view/index.html:21
+#: templates/taxable_general_expenses/index.html:10
+#: templates/untaxable_general_expenses/index.html:10
+#: templates/users/index.html:10
+msgid "Create"
+msgstr "إنشاء جديد"
+
+#: templates/advances/index.html:32 templates/advances/print_advance.html:73
+msgid "advance amount"
+msgstr "قيمة السلفة"
+
+#: templates/advances/index.html:33 templates/advances/print_advance.html:68
+#: templates/cashier/cashier_deducts.html:33
+#: templates/cashier/cashier_feeds.html:31
+#: templates/cashier/print_cashier_deduct.html:66
+#: templates/cashier/print_cashier_feed.html:65
+#: templates/cashier_reckoning.html:67
+#: templates/deductions/print_deduction.html:68 templates/reckoning.html:57
+#: templates/salary_reckoning.html:63
+msgid "statement"
+msgstr "البيان"
+
+#: templates/advances/index.html:54 templates/cashier/cashier_deducts.html:58
+#: templates/cashier/cashier_feeds.html:56
+#: templates/commissions/days_report.html:88 templates/deductions/index.html:54
+#: templates/employees/employees_reckonings_list.html:45
+#: templates/orders/deleted_orders.html:91 templates/orders/index.html:110
+#: templates/orders/sales_report.html:18
+#: templates/purchases/purchases_report.html:13
+#: templates/reports/commissions_reckoning_report.html:86
+#: templates/reports/profit_and_loss_date.html:186
+#: templates/reports/reckoning_report.html:86
+#: templates/subscriptions-old/view/invoice.html:288
+#: templates/subscriptions/view/invoice.html:360
+msgid "print"
+msgstr "طباعة"
+
+#: templates/advances/index.html:55 templates/bookings/admin/index.html:74
+#: templates/customers/index.html:50 templates/deductions/index.html:55
+#: templates/general_expenses_items/index.html:49
+#: templates/incidental_products/index.html:48
+#: templates/incidental_purchases/index.html:58
+#: templates/orders/deleted_orders.html:92 templates/orders/index.html:124
+#: templates/products/index.html:59 templates/providers/index.html:48
+#: templates/purchases/index.html:58
+#: templates/reports/commissions_reckoning_report.html:90
+#: templates/reports/reckoning_report.html:90
+#: templates/service_providers/index.html:52 templates/services/index.html:58
+#: templates/taxable_general_expenses/index.html:64
+#: templates/untaxable_general_expenses/index.html:55
+msgid "Delete"
+msgstr "حذف"
+
+#: templates/advances/index.html:70 templates/advances/index.html:75
+#: templates/advances/index.html:176 templates/bookings/admin/index.html:118
+#: templates/bookings/admin/slotes/blocked_slotes.html:83
+#: templates/bookings/shift/index.html:121
+#: templates/cashier/cashier_cash_movement.html:103
+#: templates/cashier/cashier_cash_movement.html:107
+#: templates/cashier/cashier_cash_movement.html:223
+#: templates/cashier/cashier_deducts.html:74
+#: templates/cashier/cashier_deducts.html:78
+#: templates/cashier/cashier_deducts.html:191
+#: templates/cashier/cashier_feeds.html:72
+#: templates/cashier/cashier_feeds.html:76
+#: templates/cashier/cashier_feeds.html:189
+#: templates/commissions/days_report.html:105
+#: templates/commissions/days_report.html:109
+#: templates/commissions/days_report.html:185
+#: templates/commissions/index.html:152 templates/customers/index.html:65
+#: templates/customers/index.html:69 templates/customers/index.html:142
+#: templates/deductions/index.html:70 templates/deductions/index.html:75
+#: templates/deductions/index.html:176
+#: templates/employees/employees_reckonings_list.html:115
+#: templates/employees/index.html:84 templates/employees/index.html:88
+#: templates/employees/index.html:171
+#: templates/general_expenses_items/index.html:81
+#: templates/incidental_products/index.html:80
+#: templates/incidental_purchases/index.html:74
+#: templates/incidental_purchases/index.html:78
+#: templates/incidental_purchases/index.html:190
+#: templates/orders/deleted_orders.html:120
+#: templates/orders/deleted_orders.html:124
+#: templates/orders/deleted_orders.html:243 templates/orders/index.html:156
+#: templates/orders/index.html:160 templates/orders/index.html:283
+#: templates/orders/sales_report.html:178
+#: templates/orders/sales_report.html:182 templates/products/index.html:73
+#: templates/products/index.html:78 templates/products/index.html:144
+#: templates/providers/index.html:63 templates/providers/index.html:68
+#: templates/providers/index.html:131 templates/purchases/index.html:74
+#: templates/purchases/index.html:78 templates/purchases/index.html:164
+#: templates/purchases/purchases_report.html:117
+#: templates/purchases/purchases_report.html:121
+#: templates/purchases/purchases_report.html:212
+#: templates/reports/advances_deductions_report.html:189
+#: templates/reports/branch_credit_progress.html:148
+#: templates/reports/branch_credit_progress.html:152
+#: templates/reports/branch_credit_progress.html:329
+#: templates/reports/commissions_reckoning_report.html:109
+#: templates/reports/commissions_reckoning_report.html:114
+#: templates/reports/commissions_reckoning_report.html:193
+#: templates/reports/detailed_employee_report.html:463
+#: templates/reports/employee_credits_report.html:127
+#: templates/reports/employee_credits_report.html:131
+#: templates/reports/employee_credits_report.html:283
+#: templates/reports/employee_report.html:309
+#: templates/reports/profit_and_loss_date.html:260
+#: templates/reports/profit_and_loss_report.html:245
+#: templates/reports/purchases_tax_report.html:175
+#: templates/reports/reckoning_report.html:109
+#: templates/reports/reckoning_report.html:114
+#: templates/reports/reckoning_report.html:193
+#: templates/reports/salary_path_report.html:258
+#: templates/reports/sales_tax_report.html:171
+#: templates/reports/services_report.html:63
+#: templates/reports/services_report.html:68
+#: templates/reports/services_report.html:139
+#: templates/reports/total_commissions_report.html:216
+#: templates/service_providers/index.html:67
+#: templates/service_providers/index.html:72
+#: templates/service_providers/index.html:136 templates/services/index.html:73
+#: templates/services/index.html:78 templates/services/index.html:142
+#: templates/subscriptions-old/view/index.html:131
+#: templates/subscriptions/view/index.html:174
+#: templates/taxable_general_expenses/index.html:80
+#: templates/taxable_general_expenses/index.html:84
+#: templates/taxable_general_expenses/index.html:157
+#: templates/untaxable_general_expenses/index.html:71
+#: templates/untaxable_general_expenses/index.html:75
+#: templates/untaxable_general_expenses/index.html:149
+#: templates/users/index.html:120
+msgid "previous"
+msgstr "السابق"
+
+#: templates/advances/index.html:94 templates/advances/index.html:99
+#: templates/advances/index.html:177 templates/bookings/admin/index.html:119
+#: templates/bookings/admin/slotes/blocked_slotes.html:84
+#: templates/bookings/order/branch.html:57
+#: templates/bookings/order/date.html:328
+#: templates/bookings/order/employee.html:72
+#: templates/bookings/order/salon.html:46
+#: templates/bookings/order/service.html:74
+#: templates/bookings/shift/index.html:122
+#: templates/cashier/cashier_cash_movement.html:137
+#: templates/cashier/cashier_cash_movement.html:141
+#: templates/cashier/cashier_cash_movement.html:224
+#: templates/cashier/cashier_deducts.html:108
+#: templates/cashier/cashier_deducts.html:112
+#: templates/cashier/cashier_deducts.html:192
+#: templates/cashier/cashier_feeds.html:106
+#: templates/cashier/cashier_feeds.html:110
+#: templates/cashier/cashier_feeds.html:190
+#: templates/commissions/days_report.html:144
+#: templates/commissions/days_report.html:148
+#: templates/commissions/days_report.html:186
+#: templates/commissions/index.html:153 templates/customers/index.html:99
+#: templates/customers/index.html:103 templates/customers/index.html:143
+#: templates/deductions/index.html:94 templates/deductions/index.html:99
+#: templates/deductions/index.html:177
+#: templates/employees/employees_reckonings_list.html:116
+#: templates/employees/index.html:118 templates/employees/index.html:122
+#: templates/employees/index.html:172
+#: templates/general_expenses_items/index.html:82
+#: templates/incidental_products/index.html:81
+#: templates/incidental_purchases/index.html:108
+#: templates/incidental_purchases/index.html:112
+#: templates/incidental_purchases/index.html:191
+#: templates/orders/deleted_orders.html:154
+#: templates/orders/deleted_orders.html:158
+#: templates/orders/deleted_orders.html:244 templates/orders/index.html:194
+#: templates/orders/index.html:198 templates/orders/index.html:284
+#: templates/orders/sales_report.html:217
+#: templates/orders/sales_report.html:221 templates/products/index.html:97
+#: templates/products/index.html:102 templates/products/index.html:145
+#: templates/providers/index.html:87 templates/providers/index.html:92
+#: templates/providers/index.html:132 templates/purchases/index.html:108
+#: templates/purchases/index.html:112 templates/purchases/index.html:165
+#: templates/purchases/purchases_report.html:156
+#: templates/purchases/purchases_report.html:160
+#: templates/purchases/purchases_report.html:213
+#: templates/reports/advances_deductions_report.html:190
+#: templates/reports/branch_credit_progress.html:182
+#: templates/reports/branch_credit_progress.html:186
+#: templates/reports/branch_credit_progress.html:330
+#: templates/reports/commissions_reckoning_report.html:135
+#: templates/reports/commissions_reckoning_report.html:140
+#: templates/reports/commissions_reckoning_report.html:194
+#: templates/reports/detailed_employee_report.html:464
+#: templates/reports/employee_credits_report.html:161
+#: templates/reports/employee_credits_report.html:165
+#: templates/reports/employee_credits_report.html:284
+#: templates/reports/employee_report.html:310
+#: templates/reports/profit_and_loss_date.html:261
+#: templates/reports/profit_and_loss_report.html:246
+#: templates/reports/purchases_tax_report.html:176
+#: templates/reports/reckoning_report.html:135
+#: templates/reports/reckoning_report.html:140
+#: templates/reports/reckoning_report.html:194
+#: templates/reports/salary_path_report.html:259
+#: templates/reports/sales_tax_report.html:172
+#: templates/reports/services_report.html:87
+#: templates/reports/services_report.html:92
+#: templates/reports/services_report.html:140
+#: templates/reports/total_commissions_report.html:217
+#: templates/service_providers/index.html:91
+#: templates/service_providers/index.html:96
+#: templates/service_providers/index.html:137 templates/services/index.html:97
+#: templates/services/index.html:102 templates/services/index.html:143
+#: templates/subscriptions-old/add/branch.html:85
+#: templates/subscriptions-old/add/cachier.html:55
+#: templates/subscriptions-old/add/index.html:114
+#: templates/subscriptions-old/add/manager.html:56
+#: templates/subscriptions-old/view/index.html:132
+#: templates/subscriptions/add/branch.html:85
+#: templates/subscriptions/add/cachier.html:56
+#: templates/subscriptions/add/cashier_new.html:56
+#: templates/subscriptions/add/index.html:115
+#: templates/subscriptions/add/manager.html:57
+#: templates/subscriptions/add/manager_new.html:56
+#: templates/subscriptions/view/index.html:175
+#: templates/taxable_general_expenses/index.html:114
+#: templates/taxable_general_expenses/index.html:118
+#: templates/taxable_general_expenses/index.html:158
+#: templates/untaxable_general_expenses/index.html:105
+#: templates/untaxable_general_expenses/index.html:109
+#: templates/untaxable_general_expenses/index.html:150
+#: templates/users/index.html:121
+msgid "next"
+msgstr "التالي"
+
+#: templates/advances/index.html:110 templates/bookings/admin/index.html:83
+#: templates/bookings/admin/slotes/blocked_slotes.html:51
+#: templates/bookings/dashboard/index.html:109
+#: templates/cashier/cashier_cash_movement.html:152
+#: templates/cashier/cashier_deducts.html:123
+#: templates/cashier/cashier_feeds.html:121
+#: templates/cashier_reckoning.html:118
+#: templates/commissions/days_report.html:158
+#: templates/commissions/index.html:79 templates/customers/index.html:114
+#: templates/deductions/index.html:110
+#: templates/employees/employees_reckonings_list.html:52
+#: templates/employees/index.html:132
+#: templates/general_expenses_items/index.html:56
+#: templates/incidental_products/index.html:55
+#: templates/incidental_purchases/index.html:124
+#: templates/orders/deleted_orders.html:169 templates/orders/index.html:209
+#: templates/orders/sales_report.html:233
+#: templates/pdf_prints/print_purchases_report.html:100
+#: templates/pdf_prints/print_sales_report.html:138
+#: templates/products/index.html:113 templates/providers/index.html:103
+#: templates/purchases/index.html:124
+#: templates/purchases/purchases_report.html:171 templates/reckoning.html:150
+#: templates/reports/advances_deductions_report.html:106
+#: templates/reports/advances_deductions_report.html:186
+#: templates/reports/branch_credit_progress.html:197
+#: templates/reports/commissions_reckoning_report.html:151
+#: templates/reports/detailed_employee_report.html:108
+#: templates/reports/detailed_employee_report.html:460
+#: templates/reports/employee_credits_report.html:175
+#: templates/reports/employee_credits_report.html:280
+#: templates/reports/employee_report.html:122
+#: templates/reports/profit_and_loss_report.html:178
+#: templates/reports/purchases_tax_report.html:85
+#: templates/reports/reckoning_report.html:151
+#: templates/reports/salary_path_report.html:166
+#: templates/reports/sales_tax_report.html:81
+#: templates/reports/services_report.html:103
+#: templates/reports/total_commissions_report.html:126
+#: templates/salary_reckoning.html:117
+#: templates/service_providers/index.html:108 templates/services/index.html:113
+#: templates/subscriptions-old/view/index.html:70
+#: templates/subscriptions/view/index.html:113
+#: templates/taxable_general_expenses/index.html:129
+#: templates/untaxable_general_expenses/index.html:119
+#: templates/users/index.html:57
+msgid "No data"
+msgstr "لا توجد بيانات"
+
+#: templates/advances/index.html:174 templates/bookings/admin/index.html:24
+#: templates/bookings/admin/index.html:107
+#: templates/bookings/admin/slotes/blocked_slotes.html:72
+#: templates/bookings/shift/index.html:110
+#: templates/cashier/cashier_cash_movement.html:41
+#: templates/cashier/cashier_cash_movement.html:221
+#: templates/cashier/cashier_deducts.html:189
+#: templates/cashier/cashier_feeds.html:187 templates/cashier_reckoning.html:42
+#: templates/commissions/days_report.html:49
+#: templates/commissions/days_report.html:183
+#: templates/commissions/index.html:141 templates/customers/index.html:140
+#: templates/deductions/index.html:174
+#: templates/employees/employees_reckonings_list.html:104
+#: templates/employees/index.html:169
+#: templates/general_expenses_items/index.html:70
+#: templates/incidental_products/index.html:69
+#: templates/incidental_purchases/index.html:188
+#: templates/orders/deleted_orders.html:241 templates/orders/index.html:281
+#: templates/orders/sales_report.html:64 templates/products/index.html:141
+#: templates/providers/index.html:129 templates/purchases/index.html:162
+#: templates/purchases/purchases_report.html:54
+#: templates/purchases/purchases_report.html:210 templates/reckoning.html:41
+#: templates/reports/advances_deductions_report.html:47
+#: templates/reports/advances_deductions_report.html:178
+#: templates/reports/branch_credit_progress.html:63
+#: templates/reports/branch_credit_progress.html:327
+#: templates/reports/commissions_reckoning_report.html:21
+#: templates/reports/commissions_reckoning_report.html:183
+#: templates/reports/detailed_employee_report.html:49
+#: templates/reports/detailed_employee_report.html:452
+#: templates/reports/employee_credits_report.html:59
+#: templates/reports/employee_credits_report.html:272
+#: templates/reports/employee_report.html:48
+#: templates/reports/employee_report.html:298
+#: templates/reports/profit_and_loss_date.html:91
+#: templates/reports/profit_and_loss_date.html:249
+#: templates/reports/profit_and_loss_report.html:80
+#: templates/reports/profit_and_loss_report.html:234
+#: templates/reports/purchases_tax_report.html:31
+#: templates/reports/purchases_tax_report.html:164
+#: templates/reports/reckoning_report.html:21
+#: templates/reports/reckoning_report.html:183
+#: templates/reports/salary_path_report.html:32
+#: templates/reports/salary_path_report.html:247
+#: templates/reports/sales_tax_report.html:31
+#: templates/reports/sales_tax_report.html:160
+#: templates/reports/services_report.html:137
+#: templates/reports/total_commissions_report.html:53
+#: templates/reports/total_commissions_report.html:205
+#: templates/salary_reckoning.html:49
+#: templates/service_providers/index.html:134 templates/services/index.html:140
+#: templates/subscriptions-old/view/index.html:120
+#: templates/subscriptions/view/index.html:164
+#: templates/taxable_general_expenses/index.html:155
+#: templates/untaxable_general_expenses/index.html:147
+#: templates/users/index.html:109
+msgid "search"
+msgstr "بحث"
+
+#: templates/advances/print_advance.html:80
+#: templates/commissions/report.html:163
+#: templates/deductions/print_deduction.html:80
+#: templates/employees/print_employee_reckoning.html:85
+#: templates/reports/print_cashier_reckoning.html:56
+#: templates/reports/salary_path_report.html:50
+msgid "signature"
+msgstr "توقيع الموظف"
+
+#: templates/advances/print_advance.html:81
+#: templates/cashier/print_cashier_deduct.html:79
+#: templates/cashier/print_cashier_feed.html:78
+#: templates/commissions/report.html:188
+#: templates/deductions/print_deduction.html:81
+#: templates/employees/print_employee_reckoning.html:86
+#: templates/reports/print_cashier_reckoning.html:95
+#: templates/reports/print_reckoning.html:142
+#: templates/reports/salary_path_report.html:212
+msgid "cashier signature"
+msgstr "توقيع الكاشير"
+
+#: templates/advances/update.html:9
+msgid "Update advance"
+msgstr "تعديل سلفة"
+
+#: templates/advances/update.html:22 templates/bookings/profile/index.html:17
+#: templates/bookings/settings/index.html:11
+#: templates/bookings/shift/index.html:11 templates/customers/update.html:13
+#: templates/deductions/update.html:22 templates/employees/update.html:13
+#: templates/general_expenses_items/update.html:13
+#: templates/incidental_products/update.html:13
+#: templates/incidental_purchases/update.html:13
+#: templates/permissions/manage.html:101 templates/products/update.html:13
+#: templates/providers/update.html:13 templates/purchases/update.html:13
+#: templates/service_providers/update.html:13 templates/services/update.html:63
+#: templates/taxable_general_expenses/update.html:25
+#: templates/untaxable_general_expenses/update.html:25
+#: templates/users/update.html:31
+msgid "Update"
+msgstr "تحديث"
+
+#: templates/authenticate/login.html:48
+#: templates/bookings/register/index.html:45
+msgid "welcome back"
+msgstr "مرحبـاً بك"
+
+#: templates/authenticate/login.html:49
+msgid "enter your phone number and password to login"
+msgstr "أدخل رقم الجوال وكلمة المرور لتسجيل الدخول"
+
+#: templates/authenticate/login.html:72
+msgid "sign in"
+msgstr "تسجيل الدخول"
+
+#: templates/authenticate/select_branch.html:51
+msgid "please select a branch to login"
+msgstr "اختر الفرع"
+
+#: templates/authenticate/select_branch.html:65
+#, fuzzy
+#| msgid "no subscriptions"
+msgid "you have no active subscriptions"
+msgstr "لاتوجد اشتراكات"
+
+#: templates/base-old.html:18 templates/base.html:18
+#: templates/pdf_prints/print_purchases_report.html:102
+#: templates/pdf_prints/print_sales_report.html:140
+msgid "SRB"
+msgstr "برنامج سِـرب"
+
+#: templates/base-old.html:86 templates/base.html:91
+msgid "Barbershop Management System"
+msgstr "نظام إدارة الصالونات"
+
+#: templates/base-old.html:102 templates/base.html:122
+msgid "dashboard"
+msgstr "لوحة التحكم"
+
+#: templates/base-old.html:112 templates/base.html:132
+#: templates/employees/index.html:9 templates/site/branch_details.html:103
+msgid "Employees"
+msgstr "الموظفون"
+
+#: templates/base-old.html:118 templates/base.html:138
+msgid "All employees"
+msgstr "قائمة الموظفين"
+
+#: templates/base-old.html:119 templates/base-old.html:402
+#: templates/base.html:139 templates/base.html:675
+#: templates/reports/employee_credits_report.html:19
+msgid "employee credit report"
+msgstr "رصيد الموظف"
+
+#: templates/base-old.html:120 templates/base.html:140
+#: templates/reports/profit_and_loss_date.html:151
+msgid "salaries"
+msgstr "الرواتب"
+
+#: templates/base-old.html:121 templates/base.html:141
+msgid "reckonings history"
+msgstr "سجل التصفيات"
+
+#: templates/base-old.html:123 templates/base.html:144
+#: templates/commissions/index.html:9 templates/reports/print_reckoning.html:61
+#: templates/reports/profit_and_loss_date.html:155
+msgid "commissions"
+msgstr "عمولات الموظفين"
+
+#: templates/base-old.html:131 templates/base.html:154
+#: templates/orders/index.html:9
+msgid "orders"
+msgstr "فواتير المبيعات"
+
+#: templates/base-old.html:140 templates/base.html:164
+#: templates/orders/deleted_orders.html:9
+msgid "deleted orders"
+msgstr "الفواتير المحذوفة"
+
+#: templates/base-old.html:149 templates/base.html:174
+msgid "pos"
+msgstr "نقطة البيع"
+
+#: templates/base-old.html:157 templates/base.html:184
+#: templates/customers/index.html:9
+msgid "customers"
+msgstr "العملاء"
+
+#: templates/base-old.html:165 templates/base.html:194
+msgid "porviders"
+msgstr "الموردون"
+
+#: templates/base-old.html:173 templates/base.html:204
+msgid "service porviders"
+msgstr "مقدمو الخدمات العامة"
+
+#: templates/base-old.html:181 templates/base.html:213
+#: templates/cashier/cashier_cash_movement.html:55
+#: templates/cashier/index.html:1192 templates/cashier/index.html:1316
+#: templates/reports/branch_credit_progress.html:80
+msgid "purchases"
+msgstr "المشتريات والمصروفات"
+
+#: templates/base-old.html:185 templates/base.html:218
+#: templates/purchases/index.html:9 templates/reports/print_reckoning.html:60
+#: templates/reports/profit_and_loss_date.html:136
+msgid "products purchases"
+msgstr "مشتريات المنتجات"
+
+#: templates/base-old.html:186 templates/base.html:221
+#: templates/cashier/cashier_cash_movement.html:56
+#: templates/incidental_purchases/index.html:9
+#: templates/reports/branch_credit_progress.html:81
+#: templates/reports/print_reckoning.html:59
+#: templates/reports/profit_and_loss_date.html:132
+msgid "incidental purchases"
+msgstr "المشتريات النثرية"
+
+#: templates/base-old.html:190 templates/base.html:227
+#: templates/reports/profit_and_loss_date.html:140
+msgid "general expenses"
+msgstr "المصاريف العمومية"
+
+#: templates/base-old.html:197 templates/base.html:234
+msgid "taxable"
+msgstr "خاضعة للضريبة"
+
+#: templates/base-old.html:198 templates/base.html:235
+msgid "untaxable"
+msgstr "غير خاضعة للضريبة"
+
+#: templates/base-old.html:218 templates/base.html:259
+msgid "branch credit"
+msgstr "صندوق الفرع"
+
+#: templates/base-old.html:222 templates/base.html:263
+#: templates/cashier/index.html:293
+msgid "branch credit amount"
+msgstr "رصيد صندوق الفرع"
+
+#: templates/base-old.html:223 templates/base.html:264
+#: templates/cashier/cashier_feeds.html:9
+msgid "cashier feeds"
+msgstr "سجل تغذية الكاشير"
+
+#: templates/base-old.html:224 templates/base.html:265
+#: templates/cashier/cashier_deducts.html:9
+msgid "cashier deducts"
+msgstr "سجل سحوبات الكاشير"
+
+#: templates/base-old.html:233 templates/base.html:275
+#: templates/deductions/index.html:9 templates/reports/reckoning_report.html:53
+#: templates/reports/salary_path_report.html:47
+msgid "deductions"
+msgstr "الخصومات"
+
+#: templates/base-old.html:250 templates/base-old.html:392
+#: templates/base.html:295 templates/base.html:665
+msgid "reports"
+msgstr "التقارير"
+
+#: templates/base-old.html:255 templates/base-old.html:395
+#: templates/base.html:301 templates/base.html:668
+#: templates/commissions/days_report.html:9
+msgid "days report"
+msgstr "تقرير اليوميات"
+
+#: templates/base-old.html:257 templates/base-old.html:396
+#: templates/base.html:304 templates/base.html:669
+#: templates/orders/sales_report.html:10
+#: templates/pdf_prints/print_sales_report.html:45
+msgid "sales report"
+msgstr "تقرير المبيعات"
+
+#: templates/base-old.html:258 templates/base.html:310
+#: templates/pdf_prints/print_purchases_report.html:45
+#: templates/purchases/purchases_report.html:10
+msgid "purchases report"
+msgstr "تقرير مشتريات المنتجات"
+
+#: templates/base-old.html:259 templates/base-old.html:397
+#: templates/base.html:315 templates/base.html:670
+#: templates/reports/total_commissions_report.html:9
+msgid "total commissions report"
+msgstr "تقرير إجمالي العمولات"
+
+#: templates/base-old.html:260 templates/base-old.html:398
+#: templates/base.html:318 templates/base.html:671
+#: templates/reports/employee_report.html:9
+msgid "total employee report"
+msgstr "تقرير الموظف (إجمالي)"
+
+#: templates/base-old.html:261 templates/base-old.html:399
+#: templates/base.html:321 templates/base.html:672
+#: templates/reports/detailed_employee_report.html:10
+msgid "detailed employee report"
+msgstr "تقرير الموظف (مفصل)"
+
+#: templates/base-old.html:262 templates/base-old.html:400
+#: templates/base.html:324 templates/base.html:673
+#: templates/reports/sales_tax_report.html:9
+msgid "sales tax report"
+msgstr "تقرير الضريبة (مبيعات)"
+
+#: templates/base-old.html:263 templates/base-old.html:401
+#: templates/base.html:327 templates/base.html:674
+#: templates/reports/purchases_tax_report.html:9
+msgid "purchases tax report"
+msgstr "تقرير الضريبة (مشتريات)"
+
+#: templates/base-old.html:264 templates/base.html:330
+#: templates/reports/print_reckoning.html:49
+#: templates/reports/reckoning_report.html:9
+msgid "reckoning report"
+msgstr "تقرير إقفال الحسابات"
+
+#: templates/base-old.html:265 templates/base.html:333
+#: templates/reports/salary_path_report.html:5
+#: templates/reports/salary_path_report.html:12
+msgid "salary path report"
+msgstr "تقرير مسير الرواتب"
+
+#: templates/base-old.html:266 templates/base.html:336
+#: templates/reports/advances_deductions_report.html:19
+msgid "advances and deductions report"
+msgstr "تقرير الخصومات والسلفيات"
+
+#: templates/base-old.html:269 templates/base.html:339
+#: templates/reports/commissions_reckoning_report.html:9
+#: templates/reports/print_cashier_reckoning.html:49
+msgid "commission reckoning report"
+msgstr "تقرير تصفية العمولات"
+
+#: templates/base-old.html:274 templates/base-old.html:292
+#: templates/base.html:348 templates/base.html:367
+#: templates/bookings/settings/index.html:10
+msgid "settings"
+msgstr "الإعدادات"
+
+#: templates/base-old.html:282 templates/base-old.html:290
+#: templates/base.html:357 templates/base.html:365
+msgid "bookings"
+msgstr "الحجوزات"
+
+#: templates/base-old.html:291 templates/base.html:366
+#: templates/bookings/shift/index.html:10
+msgid "shifts"
+msgstr "مواعيد الصالون"
+
+#: templates/base-old.html:293 templates/base.html:368
+#: templates/bookings/admin/slotes/slotes.html:14
+msgid "slotes"
+msgstr "المواعيد المعطلة"
+
+#: templates/base-old.html:294 templates/base.html:369
+msgid "make booking"
+msgstr "انشاء حجز جديد"
+
+#: templates/base-old.html:295 templates/base.html:370
+msgid "copy branch link"
+msgstr "رابط الفرع"
+
+#: templates/base-old.html:320 templates/base.html:401
+#: templates/incidental_products/index.html:9
+msgid "incidental products"
+msgstr "المنتجات النثرية"
+
+#: templates/base-old.html:328 templates/base.html:411
+#: templates/general_expenses_items/index.html:9
+msgid "general expenses items"
+msgstr "بنود المصاريف العمومية"
+
+#: templates/base-old.html:337 templates/base.html:421
+#: templates/users/index.html:9
+msgid "users"
+msgstr "المستخدمون"
+
+#: templates/base-old.html:344 templates/base.html:511
+msgid "support"
+msgstr "الدعم الفني"
+
+#: templates/base-old.html:352 templates/base.html:519
+#: templates/subscriptions-old/view/subscription_view.html:173
+#: templates/subscriptions/view/subscription_view.html:178
+msgid "subscriptions"
+msgstr "الاشتراكات"
+
+#: templates/base-old.html:360 templates/base.html:527
+msgid "add subscriptions"
+msgstr "إضافة اشتراك"
+
+#: templates/base-old.html:387 templates/bookings/templates/navigation.html:28
+#: templates/subscriptions-old/templates/navigation.html:35
+#: templates/subscriptions/templates/navigation.html:35
+msgid "switch"
+msgstr "تغيير"
+
+#: templates/base-old.html:403 templates/base.html:676
+msgid "branch credit report"
+msgstr "تقرير رصيد الفرع"
+
+#: templates/base-old.html:411 templates/base.html:684
+#: templates/bookings/templates/navigation.html:35
+#: templates/subscriptions-old/templates/navigation.html:43
+#: templates/subscriptions/templates/navigation.html:43
+msgid "logout"
+msgstr "تسجيل الخروج"
+
+#: templates/base-old.html:466 templates/base.html:772
+#: templates/whatsapp_app/send_test_message.html:68
+msgid "search_with_phone"
+msgstr "ابحث برقم الجوال"
+
+#: templates/base-old.html:490 templates/base.html:796
+msgid "create new customer"
+msgstr "عميل جديد"
+
+#: templates/base-old.html:514 templates/base.html:820
+msgid "create new provider"
+msgstr "مورد جديد"
+
+#: templates/base.html:307 templates/reports/services_report.html:10
+msgid "services report"
+msgstr "تقرير الخدمات"
+
+#: templates/base.html:342 templates/reports/profit_and_loss_date.html:60
+#: templates/reports/profit_and_loss_date.html:100
+#: templates/reports/profit_and_loss_report.html:50
+msgid "Profit_and_loss_report"
+msgstr "تقرير الأرباح والخسائر "
+
+#: templates/base.html:429
+msgid "permissions"
+msgstr "صلاحيات الكاشير"
+
+#: templates/base.html:437 templates/salon/salon_update.html:9
+msgid "Salon Settings"
+msgstr "تعديل الصالون"
+
+#: templates/base.html:445 templates/salon/branch_update.html:9
+msgid "Branch Settings"
+msgstr "تعديل الفرع"
+
+#: templates/base.html:453
+msgid "zatca"
+msgstr "ربط الفوترة الالكترونية"
+
+#: templates/base.html:481
+msgid "Whatsapp"
+msgstr "واتساب أعمال"
+
+#: templates/base.html:487
+msgid "Watsapp Config"
+msgstr "إعداد واتساب"
+
+#: templates/base.html:492 templates/salon_twilio/bulk_text_message.html:43
+#: templates/whatsapp_app/send_test_message.html:54
+msgid "Send Message"
+msgstr "إرسال واتساب"
+
+#: templates/base.html:493
+msgid "All Messages"
+msgstr "جميع الرسائل"
+
+#: templates/base.html:503
+msgid "Ask Ai"
+msgstr "المحلل الذكي"
+
+#: templates/base.html:532 templates/base.html:540
+#: templates/subscriptions-old/packages/index.html:14
+#: templates/subscriptions/packages/index.html:14
+msgid "packages"
+msgstr "الباقات"
+
+#: templates/base.html:709
+msgid "Developed with"
+msgstr "صنع بـ"
+
+#: templates/base.html:711
+msgid "by"
+msgstr "بواسطة"
+
+#: templates/base.html:941
+msgid "verifying..."
+msgstr "جاري التحقق..."
+
+#: templates/bookings/admin/calendar_view.html:7
+#: templates/bookings/admin/index.html:8
+msgid "booking today"
+msgstr "حجوزات اليوم"
+
+#: templates/bookings/admin/calendar_view.html:9
+msgid "view list"
+msgstr "عرض القائمة"
+
+#: templates/bookings/admin/calendar_view.html:47
+#: templates/bookings/admin/index.html:46
+msgid "Booked by admin"
+msgstr "حجز عن طريق المدير"
+
+#: templates/bookings/admin/calendar_view.html:56
+#: templates/subscriptions-old/packages/index.html:32
+#: templates/subscriptions/packages/index.html:32
+#: templates/subscriptions/update/branch.html:94
+#: templates/subscriptions/update/salon.html:67
+msgid "cancel"
+msgstr "إلغاء العملية"
+
+#: templates/bookings/admin/calendar_view.html:57
+msgid "to invoice"
+msgstr "الفاتورة"
+
+#: templates/bookings/admin/calendar_view.html:80
+msgid "No schedule today"
+msgstr "لاتوجد مواعيد لليوم"
+
+#: templates/bookings/admin/index.html:10
+msgid "calendar view"
+msgstr "عرض التقويم"
+
+#: templates/bookings/admin/index.html:17
+msgid "New bookings"
+msgstr "الحجوزات الجديدة"
+
+#: templates/bookings/admin/index.html:35
+#: templates/bookings/admin/slotes/blocked_slotes.html:19
+#: templates/bookings/dashboard/index.html:64
+msgid "time"
+msgstr "الوقت"
+
+#: templates/bookings/admin/index.html:72
+msgid "create invoice"
+msgstr "إنشاء فاتورة"
+
+#: templates/bookings/admin/index.html:106
+#: templates/bookings/admin/slotes/blocked_slotes.html:71
+#: templates/bookings/shift/index.html:109 templates/commissions/index.html:140
+#: templates/employees/employees_reckonings_list.html:103
+#: templates/general_expenses_items/index.html:69
+#: templates/incidental_products/index.html:68
+#: templates/reports/advances_deductions_report.html:177
+#: templates/reports/commissions_reckoning_report.html:182
+#: templates/reports/detailed_employee_report.html:451
+#: templates/reports/employee_credits_report.html:271
+#: templates/reports/employee_report.html:297
+#: templates/reports/profit_and_loss_date.html:248
+#: templates/reports/profit_and_loss_report.html:233
+#: templates/reports/purchases_tax_report.html:163
+#: templates/reports/reckoning_report.html:182
+#: templates/reports/salary_path_report.html:246
+#: templates/reports/sales_tax_report.html:159
+#: templates/reports/total_commissions_report.html:204
+#: templates/subscriptions-old/view/index.html:119
+#: templates/subscriptions/view/index.html:163 templates/users/index.html:108
+msgid "processing"
+msgstr "جاري المعالجة"
+
+#: templates/bookings/admin/index.html:108
+#: templates/bookings/admin/slotes/blocked_slotes.html:73
+#: templates/bookings/shift/index.html:111 templates/commissions/index.html:142
+#: templates/employees/employees_reckonings_list.html:105
+#: templates/general_expenses_items/index.html:71
+#: templates/incidental_products/index.html:70
+#: templates/products/index.html:142
+#: templates/reports/advances_deductions_report.html:179
+#: templates/reports/commissions_reckoning_report.html:184
+#: templates/reports/detailed_employee_report.html:453
+#: templates/reports/employee_credits_report.html:273
+#: templates/reports/employee_report.html:299
+#: templates/reports/profit_and_loss_date.html:250
+#: templates/reports/profit_and_loss_report.html:235
+#: templates/reports/purchases_tax_report.html:165
+#: templates/reports/reckoning_report.html:184
+#: templates/reports/salary_path_report.html:248
+#: templates/reports/sales_tax_report.html:161
+#: templates/reports/total_commissions_report.html:206
+#: templates/subscriptions-old/view/index.html:121
+#: templates/subscriptions/view/index.html:165 templates/users/index.html:110
+msgid "show"
+msgstr "أظهر"
+
+#: templates/bookings/admin/index.html:108
+#: templates/bookings/admin/index.html:109
+#: templates/bookings/admin/slotes/blocked_slotes.html:73
+#: templates/bookings/admin/slotes/blocked_slotes.html:74
+#: templates/bookings/shift/index.html:111
+#: templates/bookings/shift/index.html:112 templates/commissions/index.html:142
+#: templates/commissions/index.html:143
+#: templates/employees/employees_reckonings_list.html:105
+#: templates/employees/employees_reckonings_list.html:106
+#: templates/general_expenses_items/index.html:71
+#: templates/general_expenses_items/index.html:72
+#: templates/incidental_products/index.html:70
+#: templates/incidental_products/index.html:71
+#: templates/products/index.html:142
+#: templates/reports/advances_deductions_report.html:179
+#: templates/reports/advances_deductions_report.html:180
+#: templates/reports/advances_deductions_report.html:181
+#: templates/reports/commissions_reckoning_report.html:184
+#: templates/reports/commissions_reckoning_report.html:185
+#: templates/reports/detailed_employee_report.html:453
+#: templates/reports/detailed_employee_report.html:454
+#: templates/reports/employee_credits_report.html:273
+#: templates/reports/employee_credits_report.html:274
+#: templates/reports/employee_credits_report.html:275
+#: templates/reports/employee_report.html:299
+#: templates/reports/employee_report.html:300
+#: templates/reports/profit_and_loss_date.html:250
+#: templates/reports/profit_and_loss_date.html:251
+#: templates/reports/profit_and_loss_report.html:235
+#: templates/reports/profit_and_loss_report.html:236
+#: templates/reports/purchases_tax_report.html:165
+#: templates/reports/purchases_tax_report.html:166
+#: templates/reports/reckoning_report.html:184
+#: templates/reports/reckoning_report.html:185
+#: templates/reports/salary_path_report.html:248
+#: templates/reports/salary_path_report.html:249
+#: templates/reports/sales_tax_report.html:161
+#: templates/reports/sales_tax_report.html:162
+#: templates/reports/total_commissions_report.html:206
+#: templates/reports/total_commissions_report.html:207
+#: templates/subscriptions-old/view/index.html:121
+#: templates/subscriptions-old/view/index.html:122
+#: templates/subscriptions/view/index.html:165
+#: templates/subscriptions/view/index.html:166 templates/users/index.html:110
+#: templates/users/index.html:111
+msgid "entries"
+msgstr "مدخلات"
+
+#: templates/bookings/admin/index.html:109
+#: templates/bookings/admin/slotes/blocked_slotes.html:74
+#: templates/bookings/shift/index.html:112 templates/commissions/index.html:143
+#: templates/employees/employees_reckonings_list.html:106
+#: templates/general_expenses_items/index.html:72
+#: templates/incidental_products/index.html:71
+#: templates/reports/advances_deductions_report.html:180
+#: templates/reports/advances_deductions_report.html:181
+#: templates/reports/commissions_reckoning_report.html:185
+#: templates/reports/detailed_employee_report.html:454
+#: templates/reports/employee_credits_report.html:274
+#: templates/reports/employee_credits_report.html:275
+#: templates/reports/employee_report.html:300
+#: templates/reports/profit_and_loss_date.html:251
+#: templates/reports/profit_and_loss_report.html:236
+#: templates/reports/purchases_tax_report.html:166
+#: templates/reports/reckoning_report.html:185
+#: templates/reports/salary_path_report.html:249
+#: templates/reports/sales_tax_report.html:162
+#: templates/reports/total_commissions_report.html:207
+#: templates/subscriptions-old/view/index.html:122
+#: templates/subscriptions/view/index.html:166 templates/users/index.html:111
+msgid "showing"
+msgstr "إظهار"
+
+#: templates/bookings/admin/index.html:109
+#: templates/bookings/admin/slotes/blocked_slotes.html:74
+#: templates/bookings/shift/index.html:112 templates/commissions/index.html:143
+#: templates/employees/employees_reckonings_list.html:106
+#: templates/general_expenses_items/index.html:72
+#: templates/incidental_products/index.html:71
+#: templates/reports/advances_deductions_report.html:128
+#: templates/reports/advances_deductions_report.html:180
+#: templates/reports/advances_deductions_report.html:181
+#: templates/reports/commissions_reckoning_report.html:185
+#: templates/reports/detailed_employee_report.html:402
+#: templates/reports/detailed_employee_report.html:454
+#: templates/reports/employee_credits_report.html:250
+#: templates/reports/employee_credits_report.html:274
+#: templates/reports/employee_credits_report.html:275
+#: templates/reports/employee_report.html:248
+#: templates/reports/employee_report.html:300
+#: templates/reports/profit_and_loss_date.html:227
+#: templates/reports/profit_and_loss_date.html:251
+#: templates/reports/profit_and_loss_report.html:212
+#: templates/reports/profit_and_loss_report.html:236
+#: templates/reports/purchases_tax_report.html:166
+#: templates/reports/reckoning_report.html:185
+#: templates/reports/salary_path_report.html:249
+#: templates/reports/sales_tax_report.html:162
+#: templates/reports/total_commissions_report.html:155
+#: templates/reports/total_commissions_report.html:207
+#: templates/subscriptions-old/view/index.html:122
+#: templates/subscriptions-old/view/invoice.html:257
+#: templates/subscriptions/view/index.html:166
+#: templates/subscriptions/view/invoice.html:305 templates/users/index.html:111
+msgid "to"
+msgstr "إلى"
+
+#: templates/bookings/admin/index.html:109
+#: templates/bookings/admin/slotes/blocked_slotes.html:74
+#: templates/bookings/shift/index.html:112 templates/commissions/index.html:143
+#: templates/employees/employees_reckonings_list.html:106
+#: templates/general_expenses_items/index.html:72
+#: templates/incidental_products/index.html:71
+#: templates/reports/advances_deductions_report.html:180
+#: templates/reports/advances_deductions_report.html:181
+#: templates/reports/commissions_reckoning_report.html:185
+#: templates/reports/detailed_employee_report.html:454
+#: templates/reports/employee_credits_report.html:274
+#: templates/reports/employee_credits_report.html:275
+#: templates/reports/employee_report.html:300
+#: templates/reports/profit_and_loss_date.html:251
+#: templates/reports/profit_and_loss_report.html:236
+#: templates/reports/purchases_tax_report.html:166
+#: templates/reports/reckoning_report.html:185
+#: templates/reports/salary_path_report.html:249
+#: templates/reports/sales_tax_report.html:162
+#: templates/reports/total_commissions_report.html:207
+#: templates/subscriptions-old/view/index.html:122
+#: templates/subscriptions/view/index.html:166 templates/users/index.html:111
+msgid "of"
+msgstr "من"
+
+#: templates/bookings/admin/slotes/blocked_slotes.html:8
+msgid "Blocked times"
+msgstr "المواعيد المعطلة"
+
+#: templates/bookings/admin/slotes/blocked_slotes.html:9
+msgid "Block time"
+msgstr "تعطيل الموعد"
+
+#: templates/bookings/admin/slotes/blocked_slotes.html:29
+msgid "Today"
+msgstr "اليوم"
+
+#: templates/bookings/admin/slotes/blocked_slotes.html:43
+msgid "Unblock"
+msgstr "إلغاء التعطيل"
+
+#: templates/bookings/admin/slotes/date.html:12
+msgid "block time"
+msgstr "تعطيل الموعد"
+
+#: templates/bookings/admin/slotes/date.html:13
+msgid "list"
+msgstr "قائمة المواعيد المعطلة"
+
+#: templates/bookings/admin/slotes/date.html:21
+msgid "Date"
+msgstr "التاريخ"
+
+#: templates/bookings/admin/slotes/date.html:25
+msgid "Employee"
+msgstr "الموظف"
+
+#: templates/bookings/admin/slotes/date.html:36
+msgid "submit"
+msgstr "موافق"
+
+#: templates/bookings/admin/slotes/slotes.html:46
+msgid "block"
+msgstr "تعطيل"
+
+#: templates/bookings/admin/slotes/slotes.html:52
+#: templates/bookings/order/slot.html:77
+msgid "Booking is off today"
+msgstr "لاتوجد مواعيد متاحة لليوم"
+
+#: templates/bookings/admin/slotes/slotes.html:58
+#: templates/bookings/order/slot.html:83
+msgid "choose another date"
+msgstr "اختر تاريخ آخر"
+
+#: templates/bookings/dashboard/index.html:51
+msgid "My bookings"
+msgstr "حجوزاتي"
+
+#: templates/bookings/dashboard/index.html:52
+#: templates/site/branch_details.html:24
+msgid "Book now"
+msgstr "احجز موعدك الآن"
+
+#: templates/bookings/dashboard/index.html:53
+msgid "clear bookings"
+msgstr "حذف الحجوزات"
+
+#: templates/bookings/dashboard/index.html:95
+msgid "Done"
+msgstr "تم بنجاح"
+
+#: templates/bookings/dashboard/index.html:97
+msgid "Waiting"
+msgstr "في الانتظار"
+
+#: templates/bookings/dashboard/index.html:101
+#: templates/orders/create_credit_note.html:39
+#: templates/orders/create_debit_note.html:18
+msgid "Cancel"
+msgstr "إلغاء العملية"
+
+#: templates/bookings/order/branch.html:13
+msgid "Tap on the suitable branch"
+msgstr "اختر الفرع"
+
+#: templates/bookings/order/branch.html:47
+msgid "No branches available now"
+msgstr "لاتوجد فروع متاحة الآن"
+
+#: templates/bookings/order/branch.html:61
+#: templates/bookings/order/date.html:325
+#: templates/bookings/order/employee.html:68
+#: templates/bookings/order/slot.html:67
+#: templates/subscriptions-old/add/branch.html:82
+#: templates/subscriptions-old/view/invoice.html:287
+#: templates/subscriptions/add/branch.html:82
+#: templates/subscriptions/view/invoice.html:359
+msgid "back"
+msgstr "رجوع"
+
+#: templates/bookings/order/date.html:223
+msgid "Which date would you like to come ?"
+msgstr "اختر التاريخ المناسب لك"
+
+#: templates/bookings/order/date.html:253
+msgid "sun"
+msgstr "الأحد"
+
+#: templates/bookings/order/date.html:254
+msgid "mon"
+msgstr "الإثنين"
+
+#: templates/bookings/order/date.html:255
+msgid "tues"
+msgstr "الثلاثاء"
+
+#: templates/bookings/order/date.html:256
+msgid "wed"
+msgstr "الأربعاء"
+
+#: templates/bookings/order/date.html:257
+msgid "thurs"
+msgstr "الخميس"
+
+#: templates/bookings/order/date.html:258
+msgid "fri"
+msgstr "الجمعة"
+
+#: templates/bookings/order/date.html:259
+msgid "sat"
+msgstr "السبت"
+
+#: templates/bookings/order/employee.html:17
+msgid "Which employee you would like preffer  ?"
+msgstr "اختر الموظف"
+
+#: templates/bookings/order/employee.html:59
+msgid "No employees available now"
+msgstr "لايوجد موظفون متاحون"
+
+#: templates/bookings/order/employee.html:102
+msgid "select an employee"
+msgstr "اختر الموظف"
+
+#: templates/bookings/order/salon.html:13
+msgid "which salon you would like to select ?"
+msgstr "اختر الصالون"
+
+#: templates/bookings/order/service.html:18
+msgid "Please tap the services you would like to do"
+msgstr "قم باختيار الخدمات التي تريدها"
+
+#: templates/bookings/order/service.html:25
+#, fuzzy
+#| msgid "clear bookings"
+msgid "create booking shift here"
+msgstr "حذف الحجوزات"
+
+#: templates/bookings/order/service.html:49
+msgid "SAR"
+msgstr "ريال"
+
+#: templates/bookings/order/service.html:51
+msgid "minutes"
+msgstr "دقائق"
+
+#: templates/bookings/order/service.html:53 templates/services/create.html:46
+#: templates/services/create.html:49 templates/services/create.html:52
+#: templates/services/create.html:55 templates/services/create.html:58
+#: templates/services/update.html:48 templates/services/update.html:51
+#: templates/services/update.html:54 templates/services/update.html:57
+#: templates/services/update.html:60
+msgid "hour"
+msgstr "ساعة"
+
+#: templates/bookings/order/service.html:99
+#: templates/bookings/templates/booking_data.html:28
+#: templates/services/create.html:28 templates/services/create.html:31
+#: templates/services/create.html:34 templates/services/create.html:37
+#: templates/services/create.html:40 templates/services/create.html:43
+#: templates/services/index.html:50 templates/services/update.html:27
+#: templates/services/update.html:30 templates/services/update.html:33
+#: templates/services/update.html:36 templates/services/update.html:39
+#: templates/services/update.html:42 templates/services/update.html:45
+#: templates/subscriptions-old/templates/booking_data.html:28
+#: templates/subscriptions/templates/booking_data.html:28
+msgid "mnts"
+msgstr "دقائق"
+
+#: templates/bookings/order/service.html:105
+#: templates/bookings/templates/booking_data.html:38
+#: templates/incidental_purchases/create.html:115
+#: templates/incidental_purchases/create.html:116
+#: templates/incidental_purchases/create.html:121
+#: templates/incidental_purchases/create.html:122
+#: templates/incidental_purchases/create.html:127
+#: templates/incidental_purchases/create.html:128
+#: templates/incidental_purchases/create.html:129
+#: templates/incidental_purchases/create.html:138
+#: templates/incidental_purchases/create.html:142
+#: templates/incidental_purchases/create.html:146
+#: templates/incidental_purchases/create.html:178
+#: templates/incidental_purchases/create.html:182
+#: templates/incidental_purchases/create.html:185
+#: templates/incidental_purchases/create.html:208
+#: templates/incidental_purchases/create.html:212
+#: templates/incidental_purchases/create.html:215
+#: templates/purchases/create.html:117 templates/purchases/create.html:118
+#: templates/purchases/create.html:123 templates/purchases/create.html:124
+#: templates/purchases/create.html:129 templates/purchases/create.html:130
+#: templates/purchases/create.html:131 templates/purchases/create.html:140
+#: templates/purchases/create.html:144 templates/purchases/create.html:148
+#: templates/purchases/create.html:180 templates/purchases/create.html:184
+#: templates/purchases/create.html:187 templates/purchases/create.html:210
+#: templates/purchases/create.html:214 templates/purchases/create.html:217
+#: templates/reckoning.html:265
+#: templates/reports/employee_credits_report.html:211
+#: templates/reports/employee_credits_report.html:219
+#: templates/subscriptions-old/templates/booking_data.html:38
+#: templates/subscriptions/templates/booking_data.html:38
+#: templates/subscriptions/view/invoice.html:286
+#: templates/subscriptions/view/invoice.html:314
+#: templates/subscriptions/view/invoice.html:318
+#: templates/subscriptions/view/invoice.html:322
+#: templates/taxable_general_expenses/create.html:43
+#: templates/taxable_general_expenses/create.html:49
+msgid "SR"
+msgstr "ريال"
+
+#: templates/bookings/order/slot.html:17
+msgid "Which time would you like to come ?"
+msgstr "اختر الوقت المناسب لك"
+
+#: templates/bookings/order/slot.html:56 templates/orders/create.html:103
+msgid "choose customer"
+msgstr "اختر العميل"
+
+#: templates/bookings/order/slot.html:58 templates/orders/create.html:105
+msgid "default customer"
+msgstr "عميل افتراضي"
+
+#: templates/bookings/order/slot.html:70
+msgid "finish"
+msgstr "إنهاء الطلب"
+
+#: templates/bookings/profile/index.html:13
+msgid "Profile"
+msgstr "الملف الشخصي"
+
+#: templates/bookings/register/index.html:46
+msgid "register here for online services"
+msgstr "قم بالتسجيل هنا"
+
+#: templates/bookings/register/index.html:69
+msgid "number be like 05XXXXXXXX"
+msgstr "05XXXXXXXX"
+
+#: templates/bookings/register/index.html:77
+msgid "confirm password"
+msgstr "تأكيد كلمة المرور"
+
+#: templates/bookings/register/index.html:79
+msgid "confirm_password"
+msgstr "تأكيد كلمة المرور"
+
+#: templates/bookings/register/index.html:86
+msgid "register"
+msgstr "تسجيل"
+
+#: templates/bookings/register/index.html:89
+msgid "already have account ?"
+msgstr "لديك حساب بالفعل؟"
+
+#: templates/bookings/register/index.html:89
+msgid "login here"
+msgstr "دخول"
+
+#: templates/bookings/settings/index.html:35
+msgid "Employees for booking"
+msgstr "موظفو الحجز"
+
+#: templates/bookings/settings/index.html:42
+msgid "booking is pending"
+msgstr "حجز معلق"
+
+#: templates/bookings/settings/index.html:49
+msgid "branch link"
+msgstr "رابط الفرع"
+
+#: templates/bookings/settings/index.html:52
+msgid "copy link"
+msgstr "نسخ الرابط"
+
+#: templates/bookings/settings/index.html:70
+msgid "link copied"
+msgstr "تم نسخ الرابط بنجاح"
+
+#: templates/bookings/settings/index.html:70
+msgid "problem ,please copy manually"
+msgstr "هناك مشكلة، الرجاء نسخ الرابط يدوياً"
+
+#: templates/bookings/shift/index.html:29 templates/commissions/report.html:56
+msgid "day"
+msgstr "اليوم"
+
+#: templates/bookings/shift/index.html:30
+msgid "shift start"
+msgstr "بداية الفترة"
+
+#: templates/bookings/shift/index.html:31
+msgid "shift end"
+msgstr "نهاية الفترة"
+
+#: templates/bookings/shift/index.html:42
+#: templates/bookings/shift/index.html:71
+msgid "saturday"
+msgstr "السبت"
+
+#: templates/bookings/shift/index.html:43
+#: templates/bookings/shift/index.html:72
+msgid "sunday"
+msgstr "الأحد"
+
+#: templates/bookings/shift/index.html:44
+#: templates/bookings/shift/index.html:73
+msgid "monday"
+msgstr "الإثنين"
+
+#: templates/bookings/shift/index.html:45
+#: templates/bookings/shift/index.html:74
+msgid "tuesday"
+msgstr "الثلاثاء"
+
+#: templates/bookings/shift/index.html:46
+#: templates/bookings/shift/index.html:75
+msgid "wednesday"
+msgstr "الأربعاء"
+
+#: templates/bookings/shift/index.html:47
+#: templates/bookings/shift/index.html:76
+msgid "thursday"
+msgstr "الخميس"
+
+#: templates/bookings/shift/index.html:48
+#: templates/bookings/shift/index.html:77
+msgid "friday"
+msgstr "الجمعة"
+
+#: templates/bookings/templates/navigation.html:42
+#: templates/subscriptions-old/templates/navigation.html:49
+#: templates/subscriptions/templates/navigation.html:49
+msgid "profile"
+msgstr "الملف الشخصي"
+
+#: templates/bookings/templates/navigation.html:48
+#: templates/subscriptions-old/templates/navigation.html:20
+#: templates/subscriptions-old/templates/navigation.html:55
+#: templates/subscriptions/templates/navigation.html:20
+#: templates/subscriptions/templates/navigation.html:55
+msgid "home"
+msgstr "الرئيسية"
+
+#: templates/bookings/templates/navigation.html:55
+#: templates/subscriptions-old/templates/navigation.html:62
+#: templates/subscriptions/templates/navigation.html:62
+#: templates/subscriptions/view/subscription_view.html:56
+msgid "login"
+msgstr "دخول"
+
+#: templates/cashier/cashier_cash_movement.html:9
+msgid "cashier_cash_movement"
+msgstr "حركة صندوق الكاشير"
+
+#: templates/cashier/cashier_cash_movement.html:10
+#: templates/commissions/days_report.html:10
+#: templates/orders/sales_report.html:12
+#: templates/purchases/purchases_report.html:12
+#: templates/reports/branch_credit_progress.html:33
+#: templates/reports/profit_and_loss_date.html:61
+#: templates/reports/total_commissions_report.html:11
+msgid "show all"
+msgstr "إظهار الكل"
+
+#: templates/cashier/cashier_cash_movement.html:51
+#: templates/commissions/days_report.html:60
+msgid "shift_end_datetime"
+msgstr "نهاية الفترة"
+
+#: templates/cashier/cashier_cash_movement.html:52
+#: templates/cashier/cashier_deducts.html:31
+#: templates/cashier/cashier_feeds.html:29
+#: templates/reports/branch_credit_progress.html:73
+msgid "start credit"
+msgstr "الرصيد الإفتتاحي"
+
+#: templates/cashier/cashier_cash_movement.html:53
+msgid "income"
+msgstr "الوارد"
+
+#: templates/cashier/cashier_cash_movement.html:53
+#: templates/commissions/report.html:127 templates/commissions/report.html:130
+#: templates/orders/create.html:133 templates/orders/create.html:147
+#: templates/orders/create_debit_note.html:153
+#: templates/orders/deleted_orders.html:102
+#: templates/orders/deleted_orders.html:104 templates/orders/index.html:139
+#: templates/orders/index.html:141 templates/orders/sales_report.html:154
+#: templates/orders/sales_report.html:156
+#: templates/pdf_prints/print_sales_report.html:124
+#: templates/pdf_prints/print_sales_report.html:126
+#: templates/reports/detailed_employee_report.html:100
+msgid "cash"
+msgstr "كاش"
+
+#: templates/cashier/cashier_cash_movement.html:54
+msgid "deposit/deduct"
+msgstr "إيداع/سحب"
+
+#: templates/cashier/cashier_cash_movement.html:57
+#: templates/cashier/index.html:383 templates/cashier/index.html:410
+#: templates/cashier/index.html:708 templates/cashier/index.html:1068
+#: templates/reports/branch_credit_progress.html:78
+msgid "paid commissions"
+msgstr "العمولات المدفوعة"
+
+#: templates/cashier/cashier_cash_movement.html:58
+#: templates/reports/branch_credit_progress.html:82
+#: templates/reports/print_reckoning.html:58
+msgid "credit"
+msgstr "الرصيد"
+
+#: templates/cashier/cashier_cash_movement.html:162
+#: templates/cashier_reckoning.html:20
+msgid "reckoning commissions"
+msgstr "تصفية العمولات"
+
+#: templates/cashier/cashier_deducts.html:32
+#: templates/cashier/cashier_feeds.html:30
+#: templates/cashier/print_cashier_deduct.html:61
+#: templates/cashier/print_cashier_feed.html:61
+#: templates/subscriptions-old/view/invoice.html:237
+#: templates/subscriptions/view/invoice.html:285
+msgid "amount"
+msgstr "المبلغ"
+
+#: templates/cashier/cashier_deducts.html:34
+#: templates/cashier/cashier_feeds.html:32
+#: templates/cashier/print_cashier_deduct.html:71
+#: templates/cashier/print_cashier_feed.html:70
+#: templates/reports/branch_credit_progress.html:85
+msgid "final_credit"
+msgstr "رصيد الإغلاق"
+
+#: templates/cashier/cashier_deducts.html:59
+#: templates/cashier/cashier_feeds.html:57
+#: templates/subscriptions-old/packages/index.html:33
+#: templates/subscriptions/packages/index.html:33
+msgid "delete"
+msgstr "حذف"
+
+#: templates/cashier/index.html:50
+msgid "current day"
+msgstr "الفترة الحالية"
+
+#: templates/cashier/index.html:55
+msgid "current month"
+msgstr "الشهر الحالي"
+
+#: templates/cashier/index.html:60 templates/cashier/index.html:363
+msgid "overall"
+msgstr "الإجمالي"
+
+#: templates/cashier/index.html:71 templates/cashier/index.html:468
+#: templates/cashier/index.html:759
+msgid "total report"
+msgstr "التقرير الإجمالي"
+
+#: templates/cashier/index.html:75 templates/cashier/index.html:472
+msgid "sales and purchases overview"
+msgstr "ملخص المبيعات والمشتريات"
+
+#: templates/cashier/index.html:87 templates/cashier/index.html:484
+msgid "best selling services"
+msgstr "الخدمات الأكثر مبيعاً"
+
+#: templates/cashier/index.html:106 templates/cashier/index.html:500
+#: templates/cashier/index.html:766
+#: templates/reports/profit_and_loss_report.html:94
+msgid "total_sales"
+msgstr "المبيعات"
+
+#: templates/cashier/index.html:129 templates/cashier/index.html:523
+#: templates/cashier/index.html:789
+msgid "total credit sales"
+msgstr "المبيعات (شبكة)"
+
+#: templates/cashier/index.html:152 templates/cashier/index.html:546
+#: templates/cashier/index.html:812
+msgid "total cash sales"
+msgstr "المبيعات (كاش)"
+
+#: templates/cashier/index.html:175 templates/cashier/index.html:569
+#: templates/cashier/index.html:835
+msgid "total sales invoices"
+msgstr "عدد فواتير المبيعات"
+
+#: templates/cashier/index.html:202 templates/cashier/index.html:594
+#: templates/cashier/index.html:860
+#: templates/reports/profit_and_loss_report.html:96
+msgid "total_purchases"
+msgstr "المشتريات"
+
+#: templates/cashier/index.html:228 templates/cashier/index.html:620
+#: templates/cashier/index.html:886
+#: templates/reports/profit_and_loss_report.html:95
+msgid "total_incidental_purchases"
+msgstr "المشتريات النثرية"
+
+#: templates/cashier/index.html:250 templates/cashier/index.html:642
+#: templates/cashier/index.html:908
+msgid "total general expenses"
+msgstr "المصاريف العمومية"
+
+#: templates/cashier/index.html:271 templates/cashier/index.html:663
+#: templates/cashier/index.html:930
+msgid "total profit"
+msgstr "الأرباح"
+
+#: templates/cashier/index.html:314
+msgid "cashier cash amount"
+msgstr "رصيد صندوق الكاشير"
+
+#: templates/cashier/index.html:340 templates/cashier/index.html:1018
+msgid "opened"
+msgstr "مفتوح"
+
+#: templates/cashier/index.html:342 templates/cashier/index.html:1020
+msgid "closed"
+msgstr "مغلق"
+
+#: templates/cashier/index.html:363 templates/cashier/index.html:681
+#: templates/cashier/index.html:1041
+msgid "Sales wise employees"
+msgstr "المبيعات حسب الموظف"
+
+#: templates/cashier/index.html:375 templates/cashier/index.html:396
+#: templates/cashier/index.html:694 templates/cashier/index.html:1054
+#: templates/reports/branch_credit_progress.html:76
+#: templates/reports/profit_and_loss_date.html:126
+#: templates/reports/profit_and_loss_date.html:166
+#: templates/reports/services_report.html:20
+msgid "total sales"
+msgstr "إجمالي المبيعات"
+
+#: templates/cashier/index.html:380 templates/cashier/index.html:404
+#: templates/cashier/index.html:702 templates/cashier/index.html:953
+#: templates/cashier/index.html:1062 templates/commissions/days_report.html:63
+#: templates/commissions/report.html:177
+#: templates/reports/branch_credit_progress.html:77
+#: templates/reports/employee_report.html:59
+#: templates/reports/total_commissions_report.html:65
+msgid "total commissions"
+msgstr "العمولات"
+
+#: templates/cashier/index.html:386 templates/cashier/index.html:416
+#: templates/cashier/index.html:714 templates/cashier/index.html:1074
+#: templates/reports/branch_credit_progress.html:79
+#: templates/reports/print_reckoning.html:78
+msgid "remaining commissions"
+msgstr "المتبقي من العمولات"
+
+#: templates/cashier/index.html:434
+msgid "best employee"
+msgstr "الموظف الأفضــل"
+
+#: templates/cashier/index.html:445 templates/cashier/index.html:742
+#: templates/cashier/index.html:1102
+msgid "with total sales"
+msgstr "بإجمالي مبيعات"
+
+#: templates/cashier/index.html:731
+msgid "employee of the month"
+msgstr "موظف الشهر"
+
+#: templates/cashier/index.html:974 templates/commissions/report.html:179
+msgid "total paid commissions"
+msgstr "المدفوع من العمولات"
+
+#: templates/cashier/index.html:995 templates/commissions/report.html:180
+msgid "total remaining commissions"
+msgstr "المتبقي من العمولات"
+
+#: templates/cashier/index.html:1091
+msgid "employee of the day"
+msgstr "موظف اليوم"
+
+#: templates/cashier/index.html:1119
+msgid "cashiers_cash"
+msgstr "صناديق الكاشير"
+
+#: templates/cashier/index.html:1185 templates/cashier/index.html:1303
+msgid "sales"
+msgstr "المبيعات"
+
+#: templates/cashier/print_cashier_deduct.html:56
+#: templates/cashier/print_cashier_feed.html:56
+#: templates/reports/advances_deductions_report.html:57
+#: templates/reports/employee_credits_report.html:72
+msgid "current credit"
+msgstr "الرصيد الافتتاحي"
+
+#: templates/cashier/print_cashier_deduct.html:80
+#: templates/cashier/print_cashier_feed.html:79
+#: templates/reports/print_reckoning.html:143
+#: templates/reports/salary_path_report.html:212
+msgid "manager signature"
+msgstr "توقيع مدير الصالون"
+
+#: templates/cashier_reckoning.html:28 templates/reckoning.html:27
+#: templates/reports/advances_deductions_report.html:33
+#: templates/reports/commissions_reckoning_report.html:50
+#: templates/reports/detailed_employee_report.html:35
+#: templates/reports/employee_report.html:34
+#: templates/reports/print_cashier_reckoning.html:50
+#: templates/reports/print_reckoning.html:50
+#: templates/reports/profit_and_loss_date.html:77
+#: templates/reports/profit_and_loss_date.html:109
+#: templates/reports/profit_and_loss_report.html:66
+#: templates/reports/reckoning_report.html:50
+msgid "from shift"
+msgstr "من الفترة"
+
+#: templates/cashier_reckoning.html:35 templates/reckoning.html:34
+#: templates/reports/advances_deductions_report.html:40
+#: templates/reports/commissions_reckoning_report.html:51
+#: templates/reports/detailed_employee_report.html:42
+#: templates/reports/employee_report.html:41
+#: templates/reports/print_cashier_reckoning.html:50
+#: templates/reports/print_reckoning.html:50
+#: templates/reports/profit_and_loss_date.html:84
+#: templates/reports/profit_and_loss_date.html:111
+#: templates/reports/profit_and_loss_report.html:73
+#: templates/reports/reckoning_report.html:51
+msgid "to shift"
+msgstr "إلى الفترة"
+
+#: templates/cashier_reckoning.html:65 templates/reckoning.html:55
+#: templates/reports/commissions_reckoning_report.html:52
+#: templates/reports/print_cashier_reckoning.html:59
+#: templates/reports/print_reckoning.html:75
+#: templates/reports/reckoning_report.html:52
+msgid "dues"
+msgstr "الاستحقاق"
+
+#: templates/cashier_reckoning.html:66 templates/reckoning.html:56
+#: templates/salary_reckoning.html:62
+msgid "dues_cut"
+msgstr "الاستقطاع"
+
+#: templates/cashier_reckoning.html:69 templates/reckoning.html:59
+msgid "amount to pay"
+msgstr "المراد دفعه"
+
+#: templates/cashier_reckoning.html:70 templates/commissions/index.html:30
+#: templates/commissions/report.html:160 templates/reckoning.html:60
+#: templates/reckoning.html:101 templates/reckoning.html:112
+#: templates/reports/advances_deductions_report.html:101
+#: templates/reports/commissions_reckoning_report.html:54
+#: templates/reports/employee_report.html:61
+#: templates/reports/print_cashier_reckoning.html:57
+#: templates/reports/reckoning_report.html:54
+#: templates/reports/total_commissions_report.html:67
+#: templates/salary_reckoning.html:64
+#: templates/subscriptions-old/view/subscription_view.html:253
+#: templates/subscriptions/view/subscription_view.html:258
+msgid "remaining"
+msgstr "المتبقي"
+
+#: templates/cashier_reckoning.html:116 templates/reckoning.html:148
+#: templates/salon/branch_update.html:42 templates/salon/salon_update.html:40
+#: templates/subscriptions-old/add/dates.html:73
+#: templates/subscriptions-old/packages/index.html:30
+#: templates/subscriptions-old/view/subscription_view.html:115
+#: templates/subscriptions/add/dates.html:79
+#: templates/subscriptions/packages/index.html:30
+#: templates/subscriptions/view/subscription_view.html:120
+#: templates/whatsapp_app/config_form.html:46
+msgid "save"
+msgstr "حفظ"
+
+#: templates/commissions/days_report.html:34
+#: templates/purchases/purchases_report.html:38
+#: templates/reports/total_commissions_report.html:37
+msgid "من الفترة"
+msgstr ""
+
+#: templates/commissions/days_report.html:46
+#: templates/purchases/purchases_report.html:50
+#: templates/reports/total_commissions_report.html:49
+msgid "إلى الفترة"
+msgstr ""
+
+#: templates/commissions/days_report.html:59
+#: templates/commissions/report.html:57
+msgid "shift_start_datetime"
+msgstr "بداية الفترة"
+
+#: templates/commissions/days_report.html:61
+msgid "total invoices"
+msgstr "إجمالي الفواتير"
+
+#: templates/commissions/days_report.html:62
+#: templates/commissions/report.html:172
+#: templates/reports/employee_report.html:58
+#: templates/reports/total_commissions_report.html:64
+msgid "total income"
+msgstr "إجمالي الإيراد"
+
+#: templates/commissions/index.html:9 templates/commissions/report.html:183
+msgid "cashier cash"
+msgstr "رصيد الصندوق"
+
+#: templates/commissions/index.html:28 templates/commissions/report.html:75
+msgid "commission_amount"
+msgstr "العمولة"
+
+#: templates/commissions/index.html:29 templates/commissions/report.html:160
+#: templates/reports/commissions_reckoning_report.html:53
+#: templates/reports/employee_report.html:60
+#: templates/reports/total_commissions_report.html:66
+msgid "paid_amount"
+msgstr "المدفوع"
+
+#: templates/commissions/index.html:32
+msgid "commission_pay"
+msgstr "دفع العمولة"
+
+#: templates/commissions/index.html:60 templates/commissions/index.html:64
+#: templates/commissions/index.html:67
+#: templates/reports/branch_credit_progress.html:217
+#: templates/reports/branch_credit_progress.html:227
+#: templates/taxable_general_expenses/create.html:25
+#: templates/untaxable_general_expenses/create.html:25
+msgid "enter amount"
+msgstr "أدخل المبلغ"
+
+#: templates/commissions/index.html:61 templates/commissions/index.html:65
+#: templates/commissions/index.html:68
+#: templates/reports/branch_credit_progress.html:219
+msgid "add_amount"
+msgstr "أضف المبلغ"
+
+#: templates/commissions/index.html:86
+msgid ""
+"you can start add commission amount to your employees from this screen, then "
+"click on the button below to end the shift and generate commissions report "
+"to be signed by your employees"
+msgstr ""
+"يمكنك البدء في توزيع عمولات اليوم عن طريق الجدول أعلاه ،بعد الانتهاء من "
+"توزيع العمولات يمكنك الضغط على الزر أدناه لإقفال اليومية واستخراج تقرير "
+"العمولات للتوقيع عليه من قبل الموظفين"
+
+#: templates/commissions/index.html:87
+msgid ""
+"Note, the above table is showing only the commissions from start shift date "
+"until now"
+msgstr ""
+"ملاحظة، الجدول أعلاه يظهر العمولات ابتداءً من آخر بداية لفترة العمل حتى الوقت "
+"الحالي فقط"
+
+#: templates/commissions/index.html:90
+msgid "end the shift and generate report"
+msgstr "إنهاء فترة العمل وإصدار تقرير العمولات"
+
+#: templates/commissions/index.html:102 templates/reckoning.html:165
+msgid "confirmation"
+msgstr "تأكيد"
+
+#: templates/commissions/index.html:108
+msgid ""
+"are you sure you want to close this day worktime and generate daily report "
+"for commissions? please notice that you can not perform any invoices any "
+"more until you open a new worktime"
+msgstr ""
+"هل أنت متأكد من رغبتك في إغلاق فترة العمل لليوم وإصدار تقرير العمولات "
+"اليومي؟ علماً بأنك لن تتمكن من إجراء أي طلب أو إصدار أي فاتورة حتى تقوم ببدء "
+"فترة عمل جديدة"
+
+#: templates/commissions/index.html:111 templates/reckoning.html:172
+#: templates/reports/employee_credits_report.html:228
+msgid "agree"
+msgstr "موافق"
+
+#: templates/commissions/report.html:58
+msgid "shift_end_datetiem"
+msgstr "نهاية الفترة"
+
+#: templates/commissions/report.html:72 templates/orders/deleted_orders.html:29
+#: templates/orders/index.html:30 templates/orders/sales_report.html:77
+#: templates/pdf_prints/print_sales_report.html:59
+#: templates/reports/detailed_employee_report.html:59
+#: templates/reports/purchases_tax_report.html:41
+#: templates/reports/sales_tax_report.html:41
+#: templates/subscriptions-old/view/invoice.html:229
+#: templates/subscriptions/view/invoice.html:277
+msgid "invoice_number"
+msgstr "رقم الفاتورة"
+
+#: templates/commissions/report.html:73
+#: templates/reports/detailed_employee_report.html:60
+#: templates/reports/purchases_tax_report.html:44
+#: templates/reports/sales_tax_report.html:43
+msgid "total_value"
+msgstr "القيمة"
+
+#: templates/commissions/report.html:84
+msgid "tips_short"
+msgstr "مكافأة"
+
+#: templates/commissions/report.html:134 templates/commissions/report.html:137
+#: templates/orders/create.html:135 templates/orders/create.html:149
+#: templates/orders/create_debit_note.html:155
+#: templates/orders/deleted_orders.html:102
+#: templates/orders/deleted_orders.html:104 templates/orders/index.html:139
+#: templates/orders/index.html:141 templates/orders/sales_report.html:154
+#: templates/orders/sales_report.html:156
+#: templates/pdf_prints/print_sales_report.html:124
+#: templates/pdf_prints/print_sales_report.html:126
+#: templates/reports/detailed_employee_report.html:100
+msgid "online"
+msgstr "شبكة"
+
+#: templates/commissions/report.html:173
+#: templates/reports/profit_and_loss_date.html:118
+msgid "total cash"
+msgstr "إجمالي الكاش"
+
+#: templates/commissions/report.html:174
+msgid "total online"
+msgstr "إجمالي الشبكة"
+
+#: templates/commissions/report.html:175
+msgid "total vat"
+msgstr "إجمالي ضريبة القيمة المضافة"
+
+#: templates/commissions/report.html:176
+msgid "total income without vat"
+msgstr "إجمالي الإيراد بعد خصم الضريبة"
+
+#: templates/commissions/report.html:178
+msgid "branch manager commission"
+msgstr "عمولة مدير الفرع"
+
+#: templates/commissions/report.html:181
+msgid "total product purchases"
+msgstr "إجمالي مشتريات المنتجات"
+
+#: templates/commissions/report.html:182
+msgid "total incidental purchases"
+msgstr "إجمالي المشتريات النثرية"
+
+#: templates/commissions/report.html:187
+msgid "cashier name"
+msgstr "اسم الكاشير"
+
+#: templates/customers/create.html:9
+msgid "New customer"
+msgstr "عميل جديد"
+
+#: templates/customers/delete_confirm.html:9
+msgid "Are you sure you want to delete the customer "
+msgstr "هل أنت متأكد من رغبتك في حذف العميل "
+
+#: templates/customers/index.html:29
+msgid "ID"
+msgstr "الرقم"
+
+#: templates/customers/index.html:49 templates/employees/index.html:69
+#: templates/general_expenses_items/index.html:48
+#: templates/incidental_products/index.html:47 templates/products/index.html:58
+#: templates/providers/index.html:47 templates/service_providers/index.html:51
+#: templates/services/index.html:57 templates/users/index.html:50
+msgid "Edit"
+msgstr "تعديل"
+
+#: templates/customers/update.html:9
+msgid "Update customer"
+msgstr "تحديث بيانات العميل"
+
+#: templates/deductions/create.html:9
+msgid "New deduction"
+msgstr "إضافة خصم"
+
+#: templates/deductions/create.html:18 templates/deductions/update.html:18
+msgid "enter deduction amount"
+msgstr "أدخل مبلغ الخصم"
+
+#: templates/deductions/create.html:20 templates/deductions/update.html:20
+msgid "enter reason"
+msgstr "أدخل سبب الخصم"
+
+#: templates/deductions/delete_confirm.html:9
+msgid "Are you sure you want to delete this deduction "
+msgstr "هل أنت متأكد من رغبتك في حذف الخصم "
+
+#: templates/deductions/index.html:32
+#: templates/deductions/print_deduction.html:73
+msgid "deduction amount"
+msgstr "مبلغ الخصم"
+
+#: templates/deductions/index.html:33 templates/reports/print_reckoning.html:76
+msgid "reason"
+msgstr "السبب"
+
+#: templates/deductions/update.html:9
+msgid "Update deduction"
+msgstr "تعديل خصم"
+
+#: templates/employees/create.html:9
+msgid "New employee"
+msgstr "موظف جديد"
+
+#: templates/employees/delete_confirm.html:9
+msgid "Are you sure you want to delete the employee "
+msgstr "هل أنت متأكد من رغبتك في حذف الموظف "
+
+#: templates/employees/employees_reckonings_list.html:9
+msgid "Employees Reckonings"
+msgstr "سجل تصفية الموظفين"
+
+#: templates/employees/employees_reckonings_list.html:29
+msgid "total creditor"
+msgstr "مجموع المستحقات"
+
+#: templates/employees/employees_reckonings_list.html:30
+msgid "total debitor"
+msgstr "مجموع المديونيات"
+
+#: templates/employees/employees_reckonings_list.html:31
+#: templates/reports/employee_credits_report.html:76
+msgid "final credit"
+msgstr "رصيد الإغلاق"
+
+#: templates/employees/index.html:29
+#: templates/reports/salary_path_report.html:40
+msgid "employee id"
+msgstr "كود الموظف"
+
+#: templates/employees/index.html:32
+#: templates/reports/salary_path_report.html:44
+msgid "wage"
+msgstr "الأجر"
+
+#: templates/employees/index.html:33
+#: templates/incidental_products/index.html:30 templates/products/index.html:32
+#: templates/services/index.html:32
+msgid "Branch"
+msgstr "الفرع"
+
+#: templates/employees/print_employee_reckoning.html:68
+#: templates/reports/advances_deductions_report.html:60
+#: templates/reports/employee_credits_report.html:74
+msgid "creditor"
+msgstr "له"
+
+#: templates/employees/print_employee_reckoning.html:73
+#: templates/reports/advances_deductions_report.html:59
+#: templates/reports/employee_credits_report.html:75
+msgid "debitor"
+msgstr "عليه"
+
+#: templates/employees/print_employee_reckoning.html:78
+msgid "dues amount"
+msgstr "المستحق"
+
+#: templates/employees/update.html:9
+msgid "Update employee"
+msgstr "تحديث بيانات الموظف"
+
+#: templates/general_expenses_items/create.html:9
+msgid "New general expenses item"
+msgstr "بند مصاريف عمومية جديد"
+
+#: templates/general_expenses_items/delete_confirm.html:9
+msgid "Are you sure you want to delete the item "
+msgstr "هل أنت متأكد من رغبتك في حذف العنصر "
+
+#: templates/general_expenses_items/index.html:30
+#: templates/service_providers/index.html:30
+#: templates/subscriptions-old/add/index.html:86
+#: templates/subscriptions/add/index.html:86
+#: templates/subscriptions/update/salon.html:32
+msgid "tax status"
+msgstr "حالة الضريبة"
+
+#: templates/general_expenses_items/index.html:45
+#: templates/service_providers/index.html:45
+msgid "vat exists"
+msgstr "مفعلة"
+
+#: templates/general_expenses_items/index.html:45
+#: templates/service_providers/index.html:45
+msgid "no vat"
+msgstr "غير مفعلة"
+
+#: templates/general_expenses_items/update.html:9
+msgid "Update general expenses item"
+msgstr "تحديث مصروف عمومي"
+
+#: templates/incidental_products/create.html:9 templates/products/create.html:9
+msgid "New product"
+msgstr "منتج جديد"
+
+#: templates/incidental_products/delete_confirm.html:9
+#: templates/products/delete_confirm.html:9
+msgid "Are you sure you want to delete the product "
+msgstr "هل أنت متأكد من رغبتك في حذف المنتج "
+
+#: templates/incidental_products/update.html:9 templates/products/update.html:9
+msgid "Update product"
+msgstr "تحديث بيانات المنتج"
+
+#: templates/incidental_purchases/create.html:30
+#: templates/orders/create.html:47 templates/orders/create_debit_note.html:70
+#: templates/purchases/create.html:31
+msgid "add new product"
+msgstr "أضف منتج جديد"
+
+#: templates/incidental_purchases/create.html:37
+#: templates/purchases/create.html:38
+msgid "product"
+msgstr "المنتج"
+
+#: templates/incidental_purchases/create.html:43
+#: templates/incidental_purchases/create.html:149
+#: templates/orders/create.html:89 templates/orders/create.html:223
+#: templates/purchases/create.html:44 templates/purchases/create.html:151
+msgid "click on products or services to add"
+msgstr "إضغط على المنتجات أو الخدمات لإضافتها إلى الطلب"
+
+#: templates/incidental_purchases/create.html:55
+#: templates/purchases/create.html:56
+msgid "choose provider"
+msgstr "اختر المورد"
+
+#: templates/incidental_purchases/create.html:63
+#: templates/purchases/create.html:64
+msgid "choose vat status"
+msgstr "اختر حالة الضريبة"
+
+#: templates/incidental_purchases/create.html:73
+#: templates/orders/create.html:150 templates/purchases/create.html:74
+msgid "place order"
+msgstr "إصدار الفاتورة"
+
+#: templates/incidental_purchases/create.html:115
+#: templates/incidental_purchases/create.html:121
+#: templates/incidental_purchases/create.html:127
+#: templates/incidental_purchases/create.html:138
+#: templates/incidental_purchases/create.html:142
+#: templates/incidental_purchases/create.html:178
+#: templates/incidental_purchases/create.html:182
+#: templates/incidental_purchases/create.html:208
+#: templates/incidental_purchases/create.html:212
+#: templates/orders/create.html:191 templates/orders/create.html:208
+#: templates/orders/create.html:214 templates/orders/create.html:264
+#: templates/orders/create.html:274 templates/orders/create.html:293
+#: templates/orders/create.html:299 templates/orders/create.html:309
+#: templates/orders/create.html:362 templates/orders/create.html:372
+#: templates/orders/create.html:411 templates/orders/create.html:421
+#: templates/orders/create.html:463 templates/orders/create.html:473
+#: templates/orders/create.html:512 templates/orders/create.html:522
+#: templates/orders/create.html:547 templates/orders/create.html:573
+#: templates/orders/create_debit_note.html:491
+#: templates/purchases/create.html:117 templates/purchases/create.html:123
+#: templates/purchases/create.html:129 templates/purchases/create.html:140
+#: templates/purchases/create.html:144 templates/purchases/create.html:180
+#: templates/purchases/create.html:184 templates/purchases/create.html:210
+#: templates/purchases/create.html:214
+msgid "vat:"
+msgstr "القيمة المضافة"
+
+#: templates/incidental_purchases/create.html:116
+#: templates/incidental_purchases/create.html:122
+#: templates/incidental_purchases/create.html:128
+#: templates/incidental_purchases/create.html:129
+#: templates/incidental_purchases/create.html:146
+#: templates/incidental_purchases/create.html:185
+#: templates/incidental_purchases/create.html:215
+#: templates/orders/create.html:192 templates/orders/create.html:196
+#: templates/orders/create.html:215 templates/orders/create.html:219
+#: templates/orders/create.html:265 templates/orders/create.html:275
+#: templates/orders/create.html:279 templates/orders/create.html:281
+#: templates/orders/create.html:300 templates/orders/create.html:310
+#: templates/orders/create.html:314 templates/orders/create.html:363
+#: templates/orders/create.html:373 templates/orders/create.html:377
+#: templates/orders/create.html:412 templates/orders/create.html:422
+#: templates/orders/create.html:426 templates/orders/create.html:464
+#: templates/orders/create.html:474 templates/orders/create.html:478
+#: templates/orders/create.html:513 templates/orders/create.html:523
+#: templates/orders/create.html:527 templates/orders/create.html:548
+#: templates/orders/create.html:552 templates/orders/create.html:574
+#: templates/orders/create.html:577 templates/orders/create_debit_note.html:492
+#: templates/orders/create_debit_note.html:495
+#: templates/purchases/create.html:118 templates/purchases/create.html:124
+#: templates/purchases/create.html:130 templates/purchases/create.html:131
+#: templates/purchases/create.html:148 templates/purchases/create.html:187
+#: templates/purchases/create.html:217
+msgid "total:"
+msgstr "المجموع:"
+
+#: templates/incidental_purchases/delete_confirm.html:9
+#: templates/purchases/delete_confirm.html:9
+msgid "Are you sure you want to delete this purchase invoice "
+msgstr "هل أنت متأكد من رغبتك في حذف الفاتورة؟ "
+
+#: templates/incidental_purchases/index.html:10 templates/orders/index.html:10
+#: templates/purchases/index.html:10
+msgid "Create invoice"
+msgstr "إنشاء فاتورة"
+
+#: templates/incidental_purchases/index.html:57
+#: templates/orders/deleted_orders.html:90
+#: templates/orders/sales_report.html:144 templates/purchases/index.html:57
+#: templates/purchases/purchases_report.html:91
+msgid "show order"
+msgstr "عرض الفاتورة"
+
+#: templates/incidental_purchases/update.html:9
+#: templates/purchases/update.html:9
+msgid "Update purchase"
+msgstr "تحديث بيانات الفاتورة"
+
+#: templates/invoicing/onboarding.html:13
+#: templates/invoicing/onboarding_template.html:13
+msgid "ZATCA Onboarding"
+msgstr "ربط الفوترة الالكترونية"
+
+#: templates/invoicing/onboarding.html:17
+#, fuzzy
+#| msgid "You are already connected to ZATCA"
+msgid "You are fully onboarded to ZATCA"
+msgstr "متصل بالفعل"
+
+#: templates/invoicing/onboarding.html:18
+msgid "Your system is ready for real invoice reporting."
+msgstr ""
+
+#: templates/invoicing/onboarding.html:30
+#: templates/invoicing/onboarding_template.html:70
+msgid "Onboarding in progress..."
+msgstr ""
+
+#: templates/invoicing/onboarding.html:31
+#: templates/invoicing/onboarding_template.html:72
+msgid "Please wait while we complete ZATCA validation."
+msgstr ""
+
+#: templates/invoicing/onboarding.html:40
+#: templates/invoicing/onboarding_template.html:149
+msgid "Enter the OTP sent by ZATCA to complete onboarding."
+msgstr "قم بإدخال رمز التحقق المكون من 6 أرقام من منصة فاتورة "
+
+#: templates/invoicing/onboarding.html:51
+#: templates/invoicing/onboarding_template.html:163
+msgid "Fatoora OTP"
+msgstr "رمز التحقق"
+
+#: templates/invoicing/onboarding.html:56
+#: templates/invoicing/onboarding_template.html:169
+msgid "Submit OTP"
+msgstr "تحقق"
+
+#: templates/invoicing/onboarding_template.html:17
+msgid "You are already connected to ZATCA"
+msgstr "متصل بالفعل"
+
+#: templates/invoicing/onboarding_template.html:18
+msgid "Your system is fully onboarded and ready."
+msgstr "نظامك جاهز لإصدار الفواتير الضريبية ومزامنتها مع هيئة الزكاة والضريبة"
+
+#: templates/invoicing/onboarding_template.html:76
+#, fuzzy
+#| msgid "current day"
+msgid "Current Status:"
+msgstr "الفترة الحالية"
+
+#: templates/invoicing/onboarding_template.html:79
+msgid "Device ID:"
+msgstr ""
+
+#: templates/invoicing/onboarding_template.html:83
+msgid "Compliance CSID received"
+msgstr ""
+
+#: templates/invoicing/onboarding_template.html:87
+msgid "Compliance invoices submitted"
+msgstr ""
+
+#: templates/invoicing/onboarding_template.html:93
+#: templates/invoicing/onboarding_template.html:154
+msgid "Error:"
+msgstr ""
+
+#: templates/invoicing/onboarding_template.html:100
+#, fuzzy
+#| msgid "shift status"
+msgid "Refresh Status"
+msgstr "حالة فترة العمل"
+
+#: templates/invoicing/onboarding_template.html:105
+#, fuzzy
+#| msgid "booking enabled"
+msgid "Onboarding Failed"
+msgstr "حالة الحجز"
+
+#: templates/invoicing/onboarding_template.html:107
+msgid "Please try again with a new OTP from ZATCA portal."
+msgstr ""
+
+#: templates/invoicing/onboarding_template.html:112
+msgid "Error Details:"
+msgstr ""
+
+#: templates/invoicing/onboarding_template.html:118
+msgid "What to do:"
+msgstr ""
+
+#: templates/invoicing/onboarding_template.html:119
+msgid "Go to ZATCA Fatoora portal"
+msgstr ""
+
+#: templates/invoicing/onboarding_template.html:120
+msgid "Generate a new OTP"
+msgstr ""
+
+#: templates/invoicing/onboarding_template.html:121
+#, fuzzy
+#| msgid "Enter the OTP sent by ZATCA to complete onboarding."
+msgid "Enter it below to retry onboarding"
+msgstr "قم بإدخال رمز التحقق المكون من 6 أرقام من منصة فاتورة "
+
+#: templates/invoicing/onboarding_template.html:128
+#, fuzzy
+#| msgid "Fatoora OTP"
+msgid "New Fatoora OTP"
+msgstr "رمز التحقق"
+
+#: templates/invoicing/onboarding_template.html:131
+msgid "Enter the 6-digit OTP from ZATCA portal"
+msgstr ""
+
+#: templates/invoicing/onboarding_template.html:138
+#, fuzzy
+#| msgid "ZATCA Onboarding"
+msgid "Retry Onboarding"
+msgstr "ربط الفوترة الالكترونية"
+
+#: templates/orders/create.html:69 templates/orders/create_debit_note.html:88
+msgid "add new service"
+msgstr "أضف خدمة جديدة"
+
+#: templates/orders/create.html:76
+msgid "end shift"
+msgstr "إنهاء فترة العمل"
+
+#: templates/orders/create.html:83 templates/orders/create_debit_note.html:99
+msgid "product name"
+msgstr "المنتج/الخدمة"
+
+#: templates/orders/create.html:123
+msgid "choose representative"
+msgstr "اختر المندوب إن وجد"
+
+#: templates/orders/create.html:131
+msgid "choose payment method"
+msgstr "اختر طريقة الدفع"
+
+#: templates/orders/create.html:141 templates/orders/create_debit_note.html:161
+msgid "tips_amount"
+msgstr "مكافأة من العميل"
+
+#: templates/orders/create.html:318
+msgid "click on products to add"
+msgstr "إضغط على المنتجات لإضافتها إلى الطلب"
+
+#: templates/orders/create.html:584
+msgid "you must select employee for this invoice"
+msgstr "عليك اختيار موظف قبل إصدار الفاتورة"
+
+#: templates/orders/create_credit_note.html:9
+#: templates/orders/create_credit_note.html:37
+msgid "Create Credit Note"
+msgstr "إنشاء إشعار دائن"
+
+#: templates/orders/create_credit_note.html:12
+msgid "You are about to create a credit note for invoice:"
+msgstr "أنت على وشك إنشاء إشعار دائن للفاتورة رقم:"
+
+#: templates/orders/create_credit_note.html:13
+msgid "Total Amount:"
+msgstr "الإجمالي"
+
+#: templates/orders/create_credit_note.html:19
+msgid "Reason for Credit Note"
+msgstr "سبب إشعار دائن"
+
+#: templates/orders/create_credit_note.html:26
+msgid "Enter the reason for issuing this credit note..."
+msgstr "اكتب السبب باختصار لإنشائك لهذا الإشعار (دائن)..."
+
+#: templates/orders/create_credit_note.html:32
+msgid ""
+"This will reverse all commissions and mark the original invoice as deleted."
+msgstr "هذا الأمر سيقوم بعكس كل العمولات المتعلقة بهذه الفاتورة أيضاً"
+
+#: templates/orders/create_debit_note.html:10
+msgid "Creating Debit Note"
+msgstr "إنشاء إشعار مدين"
+
+#: templates/orders/create_debit_note.html:11
+msgid "Original Invoice:"
+msgstr "الفاتورة الأصلية:"
+
+#: templates/orders/create_debit_note.html:12
+msgid "Customer:"
+msgstr "العميل"
+
+#: templates/orders/create_debit_note.html:13
+msgid "Employee:"
+msgstr "الموظف:"
+
+#: templates/orders/create_debit_note.html:14
+msgid "Original Total:"
+msgstr "الإجمالي الأصلي"
+
+#: templates/orders/create_debit_note.html:26
+msgid "Instructions:"
+msgstr "تعليمات:"
+
+#: templates/orders/create_debit_note.html:27
+msgid ""
+"You can only ADD new services/products or INCREASE quantities/prices of "
+"existing items. Original items are locked at their minimum values."
+msgstr ""
+"يمكنك فقط إضافة خدمات أو منتجات جديدة، كما يمكنك التعديل على الأسعار "
+"والكميات ولايمكنك حذف المنتجات أو الخدمات الموجودة في الفاتورة الأصلية"
+
+#: templates/orders/create_debit_note.html:105
+msgid "Original items will appear below"
+msgstr "المنتجات والخدمات الأصلية ستظهر بالأسفل"
+
+#: templates/orders/create_debit_note.html:151
+msgid "payment method"
+msgstr "طريقة الدفع"
+
+#: templates/orders/create_debit_note.html:159
+msgid "Discount not allowed for debit notes"
+msgstr "الخصم غير متاح في إشعار مدين"
+
+#: templates/orders/create_debit_note.html:163
+msgid "Tips not allowed for debit notes"
+msgstr "مكافأة العميل غير متاحة في إشعار مدين"
+
+#: templates/orders/create_debit_note.html:166
+msgid "Additional Amount:"
+msgstr "المبلغ الإضافي"
+
+#: templates/orders/create_debit_note.html:167
+msgid "Subtotal:"
+msgstr "المجموع الفرعي:"
+
+#: templates/orders/create_debit_note.html:168
+msgid "VAT:"
+msgstr "القيمة المضافة:"
+
+#: templates/orders/create_debit_note.html:169
+msgid "Total Additional:"
+msgstr "إجمالي الإضافات:"
+
+#: templates/orders/create_debit_note.html:173
+msgid "Create Debit Note"
+msgstr "إنشاء إشعار مدين"
+
+#: templates/orders/create_debit_note.html:220
+#: templates/orders/create_debit_note.html:252
+msgid "Original"
+msgstr "الأصلي"
+
+#: templates/orders/create_debit_note.html:281
+#: templates/orders/create_debit_note.html:328
+msgid "Cannot remove original items from debit note"
+msgstr "لايمكنك إلغاء الخدمات الأصلية من إشعار مدين"
+
+#: templates/orders/create_debit_note.html:291
+#: templates/orders/create_debit_note.html:338
+msgid "New"
+msgstr "جديد"
+
+#: templates/orders/create_debit_note.html:518
+msgid ""
+"No increase detected. Debit note requires additional charges (new items or "
+"price/quantity increases)."
+msgstr ""
+"لاتوجد زيادة في السعر، إشعار مدين يتطلب زيادة في سعر الفاتورة (خدمات جديدة "
+"أو زيادة في السعر أو الكمية)"
+
+#: templates/orders/create_debit_note.html:523
+msgid "Employee is required"
+msgstr "الموظف مطلوب"
+
+#: templates/orders/create_debit_note.html:545
+msgid "Please add at least one item"
+msgstr "يرجى إضافة عنصر واحد على الأقل"
+
+#: templates/orders/delete_confirm.html:9
+msgid "Are you sure you want to delete the order "
+msgstr "هل أنت متأكد من رغبتك في حذف الطلب "
+
+#: templates/orders/deleted_orders.html:38 templates/orders/index.html:40
+#: templates/orders/sales_report.html:86
+#: templates/pdf_prints/print_sales_report.html:68
+msgid "employee_commission"
+msgstr "عمولة الموظف"
+
+#: templates/orders/index.html:34
+msgid "invoice amount"
+msgstr "القيمة"
+
+#: templates/orders/index.html:41 templates/orders/sales_report.html:87
+msgid "branch_manager_commission"
+msgstr "عمولة مدير الفرع"
+
+#: templates/orders/index.html:42 templates/orders/sales_report.html:88
+msgid "representative_employee_commission"
+msgstr "عمولة المندوب"
+
+#: templates/orders/index.html:115
+msgid "Credit Note"
+msgstr "إشعار دائن"
+
+#: templates/orders/index.html:118
+msgid "Debit Note"
+msgstr "إشعار مدين"
+
+#: templates/page_not_found.html:18
+msgid "The page you are looking for was not found"
+msgstr "الصفحة التي تحاول الوصول إليها غير موجودة"
+
+#: templates/page_not_found.html:19
+msgid "Back to Home"
+msgstr "الرجوع إلى الصفحة الرئيسية"
+
+#: templates/permissions/manage.html:32
+msgid "select all"
+msgstr "تحديد الكل"
+
+#: templates/permissions/manage.html:69
+msgid "dashboard permissions"
+msgstr "صلاحيات لوحة التحكم"
+
+#: templates/providers/create.html:9
+msgid "New provider"
+msgstr "مورد جديد"
+
+#: templates/providers/delete_confirm.html:9
+#: templates/service_providers/delete_confirm.html:9
+msgid "Are you sure you want to delete the provider "
+msgstr "هل أنت متأكد من رغبتك في حذف المورد "
+
+#: templates/providers/index.html:9
+msgid "providers"
+msgstr "الموردون"
+
+#: templates/providers/update.html:9
+msgid "Update provider"
+msgstr "تحديث بيانات المورد"
+
+#: templates/reckoning.html:20
+#: templates/reports/branch_credit_progress.html:207
+msgid "reckoning"
+msgstr "إقفال الحسابات"
+
+#: templates/reckoning.html:96 templates/salary_reckoning.html:90
+#: templates/salary_reckoning.html:99
+msgid "take deduction"
+msgstr "سداد خصم"
+
+#: templates/reckoning.html:107 templates/salary_reckoning.html:91
+#: templates/salary_reckoning.html:100
+msgid "take advance"
+msgstr "سداد سلفة"
+
+#: templates/reckoning.html:171
+msgid ""
+"are you sure you want to save reckoning? if so, you cannot reopen last shift "
+"once you agree"
+msgstr ""
+"هل أنت متأكد من رغبتك في حفظ إقفال الحسابات للفترة المحددة؟ علماً بأنك لن "
+"تتمكن من إعادة فتح الفترة السابقة لإجراء أي تعديل عليها بعد حفظ الإقفال"
+
+#: templates/reckoning.html:265
+msgid "the amount that will be deducted from cashier cash is: "
+msgstr "المبلغ الذي سوف يتم سحبه من صندوق الكاشير هو"
+
+#: templates/reckoning.html:271
+msgid "the amount that will be transfered to cashier cash is: "
+msgstr "المبلغ الذي سوف يتم إيداعه في صندوق الكاشير هو"
+
+#: templates/reports/advances_deductions_report.html:56
+#: templates/reports/employee_credits_report.html:71
+#: templates/subscriptions-old/view/invoice.html:245
+#: templates/subscriptions/view/invoice.html:293
+msgid "item"
+msgstr "البند"
+
+#: templates/reports/advances_deductions_report.html:58
+#: templates/reports/employee_credits_report.html:73
+msgid "advances and deductions"
+msgstr "الخصومات والسلفيات"
+
+#: templates/reports/advances_deductions_report.html:73
+#: templates/reports/employee_credits_report.html:88
+msgid "commission reckoning"
+msgstr "تصفية عمولات"
+
+#: templates/reports/advances_deductions_report.html:75
+#: templates/reports/employee_credits_report.html:90
+msgid "target commission reckoning"
+msgstr "تصفية عمولات الدخل اليومي"
+
+#: templates/reports/advances_deductions_report.html:128
+#: templates/reports/employee_credits_report.html:250
+msgid "employee_credit_from"
+msgstr "تقرير_رصيد_الموظف_من"
+
+#: templates/reports/branch_credit_progress.html:32
+msgid "branch_credit_progress"
+msgstr "حركة رصيد صندوق الفرع"
+
+#: templates/reports/branch_credit_progress.html:74
+msgid "sales credit"
+msgstr "المبيعات (شبكة)"
+
+#: templates/reports/branch_credit_progress.html:75
+msgid "sales cash"
+msgstr "المبيعات (كاش)"
+
+#: templates/reports/branch_credit_progress.html:83
+#: templates/reports/print_reckoning.html:77
+msgid "total deductions"
+msgstr "الاستقطاعات"
+
+#: templates/reports/branch_credit_progress.html:84
+msgid "cash feed"
+msgstr "تغذية الصندوق"
+
+#: templates/reports/branch_credit_progress.html:212
+msgid "cashier current amount"
+msgstr "رصيد الكاشير الحالي"
+
+#: templates/reports/branch_credit_progress.html:215
+msgid "cashier cash feed"
+msgstr "تغذية صندوق الكاشير"
+
+#: templates/reports/branch_credit_progress.html:216
+msgid ""
+"you can add amount to your cashier cash and it will be deducted from branch "
+"credit"
+msgstr ""
+"يمكنك إيداع مبلغ في رصيد صندوق الكاشير بدون إقفال الحسابات وسيتم خصمه من "
+"رصيد صندوق الفرع"
+
+#: templates/reports/branch_credit_progress.html:225
+msgid "cashier cash deduct"
+msgstr "سحب من صندوق الكاشير"
+
+#: templates/reports/branch_credit_progress.html:226
+msgid ""
+"you can deduct amount from your cashier cash and it will be added to branch "
+"credit"
+msgstr ""
+"يمكنك سحب مبلغ من رصيد صندوق الكاشير بدون إقفال الحسابات وسيتم إضافته إلى "
+"رصيد صندوق الفرع"
+
+#: templates/reports/branch_credit_progress.html:229
+msgid "deduct_amount"
+msgstr "سحب المبلغ"
+
+#: templates/reports/commissions_reckoning_report.html:14
+#: templates/reports/reckoning_report.html:14
+#: templates/salary_reckoning.html:40
+msgid "choose date"
+msgstr "اختر التاريخ"
+
+#: templates/reports/commissions_reckoning_report.html:48
+#: templates/reports/reckoning_report.html:48
+msgid "#"
+msgstr ""
+
+#: templates/reports/detailed_employee_report.html:62
+msgid "service type"
+msgstr "نوع الخدمة"
+
+#: templates/reports/detailed_employee_report.html:118
+msgid "personal info"
+msgstr "المعلومات الشخصية"
+
+#: templates/reports/detailed_employee_report.html:149
+msgid "iqama info"
+msgstr "معلومات الإقامة"
+
+#: templates/reports/detailed_employee_report.html:151
+#: templates/reports/detailed_employee_report.html:173
+msgid "number"
+msgstr "الرقم"
+
+#: templates/reports/detailed_employee_report.html:152
+#: templates/reports/detailed_employee_report.html:174
+msgid "expiration_date"
+msgstr "تاريخ الانتهاء"
+
+#: templates/reports/detailed_employee_report.html:171
+msgid "health card info"
+msgstr "معلومات الكرت الصحي"
+
+#: templates/reports/detailed_employee_report.html:214
+msgid "productivity info"
+msgstr "إحصائيات الإنتاجية"
+
+#: templates/reports/detailed_employee_report.html:221
+#: templates/reports/employee_report.html:190
+msgid "employee monthly sales avarage"
+msgstr "متوسط الدخل الشهري"
+
+#: templates/reports/detailed_employee_report.html:245
+#: templates/reports/employee_report.html:214
+msgid "employee monthly invoices avarage"
+msgstr "متوسط عدد الفواتير الشهري"
+
+#: templates/reports/detailed_employee_report.html:268
+msgid "employee daily sales avarage"
+msgstr "متوسط الدخل اليومي"
+
+#: templates/reports/detailed_employee_report.html:291
+msgid "employee daily invoices avarage"
+msgstr "متوسط عدد الفواتير اليومي"
+
+#: templates/reports/detailed_employee_report.html:309
+msgid "employee sales info"
+msgstr "إحصائيات مبيعات الموظف"
+
+#: templates/reports/detailed_employee_report.html:316
+msgid "best selling service"
+msgstr "الخدمة الأكثر مبيعاً"
+
+#: templates/reports/detailed_employee_report.html:341
+msgid "less selling service"
+msgstr "الخدمة الأقل مبيعاً"
+
+#: templates/reports/detailed_employee_report.html:366
+msgid "never selling service"
+msgstr "خدمات لم تباع أبداً"
+
+#: templates/reports/detailed_employee_report.html:396
+msgid "All"
+msgstr "الكل"
+
+#: templates/reports/detailed_employee_report.html:402
+msgid "employee_detailed_report_from"
+msgstr "تقرير_الموظف_المفصل_من"
+
+#: templates/reports/employee_credits_report.html:92
+msgid "salary entitlement"
+msgstr "استحقاق الراتب"
+
+#: templates/reports/employee_credits_report.html:191
+msgid "employee reckoning"
+msgstr "تصفية حسابات الموظف"
+
+#: templates/reports/employee_credits_report.html:201
+msgid "important notice"
+msgstr "ملاحظات هـــامة"
+
+#: templates/reports/employee_credits_report.html:211
+msgid "this employee worked for "
+msgstr " هذا الموظف عمل هذا الشهر لمدة"
+
+#: templates/reports/employee_credits_report.html:211
+msgid "day/s, the amount of salary for the given days is: "
+msgstr "يوم/أيام، ويستحق راتب لعدد الأيام المذكورة قدره: "
+
+#: templates/reports/employee_credits_report.html:212
+msgid "the system will add this amount to employee credit before reckoning"
+msgstr "النظام سوف يقوم بتسجيل هذا الراتب في رصيد الموظف قبل التصفية"
+
+#: templates/reports/employee_credits_report.html:215
+msgid "no remaining salary"
+msgstr "لاتوجد رواتب متبقية لهذا الموظف"
+
+#: templates/reports/employee_credits_report.html:219
+msgid "remaining commissions of the employee is: "
+msgstr "المتبقي من العمولات لهذا الموظف: "
+
+#: templates/reports/employee_credits_report.html:222
+msgid "no remaining commissions"
+msgstr "لاتوجد عمولات متبقية لهذا الموظف"
+
+#: templates/reports/employee_report.html:248
+msgid "employee_report_from"
+msgstr "تقرير_الموظف_الإجمالي_من"
+
+#: templates/reports/print_reckoning.html:55
+msgid "financial movement"
+msgstr "الحركة المالية"
+
+#: templates/reports/print_reckoning.html:62
+msgid "cash income"
+msgstr "الإيراد كاش"
+
+#: templates/reports/print_reckoning.html:72
+msgid "dues statement"
+msgstr "بيان الاستحقاق"
+
+#: templates/reports/print_reckoning.html:120
+msgid "the amount that will be transfered to cashier cash"
+msgstr "المبلغ الذي سوف يتم إيداعه في صندوق الكاشير"
+
+#: templates/reports/print_reckoning.html:123
+msgid "the amount that will be deducted from cashier cash"
+msgstr "المبلغ الذي سوف يتم سحبه من صندوق الكاشير"
+
+#: templates/reports/print_reckoning.html:127
+msgid "total employees dues"
+msgstr "إجمالي استحقاق الموظفين"
+
+#: templates/reports/profit_and_loss_date.html:103
+msgid "report date"
+msgstr "تاريخ التقرير"
+
+#: templates/reports/profit_and_loss_date.html:105
+msgid "report time"
+msgstr "وقت التقرير"
+
+#: templates/reports/profit_and_loss_date.html:115
+msgid "revenues"
+msgstr "الإيرادات"
+
+#: templates/reports/profit_and_loss_date.html:122
+msgid "total credit"
+msgstr "المبيعات (شبكة)"
+
+#: templates/reports/profit_and_loss_date.html:129
+msgid "expenses"
+msgstr "المصروفات"
+
+#: templates/reports/profit_and_loss_date.html:144
+#: templates/reports/profit_and_loss_date.html:170
+msgid "total expenses"
+msgstr "إجمالي المصروفات"
+
+#: templates/reports/profit_and_loss_date.html:148
+msgid "wages"
+msgstr "الأجور"
+
+#: templates/reports/profit_and_loss_date.html:159
+#: templates/reports/profit_and_loss_date.html:174
+msgid "total wages"
+msgstr "إجمالي الأجور"
+
+#: templates/reports/profit_and_loss_date.html:163
+msgid "summary"
+msgstr "الملخص"
+
+#: templates/reports/profit_and_loss_date.html:177
+msgid "net profit"
+msgstr "صافي الربح"
+
+#: templates/reports/profit_and_loss_date.html:189
+msgid "back to general report"
+msgstr "العودة إلى التقرير الإجمالي"
+
+#: templates/reports/profit_and_loss_date.html:195
+msgid "please select shift from and shift to"
+msgstr "من فضلك قم بتحديد فترة البداية والنهاية لإظهار النتائج"
+
+#: templates/reports/profit_and_loss_date.html:226
+#: templates/reports/profit_and_loss_report.html:211
+msgid "profit_and_loss_report"
+msgstr "تقرير الأرباح والخسائر"
+
+#: templates/reports/profit_and_loss_report.html:92
+msgid "total_cash_sales"
+msgstr "المبيعات (كاش)"
+
+#: templates/reports/profit_and_loss_report.html:93
+msgid "total_credit_sales"
+msgstr "المبيعات (شبكة)"
+
+#: templates/reports/profit_and_loss_report.html:97
+msgid "total_general_expenses"
+msgstr "إجمالي المصاريف العمومية"
+
+#: templates/reports/profit_and_loss_report.html:98
+msgid "total_expenses"
+msgstr "إجمالي المصاريف"
+
+#: templates/reports/profit_and_loss_report.html:99
+msgid "total_commissions"
+msgstr "إجمالي العمولات"
+
+#: templates/reports/profit_and_loss_report.html:100
+msgid "total_paid_commissions"
+msgstr "المدفوع من العمولات"
+
+#: templates/reports/profit_and_loss_report.html:101
+msgid "total_remaining_commissions"
+msgstr "المتبقي من العمولات"
+
+#: templates/reports/profit_and_loss_report.html:102
+msgid "total_salary"
+msgstr "الرواتب"
+
+#: templates/reports/profit_and_loss_report.html:103
+msgid "total_wages"
+msgstr "إجمالي الأجور"
+
+#: templates/reports/profit_and_loss_report.html:104
+msgid "net_profit"
+msgstr "صافي الربح"
+
+#: templates/reports/profit_and_loss_report.html:185
+msgid "report filter"
+msgstr "فلترة التقرير حسب التاريخ"
+
+#: templates/reports/purchases_tax_report.html:16
+#: templates/reports/salary_path_report.html:18
+#: templates/reports/sales_tax_report.html:16
+msgid "select year"
+msgstr "اختر السنة"
+
+#: templates/reports/purchases_tax_report.html:23
+#: templates/reports/sales_tax_report.html:23
+msgid "select quarter"
+msgstr "اختر الربع السنوي"
+
+#: templates/reports/purchases_tax_report.html:25
+#: templates/reports/sales_tax_report.html:25
+msgid "first quarter"
+msgstr "الربع الأول"
+
+#: templates/reports/purchases_tax_report.html:26
+#: templates/reports/sales_tax_report.html:26
+msgid "second quarter"
+msgstr "الربع الثاني"
+
+#: templates/reports/purchases_tax_report.html:27
+#: templates/reports/sales_tax_report.html:27
+msgid "third quarter"
+msgstr "الربع الثالث"
+
+#: templates/reports/purchases_tax_report.html:28
+#: templates/reports/sales_tax_report.html:28
+msgid "forth quarter"
+msgstr "الربع الرابع"
+
+#: templates/reports/purchases_tax_report.html:45
+#: templates/reports/sales_tax_report.html:44
+#: templates/taxable_general_expenses/create.html:43
+#: templates/taxable_general_expenses/index.html:32
+msgid "vat amount"
+msgstr "الضريبة"
+
+#: templates/reports/purchases_tax_report.html:115
+msgid "purchases_tax_report_for_year"
+msgstr "تقرير_ضريبة_المشتريات_لسنة"
+
+#: templates/reports/purchases_tax_report.html:115
+#: templates/reports/sales_tax_report.html:111
+msgid "quarter"
+msgstr "الربع"
+
+#: templates/reports/salary_path_report.html:25
+msgid "select month"
+msgstr "اختر الشهر"
+
+#: templates/reports/salary_path_report.html:45
+msgid "other commissions"
+msgstr "عمولات أخرى"
+
+#: templates/reports/salary_path_report.html:46
+msgid "total dues"
+msgstr "إجمالي الاستحقاق"
+
+#: templates/reports/salary_path_report.html:49
+msgid "net amount"
+msgstr "الصافي"
+
+#: templates/reports/salary_path_report.html:196
+msgid "salary_path_report_for_year"
+msgstr "تقرير_مسير_الرواتب_لسنة"
+
+#: templates/reports/salary_path_report.html:196
+msgid "month"
+msgstr "شهر"
+
+#: templates/reports/sales_tax_report.html:111
+msgid "sales_tax_report_for_year"
+msgstr "تقرير_ضريبة_المبيعات_لسنة"
+
+#: templates/reports/services_report.html:21
+msgid "number of sale"
+msgstr "عدد مرات البيع"
+
+#: templates/reports/total_commissions_report.html:155
+msgid "total_commissions_report_from"
+msgstr "تقرير_إجمالي_العمولات_من"
+
+#: templates/salary_reckoning.html:20
+msgid "salary reckoning"
+msgstr "إقفال حسابات الرواتب"
+
+#: templates/salary_reckoning.html:20
+msgid "salaries are listed automatically by end of every month"
+msgstr "يتم إضافة الرواتب تلقائياً عند نهاية كل شهر"
+
+#: templates/salary_reckoning.html:88 templates/salary_reckoning.html:96
+msgid "Enter deduction reason"
+msgstr "أدخل سبب الخصم"
+
+#: templates/salary_reckoning.html:108
+msgid "pay"
+msgstr "سداد"
+
+#: templates/salon/branch_update.html:10
+msgid "Update Branch Address"
+msgstr "تحديث عنوان الفرع"
+
+#: templates/salon/branch_update.html:22
+msgid "Building Number"
+msgstr "رقم المبنى"
+
+#: templates/salon/branch_update.html:32
+msgid "Postal Code"
+msgstr "الرمز البريدي"
+
+#: templates/salon/salon_update.html:10
+msgid "Update Salon Information"
+msgstr ""
+"قم بتعديل معلومات صالونك لضمان مزامنة فواتيرك مع الفوترة الالكترونية بشكل "
+"صحيح"
+
+#: templates/salon/salon_update.html:19
+msgid "Enable VAT"
+msgstr "تفعيل القيمة المضافة"
+
+#: templates/salon/salon_update.html:25
+msgid "Vat Number"
+msgstr "الرقم الضريبي"
+
+#: templates/salon/salon_update.html:30
+msgid "CR Number"
+msgstr "رقم السجل التجاري"
+
+#: templates/salon/salon_update.html:35
+msgid "Phone Number"
+msgstr "رقم الجوال"
+
+#: templates/salon_twilio/bulk_text_message.html:11
+msgid "Twilio Not Configured"
+msgstr "حساب Twilio الخاص بالصالون غير مهيأ"
+
+#: templates/salon_twilio/bulk_text_message.html:13
+msgid ""
+"You must configure your Twilio WhatsApp account before sending messages."
+msgstr ""
+
+#: templates/salon_twilio/bulk_text_message.html:19
+msgid "Configure Twilio Now"
+msgstr ""
+
+#: templates/salon_twilio/bulk_text_message.html:25
+#: templates/whatsapp_app/send_test_message.html:10
+msgid "Send WhatsApp Message"
+msgstr "ارسل رسالة واتساب"
+
+#: templates/salon_twilio/bulk_text_message.html:26
+msgid "Select customers and write your message"
+msgstr "اختر عملاءك وارسل لهم رسالة واتساب"
+
+#: templates/salon_twilio/bulk_text_message.html:33
+#: templates/whatsapp_app/send_test_message.html:22 whatsapp_app/forms.py:172
+msgid "Customers"
+msgstr "العملاء"
+
+#: templates/salon_twilio/twilio_config.html:9
+msgid "Twilio WhatsApp Settings"
+msgstr ""
+
+#: templates/salon_twilio/twilio_config.html:10
+msgid "Configure WhatsApp messaging for your salon"
+msgstr ""
+
+#: templates/salon_twilio/twilio_config.html:17
+msgid "Account SID"
+msgstr ""
+
+#: templates/salon_twilio/twilio_config.html:22
+msgid "Auth Token"
+msgstr ""
+
+#: templates/salon_twilio/twilio_config.html:27
+#, fuzzy
+#| msgid "Vat Number"
+msgid "WhatsApp Number"
+msgstr "الرقم الضريبي"
+
+#: templates/salon_twilio/twilio_config.html:34
+msgid "Enable WhatsApp Messaging"
+msgstr ""
+
+#: templates/salon_twilio/twilio_config.html:39
+msgid "Save"
+msgstr ""
+
+#: templates/service_providers/create.html:9
+msgid "New service provider"
+msgstr "مقدم خدمة جديد"
+
+#: templates/service_providers/index.html:9
+msgid "service providers"
+msgstr "مقدمو الخدمات العامة"
+
+#: templates/service_providers/index.html:31
+#: templates/subscriptions-old/add/index.html:91
+#: templates/subscriptions-old/add/index.html:92
+#: templates/subscriptions/add/index.html:91
+#: templates/subscriptions/add/index.html:92
+#: templates/subscriptions/update/salon.html:37
+#: templates/subscriptions/update/salon.html:38
+msgid "tax number"
+msgstr "الرقم الضريبي"
+
+#: templates/service_providers/update.html:9
+msgid "Update service provider"
+msgstr "تحديث مقدم الخدمة"
+
+#: templates/services/create.html:9
+msgid "New service"
+msgstr "خدمة جديدة"
+
+#: templates/services/create.html:23
+msgid "is_price_includes_vat"
+msgstr "إذا كان السعر يشمل الضريبة الرجاء الضغط على الرابط: "
+
+#: templates/services/create.html:23 templates/services/create.html:74
+msgid "VAT Calculator"
+msgstr "حاسبة الضريبة"
+
+#: templates/services/create.html:25 templates/services/update.html:24
+msgid "Duration"
+msgstr "المدة"
+
+#: templates/services/create.html:80
+msgid "Enter full amount"
+msgstr "أدخل المبلغ شامل الضريبة"
+
+#: templates/services/create.html:84
+msgid "Vat amount"
+msgstr "الضريبة"
+
+#: templates/services/create.html:88
+msgid "Price excluding vat"
+msgstr "السعر بدون الضريبة"
+
+#: templates/services/create.html:91
+msgid "Use this price"
+msgstr "موافق"
+
+#: templates/services/delete_confirm.html:9
+msgid "Are you sure you want to delete the service "
+msgstr "هل أنت متأكد من رغبتك في حذف الخدمة "
+
+#: templates/services/update.html:9
+#: templates/taxable_general_expenses/update.html:9
+#: templates/untaxable_general_expenses/update.html:9
+msgid "Update service"
+msgstr "تحديث بيانات الخدمة"
+
+#: templates/site/branch_details.html:36
+msgid "Working times"
+msgstr "أوقات العمل"
+
+#: templates/site/branch_details.html:53
+msgid "Day"
+msgstr "اليوم"
+
+#: templates/site/branch_details.html:54
+msgid "From"
+msgstr "من"
+
+#: templates/site/branch_details.html:55
+msgid "To"
+msgstr "حتى"
+
+#: templates/site/branch_details.html:80
+msgid "Location"
+msgstr "الموقـــع"
+
+#: templates/site/branches.html:41
+msgid "Browse salons list, choose and book !"
+msgstr "تصفح قائمة الصالونات، اختر مايناسبك واحجز !"
+
+#: templates/site/branches.html:42
+msgid ""
+"With SRB, we offer you a variant and best salons for you, enable location "
+"access and enjoy your booking"
+msgstr ""
+"يقدم لك برنامج سرب مجموعة مميزة من صالونات الحلاقة القريبة منك، اسمح بالوصول "
+"إلى موقعك وتمتع بتصفح مايناسبك ثم ابدأ الحجز"
+
+#: templates/start_shift.html:19
+msgid ""
+"work shift did not started yet, please click the button below to start the "
+"shift so you can create invoices"
+msgstr ""
+"فترة العمل لم تبدأ بعد، من فضلك إضغط على الزر أدناه لبداية الفترة حتى تتمكن "
+"من إصدار الفواتير والتعامل مع النظام، أو قم بإعادة فتح فترة العمل السابقة "
+"لإجراء أي تعديل"
+
+#: templates/start_shift.html:22
+msgid "please start the shift first"
+msgstr "ابدأ فترة عمل جديدة"
+
+#: templates/start_shift.html:24
+msgid "or"
+msgstr "أو"
+
+#: templates/start_shift.html:27
+msgid "re-open last shift"
+msgstr "أعد فتح الفترة السابقة"
+
+#: templates/subscriptions-old/add/branch.html:17
+#: templates/subscriptions/add/branch.html:17
+msgid "Create branch"
+msgstr "أدخل بيانات الفرع"
+
+#: templates/subscriptions-old/add/branch.html:30
+#: templates/subscriptions-old/add/branch.html:31
+#: templates/subscriptions-old/add/index copy.html:64
+#: templates/subscriptions-old/view/subscription_view.html:127
+#: templates/subscriptions/add/branch.html:30
+#: templates/subscriptions/add/branch.html:31
+#: templates/subscriptions/update/branch.html:30
+#: templates/subscriptions/update/branch.html:31
+#: templates/subscriptions/view/subscription_view.html:132
+msgid "location"
+msgstr "الموقـــع"
+
+#: templates/subscriptions-old/add/branch.html:36
+#: templates/subscriptions/add/branch.html:36
+#: templates/subscriptions/update/branch.html:36
+msgid "gender"
+msgstr "الجنس"
+
+#: templates/subscriptions-old/add/branch.html:63
+#: templates/subscriptions-old/add/branch.html:64
+#: templates/subscriptions-old/view/subscription_view.html:150
+#: templates/subscriptions/add/branch.html:63
+#: templates/subscriptions/add/branch.html:64
+#: templates/subscriptions/update/branch.html:68
+#: templates/subscriptions/update/branch.html:69
+#: templates/subscriptions/view/subscription_view.html:155
+msgid "latitude"
+msgstr "خط العرض"
+
+#: templates/subscriptions-old/add/branch.html:69
+#: templates/subscriptions-old/add/branch.html:70
+#: templates/subscriptions-old/view/subscription_view.html:155
+#: templates/subscriptions/add/branch.html:69
+#: templates/subscriptions/add/branch.html:70
+#: templates/subscriptions/update/branch.html:74
+#: templates/subscriptions/update/branch.html:75
+#: templates/subscriptions/view/subscription_view.html:160
+msgid "longitude"
+msgstr "خط الطول"
+
+#: templates/subscriptions-old/add/cachier.html:17
+#: templates/subscriptions/add/cachier.html:17
+#: templates/subscriptions/add/cashier_new.html:17
+msgid "Create cachier"
+msgstr "إنشاء الكاشير"
+
+#: templates/subscriptions-old/add/cachier.html:25
+#: templates/subscriptions-old/add/cachier.html:26
+#: templates/subscriptions-old/add/manager.html:26
+#: templates/subscriptions-old/add/manager.html:27
+#: templates/subscriptions/add/cachier.html:25
+#: templates/subscriptions/add/cachier.html:26
+#: templates/subscriptions/add/cashier_new.html:25
+#: templates/subscriptions/add/cashier_new.html:26
+#: templates/subscriptions/add/manager.html:26
+#: templates/subscriptions/add/manager.html:27
+#: templates/subscriptions/add/manager_new.html:25
+#: templates/subscriptions/add/manager_new.html:26
+msgid "phone number"
+msgstr "رقم الجوال "
+
+#: templates/subscriptions-old/add/cachier.html:44
+#: templates/subscriptions-old/add/manager.html:45
+#: templates/subscriptions/add/cachier.html:45
+#: templates/subscriptions/add/cashier_new.html:45
+#: templates/subscriptions/add/manager.html:46
+#: templates/subscriptions/add/manager_new.html:45
+msgid "lastname"
+msgstr "الاسم الأخير"
+
+#: templates/subscriptions-old/add/cachier.html:49
+#: templates/subscriptions-old/add/manager.html:50
+#: templates/subscriptions/add/cachier.html:50
+#: templates/subscriptions/add/cashier_new.html:50
+#: templates/subscriptions/add/manager.html:51
+#: templates/subscriptions/add/manager_new.html:50
+msgid "last email"
+msgstr "البريد الالكتروني"
+
+#: templates/subscriptions-old/add/dates.html:15
+#: templates/subscriptions/add/dates.html:16
+msgid "choose plan"
+msgstr "اختر الباقة"
+
+#: templates/subscriptions-old/add/dates.html:30
+#: templates/subscriptions-old/packages/index.html:46
+#: templates/subscriptions-old/view/subscription_view.html:83
+#: templates/subscriptions/add/dates.html:33
+#: templates/subscriptions/packages/index.html:46
+#: templates/subscriptions/view/subscription_view.html:88
+msgid "days"
+msgstr "عدد الأيام"
+
+#: templates/subscriptions-old/add/dates.html:31
+#: templates/subscriptions-old/view/invoice.html:274
+#: templates/subscriptions-old/view/subscription_view.html:84
+#: templates/subscriptions/add/dates.html:34
+#: templates/subscriptions/view/subscription_view.html:89
+msgid "sr"
+msgstr "ريال"
+
+#: templates/subscriptions-old/add/dates.html:43
+#: templates/subscriptions-old/add/dates.html:44
+#: templates/subscriptions/add/dates.html:46
+#: templates/subscriptions/add/dates.html:48
+msgid "from date"
+msgstr "من تاريخ"
+
+#: templates/subscriptions-old/add/dates.html:102
+#: templates/subscriptions-old/view/invoice.html:269
+#: templates/subscriptions-old/view/subscription_view.html:62
+#: templates/subscriptions/add/dates.html:107
+#: templates/subscriptions/view/invoice.html:317
+#: templates/subscriptions/view/subscription_view.html:67
+msgid "vat_amount"
+msgstr "القيمة المضافة"
+
+#: templates/subscriptions-old/add/index copy.html:57
+#: templates/subscriptions-old/view/index.html:19
+#: templates/subscriptions/view/index.html:20
+msgid "Subscriptions"
+msgstr "الاشتراكات"
+
+#: templates/subscriptions-old/add/index copy.html:65
+#: templates/subscriptions-old/view/index.html:41
+#: templates/subscriptions/view/index.html:46
+msgid "subscription at"
+msgstr "تاريخ الاشتراك"
+
+#: templates/subscriptions-old/add/index copy.html:66
+#: templates/subscriptions-old/view/index.html:42
+#: templates/subscriptions/view/index.html:47
+msgid "expiration at"
+msgstr "تاريخ الانتهاء"
+
+#: templates/subscriptions-old/add/index.html:54
+#: templates/subscriptions/add/index.html:54
+msgid "Create subscription by :"
+msgstr "إنشاء الاشتراك عن طريق"
+
+#: templates/subscriptions-old/add/index.html:68
+#: templates/subscriptions/add/index.html:68
+msgid "new salon"
+msgstr "إنشاء صالون جديد"
+
+#: templates/subscriptions-old/add/index.html:103
+#: templates/subscriptions/add/index.html:104
+#: templates/subscriptions/update/salon.html:49
+msgid "logo"
+msgstr "الشعار"
+
+#: templates/subscriptions-old/add/index.html:124
+#: templates/subscriptions/add/index.html:125
+msgid "existing salon"
+msgstr "إنشاء فرع لصالون موجود بالفعل"
+
+#: templates/subscriptions-old/add/index.html:136
+#: templates/subscriptions/add/index.html:138
+msgid "Salon"
+msgstr "الصالون"
+
+#: templates/subscriptions-old/add/manager.html:18
+#: templates/subscriptions/add/manager.html:18
+#: templates/subscriptions/add/manager_new.html:17
+msgid "Create manager"
+msgstr "إنشاء مدير الصالون"
+
+#: templates/subscriptions-old/packages/index.html:21
+#: templates/subscriptions/packages/index.html:21
+msgid "new package"
+msgstr "باقة جديدة"
+
+#: templates/subscriptions-old/packages/index.html:41
+#: templates/subscriptions/packages/index.html:41
+msgid "all packages"
+msgstr "كل الباقات"
+
+#: templates/subscriptions-old/packages/index.html:61
+#: templates/subscriptions/packages/index.html:61
+msgid "no data"
+msgstr "لا توجد بيانات"
+
+#: templates/subscriptions-old/templates/navigation.html:17
+#: templates/subscriptions-old/view/subscription_view.html:48
+#: templates/subscriptions/templates/navigation.html:17
+#: templates/subscriptions/view/subscription_view.html:48
+msgid "add subscription"
+msgstr "أضف اشتراك"
+
+#: templates/subscriptions-old/view/index.html:146
+#: templates/subscriptions-old/view/subscription_view.html:371
+#: templates/subscriptions/view/index.html:205
+#: templates/subscriptions/view/subscription_view.html:367
+msgid "expired"
+msgstr "منتهي"
+
+#: templates/subscriptions-old/view/index.html:146
+#: templates/subscriptions-old/view/subscription_view.html:371
+#: templates/subscriptions/view/index.html:209
+#: templates/subscriptions/view/subscription_view.html:367
+msgid "today"
+msgstr "اليوم"
+
+#: templates/subscriptions-old/view/index.html:146
+#: templates/subscriptions-old/view/subscription_view.html:371
+#: templates/subscriptions/view/index.html:213
+#: templates/subscriptions/view/subscription_view.html:367
+msgid "days remaining"
+msgstr "الأيام المتبقية"
+
+#: templates/subscriptions-old/view/invoice.html:217
+#: templates/subscriptions/view/invoice.html:236
+#: templates/subscriptions/view/invoice.html:265
+msgid "vat_number"
+msgstr "الرقـــم الضريبـــي"
+
+#: templates/subscriptions-old/view/invoice.html:253
+#: templates/subscriptions-old/view/subscription_view.html:273
+#: templates/subscriptions/view/index.html:45
+#: templates/subscriptions/view/invoice.html:301
+#: templates/subscriptions/view/subscription_view.html:278
+msgid "subscription"
+msgstr "الاشتراك"
+
+#: templates/subscriptions-old/view/invoice.html:256
+#: templates/subscriptions/view/invoice.html:304
+msgid "from"
+msgstr "من"
+
+#: templates/subscriptions-old/view/subscription_view.html:50
+#: templates/subscriptions/view/subscription_view.html:50
+msgid "renew subscription"
+msgstr "تجديد الاشتراك"
+
+#: templates/subscriptions-old/view/subscription_view.html:108
+#: templates/subscriptions-old/view/subscription_view.html:182
+#: templates/subscriptions/view/subscription_view.html:113
+#: templates/subscriptions/view/subscription_view.html:187
+msgid "date from"
+msgstr "من تاريخ"
+
+#: templates/subscriptions-old/view/subscription_view.html:130
+#: templates/subscriptions/view/subscription_view.html:135
+msgid "booking status"
+msgstr "حالة الحجز"
+
+#: templates/subscriptions-old/view/subscription_view.html:133
+#: templates/subscriptions/view/subscription_view.html:138
+msgid "yes"
+msgstr "نعم"
+
+#: templates/subscriptions-old/view/subscription_view.html:135
+#: templates/subscriptions/view/subscription_view.html:140
+msgid "no"
+msgstr "لا"
+
+#: templates/subscriptions-old/view/subscription_view.html:141
+#: templates/subscriptions/view/subscription_view.html:146
+msgid "gender type"
+msgstr "الجنس"
+
+#: templates/subscriptions-old/view/subscription_view.html:158
+#: templates/subscriptions/view/subscription_view.html:163
+msgid "valid until"
+msgstr "صالح حتى"
+
+#: templates/subscriptions-old/view/subscription_view.html:183
+#: templates/subscriptions/view/subscription_view.html:188
+msgid "date to"
+msgstr "حتى تاريخ"
+
+#: templates/subscriptions-old/view/subscription_view.html:184
+#: templates/subscriptions/view/subscription_view.html:189
+msgid "plan"
+msgstr "الباقة"
+
+#: templates/subscriptions-old/view/subscription_view.html:186
+#: templates/subscriptions/view/subscription_view.html:191
+msgid "tax_value"
+msgstr "القيمة المضافة"
+
+#: templates/subscriptions-old/view/subscription_view.html:218
+#: templates/subscriptions/view/subscription_view.html:223
+msgid "pay now"
+msgstr "إدفع الآن"
+
+#: templates/subscriptions-old/view/subscription_view.html:229
+#: templates/subscriptions/view/subscription_view.html:234
+msgid "no subscriptions"
+msgstr "لاتوجد اشتراكات"
+
+#: templates/subscriptions-old/view/subscription_view.html:247
+#: templates/subscriptions/view/subscription_view.html:252
+msgid "payments"
+msgstr "المدفوعات"
+
+#: templates/subscriptions-old/view/subscription_view.html:336
+#: templates/subscriptions/view/subscription_view.html:365
+msgid "select a plan"
+msgstr "اختر الباقة"
+
+#: templates/subscriptions-old/view/subscription_view.html:342
+#: templates/subscriptions/view/subscription_view.html:366
+msgid "balance : "
+msgstr "المبلغ المتبقي"
+
+#: templates/subscriptions-old/view/subscription_view.html:355
+#: templates/subscriptions-old/view/subscription_view.html:358
+#: templates/subscriptions/view/subscription_view.html:366
+msgid "invalid amount"
+msgstr "القيمة غير صحيحة"
+
+#: templates/subscriptions/add/branch.html:93
+#: templates/subscriptions/update/branch.html:101
+msgid "set location on the map"
+msgstr "ابحث عن موقع ثم اضغط عليه في الخريطة لتحديده"
+
+#: templates/subscriptions/add/branch.html:94
+#: templates/subscriptions/update/branch.html:102
+msgid "search location"
+msgstr "ابحث عن الموقع"
+
+#: templates/subscriptions/add/cachier.html:27
+#: templates/subscriptions/add/cashier_new.html:27
+#: templates/subscriptions/add/index.html:99
+#: templates/subscriptions/add/manager.html:28
+#: templates/subscriptions/add/manager_new.html:27
+#, fuzzy
+#| msgid "phone number is wrong"
+msgid "phone number should start from 05"
+msgstr "رقم الجوال خاطئ"
+
+#: templates/subscriptions/update/branch.html:17
+#: templates/subscriptions/update/branch.html:93
+#: templates/subscriptions/update/salon.html:17
+#: templates/subscriptions/update/salon.html:66
+#, fuzzy
+#| msgid "Update"
+msgid "update"
+msgstr "تحديث"
+
+#: templates/subscriptions/view/invoice.html:234
+msgid "first logo IT"
+msgstr "مؤسسة شعارك الأول لتقنية المعلومات"
+
+#: templates/subscriptions/view/invoice.html:235
+msgid "CR"
+msgstr "رقم السجـــل التجـــاري"
+
+#: templates/subscriptions/view/invoice.html:336
+msgid "terms and conditions"
+msgstr "الشروط والأحكام"
+
+#: templates/subscriptions/view/invoice.html:339
+msgid "subscription valid for one year starting from invoice date"
+msgstr "مدة الإشتراك سنة من تاريخ الفاتورة"
+
+#: templates/subscriptions/view/invoice.html:342
+msgid "free support"
+msgstr "دعم فني مجاني خلال مدة الإشتراك"
+
+#: templates/subscriptions/view/invoice.html:345
+msgid "free updates"
+msgstr "تحديثات مجانية خلال مدة الإشتراك"
+
+#: templates/subscriptions/view/subscription_view.html:299
+#: templates/subscriptions/view/subscription_view.html:302
+msgid "update branch"
+msgstr "تحديث بيانات الفرع"
+
+#: templates/subscriptions/view/subscription_view.html:313
+#: templates/users/index.html:44
+msgid "salon manager"
+msgstr "مدير الصالون"
+
+#: templates/subscriptions/view/subscription_view.html:317
+#, fuzzy
+#| msgid "salon manager"
+msgid "add manager"
+msgstr "مدير الصالون"
+
+#: templates/subscriptions/view/subscription_view.html:322
+#: templates/users/index.html:45
+msgid "salon cashier"
+msgstr "كاشير"
+
+#: templates/subscriptions/view/subscription_view.html:326
+#, fuzzy
+#| msgid "salon cashier"
+msgid "add cashier"
+msgstr "كاشير"
+
+#: templates/taxable_general_expenses/create.html:9
+msgid "New taxable general expense invoice"
+msgstr "فاتورة مصاريف عمومية خاضعة للضريبة"
+
+#: templates/taxable_general_expenses/create.html:12
+#: templates/untaxable_general_expenses/create.html:12
+msgid "choose item"
+msgstr "اختر البند"
+
+#: templates/taxable_general_expenses/create.html:18
+#: templates/untaxable_general_expenses/create.html:18
+msgid "choose service provider"
+msgstr "اختر مقدم الخدمة"
+
+#: templates/taxable_general_expenses/create.html:24
+#: templates/untaxable_general_expenses/create.html:24
+msgid "Add new"
+msgstr "أضف جديد"
+
+#: templates/taxable_general_expenses/delete_confirm.html:9
+#: templates/untaxable_general_expenses/delete_confirm.html:9
+msgid "Are you sure you want to delete the invoice "
+msgstr "هل أنت متأكد من رغبتك في حذف الفاتورة "
+
+#: templates/taxable_general_expenses/index.html:9
+msgid "taxable general expenses"
+msgstr "المصاريف العمومية الخاضعة للضريبة"
+
+#: templates/taxable_general_expenses/index.html:30
+#: templates/untaxable_general_expenses/index.html:30
+msgid "service provider"
+msgstr "مقدم الخدمة"
+
+#: templates/taxable_general_expenses/index.html:31
+msgid "total execluding vat"
+msgstr "الإجمالي بدون الضريبة"
+
+#: templates/tenant_ai/_chat_input.html:10
+msgid ""
+"Ask something like: “Total sales last week” or “Best performing employee "
+"this month.”"
+msgstr "اسأل عن أي شيء مثل: مجموع مبيعات الأسبوع الماضي أو الموظف الأفضل أداءً"
+
+#: templates/tenant_ai/_chat_messages.html:50
+#: templates/tenant_ai/_chat_messages.html:55
+msgid "Start a conversation by asking a question about your data"
+msgstr "المحلّل الذكي جاهز للإجابة على أسئلتك حول الفرع"
+
+#: templates/tenant_ai/chat.html:13
+msgid "Ask AI Agent"
+msgstr "اسأل محلّل سِرب الذكي"
+
+#: templates/tenant_ai/chat.html:17
+msgid "Ask about sales, employees, shifts, products, and more."
+msgstr "إسأل عن المبيعات، الموظفين، المنتجات والخدمات والكثير..."
+
+#: templates/tenant_ai/chat.html:21
+msgid "New Conversation"
+msgstr "محادثة جديدة"
+
+#: templates/tenant_ai/chat.html:168
+msgid "Starting a new conversation..."
+msgstr "جاري بدء محادثة جديدة..."
+
+#: templates/tenant_ai/chat.html:182
+msgid "Failed to create session"
+msgstr "فشل إنشاء الجلسة"
+
+#: templates/tenant_ai/chat.html:189
+msgid "New conversation started. Ask your first question about your salon data"
+msgstr "بدأت المحادثة"
+
+#: templates/tenant_ai/chat.html:194
+msgid "Could not start a new conversation. Please try again"
+msgstr "فشل بدء المحادثة، الرجاء المحاولة مجدداً"
+
+#: templates/tenant_ai/chat.html:206
+msgid "Thinking..."
+msgstr "جاري التفكير..."
+
+#: templates/tenant_ai/chat.html:226
+msgid "Something went wrong"
+msgstr "حدث خطأ ما"
+
+#: templates/tenant_ai/chat.html:245
+msgid "Network or server error. Please try again."
+msgstr "مشكلة في الشبكة أو السيرفر، الرجاء المحاولة مجدداً"
+
+#: templates/tenant_ai/chat.html:298
+msgid "Start a conversation"
+msgstr "ابدأ محادثة جديدة"
+
+#: templates/untaxable_general_expenses/create.html:9
+msgid "New untaxable general expense invoice"
+msgstr "فاتورة مصاريف عمومية غير خاضعة للضريبة"
+
+#: templates/untaxable_general_expenses/index.html:9
+msgid "untaxable general expenses"
+msgstr "المصاريف العمومية الغير خاضعة للضريبة"
+
+#: templates/users/create.html:9
+msgid "New user"
+msgstr "مستخدم جديد"
+
+#: templates/users/index.html:30
+msgid "type"
+msgstr "النوع"
+
+#: templates/users/update.html:19
+msgid "Update user"
+msgstr "تحديث بيانات المستخدم"
+
+#: templates/users/update.html:22
+msgid "cashier role"
+msgstr "كاشيــر"
+
+#: templates/users/update.html:25
+msgid "salon manager role"
+msgstr "مدير الصالون"
+
+#: templates/whatsapp_app/config_form.html:11
+msgid "WhatsApp Cloud API"
+msgstr "ربط واتساب الأعمال"
+
+#: templates/whatsapp_app/config_form.html:12
+msgid "Configure your WhatsApp Business API settings"
+msgstr "قم بتهيئة وإعداد حساب واتساب أعمال"
+
+#: templates/whatsapp_app/config_form.html:19
+msgid "Business ID (WABA ID)"
+msgstr "معرف الحساب (WABA ID)"
+
+#: templates/whatsapp_app/config_form.html:24 whatsapp_app/forms.py:25
+msgid "Phone Number ID"
+msgstr "معرف رقم الجوال (Phone Number ID)"
+
+#: templates/whatsapp_app/config_form.html:29 whatsapp_app/forms.py:29
+msgid "Access Token"
+msgstr "رمز الوصول (Access Token)"
+
+#: templates/whatsapp_app/config_form.html:34
+msgid "Verify Token"
+msgstr "رمز التحقق (Verify Token)"
+
+#: templates/whatsapp_app/config_form.html:41
+msgid "Activate WhatsApp Integration"
+msgstr "تفعيل ربط الواتساب"
+
+#: templates/whatsapp_app/send_test_message.html:13
+msgid "Select customers and send them a WhatsApp message."
+msgstr "اختر مجموعة العملاء المراد إرسال الرسالة إليهم"
+
+#: templates/whatsapp_app/send_test_message.html:25
+msgid "Select one or more customers to send this message to."
+msgstr "اختر عميل أو أكثر لإرسال الرسالة لهم"
+
+#: templates/whatsapp_app/send_test_message.html:40 whatsapp_app/forms.py:176
+msgid "Message"
+msgstr "محتوى الرسالة"
+
+#: templates/whatsapp_app/send_test_message.html:43
+msgid "This text will be sent using your predefined WhatsApp template."
+msgstr ""
+"تأكد من أنك لديك قالب رسائل من النوع النصي باسم text_message في حساب Meta "
+"developer الخاص بك"
+
+#: templates/whatsapp_app/template_create.html:10
+msgid "WhatsApp Cloud API is not configured"
+msgstr "حساب واتساب الأعمال غير جاهز"
+
+#: templates/whatsapp_app/template_create.html:12
+msgid ""
+"Please configure your WhatsApp Cloud API settings before creating templates."
+msgstr "يرجى إعداد واجهة واتساب السحابية قبل أن تتمكن من إنشاء القوالب."
+
+#: templates/whatsapp_app/template_create.html:18
+msgid "Config Whatsapp Business Now"
+msgstr "تهيئة واتساب للأعمال الآن"
+
+#: templates/whatsapp_app/template_create.html:24
+msgid "Create WhatsApp Template"
+msgstr "إنشاء قالب رسائل واتساب"
+
+#: templates/whatsapp_app/template_create.html:25
+msgid "Add a new WhatsApp template for this salon"
+msgstr "إضافة قالب واتساب جديد لهذا الصالون"
+
+#: templates/whatsapp_app/template_create.html:32
+msgid "Template Name"
+msgstr "اسم القالب"
+
+#: templates/whatsapp_app/template_create.html:37
+msgid "Language Code"
+msgstr "رمز اللغة (ar, en_US)"
+
+#: templates/whatsapp_app/template_create.html:42
+msgid "Category"
+msgstr "النوع"
+
+#: templates/whatsapp_app/template_create.html:47
+msgid "Template Body"
+msgstr "محتوى الرسالة"
+
+#: templates/whatsapp_app/template_create.html:53
+msgid "Create Template"
+msgstr "إنشاء قالب رسائل"
+
+#: whatsapp_app/forms.py:21
+msgid "WhatsApp Business Account ID (WABA ID)"
+msgstr "معرّف حساب واتساب للأعمال (WABA ID)"
+
+#: whatsapp_app/forms.py:34
+msgid "Webhook Verify Token"
+msgstr "رمز التحقق الخاص بـ Webhook"
+
+#: whatsapp_app/forms.py:54
+msgid "Template Name (e.g. appointment_reminder)"
+msgstr "اسم قالب الرسالة (مثال: appointment_reminder)"
+
+#: whatsapp_app/forms.py:58
+msgid "Language Code (e.g. ar, en_US)"
+msgstr "رمز اللغة (مثال: ar، en_US)"
+
+#: whatsapp_app/forms.py:66
+msgid "Template body with placeholders like {{1}}, {{2}}, ..."
+msgstr "نص القالب مع حقول قابلة للاستبدال مثل {{1}}، {{2}}، ..."
+
+#: whatsapp_app/forms.py:98
+msgid "A template with this name and language already exists for this salon."
+msgstr "تم إنشاء قالب بهذا الاسم واللغة مسبقًا لهذا الصالون"
+
+#: whatsapp_app/forms.py:107
+msgid "Recipient phone (with country code)"
+msgstr "هاتف المستلم (مع كود الدولة)"
+
+#: whatsapp_app/forms.py:111
+msgid "e.g. 9665XXXXXXXX"
+msgstr "مثال: 9665XXXXXXXX"
+
+#: whatsapp_app/forms.py:117
+msgid "Template"
+msgstr "القالب"
+
+#: whatsapp_app/forms.py:126
+msgid "{{1}}"
+msgstr "{{1}}"
+
+#: whatsapp_app/forms.py:129
+msgid "Value for {{1}}"
+msgstr "القيمة لـ {{1}}"
+
+#: whatsapp_app/forms.py:134
+msgid "{{2}}"
+msgstr ""
+
+#: whatsapp_app/forms.py:137
+msgid "Value for {{2}}"
+msgstr "القيمة لـ {{2}}"
+
+#: whatsapp_app/forms.py:142
+msgid "{{3}}"
+msgstr ""
+
+#: whatsapp_app/forms.py:145
+msgid "Value for {{3}}"
+msgstr "القيمة لـ {{3}}"
+
+#: whatsapp_app/forms.py:150
+msgid "{{4}}"
+msgstr ""
+
+#: whatsapp_app/forms.py:153
+msgid "Value for {{4}}"
+msgstr "القيمة لـ {{4}}"
+
+#: whatsapp_app/views.py:36
+msgid "WhatsApp Cloud API configuration saved."
+msgstr "تم حفظ إعدادات واتساب أعمال"
+
+#: whatsapp_app/views.py:82
+msgid "Template created successfully in WhatsApp Cloud API."
+msgstr "تم إنشاء القالب بنجاح في منصة واتساب السحابية"
+
+#: whatsapp_app/views.py:84
+msgid "Template saved locally but failed to create in WhatsApp Cloud API: "
+msgstr "تم إنشاء القالب ولكن فشل إنشاؤه في منصة واتساب السحابية"
+
+#: whatsapp_app/views.py:107
+msgid "WhatsApp Cloud API configuration is missing or inactive."
+msgstr "إعدادات واتساب الأعمال غير موجودة أو غير نشطة"
+
+#: whatsapp_app/views.py:113
+msgid "Branch not selected."
+msgstr ""
+
+#: whatsapp_app/views.py:145
+#, fuzzy
+#| msgid "Message queued to"
+msgid "Message queued for "
+msgstr "جاري إرسال الرسالة إلى"
+
+#: whatsapp_app/views.py:145
+#, fuzzy
+#| msgid "customers"
+msgid " customers"
+msgstr "العملاء"
+
+#~ msgid "Order created successfully"
+#~ msgstr "تم إنشاء الفاتورة بنجاح"
+
+#~ msgid "Templates"
+#~ msgstr "قوالب الرسائل"
+
+#~ msgid "Recipient Phone Number"
+#~ msgstr "رقم جوال المستلم"
+
+#~ msgid "Template Variables"
+#~ msgstr "متغيرات القالب"
+
+#~ msgid "new user ? "
+#~ msgstr "ليس لديك حساب؟"
+
+#~ msgid "Register here"
+#~ msgstr "قم بالتسجيل"
+
+#~ msgid "days_report_from"
+#~ msgstr "تقرير_اليوميات_من"
+
+#~ msgid "sales_report_from"
+#~ msgstr "تقرير_المبيعات_من"
+
+#~ msgid "total_customers"
+#~ msgstr "عدد العملاء المسجلين"
+
+#, fuzzy
+#~| msgid "total sales"
+#~ msgid "total sale"
+#~ msgstr "إجمالي المبيعات"
+
+#~ msgid "Subscription dates"
+#~ msgstr "حدد تاريخ البداية والنهاية للاشتراك"
+
+#~ msgid "to date"
+#~ msgstr "إلى تاريخ"
+
+#~ msgid "go back"
+#~ msgstr "رجوع"
+
+#~ msgid "current subscription"
+#~ msgstr "الاشتراك الحالي"
+
+#, fuzzy
+#~| msgid "statement"
+#~ msgid "statemnt"
+#~ msgstr "البيان"
+
+#, fuzzy
+#~| msgid "Update"
+#~ msgid "Uppdate"
+#~ msgstr "تحديث"
+
+#~ msgid "day target commissions reckoning"
+#~ msgstr "تصفية عمولات مجموع الدخل اليومي"
+
+#~ msgid "day target commissions"
+#~ msgstr "عمولات مجموع الدخل اليومي"
+
+#~ msgid "no invoices for this employee today"
+#~ msgstr "لاتوجد فواتير لهذا الموظف اليوم"
+
+#, fuzzy
+#~| msgid "day target commissions"
+#~ msgid "target commission"
+#~ msgstr "عمولات مجموع الدخل اليومي"
+
+#~ msgid "target commissions reckoning"
+#~ msgstr "إقفال حسابات عمولات الدخل اليومي"
+
+#~ msgid "Enter a name for the customer"
+#~ msgstr "ادخل اسم العميل"
+
+#~ msgid "choose another salon"
+#~ msgstr "اختر صالون آخر"
+
+#~ msgid "choose a date"
+#~ msgstr "اختر التاريخ"
+
+#~ msgid "choose a branch"
+#~ msgstr "اختر الفرع"
+
+#~ msgid "choose services"
+#~ msgstr "اختر الخدمة"
+
+#~ msgid "choose time slots"
+#~ msgstr "اختر الوقت"
+
+#~ msgid "employee gets only a commission"
+#~ msgstr "عمولة فقط"
+
+#~ msgid "employee gets only a salary"
+#~ msgstr "راتب فقط"
+
+#~ msgid "employee gets salary and commission"
+#~ msgstr "راتب وعمولة"
+
+#~ msgid "Faotarah"
+#~ msgstr "فوترة"
+
+#~ msgid "show report"
+#~ msgstr "عرض التقرير"
+
+#~ msgid "deduction added successfully"
+#~ msgstr "تم إضافة الخصم بنجاح"
+
+#~ msgid "deduction deleted successfully"
+#~ msgstr "تم حذف الخصم بنجاح"
+
+#~ msgid "advance added successfully"
+#~ msgstr "تم إضافة السلفة بنجاح"
+
+#~ msgid "advance deleted successfully"
+#~ msgstr "تم حذف السلفة بنجاح"
+
+#~ msgid "Reckoning has been saved successfully"
+#~ msgstr "تم حفظ التصفية بنجاح"
+
+#~ msgid ""
+#~ "Reckoning has been saved successfully, you can see changes in branch "
+#~ "credit and employee credit reports"
+#~ msgstr "تم حفظ التصفية بنجاح"
+
+#~ msgid "you have successfully add amount to cashier cash"
+#~ msgstr "تم إيداع المبلغ في رصيد الكاشير بنجاح"
+
+#~ msgid "group"
+#~ msgstr "مجموعة المستخدم"
+
+#~ msgid "you are not allowed to visit this page"
+#~ msgstr "ليس لديك الصلاحيات لزيارة هذه الصفحة"
+
+#~ msgid "services sales overview"
+#~ msgstr "ملخص مبيعات الخدمات"
+
+#~ msgid "Salary"
+#~ msgstr "الراتب"
+
+#~ msgid "beard shave"
+#~ msgstr "حلاقة دقن"
+
+#~ msgid "beard fix"
+#~ msgstr "تحديد دقن"
+
+#~ msgid "hair shave"
+#~ msgstr "حلاقة شعر"
+
+#~ msgid "beard dye"
+#~ msgstr "صبغة دقن"
+
+#~ msgid "hair dye"
+#~ msgstr "صبغة شعر"
+
+#~ msgid "hair wash"
+#~ msgstr "غسيل شعر"
+
+#~ msgid "nose patch"
+#~ msgstr "لصقة أنف"
+
+#~ msgid "oil bath"
+#~ msgstr "حمام زيت"
+
+#~ msgid "straightener"
+#~ msgstr "فرد شعر"
+
+#~ msgid "facial hair removal with wick"
+#~ msgstr "إزالة شعر الوجه بالفتلة"
+
+#~ msgid "facial hair removal with wax"
+#~ msgstr "إزالة شعر الوجه بالشمع"
+
+#~ msgid "ears and nose hair removal with wax"
+#~ msgstr "إزالة شعر الأذنين والأنف بالشمع"
+
+#~ msgid "face ears and nose hair removal with wax"
+#~ msgstr "إزالة شعر الوجه والأذنين والأنف بالشمع"
+
+#~ msgid "cleaning and cutting toenails"
+#~ msgstr "قص وتنظيف أظافر الأرجل"
+
+#~ msgid "cleaning and cutting fingernails"
+#~ msgstr "قص وتنظيف أظافر اليدين"
+
+#~ msgid "cleaning and cutting nails"
+#~ msgstr "قص وتنظيف أظافر الأيدي والأرجل"
+
+#~ msgid "normal face skin cleaning"
+#~ msgstr "تنظيف بشرة عادي"
+
+#~ msgid "full face skin cleaning"
+#~ msgstr "تنظيف بشرة كامل"
+
+#~ msgid "VIP skin cleaning"
+#~ msgstr "تنظيف بشرة VIP"
+
+#~ msgid "short hair protein"
+#~ msgstr "بروتين شعر قصير"
+
+#~ msgid "medium hair protein"
+#~ msgstr "بروتين شعر متوسط"
+
+#~ msgid "long hair protein"
+#~ msgstr "بروتين شعر طويل"
+
+#~ msgid "short hair creatine"
+#~ msgstr "كرياتين شعر قصير"
+
+#~ msgid "medium hair creatine"
+#~ msgstr "كرياتين شعر متوسط"
+
+#~ msgid "long hair creatine"
+#~ msgstr "كرياتين شعر طويل"
+
+#~ msgid "charcoal mask"
+#~ msgstr "قناع فحم"
+
+#~ msgid "baby hair cut"
+#~ msgstr "حلاقة شعر للطفل"
+
+#~ msgid "purchase_date"
+#~ msgstr "تاريخ الشراء"
+
+#~ msgid "purchase added successfully"
+#~ msgstr "تم إضافة فاتورة شراء بنجاح"
+
+#~ msgid "purchase updated successfully"
+#~ msgstr "تم تعديل فاتورة الشراء بنجاح"
+
+#~ msgid "purchase deleted successfully"
+#~ msgstr "تم حذف فاتورة الشراء بنجاح"
+
+#~ msgid "monthly target based commission"
+#~ msgstr "عمولة تعتمد على الدخل الشهري"
+
+#~ msgid "order saved successfully"
+#~ msgstr "تم إضافة الطلب بنجاح"
+
+#~ msgid "total_orders"
+#~ msgstr "مجموع الطلبات"
+
+#~ msgid "order_id"
+#~ msgstr "رقم الطلب"

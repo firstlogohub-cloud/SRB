@@ -1,0 +1,226 @@
+{% load static %}
+{% load i18n %}
+{% load mathfilters %}
+{% load qr_code %}
+<!DOCTYPE html>
+<html xml:lang="ar">
+<head>
+	<title></title>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+</head>
+<style>
+      @font-face {font-family: MyRightToLeftFont; src: url("/home/srbappcom/mysalon/static/fonts/alfont_com_AlFont_com_helveticaneueltarabicroman1.ttf")} 
+     /*@font-face {font-family: MyRightToLeftFont; src: url("E:/faotarah/mysalon/static/fonts/alfont_com_AlFont_com_helveticaneueltarabicroman1.ttf")}*/
+
+  table,div.arabic,.arabic,th.arabic,p{
+    font-family: MyRightToLeftFont !important;
+  }
+  @media print {
+    * {page-break-before: avoid;}
+    * { margin: 0 !important; padding: 0 !important; }
+      @page {
+    size: 58mm auto portrait;
+    margin-top:0px !important;
+    padding-top:0px !important;
+    margin-bottom:0px !important;
+    padding-bottom:0px !important;
+    margin:0px auto !important;
+    padding:0px !important;
+    }
+  }
+div{
+  font-size: 10pt;
+}
+th{
+  background-color:#f0f0f0;
+  padding-bottom: 2px;
+  padding-right: 2px;
+  padding-left: 2px;
+}
+tr{
+  padding-right: 2px;
+  padding-left: 2px; 
+}
+body{
+    margin:0 !important;
+    padding:0 !important;
+}
+  </style>
+<body style="text-align: center;">
+<div style="text-align: center;width:219px !important;max-width:219px;">
+	<img src="{{ request.session.salon_logo }}" style="width:120px;">
+  <div><pdf:language name="arabic"/></div>
+	<div class="arabic" style="font-size:10pt;">
+  {% if order.invoice_type == "383" %}
+  إشعار مدين
+  {% endif %}
+  {% if order.invoice_type == "388" %}
+  فاتورة ضريبية مبسطة
+  {% endif %}
+  {% if order.invoice_type == "381" %}
+  إشعار دائن
+  {% endif %}
+
+  </div>
+	<div style="font-size:10pt">
+  {% if order.invoice_type == "383" %}
+  Debit Note
+  {% endif %}
+  {% if order.invoice_type == "388" %}
+  Simplified Tax Invoice
+  {% endif %}
+  {% if order.invoice_type == "381" %}
+  Credit Note
+  {% endif %}
+  </div>
+	<div style="font-size:10pt">{{order.branch.name}}</div>
+	<div style="font-size:10pt">--------</div>
+	<div style="font-size:10pt">{{order.branch.location}}</div>
+  <hr color="#ededed">
+<table style="margin:20px auto;">
+	<tr>
+		<td style="text-align:left">Invoice number</td>
+		<td>{{order.invoice_no}}</td>
+		<td class="arabic" style="text-align:right;">رقم الفاتورة</td>
+	</tr>
+  {%if order.order_number %}
+  <tr>
+		<td style="text-align:left">Order number</td>
+		<td><b>{{order.order_number}}</b></td>
+		<td class="arabic" style="text-align:right;">رقم الطلب</td>
+	</tr>
+  {%endif%}
+	<tr>
+		<td style="text-align:left">Invoice issue date</td>
+		<td>{{order.date_created}}</td>
+		<td class="arabic" style="text-align:right;">تاريخ اصدار الفاتورة</td>
+	</tr>
+  {% if order.invoice_type == "383" or order.invoice_type == "381" %}
+  <tr>
+		<td style="text-align:left">Original Invoice number</td>
+		<td>{{order.related_invoice.invoice_no}}</td>
+		<td class="arabic" style="text-align:right;">رقم الفاتورة الأصلية</td>
+	</tr>
+  	<tr>
+		<td style="text-align:left">Original Invoice issue date</td>
+		<td>{{order.related_invoice.date_created}}</td>
+		<td class="arabic" style="text-align:right;">تاريخ اصدار الفاتورة الأصلية</td>
+	</tr>
+  {% endif %}
+	<tr>
+		<td style="text-align:left">Tax number</td>
+		<td>{{order.salon.tax_number}}</td>
+		<td class="arabic" style="text-align:right;">الرقم الضريبي</td>
+	</tr>
+		<tr>
+		<td style="text-align:left">Cashier name</td>
+		<td>{{cashier_name}}</td>
+		<td class="arabic" style="text-align:right;">اسم الكاشير</td>
+	</tr>
+	<tr>
+		<td style="text-align:left">Employee name</td>
+		<td>
+		   {{order.employee.name}}
+		</td>
+		<td class="arabic" style="text-align:right;">اسم الموظف</td>
+	</tr>
+		<tr>
+		<td style="text-align:left">Customer</td>
+		<td>
+		   {{order.customer.name}}
+		</td>
+		<td class="arabic" style="text-align:right;">اسم العميل</td>
+	</tr>
+		<tr>
+		<td style="text-align:left">payment method</td>
+		<td>
+		   {% translate order.payment_method %}
+		</td>
+		<td class="arabic" style="text-align:right;">طريقة الدفع</td>
+	</tr>
+</table>
+<hr color="#ededed">
+<table style="margin:20px auto;width:100%">
+	<tr>
+    <th style="text-align:left">السعر / Price</th>
+    <th>الكمية / Qty</th>
+    <th style="text-align:right">الصنف / Item</th>
+  </tr>
+  {% for item in order.orderproduct_set.all %}
+  <tr>
+  	<td style="text-align:left">{{item.sale_price}}</td>
+  	<td>{{item.quantity}}</td>
+  	<td style="text-align:right">{{item.product_name}}</td>
+  </tr>
+  {% endfor %}
+
+  {% for item in order.orderservice_set.all %}
+  <tr>
+  	<td style="text-align:left">{{item.sale_price|mul:item.quantity}}</td>
+  	<td>{{item.quantity}}</td>
+  	<td style="text-align:right">{{ item.service.name }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<hr color="#ededed">
+<table style="margin:20px auto;width:100%">
+  <tr>
+    <!-- <td style="text-align:left">{{order.total|sub:order.tips}}</td> -->
+    <td style="text-align:left">{{services_total}}</td>
+    <td style="text-align:right">Sub total / المجموع الفرعي</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">{{order.discount}}</td>
+    <!-- <td style="text-align:left">{{total_no_vat_no_discount|sub:order.tips|sub:order.discount}}</td> -->
+    <td style="text-align:right">Discount / مبلغ الخصم</td>
+  </tr>
+  {% if order.vat_amount > 0%}
+   <tr>
+    <td style="text-align:left">
+        {% if order.discount > 0 %}
+        {{services_total|sub:order.vat_amount}}
+        {%else%}
+        {{services_total}}
+        {%endif%}
+        </td>
+    <td style="text-align:right">
+        total after discount / الإجمالي الخاضغ للضريبة
+        </td>
+  </tr>
+  {%endif%}
+  <tr>
+    <td style="text-align:left">{{ order.vat_amount }}</td>
+    <td style="text-align:right">VAT / ضريبة القيمة المضافة</td>
+  </tr>
+
+  <tr>
+    <td style="text-align:left">{{order.tips}}</td>
+    <td style="text-align:right">Tips / مكافأة من العميل</td>
+  </tr>
+
+
+
+  <tr>
+    <td style="text-align:left">{{order.total}}</td>
+    <td style="text-align:right">Total / الإجمالي النهائي</td>
+  </tr>
+</table>
+<hr color="#ededed">
+<!-- <pdf:barcode value="6540 65406540 54056 45640" type="code128" humanreadable="1"/> -->
+<div class="arabic" style="width:100%;text-align:center;">نشكر لكم زيارتكم لنا !</div>
+<div style="width:100%;text-align:center;">Thanks for your visit !</div>
+<br>
+<div style="width:100%;text-align:center;">{% qr_from_text base_tlv size=2 border=1 image_format="png" error_correction="L" %}</div>
+</div>
+<script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+<script>
+      $(document).ready(function(){
+          console.log('{{ MEDIA_URL }}/{{order.salon.logo}}')
+        window.print();
+        // $("#print-frame").remove();
+        
+    });
+</script>
+
+</body>
+</html>

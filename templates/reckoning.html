@@ -1,0 +1,288 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load mathfilters %}
+{% block content %}
+<style>
+    /* #progresses_paginate{
+        position: absolute;
+    left: 10px;
+    right: 10px;
+    }
+    #progresses_filter{
+        position: absolute;
+    left: 10px;
+    } */
+</style>
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+         <h3 class="" style="display: inline-block;">{% trans "reckoning" %}</h3>
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+          {% if shifts %}
+          <form action="{% url 'reckoning' %}" method="POST" style="display: -webkit-box;">
+            {% csrf_token %}
+
+            <p class="new px-3">{% trans "from shift" %}</p>
+            <select name="from_shift" id="from">
+              {% for shift in shifts %}
+                <option value="{{ shift.id }}">{{ shift.start_at }}</option>
+                {% endfor %}
+            </select>
+
+            <p class="new px-3">{% trans "to shift" %}</p>
+            <select name="to_shift" id="to">
+              {% for shift in shifts %}
+                <option value="{{ shift.id }}">{{ shift.start_at }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" style="line-height: 1.4;margin-right: 10px;margin-left: 10px;"><i class="fa fa-filter" aria-hidden="true"></i> {% trans "search" %}</button>
+        </form>
+        {%endif%}
+            <form action="{% url 'create_reckoning' %}" method="POST" id="commission_reckoning_form">
+                    {% csrf_token %}
+              <input type="hidden" name="from" value="{{ from_shift.id }}"/>
+              <input type="hidden" name="to" value="{{ to_shift.id }}"/>
+              <input type="hidden" name="cashier_amount_result" value="{{last_branch_credit}}"/>
+          <div class="table-responsive p-0">
+            {% if commissions %}
+            <table class="table-striped table-hover table align-items-center mb-0 table-responsive" id="reckoning">
+              <thead>
+                <tr>
+                  <th class=" text-uppercase text-xs">{% trans "Name" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "dues" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "dues_cut" %}</th>
+                  <th class="text-uppercase text-xs ps-2">{% trans "statement" %}</th>
+                  <th class="text-uppercase text-xs ps-2">{% trans "total" %}</th>
+                  <!-- <th class=" text-uppercase text-xs">{% trans "amount to pay" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "remaining" %}</th> -->
+                </tr>
+              </thead>
+              <tbody>
+{% for employee in employees %}
+
+<tr>
+    
+
+    <td>
+      {% for commission in commissions %}
+      {% if commission.employee == employee.id %}
+        <p class="text-xs mb-0">{{employee.name}}</p>
+        <input type="hidden" name="employees[]" value="{{ employee.id }}">
+        {%endif%}
+        {%endfor%}
+      </td>
+      {% for commission in commissions %}
+      {% if commission.employee == employee.id %}
+      <td>
+
+        <p class="due-{{employee.id}} text-xs mb-0">{% if commission.total_remaining %}{{ commission.total_remaining|floatformat }}{%else%}0{%endif%}</p>
+        <input type="hidden" name="dues[]" value="{% if commission.total_remaining %}{{ commission.total_remaining|floatformat }}{%else%}0{%endif%}">
+
+    </td>
+    <td>
+        <p class="text-xs mb-0"><input type="number" name="deductions[]" min="0" step=".01" value="" id="deduction-{{employee.id}}" data-id="{{employee.id}}" class="deduction-input form-control" ></p>
+    </td>
+    {% endif %}
+    {% endfor %}
+    <td>
+      {% for commission in commissions %}
+      {% if commission.employee == employee.id %}
+      <p class="text-xs mb-0">
+        <select name="statements[]" id="statement-{{employee.id}}" class="form-control">
+          <option value="-">-</option>
+            <option value="take deduction">{% trans "take deduction" %}
+               {%for d in total_deductions%}
+               {%if d.employee == employee.id%}
+               {%for t in total_took_deductions%}
+               {% if t.employee == employee.id %}
+                ({% trans "remaining" %}: {{d.total|sub:t.total}})
+               {%endif%}
+               {%endfor%}
+               {%endif%}
+               {%endfor%}
+            </option>
+            <option value="take advance">{% trans "take advance" %} 
+              {%for a in total_advances%}
+              {%if a.employee == employee.id%}
+              {%for t in total_took_advances%}
+              {% if t.employee == employee.id %}
+               ({% trans "remaining" %}: {{a.total|sub:t.total}})
+              {%endif%}
+              {%endfor%}
+              {%endif%}
+              {%endfor%}
+            </option>
+        </select>
+    </p>
+    {%endif%}
+    {%endfor%}
+    </td>
+    <td>
+        {% for commission in commissions %}
+        {% if commission.employee == employee.id %}
+        <p class="total-{{employee.id}} text-xs mb-0">{{ commission.total_remaining|floatformat }}</p>
+        <input type="hidden" name="totals[]" class="total-{{employee.id}}" value="{{ commission.total_remaining|floatformat }}">
+        {% endif %}
+        {% endfor %}
+      </td>
+          <!-- <td>
+        <p class="text-xs mb-0"><input type="number" min="0" step=".01" value="0" name="amounts_to_pay[]" id="amount_to_pay-{{employee.id}}" data-id="{{employee.id}}" class="amount_to_pay-input form-control" /></p>
+      </td> -->
+      <!-- <td>
+        {% for commission in commissions %}
+        {% if commission.employee == employee.id %}
+        <p class="remaining-{{employee.id}} text-xs mb-0">{{ commission.total_remaining }}</p>
+        <input type="hidden" name="remainings[]" class="remaining-{{employee.id}}" value="{{ commission.total_remaining }}">
+        {% endif %}
+        {% endfor %}
+      </td> -->
+
+  </tr>
+
+{% endfor %}
+</tbody>
+</table>
+<button type="button" onclick="confirm_modal()" class="btn bg-gradient-info mb-0 mt-5"><i class="fa fa-check" aria-hidden="true"></i>  {% trans 'save' %}</button>
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+
+  <!-- Modal confirm-->
+  <div class="modal fade" id="confirm" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="staticBackdropLabel" style="color: #000;font-weight: normal;">{% trans "confirmation" %}</h5>
+          <button type="button" id="close-btn" class="close" style="color:#000" onclick="closemodal()" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body" style="background-color: #f7f7f7;">
+          <p>{% trans "are you sure you want to save reckoning? if so, you cannot reopen last shift once you agree" %}</p>
+            <button type="button" id="commission_reckoning_btn" onclick="make_commission_reckoning()" style="width:150px;margin-bottom:10px;" class="btn btn-primary">{% trans "agree" %}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Modal end-->
+  <script>
+    function confirm_modal(){
+      $('#confirm').modal('show');
+    }
+    function closemodal(){
+      $('#confirm').modal('hide');
+    }
+  </script>
+
+<div class="row">
+  <div class="col-12">
+    <div id="result" style="text-align: center;background:#ffecec;padding: 10px;display: none;"></div>
+  </div>
+
+</div>
+
+{% if messages %}
+{% for message in messages %}
+<input type="hidden" id="print-url" data-url="{% url 'print_reckoning' message %}" />
+<script>
+  const popupCenter = ({url, title, w, h}) => {
+    // Fixes dual-screen position                             Most browsers      Firefox
+    const dualScreenLeft = window.screenLeft !==  undefined ? window.screenLeft : window.screenX;
+    const dualScreenTop = window.screenTop !==  undefined   ? window.screenTop  : window.screenY;
+
+    const width = window.innerWidth ? window.innerWidth : document.documentElement.clientWidth ? document.documentElement.clientWidth : screen.width;
+    const height = window.innerHeight ? window.innerHeight : document.documentElement.clientHeight ? document.documentElement.clientHeight : screen.height;
+
+    const systemZoom = width / window.screen.availWidth;
+    const left = (width - w) / 2 / systemZoom + dualScreenLeft
+    const top = (height - h) / 2 / systemZoom + dualScreenTop
+    const newWindow = window.open(url, title, 
+      `
+      scrollbars=yes,
+      width=${w / systemZoom}, 
+      height=${h / systemZoom}, 
+      top=${top}, 
+      left=${left}
+      `
+    )
+
+    if (window.focus) newWindow.focus();
+}
+
+    $(document).ready(function(){
+    //         newwindow=window.open($("#invoice-url").attr("data-url"),'_blank','height=500,width=500');
+    // if (window.focus) {newwindow.focus()}
+    // return false;
+    popupCenter({url: $("#print-url").attr("data-url"), title: 'invoice', w: 500, h: 500}); 
+    });
+</script>
+{% endfor %}
+{% endif %}
+
+<script>
+    $(document).on('keyup change','.deduction-input', function() {
+        var employee_id = $(this).data('id');
+        var due =  parseFloat($("p.due-"+employee_id).html());
+        var deduction = parseFloat($(this).val());
+        var total_deductions=0;
+        // var amount_to_pay = parseFloat($("#amount_to_pay-"+employee_id).val());
+
+        if($(this).val() == ""){
+            $("p.total-"+employee_id).html(due);
+            $("input.total-"+employee_id).val(due);
+            // remaining = parseFloat(due - deduction - amount_to_pay)
+            // $("p.remaining-"+employee_id).html(remaining);
+            // $("input.remaining-"+employee_id).val(remaining);
+        }
+
+        else{
+        total = parseFloat(due - deduction)
+        // remaining = parseFloat(due - deduction - amount_to_pay)
+        $("p.total-"+employee_id).html(total);
+        $("input.total-"+employee_id).val(total);
+
+        // $("p.remaining-"+employee_id).html(remaining);
+        // $("input.remaining-"+employee_id).val(remaining);
+        }
+        $('.deduction-input').each(function(){
+          if($(this).val())
+          total_deductions+=parseFloat($(this).val())
+        });
+        result = parseFloat("{{last_branch_credit}}") + total_deductions
+        result = result.toFixed(2);
+        if (result>=0){
+        $('#result').show();
+        $('#result').html("{% trans 'the amount that will be deducted from cashier cash is: ' %}"+"&nbsp;&nbsp;<span class='text-xs mb-0  green-txt'>"+result+"</span>"+" {% trans 'SR' %} ");
+        $("input[name='cashier_amount_result']").val(result);
+        }
+
+        if (result<0){
+        $('#result').show();
+        $('#result').html("{% trans 'the amount that will be transfered to cashier cash is: ' %}"+"&nbsp;&nbsp;<span class='text-xs mb-0  red-txt'>"+result+"</span>");
+        $("input[name='cashier_amount_result']").val(result);
+        }
+    });
+
+</script>
+<script>
+  function make_commission_reckoning(){
+    $('#commission_reckoning_btn').prop('disabled', true);
+    $("#commission_reckoning_form").submit();
+  }
+  </script>
+
+{% endblock %}
+
+
+
+

@@ -1,0 +1,202 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+          <h3 class="" style="display: inline-block;">{% trans "cashier feeds" %}</h3>
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+          <div class="table-responsive p-0">
+           {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+              <span style="color:#fff">{{message}}</span>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                  <span aria-hidden="true" style="color:#fff">&times;</span>
+              </button>
+          </div>
+            {% endfor %}
+            {% endif %} 
+
+            {% if cashier_feeds %}
+            <table class="table-striped table-hover table align-items-center mb-0" id="cashier_feeds">
+              <thead>
+                <tr>
+                  <th class="text-uppercase text-xs">{% trans "date" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "start credit" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "amount" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "statement" %}</th>
+                  <th class="text-uppercase text-xs ps-2">{% trans "final_credit" %}</th>
+                  <th class=" text-uppercase text-xs"></th>
+
+                </tr>
+              </thead>
+              <tbody>
+{% for cashier_feed in page_obj %}
+<tr>
+    <td>
+      <p class="text-xs mb-0">{{cashier_feed.date_created|date:'Y-m-d'}}</p>
+    </td>
+      <td>
+        <p class="text-xs mb-0">{{cashier_feed.cashier_start_credit}}</p>
+      </td>
+      <td>
+        <p class="text-xs mb-0">{{cashier_feed.amount}}</p>
+      </td>
+      <td>
+        <p class="text-xs mb-0">{{cashier_feed.statement}}</p>
+      </td>
+      <td>
+        <p class="text-xs mb-0">{{cashier_feed.cashier_final_credit}}</p>
+      </td>
+      <td>
+        <a href="{% url 'print_cashier_feed' cashier_feed.id %}" class="btn btn-primary btn-sm" target="_blank"><i class="fa fa-file-pdf"></i> {% trans "print" %}</a>
+        <a href="{% url 'delete_cashier_feed' cashier_feed.id %}" class="btn btn-danger btn-sm" target="_blank"><i class="fa fa-trash"></i> {% trans "delete" %}</a>
+    </td>
+  </tr>
+{% endfor %}
+</tbody>
+</table>
+
+{% if page_obj %}
+<div class="pagination mt-3">
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                        {% trans "previous" %}
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">{% trans "previous" %}</span></li>
+            {% endif %}
+
+            {% if page_obj.number > 3 %}
+                <li class="page-item"><a class="page-link" href="?page=1">1</a></li>
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+                {% if num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+                    {% if num == page_obj.number %}
+                        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                    {% else %}
+                        <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.number < page_obj.paginator.num_pages|add:"-2" %}
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">
+                        {{ page_obj.paginator.num_pages }}
+                    </a>
+                </li>
+            {% endif %}
+
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+                        {% trans "next" %}
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">{% trans "next" %}</span></li>
+            {% endif %}
+
+        </ul>
+    </nav>
+</div>
+{% endif %}
+
+
+
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+{% if messages %}
+{% for message in messages %}
+{% if message.tags == "success"%}
+<input type="hidden" id="print-url" data-url="{% url 'print_cashier_feed' message %}" />
+<script>
+  const popupCenter = ({url, title, w, h}) => {
+    // Fixes dual-screen position                             Most browsers      Firefox
+    const dualScreenLeft = window.screenLeft !==  undefined ? window.screenLeft : window.screenX;
+    const dualScreenTop = window.screenTop !==  undefined   ? window.screenTop  : window.screenY;
+
+    const width = window.innerWidth ? window.innerWidth : document.documentElement.clientWidth ? document.documentElement.clientWidth : screen.width;
+    const height = window.innerHeight ? window.innerHeight : document.documentElement.clientHeight ? document.documentElement.clientHeight : screen.height;
+
+    const systemZoom = width / window.screen.availWidth;
+    const left = (width - w) / 2 / systemZoom + dualScreenLeft
+    const top = (height - h) / 2 / systemZoom + dualScreenTop
+    const newWindow = window.open(url, title, 
+      `
+      scrollbars=yes,
+      width=${w / systemZoom}, 
+      height=${h / systemZoom}, 
+      top=${top}, 
+      left=${left}
+      `
+    )
+
+    if (window.focus) newWindow.focus();
+}
+
+    $(document).ready(function(){
+    //         newwindow=window.open($("#invoice-url").attr("data-url"),'_blank','height=500,width=500');
+    // if (window.focus) {newwindow.focus()}
+    // return false;
+    popupCenter({url: $("#print-url").attr("data-url"), title: 'invoice', w: 500, h: 500}); 
+    });
+</script>
+{%endif%}
+{% endfor %}
+{% endif %}
+
+<script>
+  $(document).ready(function() {
+$('#cashier_feeds').DataTable({
+    paging: false,
+    info: false,
+    responsive: true,
+    dom: 'Blfrtip',
+    buttons: [
+        {
+            extend: 'excel',
+            title: 'Cashier_Feeds',
+            exportOptions: {
+                columns: [0,1,2,3]  // adjust based on your table columns
+            }
+        }
+    ],
+    language: {
+        search: '{% trans "search" %}',
+        paginate: {
+            previous: '{% trans "previous" %}',
+            next: '{% trans "next" %}'
+        }
+    }
+});
+
+
+} );
+</script>
+{% endblock %}
+
+
+
+

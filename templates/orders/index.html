@@ -1,0 +1,304 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load mathfilters %}
+{% block content %}
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+          <h3 class="" style="display: inline-block;">{% trans "orders" %}</h3>
+          <a href="{% url 'create_order' %}" class="btn bg-gradient-primary {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "Create invoice" %}</a>
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+          <!-- {% if messages %}
+          {% for message in messages %}
+          <div class="alert alert-info alert-dismissible fade show" role="alert">
+            <span style="color:#fff">{{message}}</span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true" style="color:#fff">&times;</span>
+            </button>
+        </div>
+          {% endfor %}
+          {% endif %} -->
+
+          {% if orders %}
+          <div class="table-responsive">
+          <table class="table-striped table-hover table align-items-center mb-0 display" id="orders">
+            <thead>
+              <tr>
+                
+                <th class="text-uppercase text-xs">{% trans "invoice_number" %}</th>
+                <th class="text-uppercase text-xs ps-2">{% trans "customer" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "employee" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "payment_method" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "invoice amount" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "discount_amount" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "vat" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "tips" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "tips_payment_method" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "total" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "employee_commission" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "branch_manager_commission" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "representative_employee_commission" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "date_created" %}</th>
+                <th class=" text-uppercase text-xs"></th>
+
+              </tr>
+            </thead>
+            <tbody>
+{% for order in page_obj %}
+<tr>
+
+
+  <td>
+      <p class="text-xs mb-0">{{order.invoice_no}}</p>
+  </td>
+  <td>
+    <p class="text-xs mb-0">{{order.customer.name}}</p>
+</td>
+<td>
+  <p class="text-xs mb-0">{{order.employee.name}}</p>
+</td>
+<td>
+  <p class="text-xs mb-0">{% translate order.payment_method %}</p>
+</td>
+<td>
+  <p class="text-xs mb-0">{{ order.total_ex_vat|sub:order.tips|addition:order.discount }}</p>
+</td>
+<td>
+  <p class="text-xs mb-0">{{order.discount}}</p>
+</td>
+<td>
+  <p class="text-xs mb-0">{{order.vat_amount}}</p>
+</td>
+<td>
+  <p class="text-xs mb-0">{{order.tips}}</p>
+</td>
+<td>
+  <p class="text-xs mb-0">
+    {% if order.tips > 0 %}
+    {% trans order.tips_payment_method %}
+    {%else%}
+    -
+    {%endif%}
+  </p>
+</td>
+<td>
+  <p class="text-xs mb-0">{{order.total}}</p>
+</td>
+<td>
+  <p class="text-xs mb-0">{{order.employee_commission}}</p>
+</td>
+<td>
+  <p class="text-xs mb-0">{{order.branch_manager_commission}}</p>
+</td>
+<td>
+  <p class="text-xs mb-0">{{order.representative_commission}}</p>
+</td>
+<td>
+  <p class="text-xs mb-0">{{order.date_created|date:'Y-m-d | h:i A'}}</p>
+</td>
+{% comment %} <td>
+        <!-- <a href="{% url 'get_print' order.id %}" class="btn bg-gradient-info btn-sm" target="_blank"><i class="fa fa-file-pdf"></i> {% trans "show order" %}</a> -->
+        <a href="#" onclick="openprint(this)" data-url="{% url 'get_print' order.id %}" class="btn bg-gradient-info btn-sm"><i class="fa fa-file-pdf"></i> {% trans "print" %}</a>
+        <a href="{% url 'delete_order' order.id %}" class="btn bg-gradient-danger btn-sm"><i class="fa fa-trash"></i> {% trans "Delete" %}</a>
+    </td> {% endcomment %}
+
+  <td>
+    <a href="#" onclick="openprint(this)" data-url="{% url 'get_print' order.id %}" class="btn bg-gradient-info btn-sm">
+        <i class="fa fa-file-pdf"></i> {% trans "print" %}
+    </a>
+    
+    {% if order.invoice_type == '388' and order.status != 'deleted' and order.status != 'deleted_for_credit_note' %}
+        <a href="{% url 'create_credit_note' order.id %}" class="btn bg-gradient-info btn-sm">
+            <i class="fa fa-undo"></i> {% trans "Credit Note" %}
+        </a>
+        <a href="{% url 'create_debit_note' order.id %}" class="btn bg-gradient-info btn-sm">
+            <i class="fa fa-plus-circle"></i> {% trans "Debit Note" %}
+        </a>
+    {% endif %}
+    
+    {% if order.status != 'deleted' and order.status != 'deleted_for_credit_note' %}
+        <a href="{% url 'delete_order' order.id %}" class="btn bg-gradient-danger btn-sm">
+            <i class="fa fa-trash"></i> {% trans "Delete" %}
+        </a>
+    {% endif %}
+</td>
+</tr>
+{% endfor %}
+</tbody>
+<tfoot style="background-color: #cdbfef;">
+  <th>{{invoices_count}}</th>
+  <th></th>
+  <th></th>
+  <th></th>
+  <th></th>
+  <th>{{total_discount|floatformat}}</th>
+  <th>{{total_vat|floatformat}}</th>
+  <th>{%trans "cash" %}: {% if cash_tips %} {{cash_tips}} {%else%}0{% endif %} , {%trans "online" %}: {% if credit_tips %} {{credit_tips}} {%else%}0{% endif %}</th>
+  <th></th>
+    <th>{% if total_cash %}{%trans "cash" %}: {{total_cash}}{% endif %} {% if total_credit %}, {%trans "online" %}: {{total_credit}} {% endif %}</th>
+  <th>{{total_commissions|floatformat}}</th>
+  <th></th>
+</tfoot>
+</table>
+
+{% if page_obj %}
+<div class="pagination mt-3">
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+
+            {# Previous #}
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                        {% trans "previous" %}
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">{% trans "previous" %}</span></li>
+            {% endif %}
+
+            {# First page #}
+            {% if page_obj.number > 3 %}
+                <li class="page-item"><a class="page-link" href="?page=1">1</a></li>
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+            {% endif %}
+
+            {# Window around current page #}
+            {% for num in page_obj.paginator.page_range %}
+                {% if num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+                    {% if num == page_obj.number %}
+                        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                    {% else %}
+                        <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+
+            {# Last page #}
+            {% if page_obj.number < page_obj.paginator.num_pages|add:"-2" %}
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">
+                        {{ page_obj.paginator.num_pages }}
+                    </a>
+                </li>
+            {% endif %}
+
+            {# Next #}
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+                        {% trans "next" %}
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">{% trans "next" %}</span></li>
+            {% endif %}
+
+        </ul>
+    </nav>
+</div>
+{% endif %}
+
+
+</div>
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+
+</div>
+
+</div>
+</div>
+</div>
+</div>
+{% if messages %}
+{% for message in messages %}
+<input type="hidden" id="invoice-url" data-url="{% url 'get_print' message %}" />
+<script>
+
+url = $("#invoice-url").data("url");
+
+$("<iframe id='print-frame'>")                             // create a new iframe element
+    .hide()                               // make it invisible
+    .attr("src", url) // point the iframe to the page you want to print
+    .appendTo("body"); 
+//   const popupCenter = ({url, title, w, h}) => {
+//     // Fixes dual-screen position                             Most browsers      Firefox
+//     const dualScreenLeft = window.screenLeft !==  undefined ? window.screenLeft : window.screenX;
+//     const dualScreenTop = window.screenTop !==  undefined   ? window.screenTop  : window.screenY;
+
+//     const width = window.innerWidth ? window.innerWidth : document.documentElement.clientWidth ? document.documentElement.clientWidth : screen.width;
+//     const height = window.innerHeight ? window.innerHeight : document.documentElement.clientHeight ? document.documentElement.clientHeight : screen.height;
+
+//     const systemZoom = width / window.screen.availWidth;
+//     const left = (width - w) / 2 / systemZoom + dualScreenLeft
+//     const top = (height - h) / 2 / systemZoom + dualScreenTop
+//     const newWindow = window.open(url, title, 
+//       `
+//       scrollbars=yes,
+//       width=${w / systemZoom}, 
+//       height=${h / systemZoom}, 
+//       top=${top}, 
+//       left=${left}
+//       `
+//     )
+
+//     if (window.focus) newWindow.focus();
+// }
+
+//     $(document).ready(function(){
+//     //         newwindow=window.open($("#invoice-url").attr("data-url"),'_blank','height=500,width=500');
+//     // if (window.focus) {newwindow.focus()}
+//     // return false;
+//     popupCenter({url: $("#invoice-url").attr("data-url"), title: 'invoice', w: 500, h: 500}); 
+//     });
+</script>
+{% endfor %}
+{% endif %}
+<script>
+$(document).ready(function() {
+    $('#orders').DataTable({
+        paging: false,          // Django handles pagination
+        info: false,
+        lengthChange: false,    // IMPORTANT: prevents 500-page overflow
+        responsive: true,
+        ordering: false,
+        dom: 'Blfrtip',
+        buttons: [
+            {
+                extend: 'excel',
+                title: 'Orders_List',
+                exportOptions: {
+                    columns: ':visible'
+                }
+            }
+        ],
+        language: {
+            search: '{% trans "search" %}',
+            paginate: {
+                previous: '{% trans "previous" %}',
+                next: '{% trans "next" %}'
+            }
+        }
+    });
+});
+
+</script>
+<script>
+  function openprint(element){
+    var url = $(element).data("url");
+
+    $("<iframe id='print-frame'>")                             // create a new iframe element
+        .hide()                               // make it invisible
+        .attr("src", url) // point the iframe to the page you want to print
+        .appendTo("body"); 
+  }
+  </script>
+{% endblock %}
+
+
+
+

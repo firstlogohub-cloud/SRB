@@ -1,0 +1,593 @@
+{% load i18n %}
+
+{% load static %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% get_current_language as LANGUAGE_CODE %}
+{% load has_group %}
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+<head>
+{% load pwa %}
+{% progressive_web_app_meta %}
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="apple-touch-icon" sizes="76x76" href="{% static 'img/apple-icon.png' %}">
+  <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
+  <title>
+    {% block title %}
+    {% endblock %}
+    {% trans "SRB" %}
+  </title>
+  <!--     Fonts and icons     -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet" />
+  <!-- <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet"/> -->
+  <!-- Nucleo Icons -->
+  <link href="{% static 'css/nucleo-icons.css' %}" rel="stylesheet" />
+  <link href="{% static 'css/nucleo-svg.css' %}" rel="stylesheet" />
+  <!-- datatables -->
+
+  <!-- Font Awesome Icons -->
+  <script src="https://kit.fontawesome.com/42d5adcbca.js" crossorigin="anonymous"></script>
+  <link href="{% static 'css/nucleo-svg.css' %}" rel="stylesheet" />
+  <!-- CSS Files -->
+  <link id="pagestyle" href="{% static 'css/soft-ui-dashboard.css' %}" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>  
+    <!-- <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/css/bootstrap.css" rel="stylesheet" /> -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/responsive/1.0.0/css/dataTables.responsive.css">
+    <link href="https://cdn.datatables.net/1.11.3/css/dataTables.bootstrap4.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.2.2/css/buttons.dataTables.min.css">
+  {% if LANGUAGE_BIDI %}
+  <style>
+    .dataTables_filter{
+      float:left !important;
+    }
+    .nav-link:not(.mytab).active{
+      border-top-left-radius: 50px !important;
+      border-bottom-left-radius: 50px !important;
+    }
+    .nav-link:not(.mytab):hover{
+      border-top-left-radius: 50px !important;
+      border-bottom-left-radius: 50px !important;
+    }
+    .nav-link:not(.mytab){
+      border-top-left-radius: 50px !important;
+      border-bottom-left-radius: 50px !important;
+    }
+  </style>
+  {% else %}
+  <style>
+    .dataTables_filter{
+      float:right !important;
+    }
+    .nav-link:not(.mytab).active{
+      border-top-right-radius: 50px !important;
+      border-bottom-right-radius: 50px !important;
+    }
+    .nav-link:not(.mytab):hover{
+      border-top-right-radius: 50px !important;
+      border-bottom-right-radius: 50px !important;
+    }
+    .nav-link:not(.mytab){
+      border-top-right-radius: 50px !important;
+      border-bottom-right-radius: 50px !important;
+    }
+  </style>
+  {% endif %}
+
+  <!-- <meta name="csrf-token" content="{% csrf_token %}"> -->
+</head>
+
+<body class="g-sidenav-show {% if LANGUAGE_BIDI %}rtl{% endif %} bg-gray-100">
+  <aside class="sidenav navbar navbar-vertical navbar-expand-xs border-0 border-radius-xl {% if LANGUAGE_BIDI %}border-from-left fixed-end rotate-angle{% else %}border-from-right fixed-start{% endif %} ps ps__rtl " id="sidenav-main">
+    <div class="sidenav-header">
+      <i class="fas fa-times p-3 cursor-pointer text-secondary opacity-5 position-absolute {% if LANGUAGE_BIDI %}start-0{% else %}end-0{% endif %} top-0 d-none d-xl-none" aria-hidden="true" id="iconSidenav"></i>
+      <div>
+        <a class="navbar-brand m-0" href="{% url 'index' %}">
+          <img src="{% static 'img/logo.svg' %}" class="" alt="main_logo">
+          <!-- <span class="ms-1" style="max-width: 180px;">{% trans "Barbershop Management System" %}</span> -->
+        </a>
+      </div>
+    </div>
+    <div style="padding:0rem 2rem;font-size:14px;margin-top: 35px;color:#000000">{{ request.session.salon_name }}</div>
+    <div style="padding:0rem 2rem;font-size: 13px;color:#868686">{{ request.session.branch_name }} | {{ user }}</div>
+    <hr class="horizontal dark mt-0">
+    <div class="collapse navbar-collapse w-auto" id="sidenav-collapse-main">
+      <ul class="navbar-nav mainmenu">
+        {% if request.user|has_group:"support" == False %}
+        <li class="nav-item">
+          <a class="nav-link {% if current_url == 'index' %} active {% endif %}" href="{% url 'index' %}">
+            <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
+              <img src="{{ MEDIA_URL }}icons/dashboard.svg" class="svgimg" style="max-width:22px" />
+            </div>
+            <span class="nav-link-text ms-1">
+              {% trans "dashboard" %}
+            </span>
+          </a>
+        </li>
+        <li class="nav-item sub-menu">
+          <a class="nav-link" href="#">
+            <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
+              <img src="{{ MEDIA_URL }}icons/employees.svg" class="svgimg" style="max-width:22px" />
+            </div>
+            <span class="nav-link-text ms-1">
+              {% trans "Employees" %}
+            </span>
+            <i class="fa fa-angle-down arrow-icon {% if LANGUAGE_BIDI %}arrow-left{% else %}arrow-right{% endif %}" aria-hidden="true"></i>
+          </a>
+          <ul class="sub-ul {% if LANGUAGE_BIDI %}right-margin{% else %}left-margin{% endif %}" style="display:none;">
+            {% if request.user|has_group:"salon manager" %}
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-angle-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'employees' %}">{% trans "All employees" %}</a></li>
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-angle-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'employee_credits' %}">{% trans "employee credit report" %}</a></li>
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-angle-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'salary_reckoning' %}">{% trans "salaries" %}</a></li>
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-angle-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'employees_reckonings_list' %}">{% trans "reckonings history" %}</a></li>
+            {% endif %}
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-angle-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'commissions' %}">{% trans "commissions" %}</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if 'orders' in request.get_full_path and 'deleted' not in request.get_full_path %} active {% endif %}" href="{% url 'orders' %}">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
+              <img src="{{ MEDIA_URL }}icons/sales.svg" class="svgimg" style="max-width:22px" />
+            </div>
+            <span class="nav-link-text ms-1">{% trans "orders" %}</span>
+          </a>
+        </li>
+        {% if request.user|has_group:"salon manager" %}
+        <li class="nav-item">
+          <a class="nav-link {% if 'deleted' in request.get_full_path %} active {% endif %}" href="{% url 'deleted_orders' %}">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
+              <img src="{{ MEDIA_URL }}icons/sales.svg" class="svgimg" style="max-width:22px" />
+            </div>
+            <span class="nav-link-text ms-1">{% trans "deleted orders" %}</span>
+          </a>
+        </li>
+        {% endif %}
+        <li class="nav-item">
+          <a class="nav-link {% if 'create_order' in request.get_full_path %} active {% endif %}" href="{% url 'create_order' %}">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
+              <img src="{{ MEDIA_URL }}icons/pos.svg" class="svgimg" style="max-width:22px" />
+            </div>
+            <span class="nav-link-text ms-1">{% trans "pos" %}</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if 'customer' in request.get_full_path %} active {% endif %}" href="{% url 'customers' %}">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
+              <img src="{{ MEDIA_URL }}icons/customers.svg" class="svgimg" style="max-width:22px" />
+            </div>
+            <span class="nav-link-text ms-1">{% trans "customers" %}</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if 'provider' in request.get_full_path and 'service' not in request.get_full_path %} active {% endif %}" href="{% url 'providers' %}">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
+              <img src="{{ MEDIA_URL }}icons/providers.svg" class="svgimg" style="max-width:22px" />
+            </div>
+            <span class="nav-link-text ms-1">{% trans "porviders" %}</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if 'service_provider' in request.get_full_path %} active {% endif %}" href="{% url 'service_providers' %}">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
+              <img src="{{ MEDIA_URL }}icons/providers.svg" class="svgimg" style="max-width:22px" />
+            </div>
+            <span class="nav-link-text ms-1">{% trans "service porviders" %}</span>
+          </a>
+        </li>
+        <li class="nav-item sub-menu">
+          <a class="nav-link {% if 'purchase' in request.get_full_path and 'incidental' not in request.get_full_path %} active {% endif %}" href="#">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
+              <img src="{{ MEDIA_URL }}icons/purchases.svg" class="svgimg" style="max-width:22px" />
+            </div>
+            <span class="nav-link-text ms-1">{% trans "purchases" %}</span>
+            <i class="fa fa-angle-down arrow-icon {% if LANGUAGE_BIDI %}arrow-left{% else %}arrow-right{% endif %}" aria-hidden="true"></i>
+          </a>
+          <ul class="sub-ul {% if LANGUAGE_BIDI %}right-margin{% else %}left-margin{% endif %}" style="display:none;">
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-angle-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'purchases' %}">{% trans "products purchases" %}</a></li>
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-angle-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'incidental_purchases' %}">{% trans "incidental purchases" %}</a></li>
+            <li class="custom-line-height sub-menu"><i class="{% if LANGUAGE_BIDI %}fa fa-angle-left{% else %}fa fa-angle-right{% endif %}"></i> 
+               <a href="#">
+                <span class="nav-link-text ms-1">
+                 {% trans "general expenses" %}
+                </span>
+              {% comment %} <i class="fa fa-angle-down arrow-icon {% if LANGUAGE_BIDI %}arrow-left{% else %}arrow-right{% endif %}" style="margin-top:12px;" aria-hidden="true"></i> {% endcomment %}
+            </a>
+              <ul class="sub-ul {% if LANGUAGE_BIDI %}right-margin{% else %}left-margin{% endif %}" style="display:none;" style="padding:0">
+                <hr style="max-width:165px;margin:5px;color:#bbbbbb;" />
+                <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-circle{% else %}fa fa-angle-right{% endif %}" style="font-size:8px;"></i>  <a href="{% url 'taxable_general_expenses' %}">{% trans "taxable" %}</a></li>
+                <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-circle{% else %}fa fa-angle-right{% endif %}" style="font-size:8px;"></i>  <a href="{% url 'untaxable_general_expenses' %}">{% trans "untaxable" %}</a></li>
+              </ul>
+            </li>
+          </ul>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if 'cashier_cash' in request.get_full_path %} active {% endif %}" href="{% url 'cashier_cash_progress' %}">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
+              <img src="{{ MEDIA_URL }}icons/money.svg" class="svgimg" style="max-width:22px" />
+            </div>
+            <span class="nav-link-text ms-1">{% trans "cashier_cash" %}</span>
+          </a>
+        </li>
+        {% if request.user|has_group:"salon manager" %}
+        <li class="nav-item sub-menu">
+          <a class="nav-link {% if 'branch_credit' in request.get_full_path %}  {% endif %}" href="#">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
+              <img src="{{ MEDIA_URL }}icons/branch-credit.svg" class="svgimg" style="max-width:22px" />
+            </div>
+            <span class="nav-link-text ms-1">{% trans "branch credit" %}</span>
+            <i class="fa fa-angle-down arrow-icon {% if LANGUAGE_BIDI %}arrow-left{% else %}arrow-right{% endif %}" aria-hidden="true"></i>
+          </a>
+          <ul class="sub-ul {% if LANGUAGE_BIDI %}right-margin{% else %}left-margin{% endif %}" style="display:none;" style="padding:0">
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-circle{% else %}fa fa-angle-right{% endif %}" style="font-size:8px;"></i>  <a href="{% url 'branch_credit_progress' %}">{% trans "branch credit amount" %}</a></li>
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-circle{% else %}fa fa-angle-right{% endif %}" style="font-size:8px;"></i>  <a href="{% url 'cashier_feeds' %}">{% trans "cashier feeds" %}</a></li>
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-circle{% else %}fa fa-angle-right{% endif %}" style="font-size:8px;"></i>  <a href="{% url 'cashier_deducts' %}">{% trans "cashier deducts" %}</a></li>
+          </ul>
+        </li>
+        {% endif %}
+        <li class="nav-item">
+          <a class="nav-link {% if 'deduction' in request.get_full_path and 'report' not in request.get_full_path %} active {% endif %}" href="{% url 'deductions' %}">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
+              <img src="{{ MEDIA_URL }}icons/deductions.svg" class="svgimg" style="max-width:22px" />
+            </div>
+            <span class="nav-link-text ms-1">{% trans "deductions" %}</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if 'advance' in request.get_full_path and 'report' not in request.get_full_path %} active {% endif %}" href="{% url 'advances' %}">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
+              <img src="{{ MEDIA_URL }}icons/advances.svg" class="svgimg" style="max-width:22px" />
+            </div>
+            <span class="nav-link-text ms-1">{% trans "advances" %}</span>
+          </a>
+        </li>
+        <li class="nav-item sub-menu">
+          <a class="nav-link" href="#">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
+              <img src="{{ MEDIA_URL }}icons/reports.svg" class="svgimg" style="max-width:22px" />
+            </div>
+            <span class="nav-link-text ms-1">
+              {% trans "reports" %}
+            </span>
+            <i class="fa fa-angle-down arrow-icon {% if LANGUAGE_BIDI %}arrow-left{% else %}arrow-right{% endif %}" aria-hidden="true"></i>
+          </a>
+          <ul class="sub-ul {% if LANGUAGE_BIDI %}right-margin{% else %}left-margin{% endif %}" style="display:none;">
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-angle-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'days_report' %}">{% trans "days report" %}</a></li>
+            {% if request.user|has_group:"salon manager" %}
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-angle-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'sales_report' %}">{% trans "sales report" %}</a></li>
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-angle-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'purchases_report' %}">{% trans "purchases report" %}</a></li>
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-angle-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'total_commissions_report' %}">{% trans "total commissions report" %}</a></li>
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-angle-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'employee_report' %}">{% trans "total employee report" %}</a></li>
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-angle-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'detailed_employee_report' %}">{% trans "detailed employee report" %}</a></li>
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-angle-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'sales_tax_report' %}">{% trans "sales tax report" %}</a></li>
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-angle-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'purchases_tax_report' %}">{% trans "purchases tax report" %}</a></li>            
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-angle-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'reckoning_report' %}">{% trans "reckoning report" %}</a></li>
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-angle-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'salary_path_report' %}">{% trans "salary path report" %}</a></li>
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-angle-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'advances_deductions_report' %}">{% trans "advances and deductions report" %}</a></li>
+
+            {% endif %}
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-angle-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'commissions_reckoning_report' %}">{% trans "commission reckoning report" %}</a></li>
+          </ul>
+        </li>
+        <li class="nav-item mt-3">
+          <a class="nav-link  " href="javascript:void(0)">
+            <h6 class="ps-4 ms-2 text-uppercase text-xs font-weight-bolder opacity-6">{% trans "settings" %}</h6>
+          </a>         
+        </li>
+        <li class="nav-item sub-menu">
+          <a class="nav-link" href="#">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
+              <img src="{{ MEDIA_URL }}icons/branch-credit.svg" class="svgimg" style="max-width:22px" />
+            </div>
+            <span class="nav-link-text ms-1">{% trans "bookings" %} 
+              {% if bookings_count > 0 %}
+              <span class="badge bg-danger text-white current_booking">{{bookings_count}}</span> 
+              {% endif %}
+            </span>
+            <i class="fa fa-angle-down arrow-icon {% if LANGUAGE_BIDI %}arrow-left{% else %}arrow-right{% endif %}" aria-hidden="true"></i>            
+          </a>
+          <ul class="sub-ul {% if LANGUAGE_BIDI %}right-margin{% else %}left-margin{% endif %}" style="display:none;" style="padding:0">
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-circle{% else %}fa fa-angle-right{% endif %}" style="font-size:8px;"></i>  <a href="{% url 'booking_index' %}">{% trans "bookings" %}</a></li>
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-circle{% else %}fa fa-angle-right{% endif %}" style="font-size:8px;"></i>  <a href="{% url 'booking_shifts' %}">{% trans "shifts" %}</a></li>
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-circle{% else %}fa fa-angle-right{% endif %}" style="font-size:8px;"></i>  <a href="{% url 'booking_settings' %}">{% trans "settings" %}</a></li>
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-circle{% else %}fa fa-angle-right{% endif %}" style="font-size:8px;"></i>  <a href="{% url 'admin_booking_slotes' %}">{% trans "slotes" %}</a></li>
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-circle{% else %}fa fa-angle-right{% endif %}" style="font-size:8px;"></i>  <a href="{% url 'select_branch_services' slug=branch_slug  %}">{% trans "make booking" %}</a></li>
+            <li data-link="{{ request.get_host }}{{branch_link}}" onclick="copyToclipboard(this)" class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-circle{% else %}fa fa-angle-right{% endif %}" style="font-size:8px;"></i>  <a href="javascript:void(0);">{% trans "copy branch link" %}</a></li>
+            
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if 'service' in request.get_full_path and 'provider' not in request.get_full_path %} active {% endif %}" href="{% url 'services' %}">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
+              <img src="{{ MEDIA_URL }}icons/services.svg" class="svgimg" style="max-width:22px" />
+            </div>
+            <span class="nav-link-text ms-1">{% trans "services" %}</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if 'product' in request.get_full_path and 'incidental' not in request.get_full_path %} active {% endif %}" href="{% url 'products' %}">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
+              <img src="{{ MEDIA_URL }}icons/products.svg" class="svgimg" style="max-width:22px" />
+            </div>
+            <span class="nav-link-text ms-1">{% trans "products" %}</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if 'incidental_product' in request.get_full_path %} active {% endif %}" href="{% url 'incidental_products' %}">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
+              <img src="{{ MEDIA_URL }}icons/leaf.svg" class="svgimg" style="max-width:22px" />
+            </div>
+            <span class="nav-link-text ms-1">{% trans "incidental products" %}</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'general_expenses_items' %}">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
+              <img src="{{ MEDIA_URL }}icons/general_items.svg" class="svgimg" style="max-width:22px" />
+            </div>
+            <span class="nav-link-text ms-1">{% trans "general expenses items" %}</span>
+          </a>
+        </li>
+        {% if request.user|has_group:"salon manager" %}
+        <li class="nav-item">
+          <a class="nav-link {% if 'users' in request.get_full_path %} active {% endif %}" href="{% url 'users' %}">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
+              <img src="{{ MEDIA_URL }}icons/users.svg" class="svgimg" style="max-width:22px" />
+            </div>
+            <span class="nav-link-text ms-1">{% trans "users" %}</span>
+          </a>
+        </li>
+        {% endif %}
+        {% else %}
+        <li class="nav-item mt-3">
+          <a class="nav-link  " href="javascript:void(0)">
+            <h6 class="ps-4 ms-2 text-uppercase text-xs font-weight-bolder opacity-6">{% trans "support" %}</h6>
+          </a>         
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if 'users' in request.get_full_path %} active {% endif %}" href="{% url 'support_dashboard' %}">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
+              <img src="{{ MEDIA_URL }}icons/users.svg" class="svgimg" style="max-width:22px" />
+            </div>
+            <span class="nav-link-text ms-1">{% trans "subscriptions" %} </span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if 'users' in request.get_full_path %} active {% endif %}" href="{% url 'add_subscription' %}">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
+              <img src="{{ MEDIA_URL }}icons/users.svg" class="svgimg" style="max-width:22px" />
+            </div>
+            <span class="nav-link-text ms-1">{% trans "add subscriptions" %} </span>
+          </a>
+        </li>
+        
+        {% endif %}
+      </ul>
+    </div>
+  </aside>
+  <main class="main-content position-relative mt-1 border-radius-lg ps ps--active-y">
+    <!-- Navbar -->
+    <nav class="navbar navbar-main navbar-expand-lg px-0 mx-4 shadow-none border-radius-xl" id="">
+      <div class="container-fluid py-1 px-3">
+        <div class="collapse navbar-collapse mt-sm-0 mt-2 me-md-0 me-sm-4" id="navbar">
+
+          <form action="{% url 'set_language' %}" method="post" style="display:flex !important">
+            {% csrf_token %}
+            <select name="language" class="lang" style="padding:1px;">
+                {% get_current_language as LANGUAGE_CODE %}
+                {% get_available_languages as LANGUAGES %}
+                {% get_language_info_list for LANGUAGES as languages %}
+                {% for language in languages %}
+                    <option value="{{ language.code }}" {% if language.code == LANGUAGE_CODE %} selected{% endif %}>
+                        {{ language.name_local }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <input type="submit" value="{% trans 'switch' %}" class="py-0">
+        </form>
+                <!-- dropdown for reports -->
+                <!-- <div class="dropdown">
+                  <button class="btn bg-gradient-primary dropdown-toggle btn-sm mx-3" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fa fa-file" aria-hidden="true"></i>  {% trans "reports" %}
+                  </button>
+                  <ul class="dropdown-menu {% if LANGUAGE_BIDI %}dropdown-rtl{% endif %}" aria-labelledby="dropdownMenuButton">
+                    <li><a class="dropdown-item" href="{% url 'days_report' %}">{% trans "days report" %}</a></li>
+                    <li><a class="dropdown-item" href="{% url 'sales_report' %}">{% trans "sales report" %}</a></li>
+                    <li><a class="dropdown-item" href="{% url 'total_commissions_report' %}">{% trans "total commissions report" %}</a></li>
+                    <li><a class="dropdown-item" href="{% url 'employee_report' %}">{% trans "total employee report" %}</a></li>
+                    <li><a class="dropdown-item" href="{% url 'detailed_employee_report' %}">{% trans "detailed employee report" %}</a></li>
+                    <li><a class="dropdown-item" href="{% url 'sales_tax_report' %}">{% trans "sales tax report" %}</a></li>
+                    <li><a class="dropdown-item" href="{% url 'purchases_tax_report' %}">{% trans "purchases tax report" %}</a></li>
+                    <li><a class="dropdown-item" href="{% url 'employee_credits' %}">{% trans "employee credit report" %}</a></li>
+                    <li><a class="dropdown-item" href="{% url 'branch_credit_progress' %}">{% trans "branch credit report" %}</a></li>
+                  </ul>
+                </div> -->
+                <!-- dropdown for reports -->
+          <ul class="navbar-nav {% if LANGUAGE_BIDI %}me-auto ms-0{% endif %} justify-content-end">
+            <li class="nav-item d-flex align-items-center">
+              <a href="{% url 'logout' %}" class="nav-link text-body font-weight-bold px-0 mx-4">
+                <i class="fa fa-sign-out me-sm-1"></i>
+                <span style="font-weight: normal;" class="d-sm-inline d-none">{% trans "logout" %}</span>
+              </a>
+            </li>
+            <li class="nav-item d-xl-none ps-3 d-flex align-items-center">
+              <a href="javascript:;" class="nav-link text-body p-0" id="iconNavbarSidenav">
+                <div class="sidenav-toggler-inner">
+                  <i class="sidenav-toggler-line"></i>
+                  <i class="sidenav-toggler-line"></i>
+                  <i class="sidenav-toggler-line"></i>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- End Navbar -->
+    <div class="container-fluid py-4">
+      {% block content %}
+      {% endblock %}
+    </div>
+  </main>
+
+  <!--   Core JS Files   -->
+  <script src="{% static 'js/core/popper.min.js' %}"></script>
+  <script src="{% static 'js/core/bootstrap.min.js' %}"></script>
+  <script src="{% static 'js/plugins/perfect-scrollbar.min.js' %}"></script>
+  <script src="{% static 'js/plugins/smooth-scrollbar.min.js' %}"></script>
+  
+  <script src="{% static 'js/soft-ui-dashboard.js' %}"></script>
+  <script>
+    //     $(document).ready(function(){
+    //     $("select:not(.lang)").attr("class","form-control selectpicker");
+    // });
+
+  </script>
+  <script>
+    var win = navigator.platform.indexOf('Win') > -1;
+    if (win && document.querySelector('#sidenav-scrollbar')) {
+      var options = {
+        damping: '0.5'
+      }
+      Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+    }
+  </script>
+  <!-- Github buttons -->
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+  <!-- Control Center for Soft Dashboard: parallax effects, scripts for the example pages etc -->
+  <!-- <script src="{% static 'js/soft-ui-dashboard.min.js' %}"></script> -->
+  <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+  <script src="{% static 'js/plugins/sumoselect.js' %}"></script>
+  <script>
+    
+    $('.with-search').SumoSelect(
+        {
+            search: true, searchText: '{% trans "search_with_phone" %}',
+            forceCustomRendering: true,
+            nativeOnDevice: ['Android', 'BlackBerry', 'iPhone', 'iPad', 'iPod', 'Opera Mini', 'IEMobile', 'Silk'],
+            
+        }
+        );
+  </script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
+  <script type="text/javascript" language="javascript" src="https://nightly.datatables.net/responsive/js/dataTables.responsive.min.js">
+</script>
+  <script src="https://cdn.datatables.net/1.11.3/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.11.3/js/dataTables.bootstrap4.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.html5.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.print.min.js"></script>
+  <script src="{% static 'js/vfs_fonts.js' %}"></script>
+  <!-- Modal create customer-->
+<div class="modal fade" id="createcustomer" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="staticBackdropLabel" style="color: #fff;font-weight: normal;">{% trans "create new customer" %}</h5>
+        <button type="button" id="close-btn" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body" style="background-color: #f3f7fa;">
+          <form action="" method="POST" id="customerform">
+          {% csrf_token %}
+          {{ customer_form.as_p }}
+          <input type="hidden" id="url" data-url="{% url 'create_customer' %}" />
+      </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" onclick="addcustomer()" class="btn btn-secondary">{% trans "Add" %}</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal end-->
+  <!-- Modal create provider-->
+  <div class="modal fade" id="createprovider" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="staticBackdropLabel" style="color: #fff;font-weight: normal;">{% trans "create new provider" %}</h5>
+          <button type="button" id="provider-close-btn" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body" style="background-color: #f3f7fa;">
+            <form action="" method="POST" id="providerform">
+            {% csrf_token %}
+            {{ provider_form.as_p }}
+            <input type="hidden" id="provider_url" data-url="{% url 'create_provider' %}" />
+        </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" onclick="addprovider()" class="btn btn-secondary">{% trans "Add" %}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Modal end-->
+
+<input type="hidden" name="flag" value="{{ request.get_full_path }}" />
+<script>
+  function openmodal(){
+    var str = $("[name='flag']").val();
+    if (str.indexOf("order") >= 0 | str.indexOf("slot") >= 0){
+    $('#createcustomer').modal('show');
+    $('#id_phone').val($('.search-txt').val());
+    $('#customer-list')[0].sumo.reload();
+    }
+    if (str.indexOf("purchase") >= 0){
+    $('#createprovider').modal('show');
+    $('#id_phone').val($('.search-txt').val());
+    $('#provider-list')[0].sumo.reload();
+    }
+    
+  }
+
+$("#close-btn").click(function () {
+    $('#createcustomer').modal('hide');
+});
+$("#close-btn-confirm").click(function () {
+    $('#confirm_emp_reckoning').modal('hide');
+});
+$("#provider-close-btn").click(function () {
+    $('#createprovider').modal('hide');
+});
+$('#id_branch').addClass('form-control');
+$('#id_salon').addClass('form-control');
+</script>
+  <script>
+    $('.sub-menu ul').hide();
+$(".sub-menu a").click(function () {
+	$(this).parent(".sub-menu").children("ul").slideToggle("100");
+	$(this).find(".arrow-icon").toggleClass("fa-angle-up fa-angle-down");
+});
+  </script>
+
+<script>
+  window.addEventListener( "pageshow", function ( event ) {
+    var historyTraversal = event.persisted || ( typeof window.performance != "undefined" && window.performance.navigation.type === 2 );
+    if ( historyTraversal ) {
+      window.location.reload();
+    }
+  });
+  </script>
+  <script>
+    $(document).on('mousewheel','input[type=number]', function(e) {
+      $(e.target).blur();
+    });
+
+    function copyToclipboard(obj){
+      var copyText = $(obj);
+      copyText.select();
+      navigator.clipboard.writeText(copyText.data('link'));
+      alert("Copied the text: " + copyText.data('link')); 
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/gasparesganga-jquery-loading-overlay@2.1.7/dist/loadingoverlay.min.js"></script>
+</body>
+
+</html>

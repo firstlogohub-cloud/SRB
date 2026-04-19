@@ -1,0 +1,254 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+         <h3 class="" style="display: inline-block;">{% trans "total commissions report" %}</h3>&nbsp;&nbsp;
+         <div style="display: flex; gap: 10px; align-items: flex-end;">
+         <a href="{% url 'total_commissions_report' %}" class="btn btn-primary btn-sm">{% trans "show all" %}</a>
+         </div>
+         {% if selected_from_shift %}
+         <input type="hidden" id="selected_first_shift" value="{{selected_from_shift.start_at|date:'Y-m-d'}}">
+      {%else%}
+         <input type="hidden" id="selected_first_shift" value="{{first_shift.start_at|date:'Y-m-d'}}">
+      {%endif%}
+      {% if selected_to_shift %}
+      <input type="hidden" id="selected_last_shift" value="{{selected_to_shift.end_at|date:'Y-m-d'}}">
+      {%else%}
+      <input type="hidden" id="selected_last_shift" value="{{now|date:'Y-m-d'}}">
+       {%endif%}
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+            <form action="{% url 'total_commissions_report' %}" method="POST" style="display: -webkit-box;">
+                {% csrf_token %}
+
+<div style="display: flex; gap: 10px; align-items: flex-end;">
+    <input
+        type="text"
+        name="from_datetime"
+        id="from_datetime"
+        class="form-control"
+        {% if from_datetime %}
+            value="{{ from_datetime }}"
+        {% endif %}
+        placeholder="{% trans 'من الفترة' %}"
+        required
+    >
+
+    <input
+        type="text"
+        name="to_datetime"
+        id="to_datetime"
+        class="form-control"
+        {% if to_datetime %}
+            value="{{ to_datetime }}"
+        {% endif %}
+        placeholder="{% trans 'إلى الفترة' %}"
+        required
+    >
+
+                <button type="submit" class="btn bg-gradient-info btn-sm" style="width:200px;line-height: 1.4;margin-right: 10px;margin-left: 10px;"><i class="fa fa-filter" aria-hidden="true"></i> {% trans "search" %}</button>
+           </div>
+            </form>
+          <div class="table-responsive p-0">
+
+            {% if employees %}
+            <table class="table-striped table-hover table align-items-center mb-0" id="commissions_report">
+              <thead>
+                <tr>
+                  <th class="text-uppercase text-xs">{% trans "Name" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "total_invoices" %}</th>
+                  <th class="text-uppercase text-xs ps-2">{% trans "total income" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "total commissions" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "paid_amount" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "remaining" %}</th>
+                </tr>
+              </thead>
+              <tbody>
+{% for employee in employees %}
+<tr>
+    <td>
+          {{employee.name}}
+    </td>
+    <td>
+        {% for order in orders %}
+        {% if order.employee == employee.id %}
+        {{ order.total_invoices }}
+        {% endif %}
+        {% endfor %}
+    </td>
+    <td>
+        {% for order in orders %}
+        {% if order.employee == employee.id %}
+        {{ order.total_income }}
+        {% endif %}
+        {% endfor %}
+      </td>
+      <td>
+        {% for commission in commissions %}
+        {% if commission.employee == employee.id %}
+        {{ commission.total_commissions }}
+        {% endif %}
+        {% endfor %}
+      </td>
+
+      <td>
+        {% for commission in commissions %}
+        {% if commission.employee == employee.id %}
+        {{ commission.total_paid }}
+        {% endif %}
+        {% endfor %}
+      </td>
+      <td>
+        {% for commission in commissions %}
+        {% if commission.employee == employee.id %}
+        {{ commission.total_remaining }}
+        {% endif %}
+        {% endfor %}
+      </td>
+  </tr>
+{% endfor %}
+</tbody>
+<tfoot style="background-color: #cdbfef;">
+  <th></th>
+  <th>{{invoices_count}}</th>
+  <th>{{orders_totals}}</th>
+  <th>{{commissions_totals}}</th>
+  <th>{{paid_commissions}}</th>
+  <th>{{remaining_commissions}}</th>
+
+</tfoot>
+</table>
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+  $(document).ready(function() {
+    pdfMake.fonts = {
+                custom_font: {
+                    normal: 'custom-font.ttf',
+                    bold: 'custom-font.ttf',
+                    italics: 'custom-font.ttf',
+                    bolditalics: 'custom-font.ttf'
+                },
+            };
+    $('#commissions_report').DataTable( {
+        "order": [[ 0, "desc" ]],
+            aLengthMenu: [
+        [25, 50, 100, 200, -1],
+        [25, 50, 100, 200, "All"]
+    ],
+    dom: 'Blfrtips',
+    buttons: [
+    {
+      extend: 'excel',
+      title:"{% trans 'total_commissions_report_from' %}_"+$('#selected_first_shift').val()+"_{% trans 'to' %}_"+$('#selected_last_shift').val(),
+      header:true,
+      footer:true,
+      exportOptions: {
+        columns:[0,1,2,3,4],
+    }
+    
+    },
+    // {
+    //     extend: 'pdfHtml5',
+    //     footer: true,
+    //     orientation: 'landscape',
+    //     pageSize: 'TABLOID',
+        
+    //     exportOptions: {
+    //       columns:[0,1,2,3,4],
+    //       // columns: columns.reverse(),
+    //   orthogonal: "{{ LANGUAGE_CODE }}",
+      
+    // },
+    
+    //     customize: function(doc) {
+    //         doc.defaultStyle.font = "custom_font";
+    //         doc.content[1].margin = [ 100, 0, 100, 0 ];
+    //         for (var row = 0; row < doc.content[1].table.headerRows; row++) {
+    //           var header = doc.content[1].table.body[row];
+    //           for (var col = 0; col < header.length; col++) {
+    //             header[col].fillColor = '#454545';
+
+    //           }
+    //         }
+    //         // doc.content.reverse();
+            
+    //     },
+
+    // }
+],
+columnDefs: [
+    {
+      targets: ["_all"],
+      render: function(data, type, row) {
+        if (type === 'ar') {
+          return data.split(' ').reverse().join("  ");
+        }
+        return data;
+      }
+    }
+  ],
+    language: {
+        processing:     '{% trans "processing" %}',
+        search:         '{% trans "search" %} ',
+        lengthMenu:    '{% trans "show" %}' + '  _MENU_  ' + '{% trans "entries" %}',
+        info:           '{% trans "showing" %}' + '  _START_  ' + '{% trans "to" %}' + '  _END_  ' + '{% trans "of" %}' + '  _TOTAL_  ' + '{% trans "entries" %}',
+        infoEmpty:      "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+        infoFiltered:   "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+        infoPostFix:    "",
+        loadingRecords: "Chargement en cours...",
+        zeroRecords:    "Aucun &eacute;l&eacute;ment &agrave; afficher",
+        emptyTable:     "Aucune donnée disponible dans le tableau",
+        paginate: {
+            first:      "Premier",
+            previous:   '{% trans "previous" %}',
+            next:       '{% trans "next" %}',
+            last:       "Dernier"
+        },
+        aria: {
+            sortAscending:  ": activer pour trier la colonne par ordre croissant",
+            sortDescending: ": activer pour trier la colonne par ordre décroissant"
+        }
+    }
+} );
+
+} );
+</script>
+<script>
+    flatpickr("#from_datetime", {
+        enableTime: true,
+        dateFormat: "Y-m-d h:i K",
+        time_24hr: false,
+        allowInput: true,
+        {% if LANGUAGE_CODE == 'ar' %}
+        locale: 'ar',
+        {% endif %}
+    });
+
+    flatpickr("#to_datetime", {
+        enableTime: true,
+        dateFormat: "Y-m-d h:i K",
+        time_24hr: false,
+        allowInput: true,
+        {% if LANGUAGE_CODE == 'ar' %}
+        locale: 'ar',
+        {% endif %}
+    });
+</script>
+{% endblock %}
+
+
+
+

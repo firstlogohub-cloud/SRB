@@ -1,0 +1,58 @@
+{% extends 'bookings/templates/main.html' %}
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% block content %}
+  <section>
+      <div class="page-header">
+        <div class="container">
+          <div class="row">            
+            <div class="col-xl-12 col-lg-12 col-md-12 d-flex flex-column mx-auto">
+              <div class="card card-plain mt-5 {% if LANGUAGE_BIDI %}dir-rtl{%endif%}" style="background: rgb(255 255 255 / 80%);">
+                <div class="card-header pb-0 text-left bg-transparent">
+                  <div style="text-align: center;">
+                    <h3 class="font-weight-bolder text-info">{% trans 'which salon you would like to select ?' %}</h3>                    
+                  </div>    
+                </div>
+                <div class="card-body">
+                    <form action="{% url 'select_salon' %}" method="POST">
+                        {% csrf_token %}
+                   <div class="row">                    
+                    {% for salon in salons %}                    
+                    <div class="col-xl-4 col-md-4 col-sm-6 col-xs-12 mb-xl-0 mb-4 pb-4">
+                        <input type="radio" required name="salon" value="{{salon.0}}" id="{{salon.0}}" class="service-image" />
+                        <label class="service-image border border-secondary border-0" for="{{salon.0}}">
+                            <div class="card">
+                                <div class="card-body p-1 py-3">
+                                  <div class="row">
+                                    <div class="col-8">
+                                      <div class="numbers">
+                                        <h5 class="font-weight-bolder mb-0">
+                                          {{salon.1}}
+                                        </h5>
+                                        <p class="text-sm mb-0 text-capitalize font-weight-bold">{{salon.2}}</p>
+                                      </div>
+                                    </div>
+                                    <div class="col-4 text-end">
+                                      <div class="icon icon-shape  text-center border-radius-md">
+                                        <img src="{{ MEDIA_URL }}/{{salon.3}}" width="50" class="border-0" />
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                        </label>                        
+                      </div>
+                      {% endfor %}
+                      <button type="submit" class="btn btn-primary {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "next" %}</button>
+                   </div>
+                   </form>
+                </div>
+              </div>
+            </div>
+            <div class="col-xl-4 col-lg-5 col-md-6 d-flex flex-column mx-auto">              
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{# tenant_ai/_chat_input.html #}
+{% load i18n %}
+<form id="chatMessageForm" class="mt-2 mb-0" method="post">
+{% csrf_token %}
+    <div class="input-group gap-2">
+        <textarea
+            id="chatMessageInput"
+            class="form-control"
+            rows="1"
+            placeholder='{% trans "Ask something like: “Total sales last week” or “Best performing employee this month.”" %}'
+            style="resize: none;"
+        ></textarea>
+        <button
+            class="btn bg-gradient-info no-hover circular-btn"
+            type="submit"
+            id="chatSendBtn"
+        >
+              <img src="{{ MEDIA_URL }}icons/send5.svg" class="svgimg"  />
+            
+        </button>
+    </div>
+</form>

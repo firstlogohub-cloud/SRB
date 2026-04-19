@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+    <div class="card px-4 py-4">
+    <div class="col-xl-6 col-lg-6 col-md-6 col-xs-12">
+        <h3 class="mb-4">{% trans "Update employee" %}</h3>
+        <form action="" method="POST">
+            {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "Update" %}</button>
+    </form>
+    </div>
+</div>
+    </div>
+</div>
+
+<script>
+               function check_deal_type() {
+            if($(this).val() == 'only salary') {
+                $('#id_salary').show(); //hide field
+                $('#id_salary').prev().show(); //hide label also
+                $('#id_commission_type').hide(); //hide field
+                $('#id_commission_type').prev().hide(); //hide label also
+                $('#id_fixed_commission').hide(); //hide field
+                $('#id_fixed_commission').prev().hide(); //hide label also
+                $('#id_total_income_target').show(); //hide field
+                $('#id_total_income_target').prev().show(); //hide label also
+                $('#id_total_income_commission').show(); //hide field
+                $('#id_total_income_commission').prev().show(); //hide label also
+                
+            } else if($(this).val() == 'only commission') {
+                $('#id_commission_type').show(); //hide field
+                $('#id_commission_type').prev().show(); //hide label also
+                $('#id_salary').hide(); //hide field
+                $('#id_salary').prev().hide(); //hide label also
+                $('#id_total_income_target').hide(); //hide field
+                $('#id_total_income_target').val(''); //empty field
+                $('#id_total_income_target').prev().hide(); //hide label also
+                $('#id_total_income_commission').hide(); //hide field
+                $('#id_total_income_commission').val(''); //empty field
+                $('#id_total_income_commission').prev().hide(); //hide label also
+            } else{
+                $('#id_salary').show(); //hide field
+                $('#id_salary').prev().show(); //hide label also
+                $('#id_commission_type').show(); //hide field
+                $('#id_commission_type').prev().show(); //hide label also
+                $('#id_total_income_target').hide(); //hide field
+                $('#id_total_income_target').val(''); //empty field
+                $('#id_total_income_target').prev().hide(); //hide label also
+                $('#id_total_income_commission').hide(); //hide field
+                $('#id_total_income_commission').val(''); //empty field
+                $('#id_total_income_commission').prev().hide(); //hide label also
+            }
+        }
+
+        function check_commission_type() {
+            if($(this).val() == 'daily target based commission') {
+                $('#id_monthly_commission').hide(); //hide field
+                $('#id_monthly_commission').prev().hide(); //hide label also
+                $('#id_monthly_target').hide(); //hide field
+                $('#id_monthly_target').prev().hide(); //hide label also
+                $('#id_fixed_commission').hide(); //hide field
+                $('#id_fixed_commission').prev().hide(); //hide label also
+                $('#id_daily_commission').show(); //hide field
+                $('#id_daily_commission').prev().show(); //hide label also
+                $('#id_daily_target').show(); //hide field
+                $('#id_daily_target').prev().show(); //hide label also
+            } else if($(this).val() == 'monthly target based commission') {
+                $('#id_daily_commission').hide(); //hide field
+                $('#id_daily_commission').prev().hide(); //hide label also
+                $('#id_daily_target').hide(); //hide field
+                $('#id_daily_target').prev().hide(); //hide label also
+                $('#id_fixed_commission').hide(); //hide field
+                $('#id_fixed_commission').prev().hide(); //hide label also
+                $('#id_monthly_commission').show(); //hide field
+                $('#id_monthly_commission').prev().show(); //hide label also
+                $('#id_monthly_target').show(); //hide field
+                $('#id_monthly_target').prev().show(); //hide label also
+            } else if($(this).val() == 'fixed commission'){
+                $('#id_daily_commission').hide(); //hide field
+                $('#id_daily_commission').prev().hide(); //hide label also
+                $('#id_monthly_commission').hide(); //hide field
+                $('#id_monthly_commission').prev().hide(); //hide label also
+                $('#id_monthly_target').hide(); //hide field
+                $('#id_monthly_target').prev().hide(); //hide label also
+                $('#id_daily_target').hide(); //hide field
+                $('#id_daily_target').prev().hide(); //hide label also
+                $('#id_fixed_commission').show(); //hide field
+                $('#id_fixed_commission').prev().show(); //hide label also
+                $('#id_total_income_target').hide(); //hide field
+                $('#id_total_income_target').val(''); //empty field
+                $('#id_total_income_target').prev().hide(); //hide label also
+                $('#id_total_income_commission').hide(); //hide field
+                $('#id_total_income_commission').val(''); //empty field
+                $('#id_total_income_commission').prev().hide(); //hide label also
+            }
+            else{
+                $('#id_daily_commission').hide(); //hide field
+                $('#id_daily_commission').prev().hide(); //hide label also
+                $('#id_monthly_commission').hide(); //hide field
+                $('#id_monthly_commission').prev().hide(); //hide label also
+                $('#id_monthly_target').hide(); //hide field
+                $('#id_monthly_target').prev().hide(); //hide label also
+                $('#id_daily_target').hide(); //hide field
+                $('#id_daily_target').prev().hide(); //hide label also
+                $('#id_fixed_commission').hide(); //hide field
+                $('#id_fixed_commission').prev().hide(); //hide label also 
+            }
+        }
+            $(document).ready(function() {
+                //initial deal type
+            $('#id_deal_type').change(check_deal_type);
+            check_deal_type.call($('#id_deal_type').get(0));
+                //initial commission type
+            $('#id_commission_type').change(check_commission_type);
+            check_commission_type.call($('#id_commission_type').get(0));
+        });
+    
+    </script>
+{% endblock %}

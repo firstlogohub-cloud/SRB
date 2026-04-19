@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% block content %}  
+{% load static %}
+<link href="//cdn.datatables.net/1.12.0/css/jquery.dataTables.min.css" rel="stylesheet" />
+{% if LANGUAGE_BIDI %}
+  <style>
+    .dataTables_filter{
+      float:left !important;
+    }
+    .nav-link:not(.mytab).active{
+      border-top-left-radius: 50px !important;
+      border-bottom-left-radius: 50px !important;
+    }
+    .nav-link:not(.mytab):hover{
+      border-top-left-radius: 50px !important;
+      border-bottom-left-radius: 50px !important;
+    }
+    .nav-link:not(.mytab){
+      border-top-left-radius: 50px !important;
+      border-bottom-left-radius: 50px !important;
+    }
+  </style>
+  {% else %}
+  <style>
+    .dataTables_filter{
+      float:right !important;
+    }
+    .nav-link:not(.mytab).active{
+      border-top-right-radius: 50px !important;
+      border-bottom-right-radius: 50px !important;
+    }
+    .nav-link:not(.mytab):hover{
+      border-top-right-radius: 50px !important;
+      border-bottom-right-radius: 50px !important;
+    }
+    .nav-link:not(.mytab){
+      border-top-right-radius: 50px !important;
+      border-bottom-right-radius: 50px !important;
+    }
+  </style>
+  {% endif %}
+<!-- <link  href="{% static 'css/soft-ui-dashboard.css' %}" rel="stylesheet" /> -->
+<section>
+  <div class="page-header">
+    <div class="container m-0">
+       
+      <div class="row">            
+        <div class="col-xl-12 col-lg-12 col-md-12 d-flex flex-column mx-auto">
+          <div class="card card-plain mt-5 {% if LANGUAGE_BIDI %}dir-rtl{%endif%}" >
+            <div class="card-header pb-0 text-left bg-transparent">             
+              {% include "bookings/templates/booked.html" %}    
+            </div>
+            <div class="card-body">
+             <div class="row">
+                <h1 class="font-weight-bolder text-primary text-center">{% trans 'Subscriptions' %}</h1>   
+                <div class="table-responsive">
+                    <table class="table table-hover align-items-center mb-0 " id="branches">
+                    <thead class="thead-light">
+                    <tr>
+                        <th class="h5"><b>{% trans 'name' %}</b></th>                                
+                        <th class="h5"><b>{% trans 'salon' %}</b></th>                                
+                        <th class="h5"><b>{% trans 'location' %}</b></th>                                
+                        <th class="h5"><b>{% trans 'subscription at' %}</b></th>                                
+                        <th class="h5"><b>{% trans 'expiration at' %}</b></th>                                
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for branch in branches %}  
+                    <tr>
+                        <td><a href="{% url 'subscription_view' slug=branch.5 %}" style="color:#a20a7f" class="font-weight-bolder">{{ branch.1 }}</a></td>
+                        <td>{{ branch.6 }}</td>
+                        <td>{{ branch.2 }}</td>
+                        <td>
+                          {% if branch.3 %}
+                          {{ branch.3 }}
+                          {% endif %}
+                          </td>
+                        <td>
+                          {% if branch.4 %}
+                          {{ branch.4 }}
+                          {% endif %}
+                          </td>
+                    </tr>                             
+                    {% endfor %}
+                </tbody>
+                    </table>
+                </div>
+             </div>               
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+<!-- <script src="{% static 'js/plugins/datatables.js' %}"></script> -->
+<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+<script src="//cdn.datatables.net/1.12.0/js/jquery.dataTables.min.js"></script>
+<script type="text/javascript">
+   $(document).ready(function() {
+    $('#salons').DataTable({
+      "ordering": true,
+      "pageLength": 20,
+      "order": []
+    });
+});
+  </script>
+{% endblock %}

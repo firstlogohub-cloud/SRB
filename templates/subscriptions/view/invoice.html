@@ -1,0 +1,375 @@
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% load static %}
+{% load qr_code %}
+<link id="pagestyle" href="{% static 'css/soft-ui-dashboard.css' %}" rel="stylesheet" />
+<style>
+    /* reset */
+
+*
+{
+	border: 0;
+	box-sizing: content-box;
+	color: inherit;
+	font-family: inherit;
+	font-size: inherit;
+	font-style: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	text-decoration: none;
+	vertical-align: top;
+}
+td,th{
+	font-family:'firstlogo', sans-serif !important
+}
+
+/* content editable */
+
+*[] { border-radius: 0.25em; min-width: 1em; outline: 0; }
+
+*[] { cursor: pointer; }
+
+*[]:hover, *[]:focus, td:hover *[], td:focus *[], img.hover { background: #DEF; box-shadow: 0 0 1em 0.5em #DEF; }
+
+span[] { display: inline-block; }
+
+/* heading */
+
+h1 { font: bold 100% sans-serif; letter-spacing: 0.5em; text-align: center; text-transform: uppercase; }
+
+/* table */
+
+table { font-size: 75%; table-layout: fixed; width: 100%; }
+table { border-collapse: separate; border-spacing: 2px; }
+{% if LANGUAGE_BIDI %} 
+th, td { border-width: 1px; padding: 8px; position: relative; text-align: right; }
+{% else %}
+th, td { border-width: 1px; padding: 8px; position: relative; text-align: left; }
+{% endif %}
+
+th, td { border-radius: 0.25em; border-style: solid; }
+th { background: #EEE; border-color: #BBB; font-weight: bolder; }
+td { border-color: #DDD; }
+
+/* page */
+
+html { font: 16px/1 'Open Sans', sans-serif; overflow: auto; padding: 0.5in; }
+
+body { box-sizing: border-box; height: 11in; margin: 0 auto; overflow: hidden; padding: 0.5in; width: 8.5in; }
+body { border-radius: 1px; box-shadow: 0 0 1in -0.25in rgba(0, 0, 0, 0.5); }
+
+/* header */
+
+header { margin: 0 0 3em; }
+header:after { clear: both; content: ""; display: table; }
+
+header h1 { background: #000; border-radius: 0.25em; color: #FFF; margin: 0 0 1em; padding: 0.5em 0; }
+header address { float: left; font-size: 75%; font-style: normal; line-height: 1.25; margin: 0 1em 1em 0; }
+header address p { margin: 0 0 0.25em; }
+header span, header img { display: block; float: right; }
+header span { margin: 0 0 1em 1em; max-height: 25%; max-width: 60%; position: relative; }
+header img { max-height: 100%; max-width: 100%; }
+header input { cursor: pointer; -ms-filter:"progid:DXImageTransform.Microsoft.Alpha(Opacity=0)"; height: 100%; left: 0; opacity: 0; position: absolute; top: 0; width: 100%; }
+
+/* article */
+
+article, article address, table.meta, table.inventory { margin: 0 0 3em; }
+article:after { clear: both; content: ""; display: table; }
+article h1 { clip: rect(0 0 0 0); position: absolute; }
+
+article address { float: left; font-size: 125%; font-weight: bold; }
+
+/* table meta & balance */
+
+table.meta, table.balance { float: right; width: 36%; }
+table.meta_left { float: left; width: 46%; }
+table.meta:after, table.balance:after { clear: both; content: ""; display: table; }
+
+/* table meta */
+
+table.meta th { width: 40%; }
+table.meta td { width: 60%; }
+table.meta_left th { width: 40%; }
+table.meta_left td { width: 60%; }
+
+/* table items */
+
+table.inventory { clear: both; width: 100%; }
+table.inventory th { font-weight: bold; }
+
+/* table.inventory td:nth-child(1) { width: 26%; }
+table.inventory td:nth-child(2) { width: 38%; }
+table.inventory td:nth-child(3) { text-align: right; width: 12%; }
+table.inventory td:nth-child(4) { text-align: right; width: 12%; }
+table.inventory td:nth-child(5) { text-align: right; width: 12%; } */
+
+/* table balance */
+
+table.balance th, table.balance td { width: 50%; }
+table.balance td { text-align: right; }
+
+/* aside */
+
+aside h1 { border: none; border-width: 0 0 1px; margin: 0 0 1em; }
+aside h1 { border-color: #999; border-bottom-style: solid; }
+
+/* javascript */
+
+.add, .cut
+{
+	border-width: 1px;
+	display: block;
+	font-size: .8rem;
+	padding: 0.25em 0.5em;	
+	float: left;
+	text-align: center;
+	width: 0.6em;
+}
+
+.add, .cut
+{
+	background: #9AF;
+	box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+	background-image: -moz-linear-gradient(#00ADEE 5%, #0078A5 100%);
+	background-image: -webkit-linear-gradient(#00ADEE 5%, #0078A5 100%);
+	border-radius: 0.5em;
+	border-color: #0076A3;
+	color: #FFF;
+	cursor: pointer;
+	font-weight: bold;
+	text-shadow: 0 -1px 2px rgba(0,0,0,0.333);
+}
+
+.add { margin: -2.5em 0 0; }
+
+.add:hover { background: #00ADEE; }
+
+.cut { opacity: 0; position: absolute; top: 0; left: -1.5em; }
+.cut { -webkit-transition: opacity 100ms ease-in; }
+
+tr:hover .cut { opacity: 1; }
+
+@media print {
+	* { -webkit-print-color-adjust: exact; }
+	html { padding: 0;}
+	body {
+	    box-shadow: none; margin: 0;height:100% !important;
+	    
+	    }
+	span:empty { display: none; }
+	.add, .cut { display: none; }
+}
+
+@page {
+size: letter portrait;
+  @frame content_frame {
+left: 0;
+/* width: 272px; */
+top: 0;
+height: 100%;
+border:1px solid #ededed;
+/*padding:20px;*/
+padding:0px !important;
+margin:auto;
+
+}
+}
+.button {
+  background-color: #4CAF50;
+  border: none;
+  color: white;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+}
+
+@media print {
+        aside {
+    display: none;
+  }
+
+}
+.logo-section tr td{
+	padding:3px !important
+}
+.row{
+	/*--bs-gutter-x:0 !important*/
+} 
+.footer {
+  position: absolute;
+  bottom: 30px;
+  left:0;
+  transform: translate(calc(51vw - 51%));
+  text-align:center;
+  width:100%;
+}
+.inner{
+    padding:0px 50px !important;
+}
+</style>
+<html lang="ar">
+	<head>
+		<meta charset="utf-8">
+		<title>Invoice</title>
+		<link rel="stylesheet" href="style.css">
+		<link rel="license" href="https://www.opensource.org/licenses/mit-license/">
+		<script src="script.js"></script>
+	</head>
+	<body  {% if LANGUAGE_BIDI %} style="direction: rtl;padding-top:200px;background:url({% static 'img/letter.jpg' %}) no-repeat !important;background-size:cover !important;background-position:bottom center;" {%else%} style="direction: ltr;padding-top:200px;background:url({% static 'img/letter.jpg' %}) no-repeat !important;background-size:cover !important;background-position:bottom center;" {% endif %} >
+<!--<img src="{% static 'img/letter.jpg' %}" style="position:absolute;top:0;left:0;min-width:100%;max-height:100%;z-index:0" >-->
+
+     <!--       <table style="position:absolute;top:20px;left:0;">-->
+     <!--           <tr>-->
+     <!--               <td style="border:none;"></td>-->
+     <!--               <td style="border:none;"></td>-->
+     <!--               <td style="text-align:center;border:none;">-->
+     <!--                   <div class="pb-2"><img src="{% static 'img/logo.svg' %}" class="" style="max-width:150px;" ></div>-->
+     <!--                   	<div style="font-size:10px">{% trans 'first logo IT' %}</div>-->
+					<!--<div style="font-size:10px">{% trans 'CR' %}: 1010933883</div>-->
+					<!--<div style="font-size:10px">{% trans 'vat_number' %}: 301242369100003</div>-->
+     <!--               </td>-->
+     <!--           </tr>-->
+     <!--       </table>-->
+            <div class="inner" style="z-index:1000;">
+
+		<article style="margin-bottom:30px">
+		    <table class="mb-5">
+		        <tr style="margin:0 !important;padding:0 !important;">
+		            <td style="text-align:center;border:none;margin:0 !important;padding:0 !important;font-size:16px;">الفاتورة الضريبية المبسطة</td>
+		        </tr>
+		        <tr style="margin:0 !important;padding:0 !important;">
+		            <td style="text-align:center;border:none;margin:0 !important;padding:0 !important;font-size:16px;">Simplified Tax Invoice</td>
+		        </tr>
+		    </table>
+			<table class="meta_left mb-3" style="border-collapse: collapse;">
+				<tr>
+					<th ><span >{% trans 'salon' %}</span></th>
+					<td><span >{{ subscription.salon.name }}</span></td>
+				</tr>
+				<tr>
+					<th ><span >{% trans 'branch' %}</span></th>
+					<td><span >{{ subscription.branch.name }}</span></td>
+				</tr>
+                <tr>
+					<th ><span >{% trans 'phone' %}</span></th>
+					<td><span >{{ subscription.salon.phone }}</span></td>
+				</tr>
+				<tr>
+					<th><span >{% trans 'vat_number' %}</span></th>
+					<td>
+                        {% if subscription.salon.tax_number %}
+                        {{ subscription.salon.tax_number }}
+                        {% else %}
+                        ---
+                        {% endif %}
+                    </td>
+				</tr>
+			</table>
+			<table class="meta" style="border-collapse: collapse;">
+				<tr>
+					<th >{% trans 'invoice_number' %}</th>
+					<td>SRB4547{{ subscription.id }}</td>
+				</tr>
+				<tr>
+					<th>{% trans 'date' %}</th>
+					<td>{% now "F d , Y" %}</td>
+				</tr>
+				<tr>
+					<th>{% trans 'amount' %}</th>
+					<td>{{ subscription.total|floatformat:"2" }} {% trans 'SR' %}</td>
+				</tr>
+			</table>
+			<table class="inventory" style="border-collapse: collapse;">
+				<thead >
+					<tr>
+						<th width="10">#</th>
+						<th width="20">{% trans 'item' %}</th>
+						<th width="60">{% trans 'description' %}</th>
+						<th width="10">{% trans 'price' %}</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>1</td>
+						<td style="font-size:14px;">{% trans 'subscription' %}</td>
+						<td><span style="font-size:14px;font-weight: bolder;">{{ subscription.package.name }}</span>
+                        <br>
+                            <span style="font-weight:bolder">{% trans 'from' %} </span>
+                             {{ subscription.date_from }} <span style="font-weight:bolder">{% trans 'to' %}</span> {{ subscription.date_to }}
+                    </td>
+						<td>{{ subscription.price|floatformat:"2" }}</td>
+					</tr>
+				</tbody>
+			</table>
+			<table class="balance" style="border-collapse: collapse;">
+				<tr>
+					<th>{% trans 'price' %}</th>
+					<td>{{ subscription.price|floatformat:"2" }} {% trans 'SR' %}</td>
+				</tr>
+				<tr>
+					<th>{% trans 'vat_amount' %}</th>
+					<td>{{ subscription.tax|floatformat:"2" }} {% trans 'SR' %}</td>
+				</tr>
+				<tr>
+					<th>{% trans 'total' %}</th>
+					<td>{{ subscription.total|floatformat:"2" }} {% trans 'SR' %}</td>
+				</tr>
+			</table>
+			<table class="meta_left" style="border-collapse: collapse;">
+				<tr style="float: left">
+					<td align="left">
+						{% qr_from_text base_tlv size=3 border=1 image_format="png" error_correction="L" %}
+					</td>
+					
+				</tr>
+				
+			</table>
+			<!--<table style="margin-top:12rem;font-size:10pt;">-->
+			<!--    <tr>-->
+			<!--        <td style="border:none;margin:0 !important;padding:0 !important;">{% trans "terms and conditions" %}:</td>-->
+			<!--    </tr>-->
+			<!--    <tr>-->
+			<!--        <td style="border:none;margin:0 !important;padding:0 !important;">- {% trans "subscription valid for one year starting from invoice date" %}</td>-->
+			<!--    </tr>-->
+			<!--    <tr>-->
+			<!--        <td style="border:none;margin:0 !important;padding:0 !important;">- {% trans "free support" %}</td>-->
+			<!--    </tr>-->
+			<!--    <tr>-->
+			<!--        <td style="border:none;margin:0 !important;padding:0 !important;">- {% trans "free updates" %}</td>-->
+			<!--    </tr>-->
+			<!--</table>-->
+
+		</article> 
+            </div>
+
+			<!--		<div style="padding-top:200px;">-->
+			<!--<hr style="color:#9a9a9a">-->
+			<!--<p style="text-align:center;">{% trans 'srb' %} | info@srbapp.com | 00966506639127 | طريق عثمان بن عفان، مخرج 7 ، الرياض</p>-->
+		 <!--   </div>-->
+		<aside style="position:absolute;bottom:10px;">
+			<div>
+				<p>                    
+                    <a class="button" style="background-color: #000;" href="{{ go_back }}">{% trans 'back' %}</a>
+					<a class="button" style="background-color: #000;" onclick="window.print()" href="javascript:void(0);">{% trans 'print' %}</a>
+                </p>
+			</div>
+		</aside>
+<script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+		<script>
+      $(document).ready(function(){
+        window.print();
+        // $("#print-frame").remove();
+        
+    });
+</script>	
+
+	</body>
+
+</html>

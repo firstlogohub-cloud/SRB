@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card" style="width: 700px;">
+        <div class="card-body">
+
+            {% if config_missing %}
+                <h3 class="text-center mb-3 fst">{% trans "WhatsApp Cloud API is not configured" %}</h3>
+                <p class="text-muted text-center">
+                    {% trans "Please configure your WhatsApp Cloud API settings before creating templates." %}
+                </p>
+                <hr class="horizontal dark mt-0">
+
+                <div class="text-center mt-4">
+                    <a href="{% url 'whatsapp_app:whatsapp_business_config' %}" class="btn bg-gradient-info w-100">
+                        {% trans "Config Whatsapp Business Now" %}
+                    </a>
+                </div>
+            {%else%}
+            
+
+            <h3 class="text-center mb-3 fst">{% trans "Create WhatsApp Template" %}</h3>
+            <p class="text-muted text-center">{% trans "Add a new WhatsApp template for this salon" %}</p>
+            <hr class="horizontal dark mt-0">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">{% trans "Template Name" %}</label>
+                    {{ form.name }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">{% trans "Language Code" %}</label>
+                    {{ form.language }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">{% trans "Category" %}</label>
+                    {{ form.category }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">{% trans "Template Body" %}</label>
+                    {{ form.body }}
+                </div>
+
+                <button type="submit" class="btn bg-gradient-info mb-0 mt-5 w-100"
+                        {% if config_missing %}disabled{% endif %}>
+                    {% trans "Create Template" %}
+                </button>
+            </form>
+
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row">
+  {% include 'bookings/templates/booked.html' %}  
+    <form action="{% url 'admin_booking_slotes' %}" method="POST">
+        {% csrf_token %}
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+          <h3 class="" style="display: inline-block;">{% trans "block time" %}</h3>
+          <a href="{% url 'admin_block_slotes' %}" class="btn bg-gradient-primary {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "list" %}</a>
+          </div>
+        <div class="card-body ">              
+            <form action="{% url 'select_slot' %}" method="POST">
+            {% csrf_token %}            
+            <div class="row">    
+              <div class="col-md-4 col-sm-6 col-xs-6 col-lg-3 m-auto">                  
+                <div class="form-group">
+                  <label>{% trans "Date" %}</label>
+                    <input class="form-control input-lg" name="date" min="{{today}}" required type="date" id="example-date-input">
+                </div>     
+                <div class="form-group">
+                  <label>{% trans "Employee" %}</label>
+                    <select class="form-control input-lg" name="employee">
+                      {% for employee in employees %}     
+                      <option value="{{employee.0}}">{{employee.1}}</option>
+                      {% endfor %}  
+                    </select>
+                </div>     
+              </div>          
+            </div>
+            <div class="row"> 
+              <div class="col-md-4 col-sm-6 col-xs-6 col-lg-3 m-auto">
+                <button type="submit" class="btn btn-primary btn-lg w-100 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "submit" %}</button>
+               </div>              
+            </div> 
+           </form>
+        </div>
+    </div>
+</div>
+</div>
+</form>
+
+{% endblock %}
+
+
+
+

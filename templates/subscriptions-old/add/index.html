@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% block content %}  
+{% load static %}
+<link href="//cdn.datatables.net/1.12.0/css/jquery.dataTables.min.css" rel="stylesheet" />
+{% if LANGUAGE_BIDI %}
+  <style>
+    .dataTables_filter{
+      float:left !important;
+    }
+    .nav-link:not(.mytab).active{
+      border-top-left-radius: 50px !important;
+      border-bottom-left-radius: 50px !important;
+    }
+    .nav-link:not(.mytab):hover{
+      border-top-left-radius: 50px !important;
+      border-bottom-left-radius: 50px !important;
+    }
+    .nav-link:not(.mytab){
+      border-top-left-radius: 50px !important;
+      border-bottom-left-radius: 50px !important;
+    }
+  </style>
+  {% else %}
+  <style>
+    .dataTables_filter{
+      float:right !important;
+    }
+    .nav-link:not(.mytab).active{
+      border-top-right-radius: 50px !important;
+      border-bottom-right-radius: 50px !important;
+    }
+    .nav-link:not(.mytab):hover{
+      border-top-right-radius: 50px !important;
+      border-bottom-right-radius: 50px !important;
+    }
+    .nav-link:not(.mytab){
+      border-top-right-radius: 50px !important;
+      border-bottom-right-radius: 50px !important;
+    }
+  </style>
+  {% endif %}
+<!-- <link  href="{% static 'css/soft-ui-dashboard.css' %}" rel="stylesheet" /> -->
+<section>
+  <div class="page-header">
+    <div class="container">
+       
+      <div class="row">            
+        <div class="col-xl-12 col-lg-12 col-md-12 d-flex flex-column mx-auto">
+          <div class="card card-plain mt-5 {% if LANGUAGE_BIDI %}dir-rtl{%endif%}" >
+            <div class="card-header pb-0 text-left bg-transparent">
+              <div style="text-align: center;" class="">
+                <h1 class="font-weight-bolder">{% trans 'Create subscription by :' %}</h1>                
+              </div>
+              {% include "bookings/templates/booked.html" %}    
+            </div>
+            <div class="card-body">
+             <div class="row">
+              <div class="col-md-3 col-sm-12 col-xs-12 col-lg-3"></div>
+              <div class="col-md-6 col-sm-12 col-xs-12 col-lg-6 bg-white">
+                             
+                <div class="accordion" id="accordionRental" style="background-color:#f3f3f3">
+                  <div class="accordion-item mb-3">
+                     
+                    <h5 class="accordion-header" id="headingOne">
+                      <button class="accordion-button border-bottom font-weight-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                        <h3>{% trans 'new salon' %}</h3>
+                  
+                      </button>
+                    </h5>
+                    <div id="collapseOne" class="accordion-collapse collapse p-2 {% if messages %} show {% endif %}" aria-labelledby="headingOne" data-bs-parent="#accordionRental">
+                      <div class="accordion-body">  
+                      <form enctype="multipart/form-data" action="{% url 'new_salon' %}" method="POST" >
+                        {% csrf_token %}              
+                      <div class="row">
+                          <div class="col-12">
+                            <div class="form-group">
+                              <label for="name" class="p-0 m-0">{% trans 'name' %}</label>
+                              <input type="text" required class="form-control" name="name" placeholder="{% trans 'name' %}">
+                            </div>
+                          </div>
+                          <div class="col-12">
+                              <div class="form-check">
+                                  <input name="tax_status" class="form-check-input" type="checkbox" id="fcustomCheck1" >
+                                  <label class="custom-control-label" for="customCheck1">{% trans 'tax status' %}</label>
+                              </div>
+                          </div>
+                          <div class="col-12">
+                              <div class="form-group">
+                                <label for="tax_number" class="p-0 m-0">{% trans 'tax number' %}</label>
+                                <input type="number" class="form-control" name="tax_number" placeholder="{% trans 'tax number' %}">
+                              </div>
+                            </div>
+                          <div class="col-12">
+                              <div class="form-group">
+                                <label for="phone" class="p-0 m-0">{% trans 'phone' %}</label>
+                                <input type="number" required class="form-control" name="phone" placeholder="{% trans 'phone' %}">
+                              </div>
+                          </div>
+                          <div class="col-12">
+                              <div class="form-group">
+                                <label for="phone" class="p-0 m-0">{% trans 'logo' %}</label><br>
+                                <input type="file" required name="logo" accept="image/*" id="id_logo">
+                              </div>
+                          </div>
+                          <div class="col-12">
+                              <div class="form-check">
+                                  <input class="form-check-input" name="demo" type="checkbox" id="demo" >
+                                  <label class="custom-control-label" for="demo">{% trans 'demo' %}</label>
+                              </div>
+                          </div>
+                          <div class="col-12">
+                              <button type="submit" class="btn btn-primary btn-lg p-3 w-100 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "next" %} <i class="fa {% if LANGUAGE_BIDI%} fa-arrow-left {%else%} fa-arrow-right {%endif%}"></i></button>
+                          </div>
+                        </div>
+                        </form>
+                        </div>
+                    </div>
+                  </div>
+                  <div class="accordion-item mb-3">
+                    <h5 class="accordion-header" id="headingTwo">
+                      <button class="accordion-button font-weight-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                        <h3>{% trans 'existing salon' %}</h3>
+           
+                      </button>
+                    </h5>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionRental">
+                      <div class="accordion-body">
+                        <form action="{% url 'select_branch' %}" method="POST" >
+                          {% csrf_token %} 
+                          <div class="table-responsive">
+                              <table class="table align-items-center mb-0" id="salons">
+                              <thead class="thead-light">
+                              <tr>
+                              <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"><h5 class="font-weight-bolder">{% trans 'Salon' %}</h5 class="font-weight-bolder"></th>                                
+                              </tr>
+                              </thead>
+                              <tbody>
+                              {% for salon in salons %}      
+                              <tr>
+                                  <td class="text-sm font-weight-normal">
+                                      <a href="{% url 'existing_salon' salon.0 %}" style="color:black;font-size: 15px;">{{ salon.1 }}</a>
+                                  </td>
+                              </tr>                             
+                              {% endfor %}
+                          </tbody>
+                              </table>
+                          </div>
+                      </form>  
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                </div>
+              <div class="col-md-3 col-sm-12 col-xs-12 col-lg-3"></div>
+             </div>               
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+<!-- <script src="{% static 'js/plugins/datatables.js' %}"></script> -->
+<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+<script src="//cdn.datatables.net/1.12.0/js/jquery.dataTables.min.js"></script>
+<script type="text/javascript">
+   $(document).ready(function() {
+    $('#salons').DataTable({
+      "ordering": false
+    });
+});
+  </script>
+{% endblock %}

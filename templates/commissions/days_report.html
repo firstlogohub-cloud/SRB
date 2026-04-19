@@ -1,0 +1,225 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+         <h3 class="" style="display: inline-block;">{% trans "days report" %}</h3>&nbsp;&nbsp;
+         <a href="{% url 'days_report' %}" class="btn btn-primary btn-sm">{% trans "show all" %}</a>
+         {% if selected_from_shift %}
+         <input type="hidden" id="selected_first_shift" value="{{selected_from_shift.start_at|date:'Y-m-d'}}">
+      {%else%}
+         <input type="hidden" id="selected_first_shift" value="{{first_shift.start_at|date:'Y-m-d'}}">
+      {%endif%}
+      {% if selected_to_shift %}
+      <input type="hidden" id="selected_last_shift" value="{{selected_to_shift.end_at|date:'Y-m-d'}}">
+      {%else%}
+      <input type="hidden" id="selected_last_shift" value="{{now|date:'Y-m-d'}}">
+       {%endif%}
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+          <form action="{% url 'days_report' %}" method="POST" style="display: -webkit-box;">
+            {% csrf_token %}
+            <div style="display: flex; gap: 10px; align-items: flex-end;">
+    <input
+        type="text"
+        name="from_shift"
+        id="from_shift"
+        class="form-control"
+        {% if selected_from_shift %}
+            value="{{ selected_from_shift }}"
+        {% endif %}
+        placeholder="{% trans 'من الفترة' %}"
+        required
+    >
+
+    <input
+        type="text"
+        name="to_shift"
+        id="to_shift"
+        class="form-control"
+        {% if selected_to_shift %}
+            value="{{ selected_to_shift }}"
+        {% endif %}
+        placeholder="{% trans 'إلى الفترة' %}"
+        required
+    >
+                <button type="submit" class="btn bg-gradient-info btn-sm" style="width:200px;line-height: 1.4;margin-right: 10px;margin-left: 10px;"><i class="fa fa-filter" aria-hidden="true"></i> {% trans "search" %}</button>
+
+</div>
+        </form>
+          <div class="table-responsive p-0">
+
+            {% if days_reports %}
+            <table class="table-striped table-hover table align-items-center mb-0" id="daysreports">
+              <thead>
+                <tr>
+                <th class=" text-uppercase text-xs">{% trans "shift_start_datetime" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "shift_end_datetime" %}</th>
+                <th class="text-uppercase text-xs">{% trans "total invoices" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "total income" %}</th>
+                <th class="text-uppercase text-xs ps-2">{% trans "total commissions" %}</th>
+                  <th class=" text-uppercase text-xs"></th>
+                </tr>
+              </thead>
+              <tbody>
+{% for day_report in page_obj %}
+<tr>
+    <td>
+        <p class="text-xs mb-0">{{day_report.shift_start_at|date:'Y-m-d | h:i A'}}</p>
+      </td>
+      <td>
+        <p class="text-xs mb-0">{{day_report.shift_end_at|date:'Y-m-d | h:i A'}}</p>
+      </td>
+    <td>
+      <div class="d-flex flex-column justify-content-center">
+        <p class="text-xs mb-0">{{day_report.total_invoices}}</p>
+      </div>
+    </td>
+    <td>
+      <p class="text-xs mb-0">{{day_report.total_income}}</p>
+    </td>
+    <td>
+        <p class="text-xs mb-0">{{day_report.total_commissions}}</p>
+      </td>
+      <td>
+        <a href="#" onclick="printDayReport(this)" data-url="{% url 'print_day_commission_report' day_report.id %}" class="btn bg-gradient-info btn-sm"><i class="fa fa-file-pdf"></i> {% trans "print" %}</a>
+    </td>
+  </tr>
+{% endfor %}
+</tbody>
+</table>
+
+{% if page_obj %}
+<div class="pagination mt-3">
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+
+            {# Previous button #}
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link"
+                       href="?page={{ page_obj.previous_page_number }}{{ extra_params }}">
+                        {% trans "previous" %}
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">{% trans "previous" %}</span></li>
+            {% endif %}
+
+            {# First page #}
+            {% if page_obj.number > 3 %}
+                <li class="page-item"><a class="page-link" href="?page=1{{ extra_params }}">1</a></li>
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+            {% endif %}
+
+            {# Page window around current page #}
+            {% for num in page_obj.paginator.page_range %}
+                {% if num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+                    {% if num == page_obj.number %}
+                        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                    {% else %}
+                        <li class="page-item"><a class="page-link" href="?page={{ num }}{{ extra_params }}">{{ num }}</a></li>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+
+            {# Last page #}
+            {% if page_obj.number < page_obj.paginator.num_pages|add:"-2" %}
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{{ extra_params }}">
+                        {{ page_obj.paginator.num_pages }}
+                    </a>
+                </li>
+            {% endif %}
+
+            {# Next button #}
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link"
+                       href="?page={{ page_obj.next_page_number }}{{ extra_params }}">
+                        {% trans "next" %}
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">{% trans "next" %}</span></li>
+            {% endif %}
+
+        </ul>
+    </nav>
+</div>
+{% endif %}
+
+
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  $(document).ready(function() {
+$('#daysreports').DataTable({
+    paging: false,          // Django handles pagination
+    info: false,            // Hide "showing X of Y"
+    responsive: true,
+    dom: 'Blfrtip',
+    buttons: [
+        {
+            extend: 'excel',
+            title: 'Days_Report',
+            exportOptions: {
+                columns: [0,1,2,3,4,5]   // adjust based on your table columns
+            }
+        }
+    ],
+    language: {
+        search: '{% trans "search" %}',
+        paginate: {
+            previous: '{% trans "previous" %}',
+            next: '{% trans "next" %}'
+        }
+    }
+});
+
+
+} );
+</script>
+<script>
+  function printDayReport(ele){
+    report_url = $(ele).data("url");
+  
+    $("<iframe>")// create a new iframe element
+        .hide()// make it invisible
+        .attr("src", report_url)// point the iframe to the page you want to print
+        .appendTo("body");
+  }
+  </script>
+  <script>
+    flatpickr("#from_shift", {
+        enableTime: true,
+        dateFormat: "Y-m-d h:i K",
+        time_24hr: false,
+        allowInput: true,
+        {% if LANGUAGE_CODE == 'ar' %}
+        locale: 'ar',
+        {% endif %}
+    });
+
+    flatpickr("#to_shift", {
+        enableTime: true,
+        dateFormat: "Y-m-d h:i K",
+        time_24hr: false,
+        allowInput: true,
+        {% if LANGUAGE_CODE == 'ar' %}
+        locale: 'ar',
+        {% endif %}
+    });
+</script>
+{% endblock %}

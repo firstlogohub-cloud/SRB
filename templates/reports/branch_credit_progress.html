@@ -1,0 +1,358 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<style>
+    /* #progresses_paginate{
+        position: absolute;
+    left: 10px;
+    right: 10px;
+    }
+    #progresses_filter{
+        position: absolute;
+    left: 10px;
+    } */
+</style>
+<div class="row">
+  {% if messages %}
+  {% for message in messages %}
+  {% if message.tags == "error" %}
+  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+    <span style="color:#fff">{{message}}</span>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true" style="color:#fff">&times;</span>
+    </button>
+</div>
+{%endif%}
+  {% endfor %}
+  {% endif %}
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+         <h3 class="" style="display: inline-block;">{% trans "branch_credit_progress" %}</h3>&nbsp;&nbsp;
+         <a href="{% url 'branch_credit_progress' %}" class="btn btn-primary btn-sm">{% trans "show all" %}</a>
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+          <form action="{% url 'branch_credit_progress' %}" method="POST" style="display: -webkit-box;">
+            {% csrf_token %}
+
+<div style="display: flex; gap: 10px; align-items: flex-end;">
+    <input
+        type="text"
+        name="from_date"
+        id="from_date"
+        class="form-control"
+        {% if selected_from_date %}
+            value="{{ selected_from_date }}"
+        {% endif %}
+        placeholder="من الفترة"
+        required
+    >
+    <input
+        type="text"
+        name="to_date"
+        id="to_date"
+        class="form-control"
+        {% if selected_to_date %}
+            value="{{ selected_to_date }}"
+        {% endif %}
+        placeholder="إلى الفترة"
+        required
+    >
+<button type="submit" class="btn bg-gradient-info btn-sm" style="line-height: 1.4;width: 200px;">
+        <i class="fa fa-filter" aria-hidden="true"></i> {% trans "search" %}
+    </button>
+            </div>
+        </form>
+          <div class="table-responsive p-0">
+            {% if branch_credit_progresses %}
+            <table class="table align-items-center mb-0 table-responsive table-striped table-hover" id="progresses">
+              <thead>
+                <tr>
+                  <th class=" text-uppercase text-xs">{% trans "date" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "start credit" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "sales credit" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "sales cash" %}</th>
+                  <th class="text-uppercase text-xs ps-2">{% trans "total sales" %}</th>
+                  <th class="text-uppercase text-xs ps-2">{% trans "total commissions" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "paid commissions" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "remaining commissions" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "purchases" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "incidental purchases" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "credit" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "total deductions" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "cash feed" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "final_credit" %}</th>
+                </tr>
+              </thead>
+              <tbody>
+{% for branch_credit_progress in page_obj %}
+<tr>
+    <td>
+        <p class="text-xs mb-0">{{branch_credit_progress.date}}</p>
+      </td>
+      <td>
+        <p class="text-xs mb-0">{{branch_credit_progress.start_credit_amount}}</p>
+      </td>
+    <td>
+      <div class="d-flex flex-column justify-content-center">
+        <p class="text-xs mb-0">{{branch_credit_progress.credit_payment_total}}</p>
+      </div>
+    </td>
+    <td>
+      <p class="text-xs mb-0">{{branch_credit_progress.cash_payment_total}}</p>
+    </td>
+    <td>
+        <p class="text-xs mb-0">{{branch_credit_progress.total_income}}</p>
+      </td>
+          <td>
+        <p class="text-xs mb-0">{{branch_credit_progress.total_commissions}}</p>
+      </td>
+      <td>
+        <p class="text-xs mb-0">{{branch_credit_progress.total_paid_commissions}}</p>
+      </td>
+      <td>
+        <p class="text-xs mb-0">{{branch_credit_progress.total_remaining_commissions}}</p>
+      </td>
+      <td>
+        <p class="text-xs mb-0">{{branch_credit_progress.total_purchases_amount}}</p>
+      </td>
+      <td>
+        <p class="text-xs mb-0">{{branch_credit_progress.total_incidental_purchases_amount}}</p>
+      </td>
+      <td>
+        <p class="text-xs mb-0">{{branch_credit_progress.credit}}</p>
+      </td>
+      <td>
+        <p class="text-xs mb-0">{% if branch_credit_progress.total_deductions %}{{branch_credit_progress.total_deductions}}{%else%}0{%endif%}</p>
+      </td>
+      <td>
+        <p class="text-xs mb-0">{% if branch_credit_progress.total_cash_feed %}{{branch_credit_progress.total_cash_feed}}{%else%}0{%endif%}</p>
+      </td>
+      <td>
+        <p class="text-xs mb-0 {% if branch_credit_progress.final_credit > 0 %} green-txt {%else%} red-txt {%endif%}">{{branch_credit_progress.final_credit}}</p>
+      </td>
+  </tr>
+{% endfor %}
+</tbody>
+</table>
+
+{% if page_obj %}
+<div class="pagination mt-3">
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                        {% trans "previous" %}
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">{% trans "previous" %}</span></li>
+            {% endif %}
+
+            {% if page_obj.number > 3 %}
+                <li class="page-item"><a class="page-link" href="?page=1">1</a></li>
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+                {% if num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+                    {% if num == page_obj.number %}
+                        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                    {% else %}
+                        <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.number < page_obj.paginator.num_pages|add:"-2" %}
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">
+                        {{ page_obj.paginator.num_pages }}
+                    </a>
+                </li>
+            {% endif %}
+
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+                        {% trans "next" %}
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">{% trans "next" %}</span></li>
+            {% endif %}
+
+        </ul>
+    </nav>
+</div>
+{% endif %}
+
+
+
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+
+</div>
+</div>
+</div>
+</div>
+</div>
+{% if branch_credit_progresses %}
+<div style="text-align: center;">
+      <a href="{% url 'reckoning' %}" class="btn bg-gradient-info mb-0"><i class="fa fa-hand-holding-usd" aria-hidden="true"></i>  {% trans 'reckoning' %}</a>
+</div>
+{%endif%}
+<hr class="horizontal dark" style="margin-top: 35px !important;">
+<div style="text-align: center;">
+  <p>{% trans "cashier current amount" %}: {{last_cashier_cash}}</p>
+  <form action="{% url 'create_cashier_feed' %}" method="POST">
+    {% csrf_token %}
+    <p style="font-size: 1.3rem;margin-top: 30px;margin-bottom: 15px;">{% trans "cashier cash feed" %}</p>
+    <p>{% trans "you can add amount to your cashier cash and it will be deducted from branch credit" %}</p>
+    <input type="number" name="amount" id="" class="form-control" step="0.01" style="width: 250px;display: inline-block;" placeholder="{% trans 'enter amount' %}">
+    <input type="text" name="statement" id="" class="form-control" style="width: 250px;display: inline-block;" placeholder="{% trans 'enter statement' %}">
+    <button style="margin-top: -3px;" type="submit" class="btn bg-gradient-info mb-0 btn-sm">{% trans "add_amount" %}</button>
+  </form>
+
+  {% if last_cashier_cash > 0%}
+  <form action="{% url 'create_cashier_deduct' %}" method="POST">
+    {% csrf_token %}
+    <p style="font-size: 1.3rem;margin-top: 30px;margin-bottom: 15px;">{% trans "cashier cash deduct" %}</p>
+    <p>{% trans "you can deduct amount from your cashier cash and it will be added to branch credit" %}</p>
+    <input type="number" name="amount" id="" class="form-control" step="0.01" style="width: 250px;display: inline-block;" placeholder="{% trans 'enter amount' %}">
+    <input type="text" name="statement" id="" class="form-control" style="width: 250px;display: inline-block;" placeholder="{% trans 'enter statement' %}">
+    <button style="margin-top: -3px;" type="submit" class="btn bg-gradient-info mb-0 btn-sm">{% trans "deduct_amount" %}</button>
+  </form>
+  {%endif%}
+</div>
+
+{% if messages %}
+{% for message in messages %}
+{% if message.tags == "success"%}
+<input type="hidden" id="print-url" data-url="{% url 'print_cashier_feed' message %}" />
+<script>
+  const popupCenter = ({url, title, w, h}) => {
+    // Fixes dual-screen position                             Most browsers      Firefox
+    const dualScreenLeft = window.screenLeft !==  undefined ? window.screenLeft : window.screenX;
+    const dualScreenTop = window.screenTop !==  undefined   ? window.screenTop  : window.screenY;
+
+    const width = window.innerWidth ? window.innerWidth : document.documentElement.clientWidth ? document.documentElement.clientWidth : screen.width;
+    const height = window.innerHeight ? window.innerHeight : document.documentElement.clientHeight ? document.documentElement.clientHeight : screen.height;
+
+    const systemZoom = width / window.screen.availWidth;
+    const left = (width - w) / 2 / systemZoom + dualScreenLeft
+    const top = (height - h) / 2 / systemZoom + dualScreenTop
+    const newWindow = window.open(url, title, 
+      `
+      scrollbars=yes,
+      width=${w / systemZoom}, 
+      height=${h / systemZoom}, 
+      top=${top}, 
+      left=${left}
+      `
+    )
+
+    if (window.focus) newWindow.focus();
+}
+
+    $(document).ready(function(){
+    //         newwindow=window.open($("#invoice-url").attr("data-url"),'_blank','height=500,width=500');
+    // if (window.focus) {newwindow.focus()}
+    // return false;
+    popupCenter({url: $("#print-url").attr("data-url"), title: 'advance', w: 500, h: 500}); 
+    });
+</script>
+{%endif%}
+{% if message.tags == "info"%}
+<input type="hidden" id="print-url" data-url="{% url 'print_cashier_deduct' message %}" />
+<script>
+  const popupCenter = ({url, title, w, h}) => {
+    // Fixes dual-screen position                             Most browsers      Firefox
+    const dualScreenLeft = window.screenLeft !==  undefined ? window.screenLeft : window.screenX;
+    const dualScreenTop = window.screenTop !==  undefined   ? window.screenTop  : window.screenY;
+
+    const width = window.innerWidth ? window.innerWidth : document.documentElement.clientWidth ? document.documentElement.clientWidth : screen.width;
+    const height = window.innerHeight ? window.innerHeight : document.documentElement.clientHeight ? document.documentElement.clientHeight : screen.height;
+
+    const systemZoom = width / window.screen.availWidth;
+    const left = (width - w) / 2 / systemZoom + dualScreenLeft
+    const top = (height - h) / 2 / systemZoom + dualScreenTop
+    const newWindow = window.open(url, title, 
+      `
+      scrollbars=yes,
+      width=${w / systemZoom}, 
+      height=${h / systemZoom}, 
+      top=${top}, 
+      left=${left}
+      `
+    )
+
+    if (window.focus) newWindow.focus();
+}
+
+    $(document).ready(function(){
+    //         newwindow=window.open($("#invoice-url").attr("data-url"),'_blank','height=500,width=500');
+    // if (window.focus) {newwindow.focus()}
+    // return false;
+    popupCenter({url: $("#print-url").attr("data-url"), title: 'cashier deduct', w: 500, h: 500}); 
+    });
+</script>
+{%endif%}
+{% endfor %}
+
+{% endif %}
+
+<script>
+  $(document).ready(function() {
+$('#progresses').DataTable({
+    paging: false,
+    info: false,
+    responsive: true,
+    dom: 'Blfrtip',
+    buttons: [
+        {
+            extend: 'excel',
+            title: 'Branch_Credit_Progress',
+            exportOptions: {
+                columns: [0,1,2,3,4]  // adjust based on your table
+            }
+        }
+    ],
+    language: {
+        search: '{% trans "search" %}',
+        paginate: {
+            previous: '{% trans "previous" %}',
+            next: '{% trans "next" %}'
+        }
+    }
+});
+
+
+} );
+</script>
+<script>
+    flatpickr("#from_date", {
+        dateFormat: "Y-m-d",
+        allowInput: true,
+        {% if LANGUAGE_CODE == 'ar' %}
+        locale: 'ar'
+        {% endif %}
+    });
+    flatpickr("#to_date", {
+        dateFormat: "Y-m-d",
+        allowInput: true,
+        {% if LANGUAGE_CODE == 'ar' %}
+        locale: 'ar'
+        {% endif %}
+    });
+</script>
+{% endblock %}
+
+
+
+

@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+<style>
+  .lb{
+    color: "red";
+    border: "2px solid red"
+  }
+</style>
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+          <h3 class="" style="display: inline-block;">{% trans "slotes" %}</h3>
+          </div>
+        <div class="card-body bg-white">              
+            <form action="{% url 'admin_block_slotes' %}" method="POST">
+              <input type="hidden" name="sel_date" value="{{ sel_date }}">
+              <input type="hidden" name="sel_date" value="{{ sel_date }}">
+            {% csrf_token %} 
+            {% if if_shift %}
+            <div class="row">         
+            {% for slot in slots %}                                         
+            <div class="col-xl-1 col-lg-2 col-4 col-md-3 col-sm-4 col-xs-3 mb-xl-0 loopper loop{{ forloop.counter }}">                    
+            <input type="checkbox" name="slots" data-id="loop{{ forloop.counter }}"  value="{{slot|date:'H:i:s'}}" id="{{slot}}" class="service-image invisible"/>
+                <label class="service-image border border-secondary border-0 {{ forloop.counter }}" for="{{slot}}">
+                    <div class="card btn-primary" style="background-color: #fff;color:#000;border:1px solid #000;">
+                        <div class="card-body p-1 py-3">
+                          <div class="row">
+                            <div class="col-12">
+                              <div class="numbers">
+                                <p class="font-weight-bolder mb-0 text-black">
+                                  {{slot|date:'h:i A'}}
+                                </p>
+                              </div>
+                            </div>                                   
+                          </div>
+                        </div>
+                      </div>
+                </label>                        
+              </div>                      
+              {% endfor %}                            
+              </div>
+            <div class="row mt-5"> 
+              <div class="col-md-3 col-sm-6 col-xs-6 col-lg-3 m-auto">
+                <button type="submit" class="btn btn-primary btn-lg w-100 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "block" %}</button>
+               </div>              
+            </div>
+            {% else %} 
+            <div class="alert alert-primary alert-dismissible fade show text-center" role="alert">
+              <span class="alert-icon"><i class="ni ni-scissors text-white h4"></i></span>
+              <span class="alert-text text-white text-center h5">---- {% trans 'Booking is off today' %} ---- </span>
+              <span class="alert-icon"><i class="ni ni-scissors text-white h4"></i></span>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <center><a href="{% url 'admin_booking_slotes' %}" class="btn btn-primary btn-lg active p-3 m-5" role="button" aria-pressed="true">{% trans 'choose another date' %}</a></center>
+            {% endif %}
+           </form>
+        </div>
+    </div>
+</div>
+</div>
+</form>
+<script>
+$(document).ready(function() {
+  $('input:checkbox').change(function() {
+    $('div.loopper .card').css({"background-color": "#fff","color":"#000","border":"1px solid #000"});
+    $('input:checkbox').attr("disabled", false)
+    if($('input:checkbox:checked').length>1){
+      $("div."+$('input:checkbox:checked:last').data('id')).prevUntil("div."+$('input:checkbox:checked:first')
+      .data('id')).find('.card')
+      .css({"background-color": "#fff","color":"#e7e7e7","border":"1px solid #cbcbcb"});
+      $("div."+$('input:checkbox:checked:last').data('id')).prevUntil("div."+$('input:checkbox:checked:first')
+      .data('id')).find('input:checkbox').attr("disabled", true).prop('checked', false);      
+    }    
+  });
+});
+</script>
+{% endblock %}
+
+
+
+

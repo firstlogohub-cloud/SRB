@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center pt-5" style="min-height: 80vh;">
+    <div class="card" style="width: 460px">
+        <div class="card-body text-center">
+
+            <div class="d-flex justify-content-center mb-2">
+                <img src="{{ MEDIA_URL }}icons/zatca-logo.svg" class="svgimg-lg" />
+            </div>
+
+            <h3 class="mb-3 fst">{% trans "ZATCA Onboarding" %}</h3>
+
+            {% if config.onboarding_status == "approved" %}
+                <!-- Fully onboarded -->
+                <h4 class="mb-2 text-success">{% trans "You are fully onboarded to ZATCA" %}</h4>
+                <p class="text-muted">{% trans "Your system is ready for real invoice reporting." %}</p>
+
+                <table class="table table-bordered text-start mt-4">
+                    <tr><th>Simulation CSID</th><td>{{ config.csid }}</td></tr>
+                    <tr><th>Simulation Secret</th><td>{{ config.secret }}</td></tr>
+                    <tr><th>Production CSID</th><td>{{ config.production_csid }}</td></tr>
+                    <tr><th>Production Secret</th><td>{{ config.production_secret }}</td></tr>
+                    <tr><th>Device ID</th><td>{{ config.device_id }}</td></tr>
+                </table>
+
+            {% elif config.onboarding_status in "csr_generated submitted processing" %}
+                <!-- Onboarding in progress -->
+                <h4 class="mb-2 text-info">{% trans "Onboarding in progress..." %}</h4>
+                <p class="text-muted">{% trans "Please wait while we complete ZATCA validation." %}</p>
+
+                {% if config.last_error %}
+                    <div class="alert alert-danger mt-3">{{ config.last_error }}</div>
+                {% endif %}
+
+            {% else %}
+                <!-- Initial OTP submission -->
+                <p class="text-muted">
+                    {% trans "Enter the OTP sent by ZATCA to complete onboarding." %}
+                </p>
+
+                {% if config.last_error %}
+                    <div class="alert alert-danger mt-2">{{ config.last_error }}</div>
+                {% endif %}
+
+                <form method="post" class="mt-3">
+                    {% csrf_token %}
+
+                    <div class="mb-3 text-center">
+                        <label class="form-label">{% trans "Fatoora OTP" %}</label>
+                        {{ form.otp }}
+                    </div>
+
+                    <button type="submit" onclick="return handleSubmit(this)" class="btn bg-gradient-info mb-0 mt-4 w-100">
+                        <span class="btn-text">{% trans "Submit OTP" %}</span>
+                        <span class="spinner-border spinner-border-sm ms-2 d-none"
+                              role="status"
+                              aria-hidden="true"></span>
+                    </button>
+                </form>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+{% endblock %}

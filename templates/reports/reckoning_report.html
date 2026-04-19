@@ -1,0 +1,210 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load mathfilters %}
+{% block content %}
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+          <h3 class="" style="display: inline-block;">{% trans "reckoning report" %}</h3>
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+          <form action="{% url 'reckoning_report' %}" method="POST" style="display: -webkit-box;">
+            {% csrf_token %}
+            <p class="new px-3">{% trans "choose date" %}</p>
+            <select name="reckoning_date" id="reckoning_date">
+              {% for reckoning_date in reckoning_dates %}
+                <option value="{{ reckoning_date.date__date|date:'Y-m-d' }}">{{ reckoning_date.date__date|date:'Y-m-d' }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" style="line-height: 1.4;margin-right: 10px;margin-left: 10px;"><i class="fa fa-filter" aria-hidden="true"></i> {% trans "search" %}</button>
+        </form>
+        
+          <div class="table-responsive p-0">
+            {% if messages %}
+            {% for message in messages %}
+            {% if message.tags == 'error' %}
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+              <span style="color:#fff">{{message}}</span>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                  <span aria-hidden="true" style="color:#fff">&times;</span>
+              </button>
+          </div>
+          {%else%}
+          <div class="alert alert-info alert-dismissible fade show" role="alert">
+            <span style="color:#fff">{{message}}</span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true" style="color:#fff">&times;</span>
+            </button>
+        </div>
+          {% endif %}
+            {% endfor %}
+            {% endif %}
+            {% if reckonings %}
+            <table class="table-striped table-hover table align-items-center mb-0" id="reckoning_report">
+              <thead>
+                <tr>
+                    <th class="text-uppercase text-xs">{% trans "#" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "date" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "from shift" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "to shift" %}</th>
+                  <th class="text-uppercase text-xs ps-2">{% trans "dues" %}</th>
+                  <th class="text-uppercase text-xs ps-2">{% trans "deductions" %}</th>
+                  <th class="text-uppercase text-xs ps-2">{% trans "remaining" %}</th>
+                  <th class="text-uppercase text-xs ps-2"></th>
+                </tr>
+              </thead>
+              <tbody>
+{% for reckoning in page_obj %}
+<tr>
+     <td>
+        {{reckoning.id}}
+      </td>
+      <td>
+        {{reckoning.date|date:'Y-m-d'}}
+      </td>
+      <td>
+        {{reckoning.date_from}}
+      </td>
+      <td>
+        {{reckoning.date_to}}
+      </td>
+      <td>
+        {{reckoning.total_dues}}
+      </td>
+      <td>
+        {{reckoning.total_deductions}}
+      </td>
+      <td>
+        {{reckoning.total_remainings}}
+      </td>
+      <td>
+
+        <form action="{% url 'print_reckoning' reckoning.id %}" method="POST" target="_blank" style="display:inline">
+          {% csrf_token %}
+          <button type="submit" class="btn bg-gradient-info btn-sm"><i class="fa fa-file-pdf"></i> {% trans "print" %}</button>
+        </form>
+        <form action="{% url 'delete_reckoning' reckoning.id %}" method="POST" style="display:inline">
+          {% csrf_token %}
+          <button type="submit" class="btn bg-gradient-danger btn-sm"><i class="fa fa-trash"></i> {% trans "Delete" %}</button>
+        </form>
+
+      </td>
+
+  </tr>
+{% endfor %}
+</tbody>
+</table>
+
+{% if page_obj %}
+<div class="pagination mt-3">
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link"
+                       href="?page={{ page_obj.previous_page_number }}{% if selected_reckoning_date %}&reckoning_date={{ selected_reckoning_date }}{% endif %}">
+                        {% trans "previous" %}
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">{% trans "previous" %}</span>
+                </li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+                {% if num == page_obj.number %}
+                    <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                {% else %}
+                    <li class="page-item">
+                        <a class="page-link"
+                           href="?page={{ num }}{% if selected_reckoning_date %}&reckoning_date={{ selected_reckoning_date }}{% endif %}">
+                            {{ num }}
+                        </a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link"
+                       href="?page={{ page_obj.next_page_number }}{% if selected_reckoning_date %}&reckoning_date={{ selected_reckoning_date }}{% endif %}">
+                        {% trans "next" %}
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">{% trans "next" %}</span>
+                </li>
+            {% endif %}
+
+        </ul>
+    </nav>
+</div>
+{% endif %}
+
+
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+  $(document).ready(function() {
+    pdfMake.fonts = {
+                custom_font: {
+                    normal: 'custom-font.ttf',
+                    bold: 'custom-font.ttf',
+                    italics: 'custom-font.ttf',
+                    bolditalics: 'custom-font.ttf'
+                },
+            };
+$('#reckoning_report').DataTable({
+    paging: false,      // Django handles pagination
+    info: false,        // Hide "showing X of Y"
+    ordering: false,    // You already disabled ordering
+    responsive: true,
+
+    aLengthMenu: [
+        [10, 25, 50, 100, 200, -1],
+        [10, 25, 50, 100, 200, "All"]
+    ],
+
+    language: {
+        processing:     '{% trans "processing" %}',
+        search:         '{% trans "search" %} ',
+        lengthMenu:     '{% trans "show" %} _MENU_ {% trans "entries" %}',
+        info:           '{% trans "showing" %} _START_ {% trans "to" %} _END_ {% trans "of" %} _TOTAL_ {% trans "entries" %}',
+        infoEmpty:      "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+        infoFiltered:   "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+        loadingRecords: "Chargement en cours...",
+        zeroRecords:    "Aucun &eacute;l&eacute;ment &agrave; afficher",
+        emptyTable:     "Aucune donnée disponible dans le tableau",
+        paginate: {
+            first:      "Premier",
+            previous:   '{% trans "previous" %}',
+            next:       '{% trans "next" %}',
+            last:       "Dernier"
+        },
+        aria: {
+            sortAscending:  ": activer pour trier la colonne par ordre croissant",
+            sortDescending: ": activer pour trier la colonne par ordre décroissant"
+        }
+    }
+});
+
+} );
+</script>
+{% endblock %}
+
+
+
+

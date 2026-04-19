@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+<div class="row">
+  <div class="col-12 mt-3 mb-5 text-center">
+      <h1 class="text-center font-weight-bolder">
+          {% trans 'booking today' %}
+      </h1>
+      <a href="{% url 'booking_index' %}" class="btn btn-primary btn-lg active p-3 mt-1" role="button" aria-pressed="true">{% trans 'calendar view' %}</a>
+  </div>
+</div>
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+          <h3 class="" style="display: inline-block;">{% trans "New bookings" %}</h3>
+        </div>
+        <div class="row w-100">
+          <form id="filter-form" class="form-inline w-100" method="POST" action="{% url 'booking_list' %}">
+            {% csrf_token %} 
+            <label for="">{% trans 'date' %}</label>
+              <input type="text" {% if dates %} value="{{ dates }}" {% endif %} class="form-control date-range-picker bg-white w-30 d-inline" id="range-picker" autocomplete="off" name="range">
+                  <button type="submit" class="btn bg-gradient-primary d-inline p-2">{% trans 'search' %}</button>
+          </form>
+      </div>
+        <div class="card-body px-3 pt-0 pb-2">         
+          {% if bookings %}
+          <div class="table-responsive">
+          <table class="table-striped table-hover table align-items-center mb-0" id="purchases">
+            <thead>
+              <tr>
+                <th class=" text-uppercase text-xs">{% trans "date" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "customer" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "time" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "employee" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "services" %}</th>
+                <th class=" text-uppercase text-xs"></th>
+              </tr>
+            </thead>
+            <tbody>
+{% for booking in bookings %}
+<tr>
+  <td>
+    <p class="text-xs mb-0">{% if booking.custom_name  %}
+      <i title="{% trans "Booked by admin" %}" class="ni ni-circle-08"></i>
+    {% endif %}
+    {{booking.appointment_date}}</p>
+</td>
+  <td>
+      <p class="text-xs mb-0">{{booking.customer.name|linebreaks  }} ({{ booking.customer.phone }})</p>
+  </td>
+  <td>
+    <p class="text-xs mb-0">{{booking.schedule_start|time:'h:i A'}} - {{booking.schedule_end|time:'h:i A'}}<br/>
+    {% if booking.custom_name  %}
+      ({{ booking.custom_name }})
+    {% endif %}
+    </p>
+</td>
+<td>
+  <p class="text-xs mb-0">{{booking.employee.name}}</p>
+</td>
+<td>
+  <p class="text-xs mb-0">
+      {% for service in booking.service.all %}
+        {{ service|linebreaks}}
+      {% endfor %}
+  </p>
+</td>
+<td>
+  {% if not booking.status %}
+    <a href="{% url 'create_order' booking.id %}" class="btn bg-gradient-info btn-sm" ><i class="fa fa-file-pdf"></i> {% trans "create invoice" %}</a>
+  {% endif %}  
+    <a onclick="confirm('{% url 'delete_booking' id=booking.id return_url='booking_index' %}')" href="javascript:void(0);" class="btn bg-gradient-danger btn-sm"><i class="fa fa-trash"></i> {% trans "Delete" %}</a>
+</td>
+
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+
+</div>
+
+</div>
+</div>
+</div>
+</div>
+{% if messages %}
+{% for message in messages %}
+
+{% endfor %}
+{% endif %}
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+  $(document).ready(function() {
+    $('#purchases').DataTable( {
+      "order": [[8, 'desc']],
+      responsive: true,
+      "lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "All"]],
+      
+    language: {
+        processing:     '{% trans "processing" %}',
+        search:         '{% trans "search" %} ',
+        lengthMenu:    '{% trans "show" %}' + '  _MENU_  ' + '{% trans "entries" %}',
+        info:           '{% trans "showing" %}' + '  _START_  ' + '{% trans "to" %}' + '  _END_  ' + '{% trans "of" %}' + '  _TOTAL_  ' + '{% trans "entries" %}',
+        infoEmpty:      "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+        infoFiltered:   "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+        infoPostFix:    "",
+        loadingRecords: "Chargement en cours...",
+        zeroRecords:    "Aucun &eacute;l&eacute;ment &agrave; afficher",
+        emptyTable:     "Aucune donnée disponible dans le tableau",
+        paginate: {
+            first:      "Premier",
+            previous:   '{% trans "previous" %}',
+            next:       '{% trans "next" %}',
+            last:       "Dernier"
+        },
+        aria: {
+            sortAscending:  ": activer pour trier la colonne par ordre croissant",
+            sortDescending: ": activer pour trier la colonne par ordre décroissant"
+        }
+    }
+} );
+} );
+function confirm(url){
+  Swal.fire({
+    title: 'هل انت متأكد من الحذف..؟',
+    icon: 'question',
+    iconHtml: '؟',
+    confirmButtonText: 'نعم',
+    cancelButtonText: 'لا',
+    showCancelButton: true,
+    showCloseButton: true
+  }).then((result) => {
+    if (result.isConfirmed) {
+     window.location = url;
+    }
+  })
+}
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+<script>
+$('.date-range-picker').daterangepicker({
+    autoUpdateInput: false,
+    mask: true,
+    language:"en"    
+});
+$('.date-range-picker').on('apply.daterangepicker', function(ev, picker) {
+    $(this).val(picker.startDate.format('YYYY-MM-DD') + ' / ' + picker.endDate.format('YYYY-MM-DD'));
+});
+$('.date-range-picker').on('cancel.daterangepicker', function(ev, picker) {
+    $(this).val('');
+});        
+</script>
+{% endblock %}
+
+
+
+

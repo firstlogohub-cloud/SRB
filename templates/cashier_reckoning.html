@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<style>
+    /* #progresses_paginate{
+        position: absolute;
+    left: 10px;
+    right: 10px;
+    }
+    #progresses_filter{
+        position: absolute;
+    left: 10px;
+    } */
+</style>
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+         <h3 class="" style="display: inline-block;">{% trans 'reckoning commissions' %}</h3>
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+          {% if shifts %}
+          <form action="{% url 'cashier_reckoning' %}" method="POST" style="display: -webkit-box;">
+            {% csrf_token %}
+            <input type="hidden" name="from" value="{{from_shift.id}}" />
+            <input type="hidden" name="to" value="{{to_shift.id}}" />
+            <p class="new px-3">{% trans "from shift" %}</p>
+            <select name="from_shift" id="from">
+              {% for shift in shifts %}
+                <option value="{{ shift.id }}">{{ shift.start_at }}</option>
+                {% endfor %}
+            </select>
+
+            <p class="new px-3">{% trans "to shift" %}</p>
+            <select name="to_shift" id="to">
+              {% for shift in shifts %}
+                <option value="{{ shift.id }}">{{ shift.start_at }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" style="line-height: 1.4;margin-right: 10px;margin-left: 10px;"><i class="fa fa-filter" aria-hidden="true"></i> {% trans "search" %}</button>
+        </form>
+        {%endif%}
+            <form action="{% url 'create_cashier_reckoning' %}" method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="from" value="{{ from_shift.id }}"/>
+                    <input type="hidden" name="to" value="{{ to_shift.id }}"/>
+          <div class="table-responsive p-0">
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+              <span style="color:#fff">{{message}}</span>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                  <span aria-hidden="true" style="color:#fff">&times;</span>
+              </button>
+          </div>
+            {% endfor %}
+            {% endif %}
+            {% if commissions %}
+            <table class="table-striped table-hover table align-items-center mb-0 table-responsive" id="reckoning">
+              <thead>
+                <tr>
+                  <th class=" text-uppercase text-xs">{% trans "Name" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "dues" %}</th>
+                  <!-- <th class="text-uppercase text-xs">{% trans "dues_cut" %}</th>
+                  <th class="text-uppercase text-xs ps-2">{% trans "statement" %}</th> -->
+                  <!-- <th class="text-uppercase text-xs ps-2">{% trans "total" %}</th> -->
+                  <th class=" text-uppercase text-xs">{% trans "amount to pay" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "remaining" %}</th>
+                </tr>
+              </thead>
+              <tbody>
+{% for employee in employees %}
+
+<tr>
+    
+
+    <td>
+        <p class="text-xs mb-0">{{employee.name}}</p>
+        <input type="hidden" name="employees[]" value="{{ employee.id }}">
+      </td>
+      <td>
+        {% for commission in commissions %}
+        {% if commission.employee == employee.id %}
+        <p class="due-{{employee.id}} text-xs mb-0">{% if commission.total_remaining %}{{ commission.total_remaining }}{%else%}0{%endif%}</p>
+        <input type="hidden" name="dues[]" value="{% if commission.total_remaining %}{{ commission.total_remaining }}{%else%}0{%endif%}">
+        {% endif %}
+        {% endfor %}
+    </td>
+    <!-- <td>
+        {% for commission in commissions %}
+        {% if commission.employee == employee.id %}
+        <p class="total-{{employee.id}} text-xs mb-0">{{ commission.total_remaining }}</p>
+        <input type="hidden" name="totals[]" class="total-{{employee.id}}" value="{{ commission.total_remaining }}">
+        {% endif %}
+        {% endfor %}
+      </td> -->
+          <td>
+        <p class="text-xs mb-0"><input type="number" min="0" step=".01" value="0" name="amounts_to_pay[]" id="amount_to_pay-{{employee.id}}" data-id="{{employee.id}}" class="amount_to_pay-input form-control" /></p>
+      </td>
+      <td>
+        {% for commission in commissions %}
+        {% if commission.employee == employee.id %}
+        <p class="remaining-{{employee.id}} text-xs mb-0">{{ commission.total_remaining }}</p>
+        <input type="hidden" name="remainings[]" class="remaining-{{employee.id}}" value="{{ commission.total_remaining }}">
+        {% endif %}
+        {% endfor %}
+      </td>
+
+  </tr>
+
+{% endfor %}
+</tbody>
+</table>
+<button type="submit" style="width:150px;margin-bottom:10px;" class="btn btn-primary {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "save" %}</button>
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+
+    $(document).on('keyup change','.amount_to_pay-input', function() {
+
+        var employee_id = $(this).data('id');
+        var due =  parseFloat($("p.due-"+employee_id).html());
+        // var deduction = parseFloat($("#deduction-"+employee_id).val());
+        var amount_to_pay = parseFloat($(this).val());
+
+        if($(this).val() == ""){
+            remaining = parseFloat(due - amount_to_pay)
+            $("p.remaining-"+employee_id).html(remaining);
+            $("input.remaining-"+employee_id).val(remaining);
+        }
+
+        else{
+        remaining = parseFloat(due - amount_to_pay)
+
+        $("p.remaining-"+employee_id).html(remaining);
+        $("input.remaining-"+employee_id).val(remaining);
+        }
+    });
+    
+$(document).ready(function(){
+  $(".amount_to_pay-input").focus(function(){
+   if($(this).val()==0){
+       $(this).val('');
+   }
+  });
+    $(".amount_to_pay-input").blur(function(){
+   if($(this).val()==''){
+       $(this).val(0);
+   }
+  });
+});
+    
+
+</script>
+
+{% endblock %}
+
+
+
+

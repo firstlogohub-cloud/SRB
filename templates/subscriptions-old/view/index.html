@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% block content %}
+<style>
+  .progress{
+    height: 15px !important;
+  }
+  .progress-bar{
+    height: 15px !important;
+    font-size: 13px;
+    color: black;
+  }
+</style>
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+         <h3 class="" style="display: inline-block;">{% trans "Subscriptions" %}</h3>
+          <a href="{% url 'add_subscription' %}" class="btn btn-sm bg-gradient-primary {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "Create" %}</a>
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+          <div class="table-responsive p-0">
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+              <span style="color:#fff">{{message}}</span>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                  <span aria-hidden="true" style="color:#fff">&times;</span>
+              </button>
+          </div>
+            {% endfor %}
+            {% endif %}
+
+            {% if branches %}
+            <table class="table align-items-center mb-0" id="branches">
+              <thead>
+                <tr>
+                  <th ><b>{% trans 'name' %}</b></th>
+                  <th ><b>{% trans 'salon' %}</b></th>                               
+                  <th ><b>{% trans 'subscription at' %}</b></th>                                
+                  <th ><b>{% trans 'expiration at' %}</b></th>  
+                  <th width="20%"><b>{% trans 'status' %}</b></th>   
+                </tr>
+              </thead>
+              <tbody>
+                {% for branch in branches %}  
+                <tr>
+                    <td><a href="{% url 'subscription_view' slug=branch.4 %}" class="font-weight-bolder text-dark">{{ branch.1 }}</a></td>                    
+                    <td>{{ branch.5 }}</td>
+                    <td>
+                      {% if branch.2 %}
+                      {{ branch.2 }}
+                      {% endif %}
+                      </td>
+                    <td>
+                      {% if branch.3 %}
+                      {{ branch.3 }}
+                      {% endif %}
+                    </td>
+                    <td width="30">
+                      <p class="m-0 pgbar" data-start="{{ branch.2|date:"Y-m-d" }}" data-end="{{ branch.3|date:"Y-m-d" }}" >
+                      </p>
+                    </td>
+                </tr>                             
+                {% endfor %}
+</tbody>
+</table>
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+  $(document).ready(function() {
+    pdfMake.fonts = {
+                custom_font: {
+                    normal: 'custom-font.ttf',
+                    bold: 'custom-font.ttf',
+                    italics: 'custom-font.ttf',
+                    bolditalics: 'custom-font.ttf'
+                },
+            };
+    $('#branches').DataTable( {
+      "ordering": true,
+      "pageLength": 20,
+      "order": [],
+      dom: 'Bfrtip',
+      buttons: [
+      'excel',
+      {
+          extend: 'pdf',
+          exportOptions: {
+            columns:[0,1,2,3,4],
+        orthogonal: "{{ LANGUAGE_CODE }}"
+      },
+          customize: function(doc) {
+              doc.defaultStyle.font = "custom_font";
+          },
+      }
+],
+columnDefs: [
+      {
+        targets: ["_all"],
+        render: function(data, type, row) {
+          if (type === 'ar') {
+            return data.split(' ').reverse().join("  ");
+          }
+          return data;
+        }
+      }
+    ],
+    language: {
+        processing:     '{% trans "processing" %}',
+        search:         '{% trans "search" %} ',
+        lengthMenu:    '{% trans "show" %}' + '  _MENU_  ' + '{% trans "entries" %}',
+        info:           '{% trans "showing" %}' + '  _START_  ' + '{% trans "to" %}' + '  _END_  ' + '{% trans "of" %}' + '  _TOTAL_  ' + '{% trans "entries" %}',
+        infoEmpty:      "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+        infoFiltered:   "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+        infoPostFix:    "",
+        loadingRecords: "Chargement en cours...",
+        zeroRecords:    "Aucun &eacute;l&eacute;ment &agrave; afficher",
+        emptyTable:     "Aucune donnée disponible dans le tableau",
+        paginate: {
+            first:      "Premier",
+            previous:   '{% trans "previous" %}',
+            next:       '{% trans "next" %}',
+            last:       "Dernier"
+        },
+        aria: {
+            sortAscending:  ": activer pour trier la colonne par ordre croissant",
+            sortDescending: ": activer pour trier la colonne par ordre décroissant"
+        }
+    }
+});
+loadStatusBar();
+});
+NodeList.prototype.toArray = function() { 
+  return Array.prototype.slice.call(this);
+}
+function loadStatusBar(){document.querySelectorAll("table tr td p.pgbar").toArray().forEach(function(a){var e=a.getAttribute("data-start"),r=a.getAttribute("data-end");""!=e&""!=r&&(sub_days=parseInt(getDateDiffs(r,e)),e=(new Date).toISOString().slice(0,10),remaining_days=parseInt(getDateDiffs(r,e)),status_label=remaining_days<0?(percent=100,bg_color="bg-danger",remaining_days=0,'{% trans "expired" %}'):0==remaining_days?(percent=1,bg_color="bg-danger",'{% trans "today" %}'):(percent=parseInt(remaining_days/sub_days*100),bg_color=getBgColor(percent),remaining_days+' {% trans "days remaining" %}'),a.innerHTML='<div class="progress w-100 bg-white"><div class="mt-0 progress-bar '+bg_color+'" role="progressbar" style="width: '+percent+'%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">'+percent+'%</div></div><small style="font-size:12px">'+status_label+"</small>")})}
+function getDateDiffs(e,t){return e<t?-1:(e=new Date(e),t=new Date(t),e=Math.abs(t-e),Math.ceil(e/864e5))}
+function getBgColor(g){switch(!(bg="")){case 70<=g:bg="bg-success";break;case 40<=g&&g<70:bg="bg-info";break;case 20<=g&&g<40:bg="bg-warning";break;default:bg="bg-danger"}return bg}
+</script>
+{% endblock %}
+
+
+
+

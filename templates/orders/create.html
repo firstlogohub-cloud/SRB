@@ -1,0 +1,662 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load static %}
+{% block content %}
+{% csrf_token %}
+
+<div class="row">
+<div class="col-md-8 col-lg-8 col-xl-8">
+    <div class="card">
+
+        <div class="card-body">
+                        <!-- tabs links-->
+    <div class="nav-wrapper position-relative end-0">
+        <ul class="nav nav-pills nav-fill  p-0 py-0" role="tablist">
+           <li class="nav-item">
+              <a class="nav-link mytab mb-0 px-0 py-2 active" data-bs-toggle="tab" href="#services-tab" role="tab" aria-controls="dashboard" aria-selected="false">
+                {% trans "services" %}
+              </a>
+           </li>
+           <li class="nav-item">
+            <a class="nav-link mytab mb-0 px-0 py-2" data-bs-toggle="tab" href="#products-tab" role="tab" aria-controls="profile" aria-selected="true">
+              {% trans "products" %}
+            </a>
+         </li>
+         </ul>
+     </div>
+    <!-- end tabs links-->
+            <div class="tab-content">
+                <div class="tab-pane fade show" id="products-tab" role="tabpanel" aria-labelledby="first-tab">
+                    <ul class="orderitems">
+                        {% if products %}
+                        {% for product in products %}
+                        <li class="orderitems">
+                        <input type="checkbox" name="orderproducts[]" id="orderitems-{{product.id}}" class="orderitems" value="{{product.id}}" data-id="{{product.id}}" data-price="{{product.sale_price}}" data-name="{{product.name}}"/>
+                        <label class="orderitems" for="orderitems-{{product.id}}"><img src="{{ MEDIA_URL }}/{{product.image}}" /></label>
+                        <div style="max-width:142px;margin:auto;">
+                        <p style="text-align: center;">{{product.name}}</p>
+                        </div>
+                        <p style="text-align: center;color:#000000;font-size: 0.95rem;line-height: 0;">{{product.sale_price}} <span class='icon-saudi_riyal'></span></p>
+                        </li>
+                        <li class="orderitems"> 
+                        {% endfor %}
+                        {% else %}
+                        no products
+                        {% endif %}
+                    </ul>
+                    <a href="{% url 'create_product' %}" class="btn btn-gradient-info btn-lg w-100 mt-4" style="background-color: #fff;color:#000;border:1px solid #000;"><i class="fa fa-plus" aria-hidden="true"></i>   {% trans "add new product" %}</a>
+
+                    </div>
+                        <div class="tab-pane fade active" id="services-tab" role="tabpanel" aria-labelledby="second-tab">
+                                {% if services %}
+                                <!-- <div class="row"> -->
+                                <ul class="orderservices">
+                                {% for service in services %}
+                                <!-- <div class="col-md-2 col-xs-4 col-sm-4"> -->
+                                <li class="orderservices">
+                                <input type="checkbox" name="orderservices[]" id="orderservices-{{service.id}}" class="orderservices" value="{{service.id}}" data-id="{{service.id}}" data-price="{{service.price}}" data-name="{{service.name}}"/>
+                                <label class="orderservices" for="orderservices-{{service.id}}"><img style="width:auto;height:70px;" src="{{ MEDIA_URL }}{{service.image.image}}" /></label>
+                                <div style="max-width:142px;margin:auto;"><p style="text-align: center;font-size:14px;">{% translate service.name %}</p></div>
+                                <p style="text-align: center;color:#000000;font-size: 14px;line-height: 0;">{{service.price}}  <span class='icon-saudi_riyal'></span> </p>
+                                </li>
+                                <!-- </div> -->
+                                {% endfor %}
+                                </ul>
+                                {% else %}
+                                no services
+                                <!-- </div> -->
+                                {% endif %}
+                            <a href="{% url 'create_service' %}" class="btn btn-gradient-info btn-lg w-100 mt-4" style="background-color: #fff;color:#000;border:1px solid #000;"><i class="fa fa-plus" aria-hidden="true"></i>   {% trans "add new service" %}</a>
+                            </div>
+                            </div>
+                        </div>
+
+    </div>
+    <div style="text-align: center;">
+        <a href="{% url 'commissions' %}" class="btn bg-gradient-info mb-0 mt-5 w-100" >{% trans "end shift" %}</a>
+    </div>
+</div>
+<div class="col-md-4 col-lg-4 col-xl-4">
+    <div class="card">
+        <div class="card-body" id="cart" style="padding-bottom: 90px;">
+            <table id="cart-table" style="width:100%;display:none;">
+                <th class="underline">{% trans "product name" %}</th>
+                <th class="underline">{% trans "quantity" %}</th>
+                <th class="underline">{% trans "price" %}</th>
+                <th></th>
+            </table>
+            
+            <p id="empty_order" style="text-align: center;margin:auto auto;">{% trans "click on products or services to add" %}</p>
+            {% if salon.tax_status %}
+            <span id="tax_text" data-available="yes" style="position: absolute;bottom:40px;left:25px;"></span>
+            {% else %}
+            <span id="tax_text" data-available="no" style="display:none"></span>
+            {% endif %}
+            <span id="total_text" style="position: absolute;bottom:10px;left:25px;"></span>
+        </div>
+    </div>
+
+    <div class="card p-3 mt-4">
+        
+        <form action="" method="POST" id="submit-order">
+            {% csrf_token %}
+            <p class="new">{% trans "choose customer" %}</p>
+                    <select name="customer" id="customer-list" class="with-search form-control" data-live-search="true">
+                        <option value="">{% trans "default customer" %}</option>
+                        {% for customer in customers %}
+                        <option value="{{customer.id}}">{{customer.name}} - {{customer.phone}}</option>
+                        {% endfor %}
+                    </select>
+
+            {% if booking %}    
+            <input type="hidden" name="is_booking" value="True" />
+            <input type="hidden" name="booking_id" value="{{ booking.id }}" />
+            {% endif %}
+            <p class="mt-3">{% trans "choose employee" %}</p>
+                
+                {% for employee in employees %}
+                <input type="radio"  id="employee-{{employee.id}}" name="employee" value="{{employee.id}}" {% if forloop.first %}checked{%endif%} />
+                <label for="employee-{{employee.id}}">{{employee.name}}</label>
+                {% endfor %}
+                
+                {%if representative_employees %}
+                <p class="mt-3">{% trans "choose representative" %}</p>
+                
+                {% for representative_employee in representative_employees %}
+                <input type="radio"  id="rep-employee-{{representative_employee.id}}" name="rep-employee" value="{{representative_employee.id}}" />
+                <label for="rep-employee-{{representative_employee.id}}">{{representative_employee.name}}</label>
+                {% endfor %}
+                 {%endif%}
+            
+            <p class="mt-3">{% trans "choose payment method" %}</p>
+            <input type="radio"  id="cash" name="payment_method" value="cash" />
+            <label for="cash">{% trans "cash" %}</label>
+            <input type="radio"  id="credit" name="payment_method" value="online" checked  />
+            <label for="credit">{% trans "online" %}</label>
+
+            <p class="mt-3">{% trans "discount_amount" %}</p>
+            <!--<input type="number" name="discount" id="discount" min="0" step="0.01" oninput="validity.valid||(value='');" class="form-control" />-->
+            <input type="number" name="discount" id="discount" min="0" step="0.01" class="form-control" />
+
+            <p class="mt-3">{% trans "tips_amount" %}</p>
+            <!--<input type="number" name="tips" id="tips" step="0.01" oninput="validity.valid||(value='');" class="form-control" />-->
+            <input type="number" name="tips" id="tips" min="0" step="0.01" class="form-control" />
+            
+             <p class="mt-3 tips_txt">{% trans "tips_payment_method" %}</p>
+            <input type="radio"  id="tips_cash" name="tips_payment_method" value="cash" />
+            <label for="tips_cash">{% trans "cash" %}</label>
+            <input type="radio"  id="tips_credit" name="tips_payment_method" value="online" checked />
+            <label for="tips_credit">{% trans "online" %}</label>
+            <button type="button" id="place_order_btn" onclick="placeOrder()" class="btn bg-gradient-info mb-0 mt-5 w-100" >{% trans "place order" %}</button>
+        </form>
+    </div>
+
+</div>
+</div>
+
+<script>
+    var products_arr = [];
+    var services_arr = [];
+    let total_price=0;
+    let final_total_price=0;
+    let tax=0;
+    const formatter = new Intl.NumberFormat('en-US', {
+        minimumFractionDigits: 2,      
+        maximumFractionDigits: 2,
+     });
+
+    //handle products
+    $('input.orderitems').change(function() {
+        products_arr = [];
+        $(".orderitems:checkbox:checked").each(function () {
+            products_arr.push({'id':$(this).data('id'), 'quantity': 1,'product_price':$(this).data('price')});
+    });
+
+    if(this.checked){
+        discount_amount = 0
+        if($('#discount').val()){
+            discount_amount = parseFloat($('#discount').val())
+        }
+        $('#empty_order').html("");
+        $('#cart-table').show();
+        $('#cart-table').append('<tr id="'+$(this).data("id")+'" style="border-bottom:1px solid #f6f6f6"><td><div id="item-product-'+$(this).data("id")+'" style="padding-top:10px;padding-bottom:10px;" data-quantity="1">'+$(this).data('name')+'</div></td><td><input data-id="product-'+$(this).data("id")+'" type="number" min="1" value="1" class="form-control mt-2 mb-2 quantity-control" data-price="'+$(this).data('price')+'" style="max-width: 80%;" /></td>'+'<td class="unit_price_td"><span class="unit_price" data-price="'+$(this).data('price')+'" style="color:#000000;"><input data-id="product-'+$(this).data("id")+'" type="number" min="0" step="0.01" class="form-control product_price" data-price="'+$(this).data('price')+'" value="'+$(this).data('price')+'" style="max-width:100px;"/></span></td></tr>');
+        total_price+=parseFloat($(this).data("price"));
+        tax = (total_price - discount_amount)*15/100;
+        final_total_price = total_price - discount_amount;
+        
+        if($('#tax_text').data('available') == "yes"){
+            tax = total_price*15/100;
+            final_total_price = parseFloat(total_price + tax - discount_amount).toFixed(2);
+            tax=parseFloat(final_total_price - final_total_price / (1+15/100)).toFixed(2);
+            $('#tax_text').html(" {% trans 'vat:' %} "+tax+" <span class='icon-saudi_riyal'></span>");
+            $('#total_text').html(" {% trans 'total:' %} "+final_total_price+" <span class='icon-saudi_riyal'></span>");
+            }
+            else{
+            final_total_price = total_price - discount_amount;
+            $('#total_text').html(" {% trans 'total:' %} "+final_total_price+" <span class='icon-saudi_riyal'></span>");
+            }
+    }
+    else{
+        discount_amount = 0
+        if($('#discount').val()){
+            discount_amount = parseFloat($('#discount').val())
+        }
+        let item_quantity = parseFloat($('#item-product-'+$(this).data("id")).data('quantity'));
+        $('#'+$(this).data("id")).remove();
+        total_price-=parseFloat($(this).data("price")) * item_quantity;
+        tax = (total_price - discount_amount)*15/100;
+        $('#tax_text').html(" {% trans 'vat:' %} "+tax+" <span class='icon-saudi_riyal'></span>");
+        final_total_price=total_price - discount_amount;
+        if($('#tax_text').data('available') == "yes"){
+            tax = total_price*15/100;
+            final_total_price =parseFloat(total_price + tax - discount_amount).toFixed(2);
+            tax=parseFloat(final_total_price - final_total_price / (1+15/100)).toFixed(2);
+            $('#tax_text').html(" {% trans 'vat:' %} "+tax+" <span class='icon-saudi_riyal'></span>");
+            $('#total_text').html(" {% trans 'total:' %} "+final_total_price+" <span class='icon-saudi_riyal'></span>");
+            }
+            else{
+            final_total_price = total_price - discount_amount;
+            $('#total_text').html(" {% trans 'total:' %} "+final_total_price+" <span class='icon-saudi_riyal'></span>");
+            }
+    }
+    // if(total_price == 0){
+    //     $('#empty_order').html("{% trans 'click on products or services to add' %}");
+    //     $('#total_text').html("");
+    //     $('#tax_text').html("");
+    //     $('#cart-table').hide();
+    // }
+});
+//end handle products
+    //handle services
+    $('input.orderservices').change(function() {
+        services_arr = [];
+        $(".orderservices:checkbox:checked").each(function () {
+            let item_p = $('#service-'+$(this).data('id')).data('price');
+            if(item_p == undefined){
+                item_p = $(this).data('price')
+            }
+            
+            let item_qty = $('#item-service-'+$(this).data('id')).data('quantity');
+            if(item_qty == undefined){
+                item_qty = 1
+            }
+            // console.log("new price is: ",item_p);
+            
+            // services_arr.push({'id':$(this).data('id'), 'quantity': 1,'service_price':$(this).data('price')});
+            services_arr.push({'id':$(this).data('id'), 'quantity': item_qty,'service_price':item_p});
+    });
+
+    if(this.checked){
+        discount_amount = 0
+        if($('#discount').val()){
+            discount_amount = parseFloat($('#discount').val())
+        }
+        $('#empty_order').html("");
+        $('#cart-table').show();
+        $('#cart-table').append('<tr id="'+$(this).data("id")+'" style="border-bottom:1px solid #f6f6f6"><td><div id="item-service-'+$(this).data("id")+'" style="padding-top:10px;padding-bottom:10px;" data-quantity="1">'+$(this).data('name')+'</div></td><td><input data-id="service-'+$(this).data("id")+'" type="number" min="1" value="1" class="form-control mt-2 mb-2 service-quantity-control" data-price="'+$(this).data('price')+'" style="max-width: 80%;" /></td>'+'<td class="unit_price_td"><span class="unit_price" data-price="'+$(this).data('price')+'" style="color:#000000;"><input id="service-'+$(this).data("id")+'" data-id="service-'+$(this).data("id")+'" type="number" min="0" step="0.1" class="form-control service_price" data-price="'+$(this).data('price')+'" value="'+$(this).data('price')+'" style="max-width:100px;"/></span></td></tr>');
+        total_price+=parseFloat($(this).data("price"));
+        tax = (total_price - discount_amount)*15/100;
+        final_total_price = total_price - discount_amount;
+        // if($('#tax_text').data('available') == "yes"){
+        //     tax = (total_price - discount_amount)*15/100;
+        //     final_total_price = parseFloat(total_price + tax - discount_amount).toFixed(2);
+        //     tax=parseFloat(final_total_price - final_total_price / (1+15/100)).toFixed(2);
+        //     $('#tax_text').html(" {% trans 'vat:' %} "+tax+" <span class='icon-saudi_riyal'></span>");
+        //     $('#total_text').html(" {% trans 'total:' %} "+final_total_price+" <span class='icon-saudi_riyal'></span>");
+        //     }
+            if($('#tax_text').data('available') == "yes"){
+            tax = total_price*15/100;
+            // final_total_price = parseFloat(total_price + tax - discount_amount).toFixed(2);
+            // tax=parseFloat(final_total_price - final_total_price / (1+15/100)).toFixed(2);
+            final_total_price = total_price + tax - discount_amount;
+            const priceBeforeTax = final_total_price / (1 + 0.15);
+            tax = final_total_price - priceBeforeTax;
+            $('#tax_text').html(" {% trans 'vat:' %} "+tax.toFixed(2)+" <span class='icon-saudi_riyal'></span>");
+            $('#total_text').html(" {% trans 'total:' %} "+final_total_price.toFixed(2)+" <span class='icon-saudi_riyal'></span>");
+            }
+            else{
+            final_total_price = total_price - discount_amount;
+            $('#total_text').html(" {% trans 'total:' %} "+final_total_price+" <span class='icon-saudi_riyal'></span>");
+            }
+        // $('#total_text').html(" {% trans 'total:' %} "+total_price+" <span class='icon-saudi_riyal'></span>");
+    }
+    else{
+        discount_amount = 0
+        if($('#discount').val()){
+            discount_amount = parseFloat($('#discount').val())
+        }
+
+        let item_quantity = parseFloat($('#item-service-'+$(this).data("id")).data('quantity'));
+        $('#'+$(this).data("id")).remove();
+        total_price-=parseFloat($(this).data("price")) * item_quantity;
+        tax = (total_price - discount_amount)*15/100;
+        $('#tax_text').html(" {% trans 'vat:' %} "+tax+" <span class='icon-saudi_riyal'></span>");
+        final_total_price=total_price - discount_amount;
+        // if($('#tax_text').data('available') == "yes"){
+        //     tax = (total_price - discount_amount)*15/100;
+        //     final_total_price = parseFloat(total_price + tax - discount_amount).toFixed(2);
+        //     tax=parseFloat(final_total_price - final_total_price / (1+15/100)).toFixed(2);
+        //     $('#tax_text').html(" {% trans 'vat:' %} "+tax+" <span class='icon-saudi_riyal'></span>");
+        //     $('#total_text').html(" {% trans 'total:' %} "+final_total_price+" <span class='icon-saudi_riyal'></span>");
+        //     }
+            if($('#tax_text').data('available') == "yes"){
+            tax = total_price*15/100;
+            // final_total_price = parseFloat(total_price + tax - discount_amount).toFixed(2);
+            // tax=parseFloat(final_total_price - final_total_price / (1+15/100)).toFixed(2);
+            final_total_price = total_price + tax - discount_amount;
+            const priceBeforeTax = final_total_price / (1 + 0.15);
+            tax = final_total_price - priceBeforeTax;
+            $('#tax_text').html(" {% trans 'vat:' %} "+tax.toFixed(2)+" <span class='icon-saudi_riyal'></span>");
+            $('#total_text').html(" {% trans 'total:' %} "+final_total_price.toFixed(2)+" <span class='icon-saudi_riyal'></span>");
+            }
+            else{
+            final_total_price = total_price - discount_amount;
+            $('#total_text').html(" {% trans 'total:' %} "+final_total_price+" <span class='icon-saudi_riyal'></span>");
+            }
+    }
+    if(total_price == 0){
+        $('#empty_order').html("{% trans 'click on products to add' %}");
+        $('#total_text').html("");
+        $('#tax_text').html("");
+        $('#cart-table').hide();
+    }
+            if(services_arr.length === 0){
+            tax=0;
+            total_price=0;
+            final_total_price=0;
+        }
+});
+//end handle services
+
+$(document).on('keyup change','.quantity-control', function() {
+    if(! $(this).val()){
+            $(this).val(1);
+        }
+        discount_amount = 0
+        if($('#discount').val()){
+            discount_amount = parseFloat($('#discount').val())
+        }
+        let original_price = parseFloat($(this).data('price'));
+        let quantity = parseFloat($(this).val());
+        var id = ($(this).data("id"));
+        let index = products_arr.findIndex(x => x.id.toString() === id.replace('product-', ''));
+        products_arr[index].quantity = quantity;
+        $('#item-'+$(this).data("id")).attr('data-quantity',quantity);
+        
+        initial_product_price = $(this).closest('tr').find('.unit_price_td').find('.unit_price').find('.product_price').data('price');
+        $(this).closest('tr').find('.unit_price_td').find('.unit_price').find('.product_price').val(Math.round(parseFloat(initial_product_price) * quantity).toFixed(2))
+
+        total_price=0;
+        $('.product_price').each(function(){
+            total_price += parseFloat($(this).val());
+        });
+        $('.service_price').each(function(){
+            total_price += parseFloat($(this).val());
+        });
+        tax=0;
+        final_total_price=total_price - discount_amount;
+        // if($('#tax_text').data('available') == "yes"){
+        //     tax = (total_price - discount_amount)*15/100;
+        //     final_total_price = parseFloat(total_price + tax - discount_amount).toFixed(2);
+        //     tax=parseFloat(final_total_price - final_total_price / (1+15/100)).toFixed(2);
+        //     $('#tax_text').html(" {% trans 'vat:' %} "+tax+" <span class='icon-saudi_riyal'></span>");
+        //     $('#total_text').html(" {% trans 'total:' %} "+final_total_price+" <span class='icon-saudi_riyal'></span>");
+        //     }
+            if($('#tax_text').data('available') == "yes"){
+            tax = total_price*15/100;
+            // final_total_price = parseFloat(total_price + tax - discount_amount).toFixed(2);
+            // tax=parseFloat(final_total_price - final_total_price / (1+15/100)).toFixed(2);
+            final_total_price = total_price + tax - discount_amount;
+            const priceBeforeTax = final_total_price / (1 + 0.15);
+            tax = final_total_price - priceBeforeTax;
+            $('#tax_text').html(" {% trans 'vat:' %} "+tax.toFixed(2)+" <span class='icon-saudi_riyal'></span>");
+            $('#total_text').html(" {% trans 'total:' %} "+final_total_price.toFixed(2)+" <span class='icon-saudi_riyal'></span>");
+            }
+            else{
+            final_total_price = total_price - discount_amount;
+            $('#total_text').html(" {% trans 'total:' %} "+final_total_price+" <span class='icon-saudi_riyal'></span>");
+            }
+        
+    });
+
+    $(document).on('keyup change','.product_price', function() {
+        // let original_price = parseFloat($(this).data('price'));
+        if(! $(this).val()){
+            $(this).val(0);
+        }
+        $(this).data('price',$(this).val());
+        discount_amount = 0
+        if($('#discount').val()){
+            discount_amount = parseFloat($('#discount').val())
+        }
+        let quantity = parseFloat($(this).val());
+        var id = ($(this).data("id"));
+        let index = products_arr.findIndex(x => x.id.toString() === id.replace('product-', ''));
+        products_arr[index].quantity = $(this).closest('span').closest('td').closest('tr').find('.quantity-control').val();
+        products_arr[index].product_price = $(this).val();
+        $('#item-'+$(this).data("id")).attr('data-quantity',quantity);
+        total_price=0;
+        $('.product_price').each(function(){
+            total_price += parseFloat($(this).val());
+        });
+        $('.service_price').each(function(){
+            total_price += parseFloat($(this).val());
+        });
+        tax = (total_price - discount_amount)*15/100;
+        // vat_status = $('input[name="vat_status"]:checked').val()
+        // if($('#tax_text').data('available') == "yes"){
+        //     tax = (total_price - discount_amount)*15/100;
+        //     final_total_price = parseFloat(total_price + tax - discount_amount).toFixed(2);
+        //     tax=parseFloat(final_total_price - final_total_price / (1+15/100)).toFixed(2);
+        //     $('#tax_text').html(" {% trans 'vat:' %} "+tax+" <span class='icon-saudi_riyal'></span>");
+        //     $('#total_text').html(" {% trans 'total:' %} "+final_total_price+" <span class='icon-saudi_riyal'></span>");
+        //     }
+            if($('#tax_text').data('available') == "yes"){
+            tax = total_price*15/100;
+            // final_total_price = parseFloat(total_price + tax - discount_amount).toFixed(2);
+            // tax=parseFloat(final_total_price - final_total_price / (1+15/100)).toFixed(2);
+            final_total_price = total_price + tax - discount_amount;
+            const priceBeforeTax = final_total_price / (1 + 0.15);
+            tax = final_total_price - priceBeforeTax;
+            $('#tax_text').html(" {% trans 'vat:' %} "+tax.toFixed(2)+" <span class='icon-saudi_riyal'></span>");
+            $('#total_text').html(" {% trans 'total:' %} "+final_total_price.toFixed(2)+" <span class='icon-saudi_riyal'></span>");
+            }
+            else{
+            final_total_price = total_price - discount_amount;
+            $('#total_text').html(" {% trans 'total:' %} "+final_total_price+" <span class='icon-saudi_riyal'></span>");
+            }
+        console.log(products_arr);
+    });
+
+$(document).on('keyup change','.service-quantity-control', function() {
+    if(! $(this).val() || $(this).val() < 1){
+            $(this).val(1);
+        }
+        discount_amount = 0
+        if($('#discount').val()){
+            discount_amount = parseFloat($('#discount').val())
+        }
+        let original_price = parseFloat($(this).data('price'));
+        let quantity = parseFloat($(this).val());
+        var id = ($(this).data("id"));
+        let index = services_arr.findIndex(x => x.id.toString() === id.replace('service-', ''));
+        services_arr[index].quantity = quantity;
+        $('#item-'+$(this).data("id")).attr('data-quantity',quantity);
+
+        initial_service_price = $(this).closest('tr').find('.unit_price_td').find('.unit_price').find('.service_price').data('price');
+        $(this).closest('tr').find('.unit_price_td').find('.unit_price').find('.service_price').val(Math.round(parseFloat(initial_service_price) * quantity).toFixed(2))
+        
+        total_price=0
+        $('.service_price').each(function(){
+            total_price += parseFloat($(this).val());
+        });
+        $('.product_price').each(function(){
+            total_price += parseFloat($(this).val());
+        });
+        
+        final_total_price=total_price - discount_amount;
+        tax=0;
+        // if($('#tax_text').data('available') == "yes"){
+        //     tax = (total_price - discount_amount)*15/100;
+        //     final_total_price = parseFloat(total_price + tax - discount_amount).toFixed(2);
+        //     tax=parseFloat(final_total_price - final_total_price / (1+15/100)).toFixed(2);
+        //     $('#tax_text').html(" {% trans 'vat:' %} "+tax+" <span class='icon-saudi_riyal'></span>");
+        //     $('#total_text').html(" {% trans 'total:' %} "+final_total_price+" <span class='icon-saudi_riyal'></span>");
+        //     }
+            if($('#tax_text').data('available') == "yes"){
+            tax = total_price*15/100;
+            // final_total_price = parseFloat(total_price + tax - discount_amount).toFixed(2);
+            // tax=parseFloat(final_total_price - final_total_price / (1+15/100)).toFixed(2);
+            final_total_price = total_price + tax - discount_amount;
+            const priceBeforeTax = final_total_price / (1 + 0.15);
+            tax = final_total_price - priceBeforeTax;
+            $('#tax_text').html(" {% trans 'vat:' %} "+tax.toFixed(2)+" <span class='icon-saudi_riyal'></span>");
+            $('#total_text').html(" {% trans 'total:' %} "+final_total_price.toFixed(2)+" <span class='icon-saudi_riyal'></span>");
+            }
+            else{
+            final_total_price = total_price - discount_amount;
+            $('#total_text').html(" {% trans 'total:' %} "+final_total_price+" <span class='icon-saudi_riyal'></span>");
+            }
+            
+    });
+
+    $(document).on('keyup change','.service_price', function() {
+        // let original_price = parseFloat($(this).data('price'));
+        if(! $(this).val()){
+            $(this).val(0);
+        }
+        $(this).data('price',$(this).val());
+        discount_amount = 0
+        if($('#discount').val()){
+            discount_amount = parseFloat($('#discount').val())
+        }
+        let quantity = parseFloat($(this).val());
+        var id = ($(this).data("id"));
+        let index = services_arr.findIndex(x => x.id.toString() === id.replace('service-', ''));
+        services_arr[index].quantity = $(this).closest('span').closest('td').closest('tr').find('.service-quantity-control').val();
+        services_arr[index].service_price = $(this).val();
+        // $('#item-'+$(this).data("id")).attr('data-quantity',quantity);
+        total_price=0;
+        $('.service_price').each(function(){
+            total_price += parseFloat($(this).val());
+        });
+        $('.product_price').each(function(){
+            total_price += parseFloat($(this).val());
+        });
+        tax = (total_price - discount_amount)*15/100;
+        // vat_status = $('input[name="vat_status"]:checked').val()
+        // if($('#tax_text').data('available') == "yes"){
+        //     tax = (total_price - discount_amount)*15/100;
+        //     final_total_price = parseFloat(total_price + tax - discount_amount).toFixed(2);
+        //     tax=parseFloat(final_total_price - final_total_price / (1+15/100)).toFixed(2);
+        //     $('#tax_text').html(" {% trans 'vat:' %} "+tax+" <span class='icon-saudi_riyal'></span>");
+        //     $('#total_text').html(" {% trans 'total:' %} "+final_total_price+" <span class='icon-saudi_riyal'></span>");
+        //     }
+            if($('#tax_text').data('available') == "yes"){
+            tax = total_price*15/100;
+            // final_total_price = parseFloat(total_price + tax - discount_amount).toFixed(2);
+            // tax=parseFloat(final_total_price - final_total_price / (1+15/100)).toFixed(2);
+            final_total_price = total_price + tax - discount_amount;
+            const priceBeforeTax = final_total_price / (1 + 0.15);
+            tax = final_total_price - priceBeforeTax;
+            $('#tax_text').html(" {% trans 'vat:' %} "+tax.toFixed(2)+" <span class='icon-saudi_riyal'></span>");
+            $('#total_text').html(" {% trans 'total:' %} "+final_total_price.toFixed(2)+" <span class='icon-saudi_riyal'></span>");
+            }
+            else{
+            final_total_price = total_price - discount_amount;
+            $('#total_text').html(" {% trans 'total:' %} "+final_total_price+" <span class='icon-saudi_riyal'></span>");
+            }
+        console.log(products_arr);
+    });
+  
+    //handle discount old
+    $(document).on('keyup change','#discount', function() {
+        if($(this).val())
+        discount_amount = parseFloat($(this).val());
+        else
+        discount_amount = 0
+        if(total_price>0){
+            tax=0;
+            if($('#tax_text').data('available') == "yes"){
+            tax = total_price*15/100;
+            // final_total_price = parseFloat(total_price + tax - discount_amount).toFixed(2);
+            // tax=parseFloat(final_total_price - final_total_price / (1+15/100)).toFixed(2);
+            final_total_price = total_price + tax - discount_amount;
+            const priceBeforeTax = final_total_price / (1 + 0.15);
+            tax = final_total_price - priceBeforeTax;
+            $('#tax_text').html(" {% trans 'vat:' %} "+tax.toFixed(2)+" <span class='icon-saudi_riyal'></span>");
+            $('#total_text').html(" {% trans 'total:' %} "+final_total_price.toFixed(2)+" <span class='icon-saudi_riyal'></span>");
+            }
+            else{
+            final_total_price = total_price - discount_amount;
+            $('#total_text').html(" {% trans 'total:' %} "+final_total_price+" <span class='icon-saudi_riyal'></span>");
+            }
+        }
+        });
+    
+    // handle discount new
+// $(document).on('keyup change', '#discount', function() {
+//   if ($(this).val()) {
+//     discount_amount = parseFloat($(this).val());
+//   } else {
+//     discount_amount = 0;
+//   }
+
+// if (total_price > 0) {
+//   discount_amount = parseFloat($(this).val()) || 0;
+//   discounted_price = total_price - discount_amount;
+
+//   if ($('#tax_text').data('available') == "yes") {
+//     tax = discounted_price * 0.15 / 100;
+//     final_total_price = Math.round(discounted_price + tax, 2);
+
+//     $('#tax_text').html(" {% trans 'vat:' %} " + tax.toFixed(2) + " <span class='icon-saudi_riyal'></span>");
+//     $('#total_text').html(" {% trans 'total:' %} " + final_total_price.toFixed(2) + " <span class='icon-saudi_riyal'></span>");
+//   } else {
+//     final_total_price = discounted_price;
+//     $('#total_text').html(" {% trans 'total:' %} " + final_total_price.toFixed(2) + " <span class='icon-saudi_riyal'></span>");
+//   }
+// }
+// });
+
+function placeOrder(){
+    if(!$('input[name="employee"]').is(':checked')){
+        alert("{% trans 'you must select employee for this invoice' %}");
+    }
+    else{
+    if(final_total_price >= 0){
+
+
+    if(products_arr.length >0 || services_arr.length >0){
+
+        products_arr.forEach(element => {
+            $('#submit-order').append('<input type="hidden" name="products-list[]" value='+JSON.stringify(element)+'>');
+        });
+        services_arr.forEach(element => {
+            $('#submit-order').append('<input type="hidden" name="services-list[]" value='+JSON.stringify(element)+'>');
+        });
+
+        $('#submit-order').append('<input type="hidden" name="total" value='+final_total_price+'>');
+        if($('#tax_text').data('available') == "yes"){
+        $('#submit-order').append('<input type="hidden" name="vat" value='+tax+'>');
+        }
+        $('#place_order_btn').prop('disabled', true);
+         $("#submit-order").submit();
+    }
+    else{
+        alert('please add at least a product or a service item');
+    }
+}
+    else{
+        alert('please add at least a product or a service item');
+    }
+}
+}
+
+function addcustomer(){
+    // $("#customerform").ajaxForm({url: '{% url "create_customer" %}', type: 'post'})
+    var form = $('#customerform');
+    $.ajax({
+        type: form.attr('method'),
+        url: $('#url').attr('data-url'),
+        data: form.serialize(),
+        success: function (data) {
+            $('#customer-list')[0].sumo.add(data['customer_id'],data['customer_name']+" - "+data['customer_phone'],0);
+            $('#customer-list')[0].sumo.unSelectAll();
+            var myvalue = data['customer_id'];
+            $('#customer-list')[0].sumo.selectItem(myvalue.toString);
+            $('#customer-list')[0].sumo.reload();
+            $('#createcustomer').modal('hide');
+        },
+        error: function (data) {
+            alert('error')
+        },
+    });
+}
+
+</script>
+<script>
+    $(document).on('keyup change','.search-txt', function() {
+        var value = $(this).val();
+    if (value.length == 10){
+        $('#modalbutton').removeClass( "hidden-btn" );
+    }
+    }
+    );
+</script>
+{% if booking %}
+<script>
+    $(document).ready(function() {
+        {% for service in booking.service.all %}
+            $('#orderservices-{{ service.id }}').trigger('click');
+        {% endfor %}
+        $('#employee-{{ booking.employee_id }}').trigger('click');
+
+        $('#customer-list')[0].sumo.unSelectAll();
+            var myvalue = '{{ booking_customer_id }}';
+            $('#customer-list')[0].sumo.selectItem(myvalue);
+            $('#customer-list')[0].sumo.reload();
+    })
+</script>
+{% endif %}
+{% endblock %}

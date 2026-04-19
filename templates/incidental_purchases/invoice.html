@@ -1,0 +1,125 @@
+{% load static %}
+{% load i18n %}
+{% load qr_code %}
+<!DOCTYPE html>
+<html xml:lang="ar">
+<head>
+	<title></title>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+</head>
+<style>
+      @font-face {font-family: MyRightToLeftFont; src: url("/home/srbappcom/mysalon/static/fonts/alfont_com_AlFont_com_helveticaneueltarabicroman1.ttf")} 
+     /*@font-face {font-family: MyRightToLeftFont; src: url("E:/faotarah/mysalon/static/fonts/alfont_com_AlFont_com_helveticaneueltarabicroman1.ttf")}*/
+
+  table,div.arabic,.arabic,th.arabic,p{
+    font-family: MyRightToLeftFont !important;
+  }
+  @page {
+size: letter portrait;
+  @frame content_frame {
+left: 0;
+width: 270px;
+top: 0;
+height: auto;
+border:1px solid #ededed;
+padding:8px;
+margin:auto;
+}
+}
+div{
+  font-size: 10pt;
+}
+th{
+  background-color:#f0f0f0;
+  padding-bottom: 2px;
+  padding-right: 2px;
+  padding-left: 2px;
+}
+tr{
+  padding-right: 2px;
+  padding-left: 2px; 
+}
+  </style>
+<body style="text-align: center;">
+<div style="text-align: center;">
+	<img src="{{ purchase.salon.logo.path }}" style="width:120px;">
+  <div><pdf:language name="arabic"/></div>
+	<div class="arabic" style="font-size:10pt;">فاتورة مشتريات نثرية</div>
+	<div style="font-size:10pt">Incidental Purchase Invoice</div>
+  <table style="margin:20px auto;">
+    <tr>
+      <td style="background-color:#f0f0f0;padding-bottom:2px;">{{purchase.salon.name}}</td>
+    </tr>
+  </table>
+  <hr color="#ededed">
+<table style="margin:20px auto;">
+	<tr>
+		<td style="text-align:left">purchase id</td>
+		<td>{{purchase.id}}</td>
+		<td class="arabic" style="text-align:right;">رقم الطلب</td>
+	</tr>
+	<tr>
+		<td style="text-align:left">Invoice issue date</td>
+		<td>{{purchase.date_created}}</td>
+		<td class="arabic" style="text-align:right;">تاريخ اصدار الفاتورة</td>
+		
+	</tr>
+  <tr>
+		<td style="text-align:left">Provider Name</td>
+		<td>{{purchase.provider.name}}</td>
+		<td class="arabic" style="text-align:right;">اسم المورد</td>
+	</tr>
+	<tr>
+		<td style="text-align:left">Provider Tax number</td>
+		<td>{{purchase.provider.tax_number}}</td>
+		<td class="arabic" style="text-align:right;">الرقم الضريبي للمورد</td>
+	</tr>
+		<tr>
+		<td style="text-align:left">Cashier name</td>
+		<td>{{cashier_name}}</td>
+		<td class="arabic" style="text-align:right;">اسم الكاشير</td>
+	</tr>
+</table>
+<hr color="#ededed">
+<table style="margin:20px auto">
+	<tr>
+    <th style="text-align:left">السعر / Price</th>
+    <th>الكمية / Qty</th>
+    <th style="text-align:right">الصنف / Item</th>
+  </tr>
+  {% for item in purchase.incidentalpurchaseproduct_set.all %}
+  <tr>
+  	<td style="text-align:left">{{item.price}}</td>
+  	<td>{{item.quantity}}</td>
+  	<td style="text-align:right">{{item.product.name}}</td>
+  </tr>
+  {% endfor %}
+</table>
+<hr color="#ededed">
+<table>
+  <tr>
+    <td style="text-align:left">{{total_no_vat_no_discount}}</td>
+    <td style="text-align:right">Sub total / المجموع</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">{{ purchase.vat_amount }}</td>
+    <td style="text-align:right">VAT / ضريبة القيمة المضافة</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">{{purchase.discount}}</td>
+    <td style="text-align:right">Discount / مبلغ الخصم</td>
+  </tr>
+  <tr>
+    <td style="text-align:left">{{purchase.total}}</td>
+    <td style="text-align:right">Total / المجموع النهائي</td>
+  </tr>
+</table>
+<hr color="#ededed">
+<!-- <pdf:barcode value="6540 65406540 54056 45640" type="code128" humanreadable="1"/> -->
+<br>
+{% qr_from_text link size=4 border=1 image_format="png" error_correction="L" %}
+</div>
+
+
+</body>
+</html>

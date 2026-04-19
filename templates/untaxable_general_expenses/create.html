@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+    <div class="card px-4 py-4">
+    <div class="col-xl-12 col-lg-12 col-md-12 col-xs-12">
+        <h3 class="mb-4">{% trans "New untaxable general expense invoice" %}</h3>
+        <form id="taxable_invoice" action="{% url 'create_untaxable_general_expenses' %}" method="POST">
+            {% csrf_token %}
+        <p class="mt-3">{% trans "choose item" %}</p>
+        <select name="item" id="item" class="form-control" style="max-width: 500px;">
+            {% for item in items %}
+            <option value="{{item.id}}">{{item.name}}</option>
+            {% endfor %}
+        </select>
+        <p class="mt-3">{% trans "choose service provider" %}</p>
+        <select name="provider" id="provider" class="form-control" style="max-width: 500px;display:inline">
+            {% for provider in service_providers %}
+            <option value="{{provider.id}}">{{provider.name}}</option>
+            {% endfor %}
+        </select>
+        <a href="{% url 'create_service_provider' %}" class="btn btn-primary btn-sm" style="display: inline;">{% trans "Add new" %}</a>
+        <p class="mt-3">{% trans "enter amount" %}</p>
+        <input type="number" name="total_ex_vat" min="0.01" step="0.01" id="amount" class="form-control" style="max-width: 500px;">
+
+        <button type="submit" class="btn btn-primary {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "Add" %}</button>
+    </form>
+    </div>
+</div>
+    </div>
+</div>
+{% endblock %}

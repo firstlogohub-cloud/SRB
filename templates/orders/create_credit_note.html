@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card">
+            <div class="card-header">
+                <h3>{% trans "Create Credit Note" %}</h3>
+            </div>
+            <div class="card-body">
+                <p>{% trans "You are about to create a credit note for invoice:" %} <strong>{{ order.invoice_no }}</strong></p>
+                <p>{% trans "Total Amount:" %} <strong>{{ order.total }} SAR</strong></p>
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="form-group mt-3">
+                        <label for="credit_note_reason">{% trans "Reason for Credit Note" %} <span class="text-danger">*</span></label>
+                        <textarea 
+                            name="credit_note_reason" 
+                            id="credit_note_reason" 
+                            class="form-control" 
+                            rows="4" 
+                            required
+                            placeholder="{% trans 'Enter the reason for issuing this credit note...' %}"
+                        ></textarea>
+                    </div>
+                    
+                    <div class="alert alert-warning mt-3">
+                        <i class="fa fa-exclamation-triangle"></i>
+                        {% trans "This will reverse all commissions and mark the original invoice as deleted." %}
+                    </div>
+                    
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fa fa-file-invoice"></i> {% trans "Create Credit Note" %}
+                        </button>
+                        <a href="{% url 'orders' %}" class="btn btn-secondary">{% trans "Cancel" %}</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,550 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load static %}
+{% block content %}
+{% csrf_token %}
+
+<div class="alert alert-info mb-4">
+    <div class="row">
+        <div class="col-md-8">
+            <h5><i class="fa fa-plus-circle"></i> {% trans "Creating Debit Note" %}</h5>
+            <strong>{% trans "Original Invoice:" %} {{ original_order.invoice_no }}</strong><br>
+            <span>{% trans "Customer:" %} {{ original_order.customer.name }}</span> | 
+            <span>{% trans "Employee:" %} {{ original_order.employee.name }}</span><br>
+            <span>{% trans "Original Total:" %} {{ original_order.total }} SAR</span>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{% url 'orders' %}" class="btn btn-secondary">
+                <i class="fa fa-arrow-left"></i> {% trans "Cancel" %}
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-warning">
+    <i class="fa fa-info-circle"></i> 
+    <strong>{% trans "Instructions:" %}</strong> 
+    {% trans "You can only ADD new services/products or INCREASE quantities/prices of existing items. Original items are locked at their minimum values." %}
+</div>
+
+<div class="row">
+<div class="col-md-8 col-lg-8 col-xl-8">
+    <div class="card">
+        <div class="card-body">
+            <!-- tabs links-->
+            <div class="nav-wrapper position-relative end-0">
+                <ul class="nav nav-pills nav-fill p-0 py-0" role="tablist">
+                   <li class="nav-item">
+                      <a class="nav-link mytab mb-0 px-0 py-2 active" data-bs-toggle="tab" href="#services-tab" role="tab" aria-controls="dashboard" aria-selected="false">
+                        {% trans "services" %}
+                      </a>
+                   </li>
+                   <li class="nav-item">
+                    <a class="nav-link mytab mb-0 px-0 py-2" data-bs-toggle="tab" href="#products-tab" role="tab" aria-controls="profile" aria-selected="true">
+                      {% trans "products" %}
+                    </a>
+                 </li>
+                </ul>
+            </div>
+            <!-- end tabs links-->
+            
+            <div class="tab-content">
+                <div class="tab-pane fade show" id="products-tab" role="tabpanel" aria-labelledby="first-tab">
+                    <ul class="orderitems">
+                        {% if products %}
+                        {% for product in products %}
+                        <li class="orderitems">
+                        <input type="checkbox" name="orderproducts[]" id="orderitems-{{product.id}}" class="orderitems" value="{{product.id}}" data-id="{{product.id}}" data-price="{{product.sale_price}}" data-name="{{product.name}}"/>
+                        <label class="orderitems" for="orderitems-{{product.id}}"><img src="{{ MEDIA_URL }}/{{product.image}}" /></label>
+                        <div style="max-width:142px;margin:auto;">
+                        <p style="text-align: center;">{{product.name}}</p>
+                        </div>
+                        <p style="text-align: center;color:#000000;font-size: 0.95rem;line-height: 0;">{{product.sale_price}} <span class='icon-saudi_riyal'></span></p>
+                        </li>
+                        <li class="orderitems"> 
+                        {% endfor %}
+                        {% else %}
+                        no products
+                        {% endif %}
+                    </ul>
+                    <a href="{% url 'create_product' %}" class="btn btn-gradient-info btn-lg w-100 mt-4" style="background-color: #fff;color:#000;border:1px solid #000;"><i class="fa fa-plus" aria-hidden="true"></i>   {% trans "add new product" %}</a>
+                </div>
+                
+                <div class="tab-pane fade active" id="services-tab" role="tabpanel" aria-labelledby="second-tab">
+                    {% if services %}
+                    <ul class="orderservices">
+                    {% for service in services %}
+                    <li class="orderservices">
+                    <input type="checkbox" name="orderservices[]" id="orderservices-{{service.id}}" class="orderservices" value="{{service.id}}" data-id="{{service.id}}" data-price="{{service.price}}" data-name="{{service.name}}"/>
+                    <label class="orderservices" for="orderservices-{{service.id}}"><img style="width:auto;height:70px;" src="{{ MEDIA_URL }}{{service.image.image}}" /></label>
+                    <div style="max-width:142px;margin:auto;"><p style="text-align: center;font-size:14px;">{% translate service.name %}</p></div>
+                    <p style="text-align: center;color:#000000;font-size: 14px;line-height: 0;">{{service.price}}  <span class='icon-saudi_riyal'></span> </p>
+                    </li>
+                    {% endfor %}
+                    </ul>
+                    {% else %}
+                    no services
+                    {% endif %}
+                    <a href="{% url 'create_service' %}" class="btn btn-gradient-info btn-lg w-100 mt-4" style="background-color: #fff;color:#000;border:1px solid #000;"><i class="fa fa-plus" aria-hidden="true"></i>   {% trans "add new service" %}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 col-lg-4 col-xl-4">
+    <div class="card">
+        <div class="card-body" id="cart" style="padding-bottom: 90px;">
+            <table id="cart-table" style="width:100%;display:none;">
+                <th class="underline">{% trans "product name" %}</th>
+                <th class="underline">{% trans "quantity" %}</th>
+                <th class="underline">{% trans "price" %}</th>
+                <th></th>
+            </table>
+            
+            <p id="empty_order" style="text-align: center;margin:auto auto;">{% trans "Original items will appear below" %}</p>
+            {% if salon.tax_status %}
+            <span id="tax_text" data-available="yes" style="position: absolute;bottom:40px;left:25px;"></span>
+            {% else %}
+            <span id="tax_text" data-available="no" style="display:none"></span>
+            {% endif %}
+            <span id="total_text" style="position: absolute;bottom:10px;left:25px;"></span>
+        </div>
+    </div>
+
+    <div class="card p-3 mt-4">
+        <form action="" method="POST" id="submit-order">
+            {% csrf_token %}
+            <input type="hidden" name="original_order_id" value="{{ original_order.id }}" />
+            <input type="hidden" name="is_debit_note" value="true" />
+            
+            <p class="new">{% trans "customer" %}</p>
+            <select name="customer" id="customer-list" class="with-search form-control" data-live-search="true" disabled>
+                <option value="{{ original_order.customer.id }}" selected>{{ original_order.customer.name }} - {{ original_order.customer.phone }}</option>
+            </select>
+            <input type="hidden" name="customer" value="{{ original_order.customer.id }}" />
+
+            <p class="mt-3">{% trans "employee" %}</p>
+            {% for employee in employees %}
+            <input type="radio" id="employee-{{employee.id}}" name="employee" value="{{employee.id}}" 
+                {% if employee.id == original_order.employee.id %}checked{% endif %} disabled />
+            <label for="employee-{{employee.id}}" {% if employee.id == original_order.employee.id %}style="font-weight:bold"{% endif %}>
+                {{employee.name}}
+            </label>
+            {% endfor %}
+            <input type="hidden" name="employee" value="{{ original_order.employee.id }}" />
+            
+            {% if representative_employees and original_order.representative_employee %}
+            <p class="mt-3">{% trans "representative" %}</p>
+            {% for representative_employee in representative_employees %}
+            <input type="radio" id="rep-employee-{{representative_employee.id}}" name="rep-employee" value="{{representative_employee.id}}" 
+                {% if original_order.representative_employee and representative_employee.id == original_order.representative_employee.id %}checked{% endif %} disabled />
+            <label for="rep-employee-{{representative_employee.id}}" {% if original_order.representative_employee and representative_employee.id == original_order.representative_employee.id %}style="font-weight:bold"{% endif %}>
+                {{representative_employee.name}}
+            </label>
+            {% endfor %}
+            {% if original_order.representative_employee %}
+            <input type="hidden" name="rep-employee" value="{{ original_order.representative_employee.id }}" />
+            {% endif %}
+            {% endif %}
+            
+            <p class="mt-3">{% trans "payment method" %}</p>
+            <input type="radio" id="cash" name="payment_method" value="cash" {% if original_order.payment_method == 'cash' %}checked{% endif %} />
+            <label for="cash">{% trans "cash" %}</label>
+            <input type="radio" id="credit" name="payment_method" value="online" {% if original_order.payment_method == 'online' %}checked{% endif %} />
+            <label for="credit">{% trans "online" %}</label>
+
+            <p class="mt-3">{% trans "discount_amount" %}</p>
+            <input type="number" name="discount" id="discount" min="0" step="0.01" class="form-control" value="0" readonly style="background-color: #f0f0f0;" />
+            <small class="text-muted">{% trans "Discount not allowed for debit notes" %}</small>
+
+            <p class="mt-3">{% trans "tips_amount" %}</p>
+            <input type="number" name="tips" id="tips" min="0" step="0.01" class="form-control" value="0" readonly style="background-color: #f0f0f0;" />
+            <small class="text-muted">{% trans "Tips not allowed for debit notes" %}</small>
+            
+            <div class="alert alert-success mt-3" id="delta-info" style="display:none;">
+                <strong>{% trans "Additional Amount:" %}</strong><br>
+                <span>{% trans "Subtotal:" %} <strong><span id="delta-subtotal">0.00</span> SAR</strong></span><br>
+                <span>{% trans "VAT:" %} <strong><span id="delta-vat">0.00</span> SAR</strong></span><br>
+                <span style="font-size: 1.1em;">{% trans "Total Additional:" %} <strong><span id="delta-total">0.00</span> SAR</strong></span>
+            </div>
+            
+            <button type="button" id="place_order_btn" onclick="placeDebitNote()" class="btn bg-gradient-success mb-0 mt-5 w-100">
+                <i class="fa fa-plus-circle"></i> {% trans "Create Debit Note" %}
+            </button>
+        </form>
+    </div>
+</div>
+</div>
+
+<script>
+    var products_arr = [];
+    var services_arr = [];
+    let total_price = 0;
+    let final_total_price = 0;
+    let tax = 0;
+    let original_total = {{ original_order.total_ex_vat }};
+    let original_total_with_tax = {{ original_order.total }};
+    let discount_amount = 0;
+    
+    // Store original order items
+    var original_products = {};
+    var original_services = {};
+    
+    const formatter = new Intl.NumberFormat('en-US', {
+        minimumFractionDigits: 2,      
+        maximumFractionDigits: 2,
+    });
+
+    // Pre-fill original order items
+    $(document).ready(function() {
+        $('#empty_order').html("");
+        $('#cart-table').show();
+        
+        // Load original services
+        {% for order_service in original_order.orderservice_set.all %}
+        original_services[{{ order_service.service.id }}] = {
+            id: {{ order_service.service.id }},
+            name: "{{ order_service.service.name|escapejs }}",
+            price: {{ order_service.sale_price }},
+            quantity: {{ order_service.quantity }},
+            total: {{ order_service.sale_price }} * {{ order_service.quantity }}
+        };
+        
+        // Auto-check the service
+        $('#orderservices-{{ order_service.service.id }}').prop('checked', true);
+        
+        // Add to cart
+        $('#cart-table').append(
+            '<tr id="{{ order_service.service.id }}" class="original-item" style="border-bottom:1px solid #f6f6f6;background-color:#f9f9f9;">' +
+            '<td><div id="item-service-{{ order_service.service.id }}" style="padding-top:10px;padding-bottom:10px;" data-quantity="{{ order_service.quantity }}">{{ order_service.service.name|escapejs }} <span class="badge bg-secondary">{% trans "Original" %}</span></div></td>' +
+            '<td><input data-id="service-{{ order_service.service.id }}" type="number" min="{{ order_service.quantity }}" value="{{ order_service.quantity }}" class="form-control mt-2 mb-2 service-quantity-control" data-price="{{ order_service.sale_price }}" data-original-qty="{{ order_service.quantity }}" style="max-width: 80%;" /></td>' +
+            '<td class="unit_price_td"><span class="unit_price" data-price="{{ order_service.sale_price }}" style="color:#000000;"><input id="service-{{ order_service.service.id }}" data-id="service-{{ order_service.service.id }}" type="number" min="{{ order_service.sale_price }}" step="0.1" class="form-control service_price" data-price="{{ order_service.sale_price }}" data-original-price="{{ order_service.sale_price }}" value="{{ order_service.sale_price }}" style="max-width:100px;"/></span></td>' +
+            '</tr>'
+        );
+        
+        // Add to services array
+        services_arr.push({
+            'id': {{ order_service.service.id }}, 
+            'quantity': {{ order_service.quantity }},
+            'service_price': {{ order_service.sale_price }}
+        });
+        
+        total_price += {{ order_service.sale_price }} * {{ order_service.quantity }};
+        {% endfor %}
+        
+        // Load original products
+        {% for order_product in original_order.orderproduct_set.all %}
+        original_products[{{ order_product.product.id }}] = {
+            id: {{ order_product.product.id }},
+            name: "{{ order_product.product.name|escapejs }}",
+            price: {{ order_product.sale_price }},
+            quantity: {{ order_product.quantity }},
+            total: {{ order_product.sale_price }} * {{ order_product.quantity }}
+        };
+        
+        // Auto-check the product
+        $('#orderitems-{{ order_product.product.id }}').prop('checked', true);
+        
+        // Add to cart
+        $('#cart-table').append(
+            '<tr id="{{ order_product.product.id }}" class="original-item" style="border-bottom:1px solid #f6f6f6;background-color:#f9f9f9;">' +
+            '<td><div id="item-product-{{ order_product.product.id }}" style="padding-top:10px;padding-bottom:10px;" data-quantity="{{ order_product.quantity }}">{{ order_product.product.name|escapejs }} <span class="badge bg-secondary">{% trans "Original" %}</span></div></td>' +
+            '<td><input data-id="product-{{ order_product.product.id }}" type="number" min="{{ order_product.quantity }}" value="{{ order_product.quantity }}" class="form-control mt-2 mb-2 quantity-control" data-price="{{ order_product.sale_price }}" data-original-qty="{{ order_product.quantity }}" style="max-width: 80%;" /></td>' +
+            '<td class="unit_price_td"><span class="unit_price" data-price="{{ order_product.sale_price }}" style="color:#000000;"><input data-id="product-{{ order_product.product.id }}" type="number" min="{{ order_product.sale_price }}" step="0.01" class="form-control product_price" data-price="{{ order_product.sale_price }}" data-original-price="{{ order_product.sale_price }}" value="{{ order_product.sale_price }}" style="max-width:100px;"/></span></td>' +
+            '</tr>'
+        );
+        
+        // Add to products array
+        products_arr.push({
+            'id': {{ order_product.product.id }}, 
+            'quantity': {{ order_product.quantity }},
+            'product_price': {{ order_product.sale_price }}
+        });
+        
+        total_price += {{ order_product.sale_price }} * {{ order_product.quantity }};
+        {% endfor %}
+        
+        // Calculate initial totals
+        calculateTotals();
+    });
+
+    // Handle products
+    $('input.orderitems').change(function() {
+        var productId = $(this).data('id');
+        
+        // Check if this is an original item
+        if (original_products[productId]) {
+            // Prevent unchecking original items
+            if (!this.checked) {
+                $(this).prop('checked', true);
+                alert("{% trans 'Cannot remove original items from debit note' %}");
+                return false;
+            }
+        } else {
+            // New item
+            if (this.checked) {
+                $('#empty_order').html("");
+                $('#cart-table').show();
+                $('#cart-table').append(
+                    '<tr id="'+$(this).data("id")+'" class="new-item" style="border-bottom:1px solid #f6f6f6;background-color:#e8f5e9;">' +
+                    '<td><div id="item-product-'+$(this).data("id")+'" style="padding-top:10px;padding-bottom:10px;" data-quantity="1">'+$(this).data('name')+' <span class="badge bg-success">{% trans "New" %}</span></div></td>' +
+                    '<td><input data-id="product-'+$(this).data("id")+'" type="number" min="1" value="1" class="form-control mt-2 mb-2 quantity-control" data-price="'+$(this).data('price')+'" style="max-width: 80%;" /></td>' +
+                    '<td class="unit_price_td"><span class="unit_price" data-price="'+$(this).data('price')+'" style="color:#000000;"><input data-id="product-'+$(this).data("id")+'" type="number" min="0" step="0.01" class="form-control product_price" data-price="'+$(this).data('price')+'" value="'+$(this).data('price')+'" style="max-width:100px;"/></span></td>' +
+                    '</tr>'
+                );
+                
+                products_arr.push({
+                    'id': $(this).data('id'), 
+                    'quantity': 1,
+                    'product_price': $(this).data('price')
+                });
+                
+                total_price += parseFloat($(this).data("price"));
+            } else {
+                // Remove new item
+                let item_quantity = parseFloat($('#item-product-'+$(this).data("id")).data('quantity'));
+                let item_price = parseFloat($('#item-product-'+$(this).data("id")).closest('tr').find('.product_price').val());
+                $('#'+$(this).data("id")).remove();
+                total_price -= item_price;
+                
+                // Remove from array
+                products_arr = products_arr.filter(item => item.id != $(this).data('id'));
+            }
+        }
+        
+        calculateTotals();
+    });
+
+    // Handle services
+    $('input.orderservices').change(function() {
+        var serviceId = $(this).data('id');
+        
+        // Check if this is an original item
+        if (original_services[serviceId]) {
+            // Prevent unchecking original items
+            if (!this.checked) {
+                $(this).prop('checked', true);
+                alert("{% trans 'Cannot remove original items from debit note' %}");
+                return false;
+            }
+        } else {
+            // New item
+            if (this.checked) {
+                $('#empty_order').html("");
+                $('#cart-table').show();
+                $('#cart-table').append(
+                    '<tr id="'+$(this).data("id")+'" class="new-item" style="border-bottom:1px solid #f6f6f6;background-color:#e8f5e9;">' +
+                    '<td><div id="item-service-'+$(this).data("id")+'" style="padding-top:10px;padding-bottom:10px;" data-quantity="1">'+$(this).data('name')+' <span class="badge bg-success">{% trans "New" %}</span></div></td>' +
+                    '<td><input data-id="service-'+$(this).data("id")+'" type="number" min="1" value="1" class="form-control mt-2 mb-2 service-quantity-control" data-price="'+$(this).data('price')+'" style="max-width: 80%;" /></td>' +
+                    '<td class="unit_price_td"><span class="unit_price" data-price="'+$(this).data('price')+'" style="color:#000000;"><input id="service-'+$(this).data("id")+'" data-id="service-'+$(this).data("id")+'" type="number" min="0" step="0.1" class="form-control service_price" data-price="'+$(this).data('price')+'" value="'+$(this).data('price')+'" style="max-width:100px;"/></span></td>' +
+                    '</tr>'
+                );
+                
+                services_arr.push({
+                    'id': $(this).data('id'), 
+                    'quantity': 1,
+                    'service_price': $(this).data('price')
+                });
+                
+                total_price += parseFloat($(this).data("price"));
+            } else {
+                // Remove new item
+                let item_quantity = parseFloat($('#item-service-'+$(this).data("id")).data('quantity'));
+                let item_price = parseFloat($('#item-service-'+$(this).data("id")).closest('tr').find('.service_price').val());
+                $('#'+$(this).data("id")).remove();
+                total_price -= item_price;
+                
+                // Remove from array
+                services_arr = services_arr.filter(item => item.id != $(this).data('id'));
+            }
+        }
+        
+        calculateTotals();
+    });
+
+    // Handle quantity changes for products
+    $(document).on('keyup change', '.quantity-control', function() {
+        if (!$(this).val() || $(this).val() < 1) {
+            $(this).val(1);
+        }
+        
+        // Enforce minimum for original items
+        let minQty = $(this).attr('min');
+        if (minQty && parseFloat($(this).val()) < parseFloat(minQty)) {
+            $(this).val(minQty);
+        }
+        
+        let quantity = parseFloat($(this).val());
+        var id = $(this).data("id");
+        let index = products_arr.findIndex(x => x.id.toString() === id.replace('product-', ''));
+        
+        if (index !== -1) {
+            products_arr[index].quantity = quantity;
+        }
+        
+        $('#item-'+$(this).data("id")).attr('data-quantity', quantity);
+        
+        let initial_product_price = $(this).closest('tr').find('.unit_price_td').find('.unit_price').find('.product_price').data('price');
+        $(this).closest('tr').find('.unit_price_td').find('.unit_price').find('.product_price').val(parseFloat(parseFloat(initial_product_price) * quantity).toFixed(2));
+        
+        recalculateTotal();
+    });
+
+    $(document).on('keyup change', '.product_price', function() {
+        if (!$(this).val()) {
+            $(this).val(0);
+        }
+        
+        // Enforce minimum for original items
+        let minPrice = $(this).attr('min');
+        if (minPrice && parseFloat($(this).val()) < parseFloat(minPrice)) {
+            $(this).val(minPrice);
+        }
+        
+        $(this).data('price', $(this).val());
+        var id = $(this).data("id");
+        let index = products_arr.findIndex(x => x.id.toString() === id.replace('product-', ''));
+        
+        if (index !== -1) {
+            products_arr[index].quantity = $(this).closest('span').closest('td').closest('tr').find('.quantity-control').val();
+            products_arr[index].product_price = $(this).val();
+        }
+        
+        recalculateTotal();
+    });
+
+    // Handle service quantity changes
+    $(document).on('keyup change', '.service-quantity-control', function() {
+        if (!$(this).val() || $(this).val() < 1) {
+            $(this).val(1);
+        }
+        
+        // Enforce minimum for original items
+        let minQty = $(this).attr('min');
+        if (minQty && parseFloat($(this).val()) < parseFloat(minQty)) {
+            $(this).val(minQty);
+        }
+        
+        let quantity = parseFloat($(this).val());
+        var id = $(this).data("id");
+        let index = services_arr.findIndex(x => x.id.toString() === id.replace('service-', ''));
+        
+        if (index !== -1) {
+            services_arr[index].quantity = quantity;
+        }
+        
+        $('#item-'+$(this).data("id")).attr('data-quantity', quantity);
+        
+        let initial_service_price = $(this).closest('tr').find('.unit_price_td').find('.unit_price').find('.service_price').data('price');
+        $(this).closest('tr').find('.unit_price_td').find('.unit_price').find('.service_price').val(parseFloat(parseFloat(initial_service_price) * quantity).toFixed(2));
+        
+        recalculateTotal();
+    });
+
+    $(document).on('keyup change', '.service_price', function() {
+        if (!$(this).val()) {
+            $(this).val(0);
+        }
+        
+        // Enforce minimum for original items
+        let minPrice = $(this).attr('min');
+        if (minPrice && parseFloat($(this).val()) < parseFloat(minPrice)) {
+            $(this).val(minPrice);
+        }
+        
+        $(this).data('price', $(this).val());
+        var id = $(this).data("id");
+        let index = services_arr.findIndex(x => x.id.toString() === id.replace('service-', ''));
+        
+        if (index !== -1) {
+            services_arr[index].quantity = $(this).closest('span').closest('td').closest('tr').find('.service-quantity-control').val();
+            services_arr[index].service_price = $(this).val();
+        }
+        
+        recalculateTotal();
+    });
+
+    function recalculateTotal() {
+        total_price = 0;
+        $('.product_price').each(function() {
+            total_price += parseFloat($(this).val());
+        });
+        $('.service_price').each(function() {
+            total_price += parseFloat($(this).val());
+        });
+        
+        calculateTotals();
+    }
+
+    function calculateTotals() {
+        tax = 0;
+        final_total_price = total_price;
+        
+        if ($('#tax_text').data('available') == "yes") {
+            // Same VAT calculation as create.html
+            tax = total_price * 15 / 100;
+            final_total_price = total_price + tax;
+            const priceBeforeTax = final_total_price / (1 + 0.15);
+            tax = final_total_price - priceBeforeTax;
+            
+            $('#tax_text').html("{% trans 'vat:' %} " + tax.toFixed(2) + " <span class='icon-saudi_riyal'></span>");
+            $('#total_text').html("{% trans 'total:' %} " + final_total_price.toFixed(2) + " <span class='icon-saudi_riyal'></span>");
+        } else {
+            final_total_price = total_price;
+            $('#total_text').html("{% trans 'total:' %} " + final_total_price.toFixed(2) + " <span class='icon-saudi_riyal'></span>");
+        }
+        
+        // Calculate delta (additional amount)
+        let delta_subtotal = total_price - original_total;
+        let delta_total_with_vat = final_total_price - original_total_with_tax;
+        let delta_vat = tax - {{ original_order.vat_amount|default:0 }};
+        
+        if (delta_total_with_vat > 0.01) { // Use 0.01 to account for rounding
+            $('#delta-info').show();
+            $('#delta-subtotal').text(delta_subtotal.toFixed(2));
+            $('#delta-vat').text(delta_vat.toFixed(2));
+            $('#delta-total').text(delta_total_with_vat.toFixed(2));
+        } else {
+            $('#delta-info').hide();
+        }
+    }
+
+    function placeDebitNote() {
+        // Calculate delta
+        let delta_total_with_vat = final_total_price - original_total_with_tax;
+        
+        if (delta_total_with_vat <= 0.01) { // Use 0.01 to account for rounding
+            alert("{% trans 'No increase detected. Debit note requires additional charges (new items or price/quantity increases).' %}");
+            return false;
+        }
+        
+        if (!$('input[name="employee"]').is(':checked')) {
+            alert("{% trans 'Employee is required' %}");
+            return false;
+        }
+        
+        if (products_arr.length > 0 || services_arr.length > 0) {
+            products_arr.forEach(element => {
+                $('#submit-order').append('<input type="hidden" name="products-list[]" value='+JSON.stringify(element)+'>');
+            });
+            
+            services_arr.forEach(element => {
+                $('#submit-order').append('<input type="hidden" name="services-list[]" value='+JSON.stringify(element)+'>');
+            });
+            
+            $('#submit-order').append('<input type="hidden" name="total" value='+final_total_price.toFixed(2)+'>');
+            
+            if ($('#tax_text').data('available') == "yes") {
+                $('#submit-order').append('<input type="hidden" name="vat" value='+tax.toFixed(2)+'>');
+            }
+            
+            $('#place_order_btn').prop('disabled', true);
+            $("#submit-order").submit();
+        } else {
+            alert('{% trans "Please add at least one item" %}');
+        }
+    }
+</script>
+
+{% endblock %}

@@ -1,0 +1,57 @@
+{% load i18n %}
+
+{% get_current_language as LANGUAGE_CODE %}
+
+{% if session %}
+    {% for msg in messages %}
+        {% with role=msg.role content=msg.content created_at=msg.created_at %}
+
+        <div class="d-flex mb-3 
+            {% if role == 'user' %}
+                justify-content-start
+            {% else %}
+                justify-content-end
+            {% endif %}
+        "
+        dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
+
+            {% if role == "assistant" %}
+                <img src="/static/img/ai-avatar.png"
+                     class="rounded-circle me-2"
+                     style="width:32px; height:32px;">
+            {% endif %}
+
+            <div class="p-2 rounded-3 
+                {% if role == 'user' %}
+                    bg-primary primary-chat
+                {% else %}
+                    bg-light secondary-chat
+                {% endif %}"
+                style="max-width: 75%;">
+
+                <div class="small">{{ content }}</div>
+
+                <div class="text-muted small mt-1" style="font-size: 0.70rem;">
+                    {{ created_at|date:"H:i" }}
+                </div>
+            </div>
+
+            {% if role == "user" %}
+                <img src="/static/img/user-avatar.png"
+                     class="rounded-circle ms-2"
+                     style="width:32px; height:32px;">
+            {% endif %}
+
+        </div>
+
+        {% endwith %}
+    {% empty %}
+        <small class="text-muted">
+            {% trans "Start a conversation by asking a question about your data" %}
+        </small>
+    {% endfor %}
+{% else %}
+    <small class="text-muted">
+        {% trans "Start a conversation by asking a question about your data" %}
+    </small>
+{% endif %}

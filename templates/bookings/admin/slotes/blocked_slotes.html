@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+          <h3 class="" style="display: inline-block;">{% trans "Blocked times" %}</h3>
+          <a href="{% url 'admin_booking_slotes' %}" class="btn bg-gradient-primary {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "Block time" %}</a>
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">         
+          {% if schedules %}
+          <div class="table-responsive">
+          <table class="table-striped table-hover table align-items-center mb-0" id="blocked_times">
+            <thead>
+              <tr>
+                <th class=" text-uppercase text-xs">{% trans "date" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "employee" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "time" %}</th>
+                <th class=" text-uppercase text-xs"></th>
+              </tr>
+            </thead>
+            <tbody>
+{% for schedule in schedules %}
+<tr>
+    <td>
+        <p class="text-xs mb-0">            
+            {% if today == schedule.appointment_date %}
+            {% trans "Today" %}
+            {% else %}
+            {{ schedule.appointment_date }}
+            {% endif %}
+            
+        </p>
+    </td>
+    <td>
+        <p class="text-xs mb-0">{{schedule.employee.name}}</p>
+    </td>
+    <td>
+        <p class="text-xs mb-0">{{schedule.schedule_start|time:'h:i A'}} - {{schedule.schedule_end|time:'h:i A'}}</p>
+    </td>
+    <td>
+        <a onclick="confirm('{% url 'admin_unblock_slote' id=schedule.id %}')" href="javascript:void(0);" class="btn bg-gradient-danger btn-sm"><i class="fa fa-trash"></i> {% trans "Unblock" %}</a>
+    </td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+</div>
+</div>
+</div>
+</div>
+</div>
+{% if messages %}
+{% for message in messages %}
+{% endfor %}
+{% endif %}
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+  $(document).ready(function() {
+    $('#blocked_times').DataTable( {
+      "order": [[8, 'desc']],
+      responsive: true,
+      "lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "All"]],
+      
+    language: {
+        processing:     '{% trans "processing" %}',
+        search:         '{% trans "search" %} ',
+        lengthMenu:    '{% trans "show" %}' + '  _MENU_  ' + '{% trans "entries" %}',
+        info:           '{% trans "showing" %}' + '  _START_  ' + '{% trans "to" %}' + '  _END_  ' + '{% trans "of" %}' + '  _TOTAL_  ' + '{% trans "entries" %}',
+        infoEmpty:      "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+        infoFiltered:   "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+        infoPostFix:    "",
+        loadingRecords: "Chargement en cours...",
+        zeroRecords:    "Aucun &eacute;l&eacute;ment &agrave; afficher",
+        emptyTable:     "Aucune donnée disponible dans le tableau",
+        paginate: {
+            first:      "Premier",
+            previous:   '{% trans "previous" %}',
+            next:       '{% trans "next" %}',
+            last:       "Dernier"
+        },
+        aria: {
+            sortAscending:  ": activer pour trier la colonne par ordre croissant",
+            sortDescending: ": activer pour trier la colonne par ordre décroissant"
+        }
+    }
+} );
+} );
+
+function confirm(url){
+    Swal.fire({
+        title: 'هل أنت متأكد من رفع الحظر ..؟',
+        icon: 'question',
+        iconHtml: '؟',
+        confirmButtonText: 'نعم',
+        cancelButtonText: 'لا',
+        showCancelButton: true,
+        showCloseButton: true
+      }).then((result) => {
+        if (result.isConfirmed) {
+         window.location = url;
+        }
+      })
+}
+
+</script>
+{% endblock %}
+
+
+
+

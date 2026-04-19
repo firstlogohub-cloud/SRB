@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+    <div class="card px-4 py-4">
+    <div class="col-xl-12 col-lg-12 col-md-12 col-xs-12">
+        <h3 class="mb-4">{% trans "Update service" %}</h3>
+        <form action="{% url 'update_service' service.id %}" method="POST">
+            {% csrf_token %}
+        <p class="mt-3">{% trans "Name" %}</p>
+        <input type="text" name="service_name" class="form-control" value="{{ service.name }}"  style="max-width: 400px !important;">
+        <p class="mt-3">{% trans "image" %}</p>
+        <ul class="service-image">
+            {% for image in images %}
+            <li class="service-image"><input type="radio" name="service_image" value="{{ image.id }}" id="cb{{image.id}}" class="service-image" {% if image.id == service.image.id %}checked {%endif%} />
+              <label class="service-image" for="cb{{image.id}}"><img src="{{ MEDIA_URL }}{{image.image}}" /></label>
+            </li>
+            {% endfor %}
+          </ul>
+          <p class="mt-3">{% trans "price" %}</p>
+          <input type="number" name="service_price" class="form-control" min="1" style="max-width: 400px !important;" value="{{ service.price }}">
+
+        <button type="submit" class="btn btn-primary {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "Update" %}</button>
+    </form>
+    </div>
+</div>
+    </div>
+</div>
+{% endblock %}

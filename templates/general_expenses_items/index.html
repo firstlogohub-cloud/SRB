@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+          <h3 class="" style="display: inline-block;">{% trans "general expenses items" %}</h3>
+          <a href="{% url 'create_general_expenses_item' %}" class="btn bg-gradient-primary {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "Create" %}</a>
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+          <div class="table-responsive p-0">
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+              <span style="color:#fff">{{message}}</span>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                  <span aria-hidden="true" style="color:#fff">&times;</span>
+              </button>
+          </div>
+            {% endfor %}
+            {% endif %}
+
+            {% if items %}
+            <table class="table-striped table-hover table align-items-center mb-0" id="products">
+              <thead>
+                <tr>
+                  <th class="text-uppercase text-xs">{% trans "Name" %}</th>
+                  <th class="text-uppercase text-xs ps-2">{% trans "tax status" %}</th>
+                  <th class=" text-uppercase text-xs"></th>
+
+                </tr>
+              </thead>
+              <tbody>
+{% for item in items %}
+<tr>
+    <td>
+      <div class="d-flex flex-column justify-content-center">
+        <p class="text-xs mb-0">{{item.name}}</p>
+      </div>
+    </td>
+
+    <td>
+        <p class="text-xs mb-0">{% if item.tax_status == True %}{% trans "vat exists" %}{%else%}{% trans "no vat" %}{%endif%}</p>
+      </td>
+      <td>
+          <a href="{% url 'update_general_expenses_item' item.id %}" class="btn bg-gradient-info btn-sm"><i class="fa fa-pen"></i> {% trans "Edit" %}</a>
+          <a href="{% url 'delete_general_expenses_item' item.id %}" class="btn bg-gradient-danger btn-sm"><i class="fa fa-trash"></i> {% trans "Delete" %}</a>
+      </td>
+  </tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+  $(document).ready(function() {
+    $('#products').DataTable( {
+    language: {
+        processing:     '{% trans "processing" %}',
+        search:         '{% trans "search" %} ',
+        lengthMenu:    '{% trans "show" %}' + '  _MENU_  ' + '{% trans "entries" %}',
+        info:           '{% trans "showing" %}' + '  _START_  ' + '{% trans "to" %}' + '  _END_  ' + '{% trans "of" %}' + '  _TOTAL_  ' + '{% trans "entries" %}',
+        infoEmpty:      "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+        infoFiltered:   "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+        infoPostFix:    "",
+        loadingRecords: "Chargement en cours...",
+        zeroRecords:    "Aucun &eacute;l&eacute;ment &agrave; afficher",
+        emptyTable:     "Aucune donnée disponible dans le tableau",
+        paginate: {
+            first:      "Premier",
+            previous:   '{% trans "previous" %}',
+            next:       '{% trans "next" %}',
+            last:       "Dernier"
+        },
+        aria: {
+            sortAscending:  ": activer pour trier la colonne par ordre croissant",
+            sortDescending: ": activer pour trier la colonne par ordre décroissant"
+        }
+    }
+} );
+
+} );
+</script>
+{% endblock %}
+
+
+
+

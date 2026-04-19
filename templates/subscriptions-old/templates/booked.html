@@ -1,0 +1,17 @@
+
+{% if messages %}
+  <ul class="messages p-0 mt-5" style="margin:50px 50px 0px 50px">
+      {% for message in messages %}
+      <div class="col-xl-12 col-lg-12 col-md-12 d-flex flex-column mx-auto">  
+          <div class="alert alert-primary alert-dismissible fade show text-center" role="alert">
+            <span class="alert-icon"><i class="ni ni-scissors text-white h4"></i></span>
+            <span class="alert-text text-white text-center h5">---- {{ message }} ---- </span>
+            <span class="alert-icon"><i class="ni ni-scissors text-white h4"></i></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+          </div> 
+        </div>
+      {% endfor %}
+  </ul>
+{% endif %}

@@ -1,0 +1,113 @@
+{% load static %}
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% load qr_code %}
+{% load mathfilters %}
+<!DOCTYPE html>
+<html xml:lang="ar">
+<head>
+	<title></title>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+</head>
+<style>
+     /* @font-face {font-family: MyRightToLeftFont; src: url("/home/kc3ai8xkrapw/mysalon/static/fonts/alfont_com_AlFont_com_helveticaneueltarabicroman1.ttf")} */
+     @font-face {font-family: MyRightToLeftFont; src: url("E:/srb/mysalon/static/fonts/alfont_com_AlFont_com_helveticaneueltarabicroman1.ttf")}
+
+  table,div.arabic,.arabic,th.arabic,p{
+    font-family: MyRightToLeftFont !important;
+  }
+  @media print {
+    * { margin: 0 !important; padding: 0 !important; }
+      @page {
+    size: auto auto landscape;
+        margin:20px;
+        padding:20px;
+    }
+  }
+div{
+  font-size: 10pt;
+}
+th{
+  background-color:#f0f0f0;
+  padding-bottom: 2px;
+  padding-right: 2px;
+  padding-left: 2px;
+}
+tr{
+  padding-right: 2px;
+  padding-left: 2px; 
+}
+
+  </style>
+<body style="text-align: center;">
+  <div style="text-align: center;">
+    <img src="{{ MEDIA_URL }}/{{salon.logo}}" style="width:120px;">
+    <h3>{% trans "purchases report" %}</h3>
+    <h3>{{branch.name}}</h3>
+    <p>{{from_shift|date:'Y-m-d'}} - {{to_shift|date:'Y-m-d'}}</p>
+</div>
+<br>
+          {% if purchases %}
+          {% if LANGUAGE_BIDI %}
+          <table class="table-striped table-hover table align-items-center mt-5 mb-0" id="sales" style="width:100%;margin-top:20px;direction:rtl;border-collapse: collapse;border: 1px dotted #e3e3e3;">
+          {% else %}
+          <table class="table-striped table-hover table align-items-center mt-5 mb-0" id="sales" style="width:100%;margin-top:20px;border-collapse: collapse;border: 1px dotted #e3e3e3;">
+          {%endif%}
+            <thead>
+              <tr>
+                <th class=" text-uppercase text-xs">{% trans "date_created" %}</th>
+                <th class="text-uppercase text-xs ps-2">{% trans "provider" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "total" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "discount_amount" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "vat" %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for purchase in purchases %}
+              <tr>
+              
+              <td>
+                {{purchase.date_created|date:'Y-m-d | h:i'}}
+              </td>
+                <td>
+                  {{purchase.provider.name}}
+              </td>
+              <td>
+               {{purchase.total|sub:order.tips}}
+              </td>
+              <td>
+                {{purchase.discount}}
+              </td>
+              <td>
+               {{purchase.vat_amount}}
+              </td>
+              </tr>
+              {% endfor %}
+              </tbody>
+              <tfoot style="background-color: #cdbfef;">
+                <th></th>
+                <th>{{invoices_count}}</th>
+                <th></th>
+                <th></th>
+                <th></th>
+                  <th>{{total_purchases|floatformat}}</th>
+                <th>{{total_discount|floatformat}}</th>
+                <th>{{total_vat|floatformat}}</th>
+              
+              </tfoot>
+              </table>
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+<p style="position: absolute;top:8px;right:8px;">{% trans "SRB" %}</p>
+<p style="position: absolute;top:8px;left:8px;">{{now|date:'Y-m-d'}}</p>
+<script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+<script>
+      $(document).ready(function(){
+        window.print();
+        // $("#print-frame").remove();
+    });
+</script>
+</body>
+</html>
+

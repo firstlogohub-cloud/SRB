@@ -1,0 +1,72 @@
+{% load static %}
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+
+<nav
+  class="navbar navbar-expand-lg navbar-light bg-white z-index-3 py-3 ">
+  <div class="container">
+    <img src="{% static 'img/logo.svg' %}" onclick="window.location.href='{% url "support_dashboard" %}'" class="m-auto pb-2 pt-2" style="max-width: 100px;margin-top: 20px;margin-bottom:20px;cursor:pointer" alt="main_logo">
+           
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="navbar-collapse" id="navigation">
+      <ul class="navbar-nav navbar-nav-hover {% if LANGUAGE_BIDI %} mr-auto {%else%} ml-auto {% endif %}">
+        <div class="row"> 
+          <div class="col-auto">
+            <a href="{% url 'add_subscription' %}" class="btn border">{% trans 'add subscription' %}</a>
+          </div>        
+          <div class="col-auto">
+            <a href="{% url 'support_dashboard' %}" class="btn border">{% trans 'home' %}</a>
+          </div>        
+          <div class="col-auto mt-1">
+            <form action="{% url 'set_language' %}" method="post" style="display:flex !important">
+                {% csrf_token %}
+            <select name="language" class="lang" style="padding:1px;">
+                {% get_current_language as LANGUAGE_CODE %}
+                {% get_available_languages as LANGUAGES %}
+                {% get_language_info_list for LANGUAGES as languages %}
+                {% for language in languages %}
+                    <option value="{{ language.code }}" {% if language.code == LANGUAGE_CODE %} selected{% endif %}>
+                        {{ language.name_local }}
+                    </option>
+                {% endfor %}
+            </select>
+            <input type="submit" value="{% trans 'switch' %}" class="py-0">
+            </form>        
+          </div>
+          
+          {% if not request.user.is_anonymous %}
+          <div class="col-auto">
+            <a href="/members/logout_user/" class="nav-link text-body font-weight-bold px-0 ">
+                <i class="fa fa-sign-out me-sm-1" aria-hidden="true"></i>
+                <span style="font-weight: normal;" class="d-sm-inline ">{% trans 'logout' %}</span>
+              </a>           
+          </div>
+          <div class="col-auto">
+            <a href="{% url 'booking_settings_profile' %}" class="nav-link text-body font-weight-bold px-0 ">
+              <i class="fas fa-user"></i>
+                <span style="font-weight: normal;" class="d-sm-inline ">{% trans 'profile' %}</span>
+              </a>           
+          </div>
+          <div class="col-auto">
+            <a href="{% url 'support_dashboard' %}" class="nav-link text-body font-weight-bold px-0 ">
+              <i class="fas fa-home"></i>
+                <span style="font-weight: normal;" class="d-sm-inline ">{% trans 'home' %}</span>
+              </a>           
+          </div> 
+          {%else%}
+          <div class="col-auto">
+            <a href="{% url 'login' %}" class="nav-link text-body font-weight-bold px-0 ">
+                <i class="fa fa-sign-in me-sm-1" aria-hidden="true"></i>
+                <span style="font-weight: normal;" class="d-sm-inline ">{% trans 'login' %}</span>
+              </a>           
+          </div>
+          
+          {%endif%}
+                
+        </div>
+      </ul>
+    </div>
+  </div>
+</nav>

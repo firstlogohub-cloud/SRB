@@ -1,0 +1,90 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html xml:lang="ar">
+<head>
+	<title></title>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+</head>
+<style>
+      @font-face {font-family: MyRightToLeftFont; src: url("/home/srbappcom/mysalon/static/fonts/alfont_com_AlFont_com_helveticaneueltarabicroman1.ttf")} 
+     /*@font-face {font-family: MyRightToLeftFont; src: url("E:/faotarah/mysalon/static/fonts/alfont_com_AlFont_com_helveticaneueltarabicroman1.ttf")}*/
+
+  table,div.arabic,.arabic,th.arabic,p{
+    font-family: MyRightToLeftFont !important;
+  }
+  @page {
+size: letter portrait;
+  @frame content_frame {
+left: 0;
+/* width: 272px; */
+top: 50px;
+height: auto;
+padding:8px;
+margin:auto;
+}
+}
+div{
+  font-size:18px
+}
+th{
+  background-color:#f0f0f0;
+  padding-bottom: 2px;
+  padding-right: 2px;
+  padding-left: 2px;
+}
+tr{
+  padding-right: 2px;
+  padding-left: 2px; 
+}
+  </style>
+<body style="text-align: center;">
+<div style="text-align: center;">
+	<img src="{{ salon.logo.path }}" style="width:120px;">
+  <div><pdf:language name="arabic"/></div>
+	<div class="arabic" style="font-size:10pt;">بيان تغذية لصندوق الكاشير</div>
+	<div style="font-size:10pt">Cashier cash feed statement</div>
+
+<table style="margin:20px auto;border-collapse: collapse;border: 1px dotted #e3e3e3;">
+	<tr>
+		<td>{{cashier_cash_with_feed.date.date}}</td>
+    <th><b>{% trans "date" %}</b></th>
+	</tr>
+
+	<tr>
+		<td>{{cashier_feed.cashier_start_credit}}</td>
+    <th><b>{% trans "current credit" %}</b></th>
+	</tr>
+
+    <tr>
+		<td>{{cashier_feed.amount}}</td>
+    <th><b>{% trans "amount" %}</b></th>
+	</tr>
+  <tr>
+		<td>{{cashier_feed.statement}}</td>
+    <th><b>{% trans "statement" %}</b></th>
+	</tr>
+
+    <tr>
+		<td>{{cashier_feed.cashier_final_credit}}</td>
+    <th><b>{% trans "final_credit" %}</b></th>
+	</tr>
+
+</table>
+<br>
+<br>
+<table style="text-align: center;">
+  <tr>
+      <td>{% trans "cashier signature" %}</td>
+      <td>{% trans "manager signature" %}</td>
+  </tr>
+  <tr style="padding-top:15px">
+      <td>.............................</td>
+      <td>.............................</td>
+  </tr>
+</table>
+</div>
+
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+{% extends 'bookings/templates/main.html' %}
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% block content %}  
+<link href="//cdn.datatables.net/1.12.0/css/jquery.dataTables.min.css" rel="stylesheet" />
+
+{% if LANGUAGE_BIDI %}
+  <style>
+    .dataTables_filter{
+      float:left !important;
+    }
+    .nav-link:not(.mytab).active{
+      border-top-left-radius: 50px !important;
+      border-bottom-left-radius: 50px !important;
+    }
+    .nav-link:not(.mytab):hover{
+      border-top-left-radius: 50px !important;
+      border-bottom-left-radius: 50px !important;
+    }
+    .nav-link:not(.mytab){
+      border-top-left-radius: 50px !important;
+      border-bottom-left-radius: 50px !important;
+    }
+  </style>
+  {% else %}
+  <style>
+    .dataTables_filter{
+      float:right !important;
+    }
+    .nav-link:not(.mytab).active{
+      border-top-right-radius: 50px !important;
+      border-bottom-right-radius: 50px !important;
+    }
+    .nav-link:not(.mytab):hover{
+      border-top-right-radius: 50px !important;
+      border-bottom-right-radius: 50px !important;
+    }
+    .nav-link:not(.mytab){
+      border-top-right-radius: 50px !important;
+      border-bottom-right-radius: 50px !important;
+    }
+  </style>
+  {% endif %}
+<section>
+  <div class="page-header mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+              <div class="card mb-4">
+                <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+                  <h3 class="" style="display: inline-block;">{% trans "My bookings" %}</h3>
+                  <a href="{% url 'home' %}" class="btn bg-gradient-primary {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %} p-2">{% trans "Book now" %}</a>
+                  <a onclick="confirm('{% url 'clear_booking' %}')" href="javascript:void(0);" style="margin-right:10px" class="btn bg-gradient-danger {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %} p-2">{% trans "clear bookings" %}</a>
+                 </div>
+                <div class="card-body px-3 pt-0 pb-2">    
+                  {% include "bookings/templates/booked.html" %}       
+                  {% if bookings %}
+                  <div class="table-responsive">
+                  <table class="table-striped table-hover table align-items-center mb-0" id="bookings">
+                    <thead>
+                      <tr>
+                        <th class=" text-uppercase text-xs">{% trans "date" %}</th>
+                        <th class=" text-uppercase text-xs">{% trans "customer" %}</th>
+                        <th class=" text-uppercase text-xs">{% trans "time" %}</th>
+                        <th class=" text-uppercase text-xs">{% trans "employee" %}</th>
+                        <th class=" text-uppercase text-xs">{% trans "services" %}</th>
+                        <th class=" text-uppercase text-xs">{% trans "status" %}</th>
+                        <th class=" text-uppercase text-xs"></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+        {% for booking in bookings %}
+        <tr>
+            <td>
+                <p class="text-xs mb-0">{{booking.appointment_date}}</p>
+            </td>
+            <td>
+                <p class="text-xs mb-0">{{booking.customer.name|linebreaks  }} ({{ booking.customer.phone }})</p>
+            </td>
+            <td>
+                <p class="text-xs mb-0">{{booking.schedule_start|time:'h:i A'}} - {{booking.schedule_end|time:'h:i A'}}</p>
+            </td>
+            <td>
+                <p class="text-xs mb-0">{{booking.employee.name}}</p>
+            </td>
+            <td>
+                <p class="text-xs mb-0">
+                    {% for service in booking.service.all %}
+                        {{ service|linebreaks}}
+                    {% endfor %}
+                </p>
+            </td>
+            <td>
+                {% if booking.status == '1' %}
+                <span class="badge bg-gradient-success">{% trans "Done" %}</span>
+                {% else  %}
+                <span class="badge bg-gradient-warning">{% trans "Waiting" %}</span>
+                {% endif %}
+            </td>
+            <td>
+                <a onclick="confirm('{% url 'delete_booking' id=booking.id return_url='customer_dashboard' %}')" href="javascript:void(0);" class="btn bg-gradient-danger btn-sm"><i class="fa fa-trash"></i> {% trans "Cancel" %}</a>
+            </td>        
+        </tr>
+        {% endfor %}
+        </tbody>
+        </table>
+        </div>
+        {% else %}
+        <p style="text-align: center;">{% trans "No data" %}</p>
+        {% endif %}
+        </div>
+        </div>
+        </div>
+        </div>
+    </div>
+  </div>
+</section>
+<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+<script src="//cdn.datatables.net/1.12.0/js/jquery.dataTables.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+$(document).ready(function() {
+    $('#bookings').DataTable({
+      "ordering": false
+    });
+});
+function confirm(url){
+  do_job(url)
+}
+function do_job(url){
+  Swal.fire({
+    title: 'هل انت متأكد من الحذف..؟',
+    icon: 'question',
+    iconHtml: '؟',
+    confirmButtonText: 'نعم',
+    cancelButtonText: 'لا',
+    showCancelButton: true,
+    showCloseButton: true
+  }).then((result) => {
+    if (result.isConfirmed) {
+     window.location = url;
+    }
+  })
+}
+</script>
+{% endblock %}

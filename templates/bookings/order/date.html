@@ -1,0 +1,349 @@
+{% extends booking_template %}
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% block content %}
+{% load static %}
+<style>
+  hr{
+    color: #c3c3c3 !important;
+  }
+  .gray{
+    color:#dddddd !important
+  }
+  .elegant-calencar {
+  /* max-width: 700px; */
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  position: relative;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 5px;
+  }
+
+.wrap-header {
+  position: relative;
+  width: 45%;
+  background: #f1f1f1; }
+  @media (max-width: 767.98px) {
+    .wrap-header {
+      width: 100%;
+      padding: 20px 0; } }
+
+#header {
+  width: 100%;
+  position: relative; }
+  #header .pre-button, #header .next-button {
+    cursor: pointer;
+    width: 1em;
+    height: 1em;
+    line-height: 1em;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    -webkit-transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    transform: translateY(-50%);
+    font-size: 18px; }
+    #header .pre-button i, #header .next-button i {
+      color: #000; }
+
+.pre-button {
+  left: 5px; }
+
+.next-button {
+  right: 5px; }
+
+.head-day {
+  font-size: 8em;
+  line-height: 1;
+  color: #000; }
+
+.head-month {
+  font-size: 2em;
+  line-height: 1;
+  color: #000;
+  font-size: 18px;
+  text-transform: uppercase; }
+
+.calendar-wrap {
+  width: 100%;
+  background: #fff;
+  padding: 40px 20px 20px 20px; }
+
+#calendar {
+  width: 100%; }
+
+#calendar tr {
+  height: 3em; }
+
+#calendar thead tr {
+  color: #000;
+  font-weight: 700; }
+
+#calendar tbody tr {
+  color: #000; }
+
+#calendar tbody td {
+  width: 14%;
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-transition: all 0.2s ease-in;
+  -o-transition: all 0.2s ease-in;
+  transition: all 0.2s ease-in;
+  position: relative;
+  z-index: 0; }
+
+  #calendar tbody td:after {
+    position: absolute;
+    top: 50%;
+    left: -74;
+    right: 0;
+    bottom: 0;
+    content: '';
+    width: 44px;
+    height: 44px;
+    margin: 0 auto;
+    -webkit-transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    transform: translateY(-50%);
+    border-radius: 50%;
+    -webkit-transition: 0.3s;
+    -o-transition: 0.3s;
+    transition: 0.3s;
+    z-index: -1; }
+
+    html[lang="ar"] #calendar tbody td:after {
+      position: absolute;
+      top: 50%;
+      right: -86 !important;
+      left: 0 !important;
+      bottom: 0;
+      content: '';
+      width: 44px;
+      height: 44px;
+      margin: 0 auto;
+      -webkit-transform: translateY(-50%);
+      -ms-transform: translateY(-50%);
+      transform: translateY(-50%);
+      border-radius: 50%;
+      -webkit-transition: 0.3s;
+      -o-transition: 0.3s;
+      transition: 0.3s;
+      z-index: -1; }
+    @media (prefers-reduced-motion: reduce) {
+      #calendar tbody td:after {
+        -webkit-transition: none;
+        -o-transition: none;
+        transition: none; } }
+        
+    @media screen and (max-width:1295px){
+    html[lang="ar"] #calendar tbody td:after {
+      position: absolute;
+      top: 50%;
+      right: -50 !important;
+      left: 0 !important;
+      bottom: 0;
+      content: '';
+      width: 44px;
+      height: 44px;
+      margin: 0 auto;
+      -webkit-transform: translateY(-50%);
+      -ms-transform: translateY(-50%);
+      transform: translateY(-50%);
+      border-radius: 50%;
+      -webkit-transition: 0.3s;
+      -o-transition: 0.3s;
+      transition: 0.3s;
+      z-index: -1; }
+    }
+
+#calendar tbody td:hover, .selected {
+  color: #fff;
+  border: none; }
+  #calendar tbody td:not(.disabled):hover:after, .selected:after {
+    background: #000000; }
+
+#calendar tbody td:active {
+  -webkit-transform: scale(0.7);
+  -ms-transform: scale(0.7);
+  transform: scale(0.7); }
+
+#today {
+  color: #000; }
+  #today:after {
+    background: #f1f1f1; }
+
+.disabled {
+  cursor: default;
+  background: #fff; 
+pointer-events: none;}
+
+.disabled:hover {
+  background: #fff;
+  color: #c9c9c9; }
+  .disabled:hover:after {
+    background: transparent; }
+
+#reset {
+  display: block;
+  position: absolute;
+  right: 0.5em;
+  top: 0.5em;
+  z-index: 999;
+  color: #000;
+  cursor: pointer;
+  padding: 0 0.5em;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
+  -webkit-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  font-size: 11px; }
+
+#reset:hover {
+  color: #fff;
+  border-color: #000; }
+
+#reset:active {
+  -webkit-transform: scale(0.8);
+  -ms-transform: scale(0.8);
+  transform: scale(0.8); }
+
+</style>  
+<section>
+  <div class="page-header">
+      <div class="row">  
+                
+        <div class="col-xl-12 col-lg-12 col-md-12 d-flex flex-column mx-auto">
+          <div class="card card-plain mt-5 pt-5 {% if LANGUAGE_BIDI %}dir-rtl{%endif%}" style="background: #ffffff;">  
+            <div class="card-header pb-0 text-left bg-transparent">
+              <div style="text-align: center;">
+                <h3 class="font-weight-bolder text-info">{% trans 'Which date would you like to come ?' %}</h3>                    
+              </div>    
+            </div>         
+            <div class="card-body">
+              {% include "bookings/templates/booked.html" %}
+                <form action="{% url 'select_date' %}" method="POST">
+                    {% csrf_token %}
+               <div class="row"> 
+                 
+                <div class="col-xl-4 col-md-4 col-sm-12 col-xs-12 mb-xl-0 pt-4 ">
+                  {% include "bookings/templates/booking_data.html" %}
+                </div>
+
+                <div class="col-xl-8 col-md-8 col-sm-8 col-xs-12 mb-xl-0 pt-4">                  
+                  <div class="elegant-calencar d-md-flex" style="border:1px solid #f1f1f1">
+                    <div class="wrap-header d-flex align-items-center">
+                      <p id="reset">reset</p>
+                      <div id="header" class="p-0">
+                        <div class="pre-button d-flex align-items-center justify-content-center"><i class="fa fa-chevron-left"></i></div>
+                        <div class="head-info">
+                            <div class="head-day"></div>
+                            <div class="head-month"></div>
+                        </div>
+                        <div class="next-button d-flex align-items-center justify-content-center"><i class="fa fa-chevron-right"></i></div>
+                      </div>
+                    </div>
+                    <div class="calendar-wrap">
+                      <table id="calendar">
+                        <thead>
+                            <tr>
+                                <th>{% trans 'sun' %}</th>
+                                <th>{% trans 'mon' %}</th>
+                                <th>{% trans 'tues' %}</th>
+                                <th>{% trans 'wed' %}</th>
+                                <th>{% trans 'thurs' %}</th>
+                                <th>{% trans 'fri' %}</th>
+                                <th>{% trans 'sat' %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                          </tr>
+                          <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                          </tr>
+                          <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                          </tr>
+                          <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                          </tr>
+                          <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                          </tr>
+                          <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  </div>
+                  </div>
+               <div class="row mt-5"> 
+                <div class="col-md-6 col-sm-6 col-xs-6">
+                  <a href="{% url 'select_employee' %}" class="btn btn-primary w-100 btn-lg p-3 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}" role="button" aria-pressed="true"><i class="fa {% if LANGUAGE_BIDI%} fa-arrow-right {%else%} fa-arrow-left {%endif%}"></i> {% trans "back" %}</a>
+                  </div>
+                <div class="col-md-6 col-sm-6 col-xs-6">
+                  <button type="submit" class="btn btn-primary btn-lg w-100 p-3 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "next" %} <i class="fa {% if LANGUAGE_BIDI%} fa-arrow-left {%else%} fa-arrow-right {%endif%}"></i></button>
+                 </div>
+                
+              </div>
+              <input type="hidden" name="date" id="date"/>
+               </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-4 col-lg-5 col-md-6 d-flex flex-column mx-auto">              
+        </div>
+      </div>
+  </div>
+</section>
+<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+<script src="{% static 'calendar/js/main.js' %}"></script>
+<script>
+  $(document).ready(function(){   
+    $('.date_tag').html('<center>'+$('.head-info').text()+'</center>')
+  })
+</script>
+{% endblock %}

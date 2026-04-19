@@ -1,0 +1,97 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html xml:lang="ar">
+<head>
+	<title></title>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+</head>
+<style>
+     @font-face {font-family: MyRightToLeftFont; src: url("/home/fotarh/mysalon/static/fonts/alfont_com_AlFont_com_helveticaneueltarabicroman1.ttf")}
+     /* @font-face {font-family: MyRightToLeftFont; src: url("E:/faotarah/mysalon/static/fonts/alfont_com_AlFont_com_helveticaneueltarabicroman1.ttf")} */
+
+  table,div.arabic,.arabic,th.arabic,p{
+    font-family: MyRightToLeftFont !important;
+  }
+  @page {
+size: letter portrait;
+  @frame content_frame {
+left: 0;
+/* width: 272px; */
+top: 50px;
+height: auto;
+padding:8px;
+margin:auto;
+}
+}
+div{
+  font-size:18px
+}
+th{
+  background-color:#f0f0f0;
+  padding-bottom: 2px;
+  padding-right: 2px;
+  padding-left: 2px;
+}
+tr{
+  padding-right: 2px;
+  padding-left: 2px; 
+}
+  </style>
+<body style="text-align: center;">
+<div style="text-align: center;">
+	<img src="{{ salon.logo.path }}" style="width:120px;">
+  <div><pdf:language name="arabic"/></div>
+	<div class="arabic" style="font-size:10pt;">بيان تصفية موظف</div>
+	<div style="font-size:10pt">Employee Reckoning Statement</div>
+  <table style="margin:20px auto;">
+    <tr>
+      <!-- <td style="background-color:#f0f0f0;text-align:left;padding-bottom: 2px;">Shop Name</td> -->
+      <td style="background-color:#f0f0f0;padding-bottom:2px;">{{salon.name}}</td>
+      <!-- <td class="arabic" style="background-color:#f0f0f0;text-align:right;padding-bottom: 2px;">اسم المحل</td> -->
+    </tr>
+  </table>
+<table style="margin:20px auto;border-collapse: collapse;border: 1px dotted #e3e3e3;">
+	<tr>
+		
+		<td>{{employee_reckoning.date_created}}</td>
+    <th><b>{% trans "date" %}</b></th>
+	</tr>
+	<tr>
+		
+		<td>{{employee_reckoning.employee.name}}</td>
+    <th><b>{% trans "employee" %}</b></th>
+	</tr>
+    <tr>
+		
+		<td>{{employee_reckoning.total_creditor}}</td>
+    <th><b>{% trans "creditor" %}</b></th>
+	</tr>
+    <tr>
+		
+		<td>{{employee_reckoning.total_debitor}}</td>
+    <th><b>{% trans "debitor" %}</b></th>
+	</tr>
+  <tr>
+		
+		<td>{{employee_reckoning.final_credit}}</td>
+    <th><b>{% trans "dues amount" %}</b></th>
+	</tr>
+</table>
+<br>
+<br>
+<table style="text-align: center;">
+  <tr>
+      <td>{% trans "signature" %}</td>
+      <td>{% trans "cashier signature" %}</td>
+  </tr>
+  <tr style="padding-top:15px">
+      <td>.............................</td>
+      <td>.............................</td>
+  </tr>
+</table>
+</div>
+
+
+</body>
+</html>

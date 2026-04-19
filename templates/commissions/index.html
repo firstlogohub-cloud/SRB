@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load has_group %}
+{% block content %}
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+          <h3 class="" style="display: inline-block;">{% trans "commissions" %} <span style="font-size: 20px;color:#ffffff;font-weight: normal;">( {% trans "cashier cash" %}: {{cashier.cashier_cash|floatformat}} )</span></h3>
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+          {% if messages %}
+          {% for message in messages %}
+          <div class="alert alert-info alert-dismissible fade show" role="alert">
+            <span style="color:#fff">{{message}}</span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true" style="color:#fff">&times;</span>s
+            </button>
+        </div>
+          {% endfor %}
+          {% endif %}
+          {% if commissions %}
+          <div class="table-responsive">
+          <table class="table align-items-center mb-0" id="commissions">
+            <thead>
+              <tr>
+                <th class="text-uppercase text-xs">{% trans "employee" %}</th>
+                <th class="text-uppercase text-xs ps-2">{% trans "commission_amount" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "paid_amount" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "remaining" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "date" %}</th>
+                <th class=" text-uppercase text-xs">{% trans "commission_pay" %}</th>
+
+              </tr>
+            </thead>
+            <tbody>
+{% for commission in commissions %}
+<tr>
+
+
+  <td>
+      <p class="text-xs mb-0">{{commission.employee.name}}</p>
+  </td>
+  <td>
+    <p class="text-xs mb-0">{{commission.commission_amount|floatformat:2}}</p>
+</td>
+<td>
+  <p class="text-xs mb-0">{{commission.paid_amount|floatformat:2}}</p>
+</td>
+<td>
+  <p class="text-xs mb-0 {% if commission.remaining|floatformat:2 == '0.0' %}green-txt{%endif%}">{{commission.remaining|floatformat:2}}</p>
+</td>
+<td>
+  <p class="text-xs mb-0">{{commission.date.date|date:'Y-m-d'}}</p>
+</td>
+<form action="{% url 'update_commission' commission.id %}" method="POST">
+    {% csrf_token %}
+    <td class="d-flex gap-5">
+      {% if request.user|has_group:"salon manager" %}
+        <input type="number" class="form-control" required placeholder="{% trans 'enter amount' %}" step=".0001" min=".0001"  name="amount_to_add" {% if commission.remaining|floatformat == '0.0' %} disabled {%endif%} />
+        <button type="submit" class="btn bg-gradient-info btn-sm" {% if commission.remaining|floatformat == '0.0' %} disabled {%endif%}>{% trans "add_amount" %}</button>
+        {%else%}
+        {%if commission.employee.position == "branch manager" %}
+        <!-- <input type="number" class="form-control" required placeholder="{% trans 'enter amount' %}" step=".0001" min=".0001"  name="amount_to_add" disabled />
+        <button type="submit" class="btn bg-gradient-info btn-sm" disabled>{% trans "add_amount" %}</button> -->
+        {%else%}
+        <input type="number" class="form-control" required placeholder="{% trans 'enter amount' %}" step=".0001" min=".0001"  name="amount_to_add" {% if commission.remaining|floatformat == '0.0' %} disabled {%endif%} />
+        <button type="submit" class="btn bg-gradient-info btn-sm" {% if commission.remaining|floatformat == '0.0' %} disabled {%endif%}>{% trans "add_amount" %}</button>
+        {%endif%}
+        {%endif%}
+    </td>
+</form>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+</div>
+
+</div>
+
+<div style="text-align: center;">
+  <p style="color:#8e8e8e;font-style:italic">{% trans 'you can start add commission amount to your employees from this screen, then click on the button below to end the shift and generate commissions report to be signed by your employees' %}</p>
+  <p style="color:#ff3737;font-style:italic;">{% trans 'Note, the above table is showing only the commissions from start shift date until now' %}</p>
+  <hr class="horizontal dark mt-0">
+
+    <button class="btn bg-gradient-info mb-0" onclick="confirm_modal()"><i class="fa fa-clock-o" aria-hidden="true"></i>  {% trans 'end the shift and generate report' %}</button>
+  
+
+</div>
+</div>
+</div>
+
+  <!-- Modal confirm-->
+  <div class="modal fade" id="confirm" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title" id="staticBackdropLabel" style="color: #fff;font-weight: normal;">{% trans "confirmation" %}</h4>
+          <button type="button" id="close-btn" class="close" onclick="closemodal()" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body" style="background-color: #fff;">
+          {% trans "are you sure you want to close this day worktime and generate daily report for commissions? please notice that you can not perform any invoices any more until you open a new worktime" %}
+          <form action="{% url 'performendshift' %}" method="POST">
+            {%csrf_token%}
+            <button type="submit" id="endshift" class="btn bg-gradient-info mb-0 mt-5"><i class="fa fa-check" aria-hidden="true"></i>  {% trans 'agree' %}</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Modal end-->
+<style>
+    .green-txt{
+        color: #5bd75b !important;
+        font-weight: bold;
+    }
+</style>
+
+<script>
+  function confirm_modal(){
+    $('#confirm').modal('show');
+  }
+  function closemodal(){
+    $('#confirm').modal('hide');
+  }
+  $(document).ready(function(e) {
+      e.preventDefault()
+    $('#commissions').DataTable( {
+      "order": [[8, 'desc']],
+      responsive: true,
+      "lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "All"]],
+      
+    language: {
+        processing:     '{% trans "processing" %}',
+        search:         '{% trans "search" %} ',
+        lengthMenu:    '{% trans "show" %}' + '  _MENU_  ' + '{% trans "entries" %}',
+        info:           '{% trans "showing" %}' + '  _START_  ' + '{% trans "to" %}' + '  _END_  ' + '{% trans "of" %}' + '  _TOTAL_  ' + '{% trans "entries" %}',
+        infoEmpty:      "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+        infoFiltered:   "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+        infoPostFix:    "",
+        loadingRecords: "Chargement en cours...",
+        zeroRecords:    "Aucun &eacute;l&eacute;ment &agrave; afficher",
+        emptyTable:     "Aucune donnée disponible dans le tableau",
+        paginate: {
+            first:      "Premier",
+            previous:   '{% trans "previous" %}',
+            next:       '{% trans "next" %}',
+            last:       "Dernier"
+        },
+        aria: {
+            sortAscending:  ": activer pour trier la colonne par ordre croissant",
+            sortDescending: ": activer pour trier la colonne par ordre décroissant"
+        }
+    }
+} );
+
+} );
+</script>
+<script>
+  $('#endshift').click(function() {
+    $(this).attr('disabled', 'disabled');
+    $(this).parents('form').submit();
+});
+</script>
+{% endblock %}
+
+
+
+

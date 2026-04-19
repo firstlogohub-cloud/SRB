@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+          <h3 class="" style="display: inline-block;">{% trans "taxable general expenses" %}</h3>
+          <a href="{% url 'create_taxable_general_expenses' %}" class="btn bg-gradient-primary {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "Create" %}</a>
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+          <div class="table-responsive p-0">
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+              <span style="color:#fff">{{message}}</span>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                  <span aria-hidden="true" style="color:#fff">&times;</span>
+              </button>
+          </div>
+            {% endfor %}
+            {% endif %}
+
+            {% if general_expenses %}
+            <table class="table-striped table-hover table align-items-center mb-0" id="taxable_general_expenses">
+              <thead>
+                <tr>
+                  <th class="text-uppercase text-xs">{% trans "Name" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "service provider" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "total execluding vat" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "vat amount" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "total" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "date" %}</th>
+                  <th class=" text-uppercase text-xs"></th>
+
+                </tr>
+              </thead>
+              <tbody>
+{% for general_expense in page_obj %}
+<tr>
+    <td>
+      <div class="d-flex flex-column justify-content-center">
+        <p class="text-xs mb-0">{{general_expense.item_name}}</p>
+      </div>
+    </td>
+
+      <td>
+        <p class="text-xs mb-0">{{general_expense.service_provider}}</p>
+      </td>
+      <td>
+        <p class="text-xs mb-0">{{general_expense.total_ex_vat}}</p>
+      </td>
+      <td>
+        <p class="text-xs mb-0">{{general_expense.vat_amount}}</p>
+      </td>
+      <td>
+        <p class="text-xs mb-0">{{general_expense.total}}</p>
+      </td>
+      <td>
+        <p class="text-xs mb-0">{{general_expense.date_created}}</p>
+      </td>
+      <td>
+          <a href="{% url 'delete_taxable_general_expenses' general_expense.id %}" class="btn btn-sm btn-danger"><i class="fa fa-trash"></i> {% trans "Delete" %}</button>
+      </td>
+
+  </tr>
+{% endfor %}
+</tbody>
+</table>
+
+{% if page_obj %}
+<div class="pagination mt-3">
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                        {% trans "previous" %}
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">{% trans "previous" %}</span></li>
+            {% endif %}
+
+            {% if page_obj.number > 3 %}
+                <li class="page-item"><a class="page-link" href="?page=1">1</a></li>
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+                {% if num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+                    {% if num == page_obj.number %}
+                        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                    {% else %}
+                        <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.number < page_obj.paginator.num_pages|add:"-2" %}
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">
+                        {{ page_obj.paginator.num_pages }}
+                    </a>
+                </li>
+            {% endif %}
+
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+                        {% trans "next" %}
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">{% trans "next" %}</span></li>
+            {% endif %}
+
+        </ul>
+    </nav>
+</div>
+{% endif %}
+
+
+
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+  $(document).ready(function() {
+$('#taxable_general_expenses').DataTable({
+    paging: false,
+    info: false,
+    responsive: true,
+    dom: 'Blfrtip',
+    buttons: [
+        {
+            extend: 'excel',
+            title: 'Taxable_General_Expenses',
+            exportOptions: {
+                columns: [0,1,2,3,4]  // adjust based on your table columns
+            }
+        }
+    ],
+    language: {
+        search: '{% trans "search" %}',
+        paginate: {
+            previous: '{% trans "previous" %}',
+            next: '{% trans "next" %}'
+        }
+    }
+});
+
+
+} );
+</script>
+{% endblock %}
+
+
+
+

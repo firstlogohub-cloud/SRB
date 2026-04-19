@@ -1,0 +1,103 @@
+{% load static %}
+{% load i18n %}
+{% load qr_code %}
+{% load mathfilters %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+	<title></title>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+</head>
+<style>
+      @font-face {font-family: MyRightToLeftFont; src: url("/home/srbappcom/mysalon/static/fonts/alfont_com_AlFont_com_helveticaneueltarabicroman1.ttf")} 
+     /*@font-face {font-family: MyRightToLeftFont; src: url("E:/faotarah/mysalon/static/fonts/alfont_com_AlFont_com_helveticaneueltarabicroman1.ttf")}*/
+
+  table,div,.arabic,th.arabic,p{
+    font-family: MyRightToLeftFont !important;
+  }
+  @page {
+size: letter portrait;
+  @frame content_frame {
+left: 0;
+/* width: 272px; */
+top: 0;
+height: auto;
+border:1px solid #ededed;
+padding:8px;
+margin:auto;
+}
+}
+div{
+  font-size: 10pt;
+}
+th{
+  background-color:#f0f0f0;
+  padding-bottom: 2px;
+  padding-right: 2px;
+  padding-left: 2px;
+}
+tr{
+  padding-right: 2px;
+  padding-left: 2px; 
+}
+  </style>
+<body style="text-align: center;">
+<div style="text-align: center;">
+	<img src="{{ salon.logo.path }}" style="width:120px;">
+  <div><pdf:language name="arabic"/></div>
+	<div class="arabic" style="font-size:10pt;">{% trans "commission reckoning report" %}</div>
+	<div class="arabic" style="font-size:10pt;">{% trans "from shift" %} {{reckoning.date_from|date:'Y-m-d'}} {% trans "to shift" %} {{reckoning.date_to|date:'Y-m-d'}}</div>
+	<div style="font-size:8pt">{{salon.name}}</div>
+	<div style="font-size:8pt">{{branch}}</div>
+
+<table style="margin:20px auto;" class="{% if LANGUAGE_BIDI %}rtl-table{%endif%}">
+    <tr>
+      <th>{% trans "signature" %}</th>
+        <th>{% trans "remaining" %}</th>
+        <th>{% trans "paid" %}</th>
+        <th>{% trans "dues" %}</th>
+        <th>{% trans "employee" %}</th>
+        
+    </tr>
+    {% for reckoning_detail in reckoning_details %}
+    <tr>
+      <td>
+        .........................
+      </td>
+        <td>
+          {{reckoning_detail.total_remaining}}
+        </td>
+        <td>
+
+            {{reckoning_detail.total_paid}}
+
+        </td>
+        <td>
+    
+          {{reckoning_detail.total_remaining|add:reckoning_detail.total_paid}}
+    
+        </td>
+        <td>
+            {% for employee in employees %}
+            {% if reckoning_detail.employee == employee.id %}
+            {{employee.name}}
+            {%endif%}
+            {% endfor %}
+        </td>
+
+    </tr>
+    {% endfor %}
+
+</table>
+<table style="text-align: center;">
+    <tr>
+        <td>{% trans "cashier signature" %}</td>
+    </tr>
+    <tr style="padding-top:15px">
+        <td>.............................</td>
+    </tr>
+</table>
+</div>
+</body>
+</html>

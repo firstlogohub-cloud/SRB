@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+    <div class="card px-4 py-4">
+    <div class="col-xl-6 col-lg-6 col-md-6 col-xs-12">
+        <h3 class="mb-4">{% trans "Update general expenses item" %}</h3>
+        <form action="" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "Update" %}</button>
+    </form>
+    </div>
+</div>
+    </div>
+</div>
+{% endblock %}

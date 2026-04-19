@@ -1,0 +1,137 @@
+{% extends booking_template %}
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% block content %}
+<style>
+  hr{
+    color: #c3c3c3 !important;
+  }
+</style> 
+<section>
+  <div class="page-header">
+      <div class="row">
+        <div class="col-xl-12 col-lg-12 col-md-12 d-flex flex-column mx-auto">
+          <div class="card card-plain mt-5 {% if LANGUAGE_BIDI %}dir-rtl{%endif%} pt-5" style="background: #fff;">
+            <div class="card-header pb-0 text-left bg-transparent">
+              <div style="text-align: center;">
+                <h3 class="font-weight-bolder text-info">{% trans 'Which time would you like to come ?' %}</h3>
+              </div> 
+            </div>
+            <div class="card-body">
+              {% include "bookings/templates/booked.html" %}              
+                <form action="{% url 'select_slot' %}" method="POST">
+                {% csrf_token %} 
+                {% if if_shift %}
+                <div class="row">
+                  <div class="col-xl-4 col-md-4 col-sm-12 col-xs-12 mb-xl-0 pt-4">
+                    {% include "bookings/templates/booking_data.html" %}
+                  </div>
+                  <div class="col-xl-8 col-md-8 col-sm-8 col-xs-12 mb-xl-0 overflow-auto" style="max-height: 600px;">
+                    <div class="row overflow-auto pt-3">
+                {% for slot in slots %}                                         
+                <div class="col-xl-3 col-3 col-md-3 col-sm-4 col-xs-3 mb-xl-0 ">                    
+                <input type="radio" required name="slot" value="{{slot|date:'H:i:s'}}" data-slot="{{slot|date:'h:i A'}}" id="{{slot|date:'H:i:s'}}" class="service-image invisible {{slot|date:'His'}}"/>
+                    <label class="service-image border border-secondary border-0" for="{{slot|date:'H:i:s'}}">
+                        <div class="card">
+                            <div class="card-body p-1 py-3">
+                              <div class="row">
+                                <div class="col-12">
+                                  <div class="numbers">
+                                    <h5 class="font-weight-bolder mb-0" >
+                                      {{slot|date:'h:i A'}} 
+                                    </h5>
+                                  </div>
+                                </div>                                   
+                              </div>
+                            </div>
+                          </div>
+                    </label>                        
+                  </div>                      
+                  {% endfor %}  
+                  </div>
+                  </div>                          
+                  </div>
+                  {% if booking_template == 'base.html' %}
+                  <div class="row mt-5 mb-5">
+                    <p class="new">{% trans "choose customer" %}</p>
+                    <select name="customer" id="customer-list" class="with-search form-control" data-live-search="true" required>
+                        <option value="">{% trans "default customer" %}</option>
+                        {% for customer in customers %}
+                        <option value="{{customer.id}}">{{customer.name}} - {{customer.phone}}</option>
+                        {% endfor %}
+                    </select>
+                  </div>
+                  {% endif %}
+                <div class="row pt-5">    
+                  <div class="col-md-6 col-sm-6 col-xs-6">
+                    <a href="{% url 'select_date' %}" class="btn btn-primary btn-lg w-100 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}" role="button" aria-pressed="true"><i class="fa {% if LANGUAGE_BIDI%} fa-arrow-right {%else%} fa-arrow-left {%endif%}"></i> {% trans "back" %}</a>
+                    </div>               
+                  <div class="col-md-6 col-sm-6 col-xs-6">
+                    <button type="submit" class="btn btn-primary btn-lg w-100 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "finish" %}</button>
+                   </div>
+                  
+                </div>
+                {% else %} 
+                <div class="alert alert-primary alert-dismissible fade show text-center" role="alert">
+                  <span class="alert-icon"><i class="ni ni-scissors text-white h4"></i></span>
+                  <span class="alert-text text-white text-center h5">---- {% trans 'Booking is off today' %} ---- </span>
+                  <span class="alert-icon"><i class="ni ni-scissors text-white h4"></i></span>
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+                <center><a href="{% url 'select_date' %}" class="btn btn-primary btn-lg active p-3 m-5" role="button" aria-pressed="true">{% trans 'choose another date' %}</a></center>
+                {% endif %}
+               </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-4 col-lg-5 col-md-6 d-flex flex-column mx-auto">              
+        </div>
+      </div>
+  </div>
+</section>
+{% if booking_template == 'bookings/templates/main.html' %}
+<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+{% endif %}
+<script>
+  $(document).ready(function() {
+    $('input:radio').change(function() {
+      $('.time_tag').html('');
+      $('.time_tag').append(`<span class="text-center"><i class="ni ni-time-alarm"></i> `+$(this).data('slot')+`<span> `);
+    })
+  {% if current_slot %}
+  $('input:radio.{{ current_slot }}').trigger('click')
+  {% endif %}
+  })
+  </script>
+  <script>
+    $(document).on('keyup change','.search-txt', function() {
+        var value = $(this).val();
+    if (value.length == 10){
+        $('#modalbutton').removeClass( "hidden-btn" );
+    }
+    }
+    );
+    function addcustomer(){
+      var form = $('#customerform');
+      $.ajax({
+          type: form.attr('method'),
+          url: $('#url').attr('data-url'),
+          data: form.serialize(),
+          success: function (data) {
+              $('#customer-list')[0].sumo.add(data['customer_id'],data['customer_name']+" - "+data['customer_phone'],0);
+              $('#customer-list')[0].sumo.unSelectAll();
+              var myvalue = data['customer_id'];
+              $('#customer-list')[0].sumo.selectItem(myvalue.toString);
+              $('#customer-list')[0].sumo.reload();
+              $('#createcustomer').modal('hide');
+          },
+          error: function (data) {
+              alert('error')
+          },
+      });
+  }
+</script>
+
+{% endblock %}

@@ -1,0 +1,486 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load humanize l10n %}
+{% block content %}
+
+<div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
+         <h3 class="" style="display:inline-block;">{% trans "detailed employee report" %}</h3>
+         {% if selected_from_shift %}
+         <input type="hidden" id="selected_first_shift" value="{{selected_from_shift.start_at|date:'Y-m-d'}}">
+      {%else%}
+         <input type="hidden" id="selected_first_shift" value="{{first_shift.start_at|date:'Y-m-d'}}">
+      {%endif%}
+      {% if selected_to_shift %}
+      <input type="hidden" id="selected_last_shift" value="{{to_shift_end|date:'Y-m-d'}}">
+      {%else%}
+      <input type="hidden" id="selected_last_shift" value="{{now|date:'Y-m-d'}}">
+       {%endif%}
+        </div>
+        <div class="card-body px-3 pt-0 pb-2">
+          {% if shifts %}
+          {% if employees %}
+            <form action="{% url 'detailed_employee_report' %}" method="POST" style="display: -webkit-box;">
+                {% csrf_token %}
+
+                <p class="new px-3">{% trans "choose employee" %}</p>
+                <select name="employee" id="from">
+                    {% for employee in employees %}
+                    <option value="{{ employee.id }}" {% if employee.id == selected_employee.id %} selected{% endif %}>{{ employee.name }}</option>
+                    {% endfor %}
+                </select>
+
+                <p class="new px-3">{% trans "from shift" %}</p>
+                <select name="from_shift" id="from">
+                    {% for shift in shifts %}
+                    <option value="{{ shift.id }}" {% if shift.id == selected_from_shift.id %} selected{% endif %}>{{ shift.start_at|date }}</option>
+                    {% endfor %}
+                </select>
+
+                <p class="new px-3">{% trans "to shift" %}</p>
+                <select name="to_shift" id="to">
+                    {% for shift in shifts %}
+                    <option value="{{ shift.id }}" {% if shift.id == selected_to_shift.id %} selected{% endif %}>{{ shift.start_at|date }}</option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit" style="line-height: 1.4;margin-right: 10px;margin-left: 10px;"><i class="fa fa-filter" aria-hidden="true"></i> {% trans "search" %}</button>
+            </form>
+            {%endif%}
+          <div class="table-responsive p-0">
+
+            
+            <table class="table-striped table-hover table align-items-center mb-0" id="commissions_report">
+              <thead>
+                <tr>
+                  <th class="text-uppercase text-xs">{% trans "date" %}</th>
+                  <th class="text-uppercase text-xs">{% trans "invoice_number" %}</th>
+                  <th class="text-uppercase text-xs ps-2">{% trans "total_value" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "payment_method" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "service type" %}</th>
+                  <th class=" text-uppercase text-xs">{% trans "commission" %}</th>
+                </tr>
+              </thead>
+              <tbody>
+{% for order in orders %}
+<tr>
+    <td>
+        <p class="text-xs mb-0">{{order.date_created|date:'Y-m-d'}}</p>
+    </td>
+    <td>
+        <p class="text-xs mb-0">{{order.invoice_no}}</p>
+    </td>
+    <td>
+        <p class="text-xs mb-0">{{ order.total }}</p>
+      </td>
+      <td>
+        <p class="text-xs mb-0">{% translate order.payment_method %}</p>
+      </td>
+
+      <td>
+          {% for service in order.orderservice_set.all %}
+          {% if service.service_name %}
+          <p class="text-xs mb-0">* {{ service.service_name }}</p>
+          {% endif %}
+          {% endfor %}
+      </td>
+      <td>
+        <p class="text-xs mb-0">{{ order.employee_commission }}</p>
+      </td>
+  </tr>
+{% endfor %}
+</tbody>
+<tfoot style="background-color: #cdbfef;">
+  <tr>
+      <th></th>
+  <th>{{tfoot_total_employee_invoices}}</th>
+<th>{{tfoot_total_employee_sales|floatformat}}</th>
+<th>{%trans "cash" %}: {{total_cash}} ,{%trans "online" %}: {{total_credit}}</th>
+<th></th>
+<th>{{tfoot_total_employee_commissions}}</th>
+  </tr>
+
+</tfoot>
+</table>
+{% else %}
+<p style="text-align: center;">{% trans "No data" %}</p>
+{% endif %}
+
+</div>
+</div>
+</div>
+</div>
+</div>
+{% if selected_employee %}
+    <div class="row">
+      <h5>{% trans "personal info" %} :</h5>
+    <div class="col-xl-3 col-md-3 col-sm-6 col-xs-6 mb-4">
+      <div class="card" style="background:#e5ffea;min-height:112px;">
+        <div class="card-body p-1 py-3">
+          <div class="row">
+            <div class="col-8">
+              <div class="numbers">
+                <p class="text-sm mb-0 text-capitalize font-weight-bold" style="border-bottom: 1px solid #c8f1d0;padding-bottom: 6px;">{% trans "Name" %}</p>
+                <h5 class="font-weight-bolder mb-0">
+                    
+                    {{ selected_employee.name }}
+
+                  <!-- <span class="text-success text-sm font-weight-bolder">+3%</span> -->
+                </h5>
+              </div>
+            </div>
+            <div class="col-4 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape bg-gradient-primary  text-center border-radius-md">
+                <i class="fa fa-user text-lg opacity-10" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-3 col-sm-6 col-xs-6 mb-4">
+      <div class="card" style="background:#e5ffea;min-height:112px;">
+        <div class="card-body p-1 py-3">
+          <div class="row">
+            <div class="col-8">
+              <div class="numbers">
+                <p class="text-sm mb-0 text-capitalize font-weight-bold" style="border-bottom: 1px solid #c8f1d0;padding-bottom: 6px;">{% trans "iqama info" %}</p>
+                <h5 class="font-weight-bolder mb-0">
+                    <p class="mb-0"><b>{% trans "number" %}:</b> {{ selected_employee.id_number }}</p>
+                    <p class="mb-0"><b>{% trans "expiration_date" %}:</b> {{ selected_employee.id_expiration }}</p>
+                </h5>
+              </div>
+            </div>
+            <div class="col-4 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape bg-gradient-primary  text-center border-radius-md">
+                <i class="fa fa-id-card text-lg opacity-10" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-3 col-sm-6 col-xs-6 mb-4">
+      <div class="card" style="background:#e5ffea;min-height:112px;">
+        <div class="card-body p-1 py-3">
+          <div class="row">
+            <div class="col-8">
+              <div class="numbers">
+                <p class="text-sm mb-0 text-capitalize font-weight-bold" style="border-bottom: 1px solid #c8f1d0;padding-bottom: 6px;">{% trans "health card info" %}</p>
+                <h5 class="font-weight-bolder mb-0">
+                    <p class="mb-0"><b>{% trans "number" %}:</b> {{ selected_employee.health_card }}</p>
+                    <p class="mb-0"><b>{% trans "expiration_date" %}:</b> {{ selected_employee.health_card_expiration }}</p>
+                </h5>
+              </div>
+            </div>
+            <div class="col-4 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape bg-gradient-primary  text-center border-radius-md">
+                <i class="fa fa-heartbeat text-lg opacity-10" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-3 col-sm-6 col-xs-6 mb-4">
+      <div class="card" style="background:#e5ffea;min-height:112px;">
+        <div class="card-body p-1 py-3">
+          <div class="row">
+            <div class="col-8">
+              <div class="numbers">
+                <p class="text-sm mb-0 text-capitalize font-weight-bold" style="border-bottom: 1px solid #c8f1d0;padding-bottom: 6px;">{% trans "deal_type" %}</p>
+                <h5 class="font-weight-bolder mb-0">
+                    
+                    {% if selected_employee.deal_type == "only commission" %}{% trans "only commission" %} ({{selected_employee.fixed_commission}}%)
+                    {% elif selected_employee.deal_type == "only salary" %}{% trans "only salary" %} ({{selected_employee.salary}})
+                    {% elif selected_employee.deal_type == "salary and commission" %}{% trans "salary and commission" %} ({{selected_employee.fixed_commission}}%)
+                    {% endif %}
+
+                  <!-- <span class="text-success text-sm font-weight-bolder">+3%</span> -->
+                </h5>
+              </div>
+            </div>
+            <div class="col-4 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape bg-gradient-primary  text-center border-radius-md">
+                <i class="fa fa-money text-lg opacity-10" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h5>{% trans "productivity info" %} :</h5>
+    <div class="col-xl-3 col-md-3 col-sm-6 col-xs-6 mb-4">
+      <div class="card" style="background:#e5ffea;min-height:112px;">
+        <div class="card-body p-1 py-3">
+          <div class="row">
+            <div class="col-8">
+              <div class="numbers">
+                <p class="text-sm mb-0 text-capitalize font-weight-bold" style="border-bottom: 1px solid #c8f1d0;padding-bottom: 6px;">{% trans "employee monthly sales avarage" %}</p>
+                <h5 class="font-weight-bolder mb-0">
+                    
+                    {{emp_month_sales_avarage|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span>
+
+                  <!-- <span class="text-success text-sm font-weight-bolder">+3%</span> -->
+                </h5>
+              </div>
+            </div>
+            <div class="col-4 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape bg-gradient-primary  text-center border-radius-md">
+                <i class="fa fa-percent text-lg opacity-10" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-3 col-sm-6 col-xs-6 mb-4">
+      <div class="card" style="background:#e5ffea;min-height:112px;">
+        <div class="card-body p-1 py-3">
+          <div class="row">
+            <div class="col-8">
+              <div class="numbers">
+                <p class="text-sm mb-0 text-capitalize font-weight-bold" style="border-bottom: 1px solid #c8f1d0;padding-bottom: 6px;">{% trans "employee monthly invoices avarage" %}</p>
+                <h5 class="font-weight-bolder mb-0">
+                    {{emp_month_invoices_avarage|floatformat:2|intcomma}}
+
+                  <!-- <span class="text-success text-sm font-weight-bolder">+3%</span> -->
+                </h5>
+              </div>
+            </div>
+            <div class="col-4 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape bg-gradient-primary  text-center border-radius-md">
+                <i class="fa fa-file-invoice text-lg opacity-10" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-3 col-sm-6 col-xs-6 mb-4">
+      <div class="card" style="background:#e5ffea;min-height:112px;">
+        <div class="card-body p-1 py-3">
+          <div class="row">
+            <div class="col-8">
+              <div class="numbers">
+                <p class="text-sm mb-0 text-capitalize font-weight-bold" style="border-bottom: 1px solid #c8f1d0;padding-bottom: 6px;">{% trans "employee daily sales avarage" %}</p>
+                <h5 class="font-weight-bolder mb-0">
+                    {{emp_day_sales_avarage|floatformat:2|intcomma}} <span class="icon-saudi_riyal"></span>
+
+                  <!-- <span class="text-success text-sm font-weight-bolder">+3%</span> -->
+                </h5>
+              </div>
+            </div>
+            <div class="col-4 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape bg-gradient-primary  text-center border-radius-md">
+                <i class="fa fa-percent text-lg opacity-10" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-3 col-sm-6 col-xs-6 mb-4">
+      <div class="card" style="background:#e5ffea;min-height:112px;">
+        <div class="card-body p-1 py-3">
+          <div class="row">
+            <div class="col-8">
+              <div class="numbers">
+                <p class="text-sm mb-0 text-capitalize font-weight-bold" style="border-bottom: 1px solid #c8f1d0;padding-bottom: 6px;">{% trans "employee daily invoices avarage" %}</p>
+                <h5 class="font-weight-bolder mb-0">
+                    
+                    {{emp_day_invoices_avarage|floatformat}}
+
+                  <!-- <span class="text-success text-sm font-weight-bolder">+3%</span> -->
+                </h5>
+              </div>
+            </div>
+            <div class="col-4 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape bg-gradient-primary  text-center border-radius-md">
+                <i class="fa fa-file-invoice text-lg opacity-10" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h5 class="">{% trans "employee sales info" %} :</h5>
+    <div class="col-xl-6 col-md-6 col-sm-6 col-xs-6 mb-4">
+      <div class="card" style="background:#e5ffea;min-height:112px;">
+        <div class="card-body p-1 py-3">
+          <div class="row">
+            <div class="col-8">
+              <div class="numbers">
+                <p class="text-sm mb-0 text-capitalize font-weight-bold" style="border-bottom: 1px solid #c8f1d0;padding-bottom: 6px;">{% trans "best selling service" %}</p>
+                <h5 class="font-weight-bolder mb-0">
+                    {% for item in best_selling_service%}
+                    {{item.name}}
+                    {% endfor %}
+
+                  <!-- <span class="text-success text-sm font-weight-bolder">+3%</span> -->
+                </h5>
+              </div>
+            </div>
+            <div class="col-4 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape bg-gradient-primary  text-center border-radius-md">
+                <i class="fa fa-thumbs-up text-lg opacity-10" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-6 col-md-6 col-sm-6 col-xs-6 mb-4">
+      <div class="card" style="background:#ffefef;min-height:112px;">
+        <div class="card-body p-1 py-3">
+          <div class="row">
+            <div class="col-8">
+              <div class="numbers">
+                <p class="text-sm mb-0 text-capitalize font-weight-bold" style="border-bottom: 1px solid #f7d4d4;padding-bottom: 6px;">{% trans "less selling service" %}</p>
+                <h5 class="font-weight-bolder mb-0">
+                    {% for item in less_selling_service%}
+                    {{item.name}}
+                    {% endfor %}
+
+                  <!-- <span class="text-success text-sm font-weight-bolder">+3%</span> -->
+                </h5>
+              </div>
+            </div>
+            <div class="col-4 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape bg-gradient-primary  text-center border-radius-md">
+                <i class="fa fa-thumbs-down text-lg opacity-10" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-12 col-md-12 col-sm-6 col-xs-6 mb-4">
+      <div class="card" style="background:#f5f5f5;min-height:112px;">
+        <div class="card-body p-1 py-3">
+          <div class="row">
+            <div class="col-8">
+              <div class="numbers">
+                <h5 class="font-weight-bolder mb-0" style="border-bottom: 1px solid #d9d9d9;padding-bottom: 6px;">{% trans "never selling service" %}</h5>
+                <h6 class="" style="font-size: 0.8rem;">
+                  {% for item in not_sold_services%}
+                  {% if forloop.last %}
+                  {{ item }}
+                  {% else %}
+                  {{ item }} ● 
+                  {% endif %}
+                  {% endfor %}
+                  <!-- <span class="text-success text-sm font-weight-bolder">+3%</span> -->
+                </h6>
+              </div>
+            </div>
+            <div class="col-4 {% if LANGUAGE_BIDI %}text-start{% else %}text-end{% endif %}">
+              <div class="icon icon-shape bg-gradient-primary  text-center border-radius-md">
+                <i class="fa fa-times text-lg opacity-10" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+{% endif %}
+
+<script>
+  $(document).ready(function() {
+    $('#commissions_report').DataTable( {
+        "order": [[ 0, "desc" ]],
+      responsive: true,
+      "lengthMenu": [[5,10, 25, 50, -1], [5,10, 25, 50, "{% trans 'All' %}"]],
+      dom: 'Blfrtips',
+      buttons: [
+        
+      {
+        extend: 'excel',
+        title:"{% trans 'employee_detailed_report_from' %}_"+$('#selected_first_shift').val()+"_{% trans 'to' %}_"+$('#selected_last_shift').val(),
+        messageTop: '{{selected_employee}}',
+        header:true,
+        footer:true,
+        exportOptions: {
+          columns:[0,1,2,3,4,5],
+      }
+      },
+      // {
+      //     extend: 'pdfHtml5',
+      //     footer: true,
+      //     orientation: 'landscape',
+      //     pageSize: 'TABLOID',
+          
+      //     exportOptions: {
+      //       columns:[0,1,2,3,4,5],
+      //       // columns: columns.reverse(),
+      //   orthogonal: "{{ LANGUAGE_CODE }}",
+        
+      // },
+      
+      //     customize: function(doc) {
+      //         doc.defaultStyle.font = "custom_font";
+      //         doc.content[1].margin = [ 100, 0, 100, 0 ];
+      //         for (var row = 0; row < doc.content[1].table.headerRows; row++) {
+      //           var header = doc.content[1].table.body[row];
+      //           for (var col = 0; col < header.length; col++) {
+      //             header[col].fillColor = '#454545';
+  
+      //           }
+      //         }
+      //         // doc.content.reverse();
+              
+      //     },
+  
+      // }
+  ],
+  columnDefs: [
+      {
+        targets: ["_all"],
+        render: function(data, type, row) {
+          if (type === 'ar') {
+            return data.split(' ').reverse().join("  ");
+          }
+          return data;
+        }
+      }
+    ],
+      language: {
+        processing:     '{% trans "processing" %}',
+        search:         '{% trans "search" %} ',
+        lengthMenu:    '{% trans "show" %}' + '  _MENU_  ' + '{% trans "entries" %}',
+        info:           '{% trans "showing" %}' + '  _START_  ' + '{% trans "to" %}' + '  _END_  ' + '{% trans "of" %}' + '  _TOTAL_  ' + '{% trans "entries" %}',
+        infoEmpty:      "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+        infoFiltered:   "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+        infoPostFix:    "",
+        loadingRecords: "Chargement en cours...",
+        zeroRecords:    "Aucun &eacute;l&eacute;ment &agrave; afficher",
+        emptyTable:     '{% trans "No data" %}',
+        paginate: {
+            first:      "Premier",
+            previous:   '{% trans "previous" %}',
+            next:       '{% trans "next" %}',
+            last:       "Dernier"
+        },
+        aria: {
+            sortAscending:  ": activer pour trier la colonne par ordre croissant",
+            sortDescending: ": activer pour trier la colonne par ordre décroissant"
+        }
+    }
+} );
+
+} );
+</script>
+<script>
+        $("td").each(function() {
+              if($(this).text().trim().length < 1)
+                {$(this).text("-");}
+});
+</script>
+{% endblock %}
+
+
+
+

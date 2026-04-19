@@ -1,0 +1,119 @@
+{% extends booking_template %}
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% load mathfilters %}
+{% block content %}
+<style>
+  hr{
+    color: #c3c3c3 !important;
+  }
+</style>
+<section>
+  <div class="page-header">
+      <div class="row">            
+        <div class="col-xl-12 col-lg-12 col-md-12 d-flex flex-column mx-auto">
+          <div class="card card-plain mt-5 pt-5 {% if LANGUAGE_BIDI %}dir-rtl{%endif%}" style="background: rgba(255, 255, 255, 1);">
+            <div class="card-header pb-0 text-left bg-transparent">
+              <div style="text-align: center;">
+                <h3 class="font-weight-bolder text-info">{% trans 'Please tap the services you would like to do' %}</h3>
+              </div>    
+            </div>
+            <div class="card-body">
+            {% include "bookings/templates/booked.html" %}
+            {% if is_admin %}
+                {% if not flag %}
+                    <center><u><a href="{% url 'booking_shifts' %}">{% trans 'create booking shift here' %}</a></u></center>
+                {% endif %}
+            {% endif %}
+                <form action="{% url 'select_service'  %}"  method="POST">
+                    {% csrf_token %}
+               <div class="row">   
+                 
+                <div class="col-xl-4 col-md-4 col-sm-12 col-xs-12 mb-xl-0 pt-4">
+                  {% include "bookings/templates/booking_data.html" %}
+                </div>
+                <div class="col-xl-8 col-md-8 col-sm-8 col-xs-12 mb-xl-0 overflow-auto" style="max-height: 600px;">
+                  <div class="row overflow-auto">
+                    {% for service in services %}                    
+                <div class="col-xl-6 col-md-6 col-sm-6 col-xs-12 mb-xl-0 over">
+                    <input type="checkbox" name="services" data-name="{{service.name}}" data-price="{{service.price}}" data-duration="{{service.duration}}" value="{{service.id}}" id="{{service.id}}" class="service-image services invisible" />
+                    <label class="service-image border border-secondary border-0" for="{{service.id}}">
+                        <div class="card">
+                            <div class="card-body p-1 py-3">
+                              <div class="row">
+                                <div class="col-9">
+                                  <div class="numbers">
+                                    <h5 class="font-weight-bolder mb-0">
+                                      {{service.name}}
+                                    </h5>
+                                    <p class="text-sm mb-0 text-capitalize font-weight-bold"><b>{{service.price}}</b> {% trans 'SAR' %}
+                                        {% if service.duration < 60 %}
+                                        ({{service.duration}} {% trans 'minutes' %})    
+                                        {% else %}
+                                        ({{ service.duration|div:60 }} {% trans 'hour' %})
+                                        {% endif %}
+                                      </p>
+                                  </div>
+                                </div>
+                                <div class="col-3 text-end">
+                                    <div class="icon icon-shape  text-center border-radius-md">
+                                      <img src="{{ MEDIA_URL }}/{{service.image.image}}"  class="border-0" />
+                                    </div>
+                                  </div>
+                              </div>
+                            </div>
+                          </div>
+                    </label>                        
+                  </div>
+                  {% endfor %}
+                  </div>
+                </div>    
+                  </div>
+                  <div class="row mt-5"> 
+                    <div class="col-md-6 col-sm-6 col-xs-6 m-auto">
+                      <button type="submit" onclick="return validate();" class="btn btn-primary btn-lg p-3 w-100 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "next" %} <i class="fa {% if LANGUAGE_BIDI%} fa-arrow-left {%else%} fa-arrow-right {%endif%}"></i></button>
+                     </div>
+               </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-4 col-lg-5 col-md-6 d-flex flex-column mx-auto">              
+        </div>
+      </div>
+  </div>
+</section>
+<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+  $(document).ready(function() {
+    $('input:checkbox').change(function() {
+      $('.details-table').html('');
+      $('.sum_tag').html('')
+      sum = 0;
+      $(":checkbox:checked").each(function () {
+        var name = $(this).data('name');
+        var price = $(this).data('price');
+        var duration = $(this).data('duration');
+        var data = `<tr class="col-12"><center>
+          <td class="font-weight-bolder text-center">`+name+`</td>
+          <td class="text-sm m-0 text-center">`+duration+` {% trans 'mnts' %}</td>
+          <td class="font-weight-bolder text-center">`+price+`</td></center></tr>`;
+          $('.details-table').append(data);
+          sum+=parseInt(price);
+      })
+      if(sum>0)
+      $('.sum_tag').html(`<hr><div class="col-12"><center><h1 class="font-weight-bolder">`+sum+` {% trans 'SR' %}</h1></center></div>`)
+    });
+    loadPrevious();
+  }); 
+
+  function loadPrevious(){
+  {% if b_service_ids %}
+  {% for id in b_service_ids %}
+  $('input:checkbox#{{ id }}').prop('checked', true)
+  {% endfor %}
+  {% endif %}
+  }
+  function validate(){return!($('input[name="services"]:checked').length<1)||(Swal.fire({position:"top-end",icon:"error",title:'{% trans "select a service" %}',showConfirmButton:!1,timer:1500}),!1)}
+  </script>
+{% endblock %}
