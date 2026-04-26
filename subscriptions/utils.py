@@ -166,4 +166,35 @@ def update_branch_data(request,branch):
         fss = FileSystemStorage(location='media/banners')
         file = fss.save(banner.name, banner)
         branch.banner = 'banners/'+file
-    branch.save()
+        
+    # -------------------------------------------------------
+    # نسخ صور الخدمات من الصالون المرجعي إلى صالون جديد
+    # يُستدعى تلقائياً عند إنشاء صالون جديد
+    # -------------------------------------------------------
+    SOURCE_SCHEMA = "salon2"
+    
+    def seed_images_for_tenant(target_schema):
+        from main.models import Image
+        try:
+            with schema_context(SOURCE_SCHEMA):
+                source_images = list(Image.objects.all().values('id', 'image'))
+        except Exception:
+            return 0
+        if not source_images:
+            return 0
+        inserted = 0
+        try:
+            with schema_context(target_schema):
+                existing_ids = set(Image.objects.values_list('id', flat=True))
+                to_create = [
+                    Image(id=img['id'], image=img['image'])
+                    for img in source_images
+                    if img['id'] not in existing_ids
+                ]
+                if to_create:
+                    Image.objects.bulk_create(to_create, ignore_conflicts=True)
+                    inserted = len(to_create)
+        except Exception:
+            pass
+        return inserted
+       
