@@ -4,12 +4,14 @@ from django.contrib import messages
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django.http import HttpResponseRedirect
+from django.views.decorators.csrf import csrf_exempt
 from tenants.models import Salon
 from clients.models import Domain
 from django_tenants.utils import schema_context
 from django.db import transaction
 from django_tenants.utils import schema_exists
 
+@csrf_exempt
 def login_user(request):
     if request.method == "POST":
         username = request.POST.get("username")

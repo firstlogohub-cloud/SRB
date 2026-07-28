@@ -2311,51 +2311,152 @@ def reverse_order_commissions(order, branch):
             order.user.cashier_cash = Decimal(order.user.cashier_cash) + Decimal(order.tips)
         order.user.save()
     
-    # Reverse employee commission
-    if order.employee.fixed_commission is not None and order.employee_commission:
-        commission = Commission.objects.filter(employee=order.employee).last()
-        commission_archive = CommissionArchive.objects.filter(employee=order.employee).last()
-        
+    # Reverse employee commission safely from the same branch and shift.
+    if (
+        order.employee is not None
+        and order.employee.fixed_commission is not None
+        and order.employee_commission
+    ):
+        commission = (
+            Commission.objects.select_for_update()
+            .filter(
+                employee=order.employee,
+                branch=order.branch,
+                shift=order.shift,
+            )
+            .order_by('-id')
+            .first()
+        )
+
         if commission is not None:
-            commission.commission_amount = Decimal(commission.commission_amount) - Decimal(order.employee_commission)
-            commission.remaining = Decimal(commission.remaining) - Decimal(order.employee_commission)
-            commission.save()
-        
-        if commission_archive is not None:
-            commission_archive.commission_amount = Decimal(commission_archive.commission_amount) - Decimal(order.employee_commission)
-            commission_archive.remaining = Decimal(commission_archive.remaining) - Decimal(order.employee_commission)
-            commission_archive.save()
-    
-    # Reverse branch manager commission
-    if branch_manager and branch_manager.fixed_commission is not None and order.branch_manager_commission:
-        commission = Commission.objects.filter(employee=branch_manager).last()
-        commission_archive = CommissionArchive.objects.filter(employee=branch_manager).last()
-        
+            new_amount = max(
+                Decimal('0.00'),
+                Decimal(commission.commission_amount) - Decimal(order.employee_commission),
+            )
+            commission.commission_amount = new_amount
+            commission.remaining = max(
+                Decimal('0.00'),
+                new_amount - Decimal(commission.paid_amount),
+            )
+            commission.save(update_fields=['commission_amount', 'remaining'])
+
+            commission_archive = (
+                CommissionArchive.objects.select_for_update()
+                .filter(
+                    employee=order.employee,
+                    branch=order.branch,
+                    shift=order.shift,
+                    commission=commission,
+                )
+                .order_by('-id')
+                .first()
+            )
+            if commission_archive is not None:
+                commission_archive.commission_amount = commission.commission_amount
+                commission_archive.paid_amount = commission.paid_amount
+                commission_archive.remaining = commission.remaining
+                commission_archive.save(
+                    update_fields=['commission_amount', 'paid_amount', 'remaining']
+                )
+
+    # Reverse branch manager commission safely from the same branch and shift.
+    if (
+        branch_manager is not None
+        and branch_manager.fixed_commission is not None
+        and order.branch_manager_commission
+    ):
+        commission = (
+            Commission.objects.select_for_update()
+            .filter(
+                employee=branch_manager,
+                branch=order.branch,
+                shift=order.shift,
+            )
+            .order_by('-id')
+            .first()
+        )
+
         if commission is not None:
-            commission.commission_amount = Decimal(commission.commission_amount) - Decimal(order.branch_manager_commission)
-            commission.remaining = Decimal(commission.remaining) - Decimal(order.branch_manager_commission)
-            commission.save()
-        
-        if commission_archive is not None:
-            commission_archive.commission_amount = Decimal(commission_archive.commission_amount) - Decimal(order.branch_manager_commission)
-            commission_archive.remaining = Decimal(commission_archive.remaining) - Decimal(order.branch_manager_commission)
-            commission_archive.save()
-    
-    # Reverse representative employee commission
-    if order.representative_employee and order.representative_employee.fixed_commission is not None and order.representative_commission:
-        commission = Commission.objects.filter(employee=order.representative_employee).last()
-        commission_archive = CommissionArchive.objects.filter(employee=order.representative_employee).last()
-        
+            new_amount = max(
+                Decimal('0.00'),
+                Decimal(commission.commission_amount)
+                - Decimal(order.branch_manager_commission),
+            )
+            commission.commission_amount = new_amount
+            commission.remaining = max(
+                Decimal('0.00'),
+                new_amount - Decimal(commission.paid_amount),
+            )
+            commission.save(update_fields=['commission_amount', 'remaining'])
+
+            commission_archive = (
+                CommissionArchive.objects.select_for_update()
+                .filter(
+                    employee=branch_manager,
+                    branch=order.branch,
+                    shift=order.shift,
+                    commission=commission,
+                )
+                .order_by('-id')
+                .first()
+            )
+            if commission_archive is not None:
+                commission_archive.commission_amount = commission.commission_amount
+                commission_archive.paid_amount = commission.paid_amount
+                commission_archive.remaining = commission.remaining
+                commission_archive.save(
+                    update_fields=['commission_amount', 'paid_amount', 'remaining']
+                )
+
+    # Reverse representative employee commission safely from the same branch and shift.
+    if (
+        order.representative_employee is not None
+        and order.representative_employee.fixed_commission is not None
+        and order.representative_commission
+    ):
+        commission = (
+            Commission.objects.select_for_update()
+            .filter(
+                employee=order.representative_employee,
+                branch=order.branch,
+                shift=order.shift,
+            )
+            .order_by('-id')
+            .first()
+        )
+
         if commission is not None:
-            commission.commission_amount = Decimal(commission.commission_amount) - Decimal(order.representative_commission)
-            commission.remaining = Decimal(commission.remaining) - Decimal(order.representative_commission)
-            commission.save()
-        
-        if commission_archive is not None:
-            commission_archive.commission_amount = Decimal(commission_archive.commission_amount) - Decimal(order.representative_commission)
-            commission_archive.remaining = Decimal(commission_archive.remaining) - Decimal(order.representative_commission)
-            commission_archive.save()
-    
+            new_amount = max(
+                Decimal('0.00'),
+                Decimal(commission.commission_amount)
+                - Decimal(order.representative_commission),
+            )
+            commission.commission_amount = new_amount
+            commission.remaining = max(
+                Decimal('0.00'),
+                new_amount - Decimal(commission.paid_amount),
+            )
+            commission.save(update_fields=['commission_amount', 'remaining'])
+
+            commission_archive = (
+                CommissionArchive.objects.select_for_update()
+                .filter(
+                    employee=order.representative_employee,
+                    branch=order.branch,
+                    shift=order.shift,
+                    commission=commission,
+                )
+                .order_by('-id')
+                .first()
+            )
+            if commission_archive is not None:
+                commission_archive.commission_amount = commission.commission_amount
+                commission_archive.paid_amount = commission.paid_amount
+                commission_archive.remaining = commission.remaining
+                commission_archive.save(
+                    update_fields=['commission_amount', 'paid_amount', 'remaining']
+                )
+
 # ---------------------------------------------------------- target commission update ------------------------------------------------------------------
     if order.employee.total_income_commission is not None:
         last_shift = Shift.objects.filter(branch=branch).filter(end_at=None).last()
@@ -2571,281 +2672,38 @@ def reverse_order_commissions(order, branch):
 @allowed_users(allowed_roles=['salon manager'],allowed_perm='sales_invoices')
 @transaction.atomic
 def delete_order(request, pk):
-    user_branch = Branch.objects.filter(id=request.session['branch_id'])
     branch = Branch.objects.get(id=request.session['branch_id'])
-    branch_manager = Employee.objects.filter(branch=branch).filter(position="branch manager").first()
-    order = Order.objects.get(id=pk)
+    order = get_object_or_404(Order, id=pk)
+
     # Reusable permission check
-    # =======================
     deny = check_branch_access(request, order)
-    if deny: return deny
+    if deny:
+        return deny
+
     if request.method == "POST":
-        if order.payment_method == 'cash':
-            order.user.cashier_cash = Decimal(order.user.cashier_cash) - Decimal(order.total)
-            if order.tips_payment_method == 'cash':
-                order.user.cashier_cash = Decimal(order.user.cashier_cash) + Decimal(order.tips)
-            order.user.save()
-# order employee commission
-        if order.employee.fixed_commission is not None:
-            commission = Commission.objects.filter(employee = order.employee).last()
-            commission_archive = CommissionArchive.objects.filter(employee = order.employee).last()
-            if commission is not None:
-                commission.commission_amount = Decimal(commission.commission_amount) - Decimal(order.employee_commission)
-                commission.remaining = Decimal(commission.remaining) - Decimal(order.employee_commission)
-                commission.save()
+        # Prevent reversing cash and commissions more than once.
+        if order.status in ("deleted", "deleted_for_credit_note"):
+            messages.warning(request, _("order is already deleted"))
+            return redirect("orders")
 
-            if commission_archive is not None:
-                commission_archive.commission_amount = Decimal(commission_archive.commission_amount) - Decimal(order.employee_commission)
-                commission_archive.remaining = Decimal(commission_archive.remaining) - Decimal(order.employee_commission)
-                commission_archive.save()
-# branch manager commission
-        if branch_manager:
-            if branch_manager.fixed_commission is not None:
-                commission = Commission.objects.filter(employee = branch_manager).last()
-                commission_archive = CommissionArchive.objects.filter(employee = branch_manager).last()
-                if commission is not None:
-                    commission.commission_amount = Decimal(commission.commission_amount) - Decimal(order.branch_manager_commission)
-                    commission.remaining = Decimal(commission.remaining) - Decimal(order.branch_manager_commission)
-                    commission.save()
+        # Lock the order while reversing its financial effects.
+        order = Order.objects.select_for_update().get(id=order.id)
 
-                if commission_archive is not None:
-                    commission_archive.commission_amount = Decimal(commission_archive.commission_amount) - Decimal(order.branch_manager_commission)
-                    commission_archive.remaining = Decimal(commission_archive.remaining) - Decimal(order.branch_manager_commission)
-                    commission_archive.save()
-                    
-# representative employee commission
-        if order.representative_employee is not None:
-            if order.representative_employee.fixed_commission is not None:
-                commission = Commission.objects.filter(employee = order.representative_employee).last()
-                commission_archive = CommissionArchive.objects.filter(employee = order.representative_employee).last()
-                if commission is not None:
-                    commission.commission_amount = Decimal(commission.commission_amount) - Decimal(order.representative_commission)
-                    commission.remaining = Decimal(commission.remaining) - Decimal(order.representative_commission)
-                    commission.save()
+        # Reverse cashier cash, fixed commissions, archive values,
+        # and any target-based commission values in one place.
+        reverse_order_commissions(order, branch)
 
-                if commission_archive is not None:
-                    commission_archive.commission_amount = Decimal(commission_archive.commission_amount) - Decimal(order.representative_commission)
-                    commission_archive.remaining = Decimal(commission_archive.remaining) - Decimal(order.representative_commission)
-                    commission_archive.save()
-# ---------------------------------------------------------- target commission update ------------------------------------------------------------------
-        if order.employee.total_income_commission is not None:
-            last_shift = Shift.objects.filter(branch=branch).filter(end_at=None).last()
-            if last_shift is not None:
-                if order.employee.total_income_target is not None and order.employee.total_income_commission is not None:
-                    last_shift_date = Shift.objects.filter(branch=branch).last()
-                    emp_total_income_orders = Order.objects.filter(branch=branch).exclude(status="deleted").filter(date_created__range=[last_shift_date.start_at,datetime.now()]).filter(employee=order.employee).exclude(id=order.id).aggregate(sum=Sum('total_ex_vat')).get('sum')
-                    if emp_total_income_orders is None:
-                        emp_total_income_orders = 0
-                    # emp_total_income_tips = Order.objects.filter(branch=branch).exclude(status="deleted").filter(date_created__range=[last_shift_date.start_at,datetime.now()]).filter(employee=order.employee).exclude(id=order.id).aggregate(sum=Sum('tips')).get('sum')
-                    # if emp_total_income_tips is None:
-                    #     emp_total_income_tips = 0
-                    emp_total_income = Decimal(emp_total_income_orders) #+ Decimal(emp_total_income_tips)
-                    
-                    target = order.employee.total_income_target
-                    last_shift_date = Shift.objects.filter(branch=branch).last()
+        order.status = "deleted"
+        order.save(update_fields=["status"])
 
-                    if Decimal(emp_total_income) > Decimal(target):
-                        extra_income = Decimal(emp_total_income) - Decimal(target)
-                        try:
-                            current_commission_amount = Commission.objects.filter(employee=order.employee).filter(shift=last_shift).first()
-                        except Commission.DoesNotExist:
-                            current_commission_amount = None
-
-                        try:
-                            current_commission_amount_archive = CommissionArchive.objects.filter(employee=order.employee).filter(shift=last_shift).first()
-                        except CommissionArchive.DoesNotExist:
-                            current_commission_amount_archive = None
-
-                        if(current_commission_amount):
-                            employee_commission = round(Decimal(extra_income) * Decimal(order.employee.total_income_commission) / 100,2)
-                            current_commission_amount.commission_amount= employee_commission
-                            current_commission_amount.remaining=round(Decimal(current_commission_amount.commission_amount) - Decimal(current_commission_amount.paid_amount),2)
-                            current_commission_amount.shift = last_shift
-                            current_commission_amount.save()
-
-                            current_commission_amount_archive.commission_amount=Decimal(employee_commission)
-                            current_commission_amount_archive.remaining=round(Decimal(current_commission_amount.commission_amount) - Decimal(current_commission_amount.paid_amount),2)
-                            current_commission_amount_archive.shift = last_shift
-                            current_commission_amount_archive.save()
-
-                        else:
-                            # there is work here to recalculate orders
-                            employee_commission = round(Decimal(extra_income) * Decimal(order.employee.total_income_commission) / 100,2)
-                            commission = Commission()
-                            commission.commission_amount = employee_commission
-                            commission.paid_amount = 0
-                            commission.remaining = employee_commission
-                            commission.employee = order.employee
-                            commission.branch = branch
-                            commission.shift = last_shift
-                            commission.save()
-
-                            commission_archive = CommissionArchive()
-                            commission_archive.commission_amount = employee_commission
-                            commission_archive.paid_amount = 0
-                            commission_archive.remaining = employee_commission
-                            commission_archive.employee = order.employee
-                            commission_archive.branch = branch
-                            commission_archive.shift = last_shift
-                            commission_archive.commission = commission
-                            commission_archive.save()
-                    else:
-                        emp_target_record = Commission.objects.filter(branch=branch).filter(employee=order.employee).filter(shift=last_shift).last()
-                        if emp_target_record is not None:
-                            emp_target_record.delete()
-                            emp_target_record_archive = CommissionArchive.objects.filter(branch=branch).filter(shift=last_shift).filter(employee=order.employee).filter(commission=emp_target_record).last()
-                            emp_target_record_archive.delete()
-# ---------------------------------------------------------- target commission update (branch manager) ------------------------------------------------------------------
-        if branch_manager:
-            if branch_manager.total_income_commission is not None:
-                last_shift = Shift.objects.filter(branch=branch).filter(end_at=None).last()
-                if last_shift is not None:
-                    if branch_manager.total_income_target is not None and branch_manager.total_income_commission is not None:
-                        last_shift_date = Shift.objects.filter(branch=branch).last()
-                        emp_total_income_orders = Order.objects.filter(branch=branch).exclude(status="deleted").filter(date_created__range=[last_shift_date.start_at,datetime.now()]).filter(employee=branch_manager).exclude(id=order.id).aggregate(sum=Sum('total_ex_vat')).get('sum',0)
-                        if emp_total_income_orders is None:
-                            emp_total_income_orders = 0
-                        # emp_total_income_tips = Order.objects.filter(branch=branch).exclude(status="deleted").filter(date_created__range=[last_shift_date.start_at,datetime.now()]).filter(employee=order.employee).exclude(id=order.id).aggregate(sum=Sum('tips')).get('sum')
-                        # if emp_total_income_tips is None:
-                        #     emp_total_income_tips = 0
-                        emp_total_income = Decimal(emp_total_income_orders) #+ Decimal(emp_total_income_tips)
-                        
-                        target = branch_manager.total_income_target
-                        last_shift_date = Shift.objects.filter(branch=branch).last()
-
-                        if Decimal(emp_total_income) > Decimal(target):
-                            extra_income = Decimal(emp_total_income) - Decimal(target)
-                            try:
-                                current_commission_amount = Commission.objects.filter(employee=branch_manager).filter(shift=last_shift).first()
-                            except Commission.DoesNotExist:
-                                current_commission_amount = None
-
-                            try:
-                                current_commission_amount_archive = CommissionArchive.objects.filter(employee=branch_manager).filter(shift=last_shift).first()
-                            except CommissionArchive.DoesNotExist:
-                                current_commission_amount_archive = None
-
-                            if(current_commission_amount):
-                                employee_commission = round(Decimal(extra_income) * Decimal(branch_manager.total_income_commission) / 100,2)
-                                current_commission_amount.commission_amount= employee_commission
-                                current_commission_amount.remaining=round(Decimal(current_commission_amount.commission_amount) - Decimal(current_commission_amount.paid_amount),2)
-                                current_commission_amount.shift = last_shift
-                                current_commission_amount.save()
-
-                                current_commission_amount_archive.commission_amount=Decimal(employee_commission)
-                                current_commission_amount_archive.remaining=round(Decimal(current_commission_amount.commission_amount) - Decimal(current_commission_amount.paid_amount),2)
-                                current_commission_amount_archive.shift = last_shift
-                                current_commission_amount_archive.save()
-
-                            else:
-                                # there is work here to recalculate orders
-                                employee_commission = round(Decimal(extra_income) * Decimal(branch_manager.total_income_commission) / 100,2)
-                                commission = Commission()
-                                commission.commission_amount = employee_commission
-                                commission.paid_amount = 0
-                                commission.remaining = employee_commission
-                                commission.employee = branch_manager
-                                commission.branch = branch
-                                commission.shift = last_shift
-                                commission.save()
-
-                                commission_archive = CommissionArchive()
-                                commission_archive.commission_amount = employee_commission
-                                commission_archive.paid_amount = 0
-                                commission_archive.remaining = employee_commission
-                                commission_archive.employee = branch_manager
-                                commission_archive.branch = branch
-                                commission_archive.shift = last_shift
-                                commission_archive.commission = commission
-                                commission_archive.save()
-                        else:
-                            emp_target_record = Commission.objects.filter(branch=branch).filter(employee=branch_manager).filter(shift=last_shift).last()
-                            if emp_target_record is not None:
-                                emp_target_record.delete()
-                                emp_target_record_archive = CommissionArchive.objects.filter(branch=branch).filter(shift=last_shift).filter(employee=branch_manager).filter(commission=emp_target_record).last()
-                                emp_target_record_archive.delete()
-                                
-                                
-# ---------------------------------------------------------- target commission update (representative emp) ------------------------------------------------------------------
-        if order.representative_employee is not None:
-            if order.representative_employee.total_income_commission is not None:
-                last_shift = Shift.objects.filter(branch=branch).filter(end_at=None).last()
-                if last_shift is not None:
-                    if order.representative_employee.total_income_target is not None and order.representative_employee.total_income_commission is not None:
-                        last_shift_date = Shift.objects.filter(branch=branch).last()
-                        emp_total_income_orders = Order.objects.filter(branch=branch).exclude(status="deleted").filter(date_created__range=[last_shift_date.start_at,datetime.now()]).filter(employee=order.representative_employee).exclude(id=order.id).aggregate(sum=Sum('total_ex_vat')).get('sum')
-                        if emp_total_income_orders is None:
-                            emp_total_income_orders = 0
-                        # emp_total_income_tips = Order.objects.filter(branch=branch).exclude(status="deleted").filter(date_created__range=[last_shift_date.start_at,datetime.now()]).filter(employee=order.employee).exclude(id=order.id).aggregate(sum=Sum('tips')).get('sum')
-                        # if emp_total_income_tips is None:
-                        #     emp_total_income_tips = 0
-                        emp_total_income = Decimal(emp_total_income_orders) #+ Decimal(emp_total_income_tips)
-                        
-                        target = order.representative_employee.total_income_target
-                        last_shift_date = Shift.objects.filter(branch=branch).last()
-
-                        if Decimal(emp_total_income) > Decimal(target):
-                            extra_income = Decimal(emp_total_income) - Decimal(target)
-                            try:
-                                current_commission_amount = Commission.objects.filter(employee=order.representative_employee).filter(shift=last_shift).first()
-                            except Commission.DoesNotExist:
-                                current_commission_amount = None
-
-                            try:
-                                current_commission_amount_archive = CommissionArchive.objects.filter(employee=order.representative_employee).filter(shift=last_shift).first()
-                            except CommissionArchive.DoesNotExist:
-                                current_commission_amount_archive = None
-
-                            if(current_commission_amount):
-                                employee_commission = round(Decimal(extra_income) * Decimal(order.representative_employee.total_income_commission) / 100,2)
-                                current_commission_amount.commission_amount= employee_commission
-                                current_commission_amount.remaining=round(Decimal(current_commission_amount.commission_amount) - Decimal(current_commission_amount.paid_amount),2)
-                                current_commission_amount.shift = last_shift
-                                current_commission_amount.save()
-
-                                current_commission_amount_archive.commission_amount=Decimal(employee_commission)
-                                current_commission_amount_archive.remaining=round(Decimal(current_commission_amount.commission_amount) - Decimal(current_commission_amount.paid_amount),2)
-                                current_commission_amount_archive.shift = last_shift
-                                current_commission_amount_archive.save()
-
-                            else:
-                                # there is work here to recalculate orders
-                                employee_commission = round(Decimal(extra_income) * Decimal(order.representative_employee.total_income_commission) / 100,2)
-                                commission = Commission()
-                                commission.commission_amount = employee_commission
-                                commission.paid_amount = 0
-                                commission.remaining = employee_commission
-                                commission.employee = order.representative_employee
-                                commission.branch = branch
-                                commission.shift = last_shift
-                                commission.save()
-
-                                commission_archive = CommissionArchive()
-                                commission_archive.commission_amount = employee_commission
-                                commission_archive.paid_amount = 0
-                                commission_archive.remaining = employee_commission
-                                commission_archive.employee = order.representative_employee
-                                commission_archive.branch = branch
-                                commission_archive.shift = last_shift
-                                commission_archive.commission = commission
-                                commission_archive.save()
-                        else:
-                            emp_target_record = Commission.objects.filter(branch=branch).filter(employee=order.representative_employee).filter(shift=last_shift).last()
-                            if emp_target_record is not None:
-                                emp_target_record.delete()
-                                emp_target_record_archive = CommissionArchive.objects.filter(branch=branch).filter(shift=last_shift).filter(employee=order.representative_employee).filter(commission=emp_target_record).last()
-                                emp_target_record_archive.delete()
-                                
-        order.status="deleted"
-        order.save()
         messages.success(request, _("order deleted successfully"))
         return redirect("orders")
-        
 
     context = {
-        'order' : order
+        "order": order,
     }
-    return render(request, 'orders/delete_confirm.html', context)
+    return render(request, "orders/delete_confirm.html", context)
+
 
 ############################################################# get invoice pdf #############################################################################
 @login_required(login_url='/members/login_user')

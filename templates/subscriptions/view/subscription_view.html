@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 {% load i18n %}
 {% get_current_language_bidi as LANGUAGE_BIDI %}
@@ -345,8 +346,6 @@
         </div>
       </div>
       </div>
-    </div>
-  </div>
 </section>
 <script>
   function openprint(element){
@@ -361,7 +360,30 @@
 <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
 <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-$(document).ready(function(){var t=parseInt("{{ tax_percent }}");$("input:radio").change(function(){$("#paid").val(""),price=Number($(this).data("price")).toFixed(1),vat=Number(price*(t/100)).toFixed(1),total=(Number(vat)+parseFloat(price)).toFixed(1),$("#price").html('<span class="h5 font-weight-bolder" >'+price+"</span>"),$("#tax").html('<span class="h5 font-weight-bolder" >'+vat+"</span>"),$("#total").html('<span class="h3 font-weight-bolder bind-total" >'+total+"</span>"),$("#paid").attr("max",total),$("#tax_amount").val(vat)}),$("body").on("click",".bind-total",function(){$("#paid").val($(this).html())}),loadStatusBar()});
+$(document).ready(function(){
+  var t = Number("{{ tax_percent }}");
+
+  $("input:radio").change(function(){
+    $("#paid").val("");
+
+    var price = Number($(this).data("price")).toFixed(2);
+    var vat = Number(Number(price) * t).toFixed(2);
+    var total = (Number(vat) + Number(price)).toFixed(2);
+
+    $("#price").html('<span class="h5 font-weight-bolder">' + price + "</span>");
+    $("#tax").html('<span class="h5 font-weight-bolder">' + vat + "</span>");
+    $("#total").html('<span class="h3 font-weight-bolder bind-total">' + total + "</span>");
+
+    $("#paid").attr("max", total);
+    $("#tax_amount").val(vat);
+  });
+
+  $("body").on("click", ".bind-total", function(){
+    $("#paid").val($(this).html());
+  });
+
+  loadStatusBar();
+});
 function validate(){return!($('input[name="plan"]:checked').length<1)||(Swal.fire({position:"top-end",icon:"error",title:'{% trans "select a plan" %}',showConfirmButton:!1,timer:1500}),!1)}
 function makePayment(a,e,t){$("#reck_total").val(a),$("#reck_subscription_id").val(t),Swal.fire({text:'{% trans "balance : " %}'+(a-e),input:"number",showCancelButton:!0,inputValue:a-e,inputAttributes:{min:1,max:a-e},inputValidator:n=>new Promise(t=>{$("#reck_paid").val(n),Number(n)>Number(a-e)||""==n?t('{% trans "invalid amount" %}'):$("#reckoning_form").submit()})}).then(function(t){t.value&&$("#total").val()})}
 function loadStatusBar(){var a,e='{{ branch.date_to|date:"Y-m-d" }}';sub_days=parseInt(getDateDiffs(e,'{{ branch.date_from|date:"Y-m-d" }}')),a=(new Date).toISOString().slice(0,10),remaining_days=parseInt(getDateDiffs(e,a)),status_label=remaining_days<0?(percent=100,bg_color="bg-danger",remaining_days=0,'{% trans "expired" %}'):0==remaining_days?(percent=1,bg_color="bg-danger",'{% trans "today" %}'):(percent=parseInt(remaining_days/sub_days*100),bg_color=getBgColor(percent),remaining_days+' {% trans "days remaining" %}'),document.getElementById("status_bar").innerHTML='<div class="progress w-100 bg-muted"><div class="mt-0 progress-bar '+bg_color+'" role="progressbar" style="width: '+percent+'%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">'+percent+'%</div></div><small style="font-size:12px">'+status_label+"</small>"}

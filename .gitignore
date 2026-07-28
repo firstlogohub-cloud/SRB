@@ -1,0 +1,18 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Temporary and backup files
+*.save
+*.bak
+*.log
+
+# Environment and secrets
+.env
+venv/
+virtualenv/
+
+# Database backup files
+*.sql
+*.sql.gz

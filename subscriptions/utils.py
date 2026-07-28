@@ -75,11 +75,17 @@ def create_subscription(request,package,date_to):
     subscription.date_to = date_to
     subscription.branch_id = request.session.get('sub_branch')
     # subscription.salon_id = request.session.get('sub_salon')
-    subscription.price = package.price
-    subscription.paid = request.POST.get('paid', False)
-    subscription.tax = request.POST.get('tax_amount', False)
-    subscription.total =(Decimal(package.price)+Decimal(subscription.tax))
-    subscription.package =package
+
+    price = Decimal(str(package.price))
+    tax = (price * Decimal("0.15")).quantize(Decimal("0.01"))
+    total = price + tax
+
+    subscription.price = price
+    subscription.paid = request.POST.get('paid') or 0
+    subscription.tax = tax
+    subscription.total = total
+    subscription.package = package
+
     if not request.user.is_anonymous:
         subscription.support_id = request.user.id
     subscription.save()
@@ -112,11 +118,15 @@ def renew_subscriber(request, branch_id, salon_id, package, date_to):
     subscription.branch_id = branch_id
 
     # Subscription fields
+    price = Decimal(str(package.price))
+    tax = (price * Decimal("0.15")).quantize(Decimal("0.01"))
+    total = price + tax
+
     subscription.date_to = date_to
-    subscription.price = package.price
-    subscription.tax = request.POST.get('tax_amount') or 0
+    subscription.price = price
+    subscription.tax = tax
     subscription.paid = request.POST.get('paid') or 0
-    subscription.total = Decimal(package.price) + Decimal(subscription.tax)
+    subscription.total = total
     subscription.package = package
 
     if not request.user.is_anonymous:
@@ -197,4 +207,3 @@ def update_branch_data(request,branch):
         except Exception:
             pass
         return inserted
-       

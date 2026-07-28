@@ -98,11 +98,11 @@
 <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
 <script>
   $(document).ready(function () {
-    var tax_percent = parseInt('{{ tax_percent }}');
+    var tax_percent = Number('{{ tax_percent }}');
     $('input:radio').change(function () {
-      price = Number($(this).data('price')).toFixed(1);
-      vat = Number(price * (tax_percent / 100)).toFixed(1);
-      total = (Number(vat) + parseFloat(price)).toFixed(1);
+      price = Number($(this).data('price')).toFixed(2);
+      vat = Number(price * tax_percent).toFixed(2);
+      total = (Number(vat) + parseFloat(price)).toFixed(2);
       $('#price').html('{% trans "price" %} : <b>' + price + '</b>');
       $('#tax').html('{% trans "vat_amount" %} : <b>' + vat + '</b>');
       $('#total').html('{% trans "total" %} : <b><span class="font-weight-bolder bind-total cursor-pointer" >' + total + '</span></b>');
