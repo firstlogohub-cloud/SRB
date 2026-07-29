@@ -44,10 +44,31 @@ class Branch(models.Model):
     
 # migration done
 class Customer(models.Model):
+    REGULAR = "regular"
+    VIP = "vip"
+    FOLLOW_UP = "follow_up"
+    GENDER_MALE = "male"
+    GENDER_FEMALE = "female"
+    CUSTOMER_LEVEL = [
+        (REGULAR, _("Regular")),
+        (VIP, _("VIP")),
+        (FOLLOW_UP, _("Needs follow-up")),
+    ]
+    GENDER_CHOICES = [
+        (GENDER_MALE, _("Male")),
+        (GENDER_FEMALE, _("Female")),
+    ]
+
     name = models.CharField(_('name'), max_length=50, null=True, blank=True)
     phone = models.CharField(_('phone'), max_length=14)
     user = models.ForeignKey(CustomUser, on_delete=models.SET_NULL,null=True)
     branch = models.ManyToManyField(Branch, verbose_name=_('branch'))
+    gender = models.CharField(_("gender"), max_length=10, choices=GENDER_CHOICES, blank=True, null=True)
+    birth_date = models.DateField(_("birth date"), blank=True, null=True)
+    customer_level = models.CharField(_("customer level"), max_length=20, choices=CUSTOMER_LEVEL, default=REGULAR, null=True, blank=True)
+    tags = models.CharField(_("tags"), max_length=255, null=True, blank=True)
+    notes = models.TextField(_("notes"), null=True, blank=True)
+    whatsapp_opt_out = models.BooleanField(_("do not send marketing WhatsApp messages"), default=False, null=True, blank=True)
 
     def __str__(self):
         return self.name or "default customer"

@@ -29,6 +29,14 @@ class EmployeeSchedules(models.Model):
 # migration done
 # fixed datetime
 class Bookings(models.Model) :
+    APPROVAL_PENDING = "pending"
+    APPROVAL_CONFIRMED = "confirmed"
+    APPROVAL_REJECTED = "rejected"
+    APPROVAL_CHOICES = (
+        (APPROVAL_PENDING, _("Pending")),
+        (APPROVAL_CONFIRMED, _("Confirmed")),
+        (APPROVAL_REJECTED, _("Rejected")),
+    )
     branch = models.ForeignKey(Branch,verbose_name=_('branch'), on_delete=models.CASCADE, null=True)
     customer = models.ForeignKey(Customer,verbose_name=_('customer'), on_delete=models.CASCADE, null=True)  
     appointment_date = models.DateField(null=True)
@@ -39,6 +47,15 @@ class Bookings(models.Model) :
     duration = models.IntegerField(_("duration"),null=True)
     service = models.ManyToManyField(Service,verbose_name=_('services'), through="BookingService")
     status = models.BooleanField(_('status'),default=False)
+    approval_status = models.CharField(
+        _("approval status"),
+        max_length=20,
+        choices=APPROVAL_CHOICES,
+        default=APPROVAL_PENDING,
+        null=True,
+        blank=True,
+        db_index=True,
+    )
     custom_name = models.CharField(_("custom name"), max_length=50, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)  
