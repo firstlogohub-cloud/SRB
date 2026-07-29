@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load i18n %}{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% block content %}{% include "subscriptions/srb_whatsapp/_styles.html" %}
+<section class="srb-wa-page" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}"><div class="srb-wa-shell">
+  <header class="srb-wa-hero"><div><h1>{% trans "Automatic notifications" %}</h1><p>{% trans "Manage events, timing, templates and recipients without changing code." %}</p></div><a class="srb-wa-btn light" href="{% url 'srb_whatsapp_automation_create' %}">{% trans "Create notification" %}</a></header>
+  <div class="srb-wa-card"><div class="table-responsive"><table class="srb-wa-table"><thead><tr><th>{% trans "Notification" %}</th><th>{% trans "Event" %}</th><th>{% trans "Template" %}</th><th>{% trans "Days before" %}</th><th>{% trans "Auto send" %}</th><th>{% trans "Status" %}</th><th>{% trans "Actions" %}</th></tr></thead><tbody>
+  {% for item in automations %}<tr><td><strong>{{ item.name }}</strong></td><td>{{ item.get_event_display }}</td><td>{{ item.template.name }}</td><td>{{ item.days_before }}</td><td><span class="srb-wa-badge {% if item.auto_send %}success{% else %}muted{% endif %}">{% if item.auto_send %}{% trans "On" %}{% else %}{% trans "Off" %}{% endif %}</span></td><td><span class="srb-wa-badge {% if item.is_active %}success{% else %}muted{% endif %}">{% if item.is_active %}{% trans "Active" %}{% else %}{% trans "Inactive" %}{% endif %}</span></td><td><div class="srb-wa-actions">
+    <a class="srb-wa-btn soft" href="{% url 'srb_whatsapp_automation_edit' item.id %}">✎ {% trans "Edit" %}</a>
+    <a class="srb-wa-btn success" href="{% url 'srb_whatsapp_automation_test' item.id %}">➤ {% trans "Test send" %}</a>
+    <form method="post" action="{% url 'srb_whatsapp_automation_toggle' item.id %}">{% csrf_token %}<button class="srb-wa-btn {% if item.is_active %}danger{% else %}primary{% endif %}" type="submit">{% if item.is_active %}Ⅱ {% trans "Disable" %}{% else %}✓ {% trans "Enable" %}{% endif %}</button></form>
+  </div></td></tr>{% empty %}<tr><td colspan="7" class="srb-wa-empty">{% trans "No automatic notifications found." %}</td></tr>{% endfor %}
+  </tbody></table></div>{% include "subscriptions/srb_whatsapp/_pagination.html" %}</div>
+</div></section>{% endblock %}

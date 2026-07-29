@@ -1,77 +1,646 @@
 {% extends "base.html" %}
 {% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
 
 {% block content %}
-<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
-    <div class="card" style="width: 700px;">
-        <div class="card-body">
+<style>
+  .crm-whatsapp {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 16px 42px;
+  }
+  .crm-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 24px 28px;
+    border-radius: 8px;
+    color: #fff;
+    background: linear-gradient(90deg, #442686 0%, #7958c0 100%);
+    box-shadow: 0 18px 42px rgba(68, 38, 134, .22);
+  }
+  .crm-hero h2 {
+    margin: 0;
+    color: #fff;
+    font-size: 26px;
+    font-weight: 900;
+  }
+  .crm-hero p {
+    margin: 6px 0 0;
+    color: rgba(255,255,255,.9);
+    font-weight: 800;
+  }
+  .crm-hero-badge {
+    min-width: 138px;
+    padding: 11px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.34);
+    background: rgba(255,255,255,.14);
+    text-align: center;
+    font-weight: 900;
+  }
+  .crm-grid {
+    display: grid;
+    grid-template-columns: minmax(320px, .9fr) minmax(420px, 1.1fr);
+    gap: 18px;
+    margin-top: 18px;
+  }
+  .crm-panel {
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid rgba(68, 38, 134, .14);
+    box-shadow: 0 14px 34px rgba(24, 16, 52, .08);
+    overflow: hidden;
+  }
+  .crm-panel-head {
+    padding: 18px 20px;
+    background: linear-gradient(180deg, #fff 0%, #fbf9ff 100%);
+    border-bottom: 1px solid #eeeaf7;
+  }
+  .crm-panel-head h3 {
+    margin: 0;
+    color: #17101f;
+    font-size: 17px;
+    font-weight: 900;
+  }
+  .crm-panel-head p {
+    margin: 6px 0 0;
+    color: #6b6478;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .crm-panel-body { padding: 18px 20px 20px; }
+  .crm-native-customers {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+  .crm-recipient-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+  .crm-filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .crm-filter-tab {
+    min-height: 36px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    color: #442686;
+    background: #f1ecfb;
+    border: 1px solid #eeeaf7;
+    font-size: 12px;
+    font-weight: 900;
+    text-decoration: none;
+  }
+  .crm-filter-tab:hover {
+    color: #442686;
+    background: #ebe3fb;
+  }
+  .crm-filter-tab.is-active {
+    color: #fff;
+    background: linear-gradient(90deg, #442686 0%, #7958c0 100%);
+    box-shadow: 0 10px 22px rgba(68, 38, 134, .18);
+  }
+  .crm-input,
+  .crm-select,
+  .crm-panel textarea,
+  .crm-panel input[type="text"] {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid #eeeaf7;
+    border-radius: 8px;
+    background: #fbf9ff;
+    color: #17101f;
+    padding: 10px 14px;
+    font-weight: 800;
+    outline: none;
+  }
+  .crm-panel textarea {
+    min-height: 190px;
+    resize: vertical;
+    line-height: 1.8;
+  }
+  .crm-input:focus,
+  .crm-select:focus,
+  .crm-panel textarea:focus,
+  .crm-panel input[type="text"]:focus {
+    border-color: #7958c0;
+    box-shadow: 0 0 0 3px rgba(68, 38, 134, .12);
+  }
+  .crm-tool-btn,
+  .crm-primary-btn,
+  .crm-light-btn {
+    min-height: 44px;
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .crm-tool-btn,
+  .crm-light-btn {
+    color: #442686;
+    background: #f1ecfb;
+  }
+  .crm-primary-btn {
+    color: #fff;
+    background: linear-gradient(90deg, #442686 0%, #7958c0 100%);
+    box-shadow: 0 12px 24px rgba(68, 38, 134, .2);
+  }
+  .crm-recipient-list {
+    display: grid;
+    gap: 9px;
+    max-height: 430px;
+    overflow: auto;
+    padding-inline-end: 3px;
+  }
+  .crm-recipient {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    min-height: 54px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #eeeaf7;
+    background: #fff;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .crm-recipient:hover {
+    border-color: rgba(68, 38, 134, .32);
+    background: #fbf9ff;
+  }
+  .crm-recipient.is-selected {
+    border-color: #7958c0;
+    background: #f7f4ff;
+    box-shadow: inset 0 0 0 1px rgba(68, 38, 134, .14);
+  }
+  .crm-recipient input {
+    width: 17px;
+    height: 17px;
+    accent-color: #442686;
+  }
+  .crm-recipient-name {
+    display: block;
+    overflow: hidden;
+    color: #17101f;
+    font-size: 13px;
+    font-weight: 900;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .crm-recipient-phone {
+    display: block;
+    margin-top: 2px;
+    color: #6b6478;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .crm-recipient-meta {
+    display: block;
+    margin-top: 3px;
+    color: #8a8398;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .crm-chip {
+    min-width: 82px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    color: #442686;
+    background: #f1ecfb;
+    font-size: 11px;
+    font-weight: 900;
+    text-align: center;
+  }
+  .crm-chip-stack {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 5px;
+    min-width: 96px;
+  }
+  .crm-chip-stack .crm-chip {
+    min-width: auto;
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+  .crm-chip.is-vip {
+    color: #fff;
+    background: linear-gradient(90deg, #442686 0%, #7958c0 100%);
+  }
+  .crm-chip.is-high-spender {
+    color: #442686;
+    background: #fff4d6;
+  }
+  .crm-chip.is-follow-up,
+  .crm-chip.is-inactive {
+    color: #8a3d00;
+    background: #fff1e5;
+  }
+  .crm-chip.is-active {
+    color: #116149;
+    background: #e9fbf4;
+  }
+  .crm-empty {
+    display: none;
+    padding: 18px;
+    color: #6b6478;
+    text-align: center;
+    font-weight: 800;
+  }
+  .crm-field { margin-bottom: 16px; }
+  .crm-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: #17101f;
+    font-size: 13px;
+    font-weight: 900;
+  }
+  .crm-help {
+    display: block;
+    margin-top: 6px;
+    color: #6b6478;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .crm-template-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: end;
+  }
+  .crm-save-template {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+    padding: 12px;
+    border-radius: 8px;
+    background: #fbf9ff;
+    border: 1px solid #eeeaf7;
+  }
+  .crm-save-template input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #442686;
+  }
+  .crm-save-template label {
+    margin: 0;
+  }
+  .crm-save-template .template-name-wrap {
+    grid-column: 1 / -1;
+    display: none;
+  }
+  .crm-save-template.is-open .template-name-wrap { display: block; }
+  .crm-emoji-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 9px;
+  }
+  .crm-emoji {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #eeeaf7;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .crm-emoji:hover { background: #f7f4ff; border-color: rgba(68,38,134,.28); }
+  .crm-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    margin-top: 18px;
+  }
+  .crm-alert {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 900;
+  }
+  .crm-alert-warning { background: #b7791f; }
+  .crm-alert-error,
+  .crm-alert-danger { background: #b42318; }
+  .crm-alert-success { background: #198754; }
+  @media (max-width: 980px) {
+    .crm-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .crm-whatsapp { padding-inline: 10px; }
+    .crm-hero, .crm-actions { display: block; }
+    .crm-hero-badge, .crm-actions .crm-primary-btn { margin-top: 12px; width: 100%; }
+    .crm-recipient-tools, .crm-template-row { grid-template-columns: 1fr; }
+  }
+</style>
 
-            <h3 class="text-center mb-3 fst">
-                {% trans "Send WhatsApp Message" %}
-            </h3>
-            <p class="text-muted text-center">
-                {% trans "Select customers and send them a WhatsApp message." %}
-            </p>
-            <hr class="horizontal dark mt-0">
-
-            <form method="POST">
-                {% csrf_token %}
-
-                <div class="mb-3">
-                    <label class="form-label">
-                        {% trans "Customers" %}
-                    </label>
-                    <small class="text-muted d-block mb-1">
-                        {% trans "Select one or more customers to send this message to." %}
-                    </small>
-
-                    <!-- This will render a <select multiple> with class="with-search" -->
-                    {{ form.customers }}
-
-                    {% if form.customers.errors %}
-                        <div class="text-danger small mt-1">
-                            {{ form.customers.errors }}
-                        </div>
-                    {% endif %}
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">
-                        {% trans "Message" %}
-                    </label>
-                    <small class="text-muted d-block mb-1">
-                        {% trans "This text will be sent using your predefined WhatsApp template." %}
-                    </small>
-                    {{ form.message }}
-                    {% if form.message.errors %}
-                        <div class="text-danger small mt-1">
-                            {{ form.message.errors }}
-                        </div>
-                    {% endif %}
-                </div>
-
-                <button type="submit" class="btn bg-gradient-info mb-0 mt-4 w-100">
-                    {% trans "Send Message" %}
-                </button>
-            </form>
-
-        </div>
+<section class="crm-whatsapp {% if LANGUAGE_BIDI %}dir-rtl{% endif %}">
+  <div class="crm-hero">
+    <div>
+      <h2>{% if LANGUAGE_CODE == "ar" %}رسائل واتساب CRM{% else %}CRM WhatsApp Messages{% endif %}</h2>
+      <p>{% if LANGUAGE_CODE == "ar" %}أنشئ قالب رسالة، ابحث عن العملاء، وأرسل لعميل واحد أو لكل العملاء من نفس الشاشة.{% else %}Create reusable templates, search customers, and send to one customer or many from one screen.{% endif %}</p>
     </div>
-</div>
-{% endblock %}
+    <div class="crm-hero-badge">WhatsApp CRM</div>
+  </div>
 
-{% block extra_scripts %}
+  {% if messages %}
+    {% for message in messages %}
+      <div class="crm-alert crm-alert-{{ message.tags|default:'warning' }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  {% if not config or not config.is_active %}
+    <div class="crm-alert crm-alert-warning">
+      {% if LANGUAGE_CODE == "ar" %}إعدادات واتساب غير مكتملة أو غير مفعلة.{% else %}WhatsApp is not configured or inactive.{% endif %}
+      <a class="text-white text-decoration-underline" href="{% url 'whatsapp_app:whatsapp_business_config' %}">
+        {% if LANGUAGE_CODE == "ar" %}افتح الإعدادات{% else %}Open settings{% endif %}
+      </a>
+    </div>
+  {% endif %}
+
+  <form method="post" id="crmWhatsAppForm" novalidate>
+    {% csrf_token %}
+    <div class="crm-grid">
+      <aside class="crm-panel">
+        <div class="crm-panel-head">
+          <h3>{% if LANGUAGE_CODE == "ar" %}العملاء{% else %}Customers{% endif %}</h3>
+          <p>{% if LANGUAGE_CODE == "ar" %}ابحث بالاسم أو رقم الجوال، ثم اختر عميل واحد أو أكثر.{% else %}Search by name or phone, then select one or more customers.{% endif %}</p>
+        </div>
+        <div class="crm-panel-body">
+          <div class="crm-filter-tabs" aria-label="Customer filters">
+            {% for tab in customer_filter_tabs %}
+              <a class="crm-filter-tab {% if customer_filter == tab.key %}is-active{% endif %}" href="?customer_filter={{ tab.key }}">
+                {% if LANGUAGE_CODE == "ar" %}{{ tab.label_ar }}{% else %}{{ tab.label_en }}{% endif %} ({{ tab.count|default:0 }})
+              </a>
+            {% endfor %}
+            {% if False %}
+            <a class="crm-filter-tab {% if customer_filter == customer_filters.all %}is-active{% endif %}" href="?customer_filter={{ customer_filters.all }}">
+              {% if LANGUAGE_CODE == "ar" %}كل العملاء{% else %}All customers{% endif %}
+            </a>
+            <a class="crm-filter-tab {% if customer_filter == customer_filters.inactive_30 %}is-active{% endif %}" href="?customer_filter={{ customer_filters.inactive_30 }}">
+              {% if LANGUAGE_CODE == "ar" %}لم يزر منذ 30 يوم{% else %}Inactive 30 days{% endif %}
+              {% if inactive_customers_count %}({{ inactive_customers_count }}){% endif %}
+            </a>
+            <a class="crm-filter-tab {% if customer_filter == customer_filters.active_30 %}is-active{% endif %}" href="?customer_filter={{ customer_filters.active_30 }}">
+              {% if LANGUAGE_CODE == "ar" %}زار خلال 30 يوم{% else %}Visited recently{% endif %}
+            </a>
+            {% endif %}
+          </div>
+          <div class="crm-recipient-tools">
+            <input class="crm-input" type="search" data-customer-search placeholder="{% if LANGUAGE_CODE == 'ar' %}بحث عن عميل أو جوال{% else %}Search customer or phone{% endif %}">
+            <button class="crm-tool-btn" type="button" data-select-all>{% if LANGUAGE_CODE == "ar" %}اختيار الكل{% else %}Select all{% endif %}</button>
+            <button class="crm-tool-btn" type="button" data-clear-all>{% if LANGUAGE_CODE == "ar" %}مسح{% else %}Clear{% endif %}</button>
+          </div>
+          {{ form.customers }}
+          <div class="crm-recipient-list" data-customer-list></div>
+          <div class="crm-empty" data-customer-empty>{% if LANGUAGE_CODE == "ar" %}لا يوجد عملاء مطابقين للبحث{% else %}No matching customers{% endif %}</div>
+          {% if form.customers.errors %}<div class="text-danger small mt-2">{{ form.customers.errors }}</div>{% endif %}
+        </div>
+      </aside>
+
+      <section class="crm-panel">
+        <div class="crm-panel-head">
+          <h3>{% if LANGUAGE_CODE == "ar" %}القالب والرسالة{% else %}Template and Message{% endif %}</h3>
+          <p>{% if LANGUAGE_CODE == "ar" %}اختر قالبا محفوظا أو اكتب رسالة جديدة واحفظها كقالب لاستخدامها لاحقا.{% else %}Choose a saved template or write a new message and save it for later.{% endif %}</p>
+        </div>
+        <div class="crm-panel-body">
+          <div class="crm-field">
+            <label for="{{ form.template.id_for_label }}">{% if LANGUAGE_CODE == "ar" %}قالب محفوظ{% else %}Saved template{% endif %}</label>
+            <div class="crm-template-row">
+              {{ form.template }}
+              <a class="crm-light-btn" href="{% url 'whatsapp_app:template_list' %}">{% if LANGUAGE_CODE == "ar" %}كل القوالب{% else %}All templates{% endif %}</a>
+            </div>
+            <span class="crm-help">{% if LANGUAGE_CODE == "ar" %}اختيار قالب سيضع نصه مباشرة في الرسالة ويمكن تعديله قبل الإرسال.{% else %}Selecting a template fills the message body and you can edit it before sending.{% endif %}</span>
+          </div>
+
+          <div class="crm-field">
+            <label for="{{ form.message.id_for_label }}">{% if LANGUAGE_CODE == "ar" %}محتوى الرسالة{% else %}Message content{% endif %}</label>
+            <div class="crm-emoji-bar" aria-label="Emoji">
+              <button class="crm-emoji" type="button" data-emoji="😀">😀</button>
+              <button class="crm-emoji" type="button" data-emoji="😍">😍</button>
+              <button class="crm-emoji" type="button" data-emoji="🎉">🎉</button>
+              <button class="crm-emoji" type="button" data-emoji="✨">✨</button>
+              <button class="crm-emoji" type="button" data-emoji="💈">💈</button>
+              <button class="crm-emoji" type="button" data-emoji="💅">💅</button>
+              <button class="crm-emoji" type="button" data-emoji="📅">📅</button>
+              <button class="crm-emoji" type="button" data-emoji="🔥">🔥</button>
+              <button class="crm-emoji" type="button" data-emoji="✅">✅</button>
+              <button class="crm-emoji" type="button" data-emoji="🙏">🙏</button>
+            </div>
+            {{ form.message }}
+            <span class="crm-help">{% if LANGUAGE_CODE == "ar" %}سيتم الإرسال عبر قالب text_message الموجود في إعدادات واتساب لديك.{% else %}Sending uses your configured text_message WhatsApp template.{% endif %}</span>
+            {% if form.message.errors %}<div class="text-danger small mt-2">{{ form.message.errors }}</div>{% endif %}
+          </div>
+
+          <div class="crm-save-template" data-save-template-box>
+            {{ form.save_as_template }}
+            <label for="{{ form.save_as_template.id_for_label }}">{% if LANGUAGE_CODE == "ar" %}حفظ هذه الرسالة كقالب داخل CRM{% else %}Save this message as a CRM template{% endif %}</label>
+            <div class="template-name-wrap">
+              <label for="{{ form.template_name.id_for_label }}">{% if LANGUAGE_CODE == "ar" %}اسم القالب{% else %}Template name{% endif %}</label>
+              {{ form.template_name }}
+              {% if form.template_name.errors %}<div class="text-danger small mt-2">{{ form.template_name.errors }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="crm-actions">
+            <span class="crm-chip" data-selected-count>{% if LANGUAGE_CODE == "ar" %}0 مختار{% else %}0 selected{% endif %}</span>
+            <button class="crm-primary-btn" type="submit" {% if not config or not config.is_active %}disabled{% endif %}>
+              {% if LANGUAGE_CODE == "ar" %}إرسال واتساب{% else %}Send WhatsApp{% endif %}
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </form>
+</section>
+
+{{ customer_meta|json_script:"crmCustomerMeta" }}
 <script>
-    $(document).ready(function () {
-        $('.with-search').SumoSelect({
-            search: true,
-            searchText: '{% trans "search_with_phone" %}',
-            forceCustomRendering: true,
-            nativeOnDevice: [
-                'Android', 'BlackBerry', 'iPhone', 'iPad', 'iPod',
-                'Opera Mini', 'IEMobile', 'Silk'
-            ],
-        });
+  (function() {
+    var isArabic = "{{ LANGUAGE_CODE }}" === "ar";
+    var customerMetaNode = document.getElementById("crmCustomerMeta");
+    var customerMeta = customerMetaNode ? JSON.parse(customerMetaNode.textContent) : {};
+    var templates = {
+      {% for template in saved_templates %}
+      "{{ template.id }}": {
+        name: "{{ template.name|escapejs }}",
+        body: "{{ template.body|escapejs }}"
+      }{% if not forloop.last %},{% endif %}
+      {% endfor %}
+    };
+
+    var templateSelect = document.querySelector("[data-template-select]");
+    var messageBody = document.querySelector("[data-message-body]");
+    var saveToggle = document.querySelector("[data-save-template]");
+    var saveBox = document.querySelector("[data-save-template-box]");
+    var templateName = document.querySelector("[data-template-name]");
+
+    if (templateSelect && messageBody) {
+      templateSelect.addEventListener("change", function() {
+        var template = templates[templateSelect.value];
+        if (!template) return;
+        messageBody.value = template.body;
+        if (templateName && !templateName.value) templateName.value = template.name;
+        messageBody.focus();
+      });
+    }
+
+    if (saveToggle && saveBox) {
+      function syncSaveBox() {
+        saveBox.classList.toggle("is-open", saveToggle.checked);
+      }
+      saveToggle.addEventListener("change", syncSaveBox);
+      syncSaveBox();
+    }
+
+    document.querySelectorAll("[data-emoji]").forEach(function(button) {
+      button.addEventListener("click", function() {
+        if (!messageBody) return;
+        var emoji = button.getAttribute("data-emoji");
+        var start = messageBody.selectionStart || 0;
+        var end = messageBody.selectionEnd || 0;
+        var value = messageBody.value || "";
+        messageBody.value = value.slice(0, start) + emoji + value.slice(end);
+        messageBody.focus();
+        messageBody.selectionStart = messageBody.selectionEnd = start + emoji.length;
+      });
     });
+
+    var nativeSelect = document.querySelector("[data-native-customers]");
+    var list = document.querySelector("[data-customer-list]");
+    var search = document.querySelector("[data-customer-search]");
+    var empty = document.querySelector("[data-customer-empty]");
+    var selectedCount = document.querySelector("[data-selected-count]");
+    var selectAll = document.querySelector("[data-select-all]");
+    var clearAll = document.querySelector("[data-clear-all]");
+    if (!nativeSelect || !list) return;
+
+    var items = [];
+    Array.prototype.forEach.call(nativeSelect.options, function(option) {
+      var parts = (option.text || "").split(" - ");
+      var nameText = parts[0] || option.text;
+      var phoneText = parts.slice(1).join(" - ");
+      var row = document.createElement("div");
+      row.className = "crm-recipient";
+      row.dataset.searchText = (option.text || "").toLowerCase();
+
+      var checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = option.selected;
+
+      var info = document.createElement("span");
+      var name = document.createElement("span");
+      name.className = "crm-recipient-name";
+      name.textContent = nameText;
+      var phone = document.createElement("span");
+      phone.className = "crm-recipient-phone";
+      phone.textContent = phoneText;
+      info.appendChild(name);
+      info.appendChild(phone);
+      var meta = customerMeta[option.value] || {};
+      var metaLine = document.createElement("span");
+      metaLine.className = "crm-recipient-meta";
+      if (meta.last_visit) {
+        metaLine.textContent = (isArabic ? "آخر زيارة مدفوعة: " : "Last paid visit: ") + meta.last_visit + " · " + (meta.visits || 0) + (isArabic ? " زيارة" : " visits");
+      } else {
+        metaLine.textContent = isArabic ? "لا توجد زيارة مدفوعة مكتملة" : "No completed paid visit";
+      }
+      info.appendChild(metaLine);
+
+      var chipStack = document.createElement("span");
+      chipStack.className = "crm-chip-stack";
+      var labels = isArabic ? (meta.segment_labels_ar || []) : (meta.segment_labels_en || []);
+      if (!labels.length) labels = [isArabic ? "عميل" : "Customer"];
+
+      labels.slice(0, 3).forEach(function(label) {
+        var chip = document.createElement("span");
+        chip.className = "crm-chip";
+        if (label === "VIP") chip.classList.add("is-vip");
+        if (meta.high_spender && (label === "أعلى صرف" || label === "High spender")) chip.classList.add("is-high-spender");
+        if (meta.follow_up && (label === "متابعة" || label === "Follow-up")) chip.classList.add("is-follow-up");
+        if (meta.active_30 && (label === "زار خلال 30 يوم" || label === "Visited in 30 days")) chip.classList.add("is-active");
+        if (meta.inactive_30 && (label === "لم يزر 30 يوم" || label === "Inactive 30 days")) chip.classList.add("is-inactive");
+        chip.textContent = label;
+        chipStack.appendChild(chip);
+      });
+
+      row.appendChild(checkbox);
+      row.appendChild(info);
+      row.appendChild(chipStack);
+      list.appendChild(row);
+
+      function sync() {
+        option.selected = checkbox.checked;
+        row.classList.toggle("is-selected", checkbox.checked);
+        updateCount();
+      }
+
+      checkbox.addEventListener("change", sync);
+      row.addEventListener("click", function(event) {
+        if (event.target === checkbox) return;
+        checkbox.checked = !checkbox.checked;
+        sync();
+      });
+      sync();
+      items.push({ option: option, checkbox: checkbox, element: row });
+    });
+
+    function updateCount() {
+      var count = items.filter(function(item) { return item.option.selected; }).length;
+      selectedCount.textContent = isArabic ? count + " مختار" : count + " selected";
+    }
+
+    function applySearch() {
+      var term = (search.value || "").trim().toLowerCase();
+      var visible = 0;
+      items.forEach(function(item) {
+        var matched = !term || item.element.dataset.searchText.indexOf(term) !== -1;
+        item.element.style.display = matched ? "" : "none";
+        if (matched) visible += 1;
+      });
+      empty.style.display = visible ? "none" : "block";
+    }
+
+    if (search) search.addEventListener("input", applySearch);
+    if (selectAll) {
+      selectAll.addEventListener("click", function() {
+        items.forEach(function(item) {
+          if (item.element.style.display === "none") return;
+          item.checkbox.checked = true;
+          item.option.selected = true;
+          item.element.classList.add("is-selected");
+        });
+        updateCount();
+      });
+    }
+    if (clearAll) {
+      clearAll.addEventListener("click", function() {
+        items.forEach(function(item) {
+          item.checkbox.checked = false;
+          item.option.selected = false;
+          item.element.classList.remove("is-selected");
+        });
+        updateCount();
+      });
+    }
+    applySearch();
+    updateCount();
+  })();
 </script>
 {% endblock %}

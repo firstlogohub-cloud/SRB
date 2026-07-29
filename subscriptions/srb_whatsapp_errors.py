@@ -1,0 +1,2 @@
+class SRBWhatsAppError(Exception):
+    pass

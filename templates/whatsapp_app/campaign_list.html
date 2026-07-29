@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+
+{% block content %}
+<style>
+  .camp-page{max-width:1180px;margin:0 auto}.camp-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}.camp-head h2{margin:0;font-weight:900;color:#17101f}.camp-card{border:1px solid #eeeaf7;border-radius:8px;background:#fff;box-shadow:0 14px 34px rgba(24,16,52,.07);padding:16px}.camp-status{display:inline-flex;border-radius:999px;padding:5px 10px;background:#f1ecfb;color:#442686;font-size:11px;font-weight:900}.camp-actions .btn{border-radius:999px;font-weight:900}@media(max-width:700px){.camp-head{display:block}.camp-actions{margin-top:10px}}
+</style>
+<section class="camp-page {% if LANGUAGE_BIDI %}dir-rtl{% endif %}">
+  <div class="camp-head">
+    <div>
+      <h2>{% if LANGUAGE_CODE == "ar" %}حملات واتساب{% else %}WhatsApp Campaigns{% endif %}</h2>
+      <p class="text-muted mb-0">{% if LANGUAGE_CODE == "ar" %}تابع الحملات المرسلة والمجدولة.{% else %}Track sent and scheduled campaigns.{% endif %}</p>
+    </div>
+    <div class="camp-actions">
+      <a class="btn bg-gradient-primary mb-0" href="{% url 'whatsapp_app:campaign_create' %}">{% if LANGUAGE_CODE == "ar" %}حملة جديدة{% else %}New Campaign{% endif %}</a>
+    </div>
+  </div>
+  <div class="camp-card">
+    {% if messages %}
+      {% for message in messages %}<div class="alert alert-info text-white">{{ message }}</div>{% endfor %}
+    {% endif %}
+    <div class="table-responsive">
+      <table class="table align-items-center">
+        <thead><tr><th>{% if LANGUAGE_CODE == "ar" %}الاسم{% else %}Name{% endif %}</th><th>{% if LANGUAGE_CODE == "ar" %}الشريحة{% else %}Segment{% endif %}</th><th>{% if LANGUAGE_CODE == "ar" %}الحالة{% else %}Status{% endif %}</th><th>{% if LANGUAGE_CODE == "ar" %}المستلمون{% else %}Recipients{% endif %}</th><th>{% if LANGUAGE_CODE == "ar" %}التاريخ{% else %}Date{% endif %}</th></tr></thead>
+        <tbody>
+          {% for campaign in campaigns %}
+            <tr>
+              <td><strong>{{ campaign.name }}</strong><div class="text-muted text-xs">{{ campaign.message|truncatechars:70 }}</div></td>
+              <td>{{ campaign.get_segment_display }}</td>
+              <td><span class="camp-status">{{ campaign.get_status_display }}</span></td>
+              <td>{{ campaign.recipient_count }}</td>
+              <td>{{ campaign.created_at|date:"Y-m-d H:i" }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5" class="text-center text-muted">{% if LANGUAGE_CODE == "ar" %}لا توجد حملات بعد.{% else %}No campaigns yet.{% endif %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

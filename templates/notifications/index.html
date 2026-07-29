@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% if LANGUAGE_CODE == "ar" %}التنبيهات{% else %}{% trans "Notifications" %}{% endif %} - {% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header pb-0 d-flex align-items-center justify-content-between">
+        <h5 class="mb-0">{% if LANGUAGE_CODE == "ar" %}التنبيهات{% else %}{% trans "Notifications" %}{% endif %}</h5>
+        <button class="btn bg-gradient-primary btn-sm mb-0" type="button" id="notificationsPageMarkAll">
+          {% if LANGUAGE_CODE == "ar" %}تعليم الكل كمقروء{% else %}{% trans "Mark all as read" %}{% endif %}
+        </button>
+      </div>
+      <div class="card-body px-0 pt-0 pb-2">
+        <div class="table-responsive p-0">
+          <table class="table align-items-center mb-0">
+            <thead>
+              <tr>
+                <th>{% if LANGUAGE_CODE == "ar" %}التنبيه{% else %}{% trans "Notification" %}{% endif %}</th>
+                <th>{% if LANGUAGE_CODE == "ar" %}النوع{% else %}{% trans "Type" %}{% endif %}</th>
+                <th>{% if LANGUAGE_CODE == "ar" %}الأولوية{% else %}{% trans "Priority" %}{% endif %}</th>
+                <th>{% if LANGUAGE_CODE == "ar" %}التاريخ{% else %}{% trans "Date" %}{% endif %}</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for notification in notifications %}
+              <tr class="{% if not notification.reads.all %}bg-gray-100{% endif %}">
+                <td>
+                  <div class="px-3 py-1">
+                    <h6 class="mb-0 text-sm">{{ notification.display_title }}</h6>
+                    {% if notification.display_body %}
+                    <p class="text-xs text-secondary mb-0">{{ notification.display_body }}</p>
+                    {% endif %}
+                  </div>
+                </td>
+                <td><span class="badge badge-sm bg-gradient-info">{{ notification.display_type }}</span></td>
+                <td><span class="badge badge-sm bg-gradient-{{ notification.priority }}">{{ notification.display_priority }}</span></td>
+                <td><span class="text-secondary text-xs font-weight-bold">{{ notification.created_at|date:"Y-m-d H:i" }}</span></td>
+                <td class="align-middle">
+                  <a href="{% url 'notifications_open' notification.id %}" class="text-secondary font-weight-bold text-xs">
+                    {% if LANGUAGE_CODE == "ar" %}فتح{% else %}{% trans "Open" %}{% endif %}
+                  </a>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="5" class="text-center py-5 text-secondary">{% if LANGUAGE_CODE == "ar" %}لا توجد تنبيهات حتى الآن.{% else %}{% trans "No notifications yet." %}{% endif %}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

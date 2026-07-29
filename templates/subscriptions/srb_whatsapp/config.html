@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% load i18n %}{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% block content %}{% include "subscriptions/srb_whatsapp/_styles.html" %}
+<section class="srb-wa-page" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+  <div class="srb-wa-shell">
+    <header class="srb-wa-hero">
+      <div>
+        <h1>{% if LANGUAGE_BIDI %}ربط API{% else %}API Connection{% endif %}</h1>
+        <p>{% if LANGUAGE_BIDI %}أدخل مفتاح Cartat فقط، وسيتم ضبط الاتصال تلقائيًا.{% else %}Enter your Cartat API key. The connection is configured automatically.{% endif %}</p>
+      </div>
+      <a class="srb-wa-btn light" href="{% url 'srb_whatsapp_dashboard' %}">{% trans "Back" %}</a>
+    </header>
+    <form class="srb-wa-card" method="post" novalidate>
+      {% csrf_token %}
+      <div class="srb-wa-field">
+        <label for="{{ form.cartat_access_token.id_for_label }}">{{ form.cartat_access_token.label }}</label>
+        {{ form.cartat_access_token }}
+        {{ form.cartat_access_token.errors }}
+        {% if api_connected %}
+          <small style="color:#198754;">{% if LANGUAGE_BIDI %}الاتصال محفوظ ومفعّل. اترك الحقل فارغًا للإبقاء على المفتاح الحالي، أو أدخل مفتاحًا جديدًا لتحديثه.{% else %}Connection is active. Leave blank to keep the current key, or enter a new key to update it.{% endif %}</small>
+        {% else %}
+          <small>{% if LANGUAGE_BIDI %}يمكنك الحصول على المفتاح من حسابك في Cartat.{% else %}Get the key from your Cartat account.{% endif %}</small>
+        {% endif %}
+      </div>
+      <div class="srb-wa-actions mt-4">
+        <button class="srb-wa-btn primary" type="submit">
+          {% if api_connected %}
+            {% if LANGUAGE_BIDI %}تحديث الاتصال{% else %}Update connection{% endif %}
+          {% else %}
+            {% if LANGUAGE_BIDI %}اتصال{% else %}Connect{% endif %}
+          {% endif %}
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

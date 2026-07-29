@@ -1,0 +1,7 @@
+{% load i18n %}
+<button class="srb-wa-btn soft srb-emoji-toggle" type="button" data-emoji-target="{{ target_id }}">😊 {% trans "Emoji" %}</button>
+<div class="srb-emoji-panel" data-emoji-panel="{{ target_id }}">
+  <input class="form-control srb-emoji-search" type="search" placeholder="{% trans 'Search emoji' %}" autocomplete="off">
+  <div class="srb-emoji-tabs"></div>
+  <div class="srb-emoji-grid"></div>
+</div>

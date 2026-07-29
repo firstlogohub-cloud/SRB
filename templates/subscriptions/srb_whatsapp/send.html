@@ -1,0 +1,471 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% get_current_language as LANGUAGE_CODE %}
+{% block content %}
+<style>
+  .srb-recipient-panel {
+    background: #fff;
+    border: 1px solid #e9edf4;
+    border-radius: 14px;
+    box-shadow: 0 14px 35px rgba(30, 34, 90, 0.06);
+    overflow: hidden;
+  }
+
+  .srb-recipient-toolbar {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) auto auto auto;
+    gap: 10px;
+    align-items: center;
+    padding: 14px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8f9fc 100%);
+    border-bottom: 1px solid #edf0f6;
+  }
+
+  .srb-recipient-search {
+    min-width: 0;
+    height: 42px;
+    border: 1px solid #dfe4ee;
+    border-radius: 10px;
+    padding: 0 14px;
+    background: #fff;
+    color: #1f2937;
+    outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+
+  .srb-recipient-search:focus {
+    border-color: #6f42c1;
+    box-shadow: 0 0 0 3px rgba(111, 66, 193, .12);
+  }
+
+  .srb-recipient-action {
+    height: 42px;
+    border: 1px solid #dfe4ee;
+    border-radius: 10px;
+    padding: 0 14px;
+    background: #fff;
+    color: #344054;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .srb-recipient-action:hover {
+    background: #f4f2fb;
+    border-color: #cabbed;
+    color: #4f2c93;
+  }
+
+  .srb-recipient-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 90px;
+    height: 42px;
+    border-radius: 999px;
+    background: #f1eefb;
+    color: #4f2c93;
+    font-weight: 800;
+    padding: 0 14px;
+    white-space: nowrap;
+  }
+
+  .srb-recipient-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    max-height: 280px;
+    overflow: auto;
+    padding: 14px;
+  }
+
+  .srb-recipient-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    border: 1px solid #edf0f6;
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: #fff;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+
+  .srb-recipient-item:hover {
+    border-color: #d8ceef;
+    background: #fbfaff;
+  }
+
+  .srb-recipient-item.is-selected {
+    border-color: #7257c7;
+    background: #f5f1ff;
+    box-shadow: inset 0 0 0 1px rgba(114, 87, 199, .18);
+  }
+
+  .srb-recipient-item input {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    accent-color: #6f42c1;
+  }
+
+  .srb-recipient-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #1f2937;
+    font-weight: 700;
+  }
+
+  .srb-recipient-empty {
+    display: none;
+    padding: 18px;
+    color: #667085;
+    text-align: center;
+  }
+
+  .srb-native-salons {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .srb-send-errors {
+    margin-bottom: 18px;
+    padding: 12px 16px;
+    border: 1px solid #f5b7b1;
+    border-radius: 12px;
+    background: #fff3f2;
+    color: #a61b1b;
+  }
+
+  .srb-send-errors ul { margin: 0; }
+
+  .srb-emoji-toolbar { display: flex; flex-wrap: wrap; gap: 7px; padding: 10px 0 4px; }
+
+  .srb-emoji-button {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #e3def1;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .srb-emoji-button:hover { background: #f5f1ff; border-color: #7257c7; }
+
+  .srb-message-count { display: block; margin-top: 6px; text-align: end; }
+
+  .srb-custom-message-start {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    border: 0;
+    border-radius: 999px;
+    padding: 11px 18px;
+    background: #f1eefb;
+    color: #4f2c93;
+    font-weight: 800;
+  }
+
+  @media (max-width: 768px) {
+    .srb-recipient-toolbar {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .srb-recipient-search {
+      grid-column: 1 / -1;
+    }
+
+    .srb-recipient-list {
+      grid-template-columns: 1fr;
+      max-height: 320px;
+    }
+  }
+</style>
+<div class="row">
+  <div class="col-xl-8 col-lg-9 col-md-12">
+    <div class="card mb-4 {% if LANGUAGE_BIDI %}dir-rtl{% endif %}">
+      <div class="card-header pb-0">
+        <h3 class="mb-0">{% if LANGUAGE_CODE == "ar" %}إشعارات واتساب SRB{% else %}SRB WhatsApp Notifications{% endif %}</h3>
+      </div>
+      <div class="card-body">
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }} text-white">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+
+        {% if not config or not config.is_active %}
+          <div class="alert alert-warning text-white">
+            {% if LANGUAGE_CODE == "ar" %}إعدادات واتساب SRB غير مكتملة أو غير مفعلة.{% else %}SRB WhatsApp is not configured or inactive.{% endif %}
+            <a class="text-white text-decoration-underline" href="{% url 'srb_whatsapp_config' %}">{% if LANGUAGE_CODE == "ar" %}الإعدادات{% else %}Configure now{% endif %}</a>
+          </div>
+        {% endif %}
+
+        <form method="post" data-srb-whatsapp-send-form>
+          {% csrf_token %}
+          {% if form.errors %}
+            <div class="srb-send-errors">
+              <strong>{% if LANGUAGE_CODE == "ar" %}تعذر تجهيز الرسالة. راجع الحقول التالية:{% else %}The message could not be prepared. Check the following fields:{% endif %}</strong>
+              {{ form.errors }}
+            </div>
+          {% endif %}
+          <button type="button" class="srb-custom-message-start" data-start-custom-message>
+            <span>✍️</span>
+            <span>{% if LANGUAGE_CODE == "ar" %}رسالة مخصصة جديدة{% else %}New custom message{% endif %}</span>
+          </button>
+          <div class="row">
+            <div class="col-12 mb-3">
+              <label class="form-label" for="{{ form.template.id_for_label }}">{{ form.template.label }}</label>
+              {{ form.template }}
+              <small class="text-muted d-block mt-1">{{ form.template.help_text }}</small>
+            </div>
+            <div class="col-md-6 col-sm-12 mb-3">
+              <label class="form-label" for="{{ form.notification_type.id_for_label }}">{{ form.notification_type.label }}</label>
+              {{ form.notification_type }}
+            </div>
+            <div class="col-md-6 col-sm-12 mb-3">
+              <label class="form-label" for="{{ form.days_before.id_for_label }}">{{ form.days_before.label }}</label>
+              {{ form.days_before }}
+            </div>
+            <div class="col-12 mb-3">
+              <label class="form-label" for="{{ form.salons.id_for_label }}">{{ form.salons.label }}</label>
+              <div class="srb-native-salons">
+                {{ form.salons }}
+              </div>
+              <div class="srb-recipient-panel" data-recipient-picker>
+                <div class="srb-recipient-toolbar">
+                  <input
+                    type="search"
+                    class="srb-recipient-search"
+                    data-recipient-search
+                    placeholder="{% if LANGUAGE_CODE == 'ar' %}ابحث باسم الصالون{% else %}Search salons{% endif %}"
+                  >
+                  <button type="button" class="srb-recipient-action" data-recipient-select-all>
+                    {% if LANGUAGE_CODE == "ar" %}اختيار الكل{% else %}Select all{% endif %}
+                  </button>
+                  <button type="button" class="srb-recipient-action" data-recipient-clear>
+                    {% if LANGUAGE_CODE == "ar" %}إلغاء التحديد{% else %}Clear{% endif %}
+                  </button>
+                  <span class="srb-recipient-count" data-recipient-count>
+                    {% if LANGUAGE_CODE == "ar" %}0 مختار{% else %}0 selected{% endif %}
+                  </span>
+                </div>
+                <div class="srb-recipient-list" data-recipient-list></div>
+                <div class="srb-recipient-empty" data-recipient-empty>
+                  {% if LANGUAGE_CODE == "ar" %}لا توجد صالونات مطابقة للبحث{% else %}No matching salons{% endif %}
+                </div>
+              </div>
+              <small class="text-muted d-block mt-1">{{ form.salons.help_text }}</small>
+            </div>
+            <div class="col-12 mb-3">
+              <label class="form-label" for="{{ form.message_body.id_for_label }}">{{ form.message_body.label }}</label>
+              {{ form.message_body }}
+              <div class="srb-emoji-toolbar" data-emoji-toolbar aria-label="Emoji">
+                <button type="button" class="srb-emoji-button" data-emoji="😊">😊</button>
+                <button type="button" class="srb-emoji-button" data-emoji="👍">👍</button>
+                <button type="button" class="srb-emoji-button" data-emoji="❤️">❤️</button>
+                <button type="button" class="srb-emoji-button" data-emoji="🎉">🎉</button>
+                <button type="button" class="srb-emoji-button" data-emoji="✨">✨</button>
+                <button type="button" class="srb-emoji-button" data-emoji="🔥">🔥</button>
+                <button type="button" class="srb-emoji-button" data-emoji="✅">✅</button>
+                <button type="button" class="srb-emoji-button" data-emoji="📢">📢</button>
+                <button type="button" class="srb-emoji-button" data-emoji="🎁">🎁</button>
+                <button type="button" class="srb-emoji-button" data-emoji="💜">💜</button>
+                <button type="button" class="srb-emoji-button" data-emoji="🙏">🙏</button>
+                <button type="button" class="srb-emoji-button" data-emoji="📞">📞</button>
+              </div>
+              <small class="text-muted srb-message-count" data-message-count>0</small>
+              <small class="text-muted d-block mt-1">
+                {% if LANGUAGE_CODE == "ar" %}المتغيرات المتاحة:{% else %}Available placeholders:{% endif %} {salon_name}, {branch_name}, {expiry_date}, {support_phone}
+              </small>
+            </div>
+          </div>
+          <button class="btn bg-gradient-primary" type="submit">{% if LANGUAGE_CODE == "ar" %}إرسال واتساب{% else %}Send WhatsApp{% endif %}</button>
+          <a class="btn btn-light" href="{% url 'srb_whatsapp_templates' %}">{% if LANGUAGE_CODE == "ar" %}القوالب{% else %}Templates{% endif %}</a>
+          <a class="btn btn-light" href="{% url 'srb_whatsapp_template_create' %}">{% if LANGUAGE_CODE == "ar" %}إنشاء قالب{% else %}Create Template{% endif %}</a>
+          <a class="btn btn-light" href="{% url 'srb_whatsapp_logs' %}">{% if LANGUAGE_CODE == "ar" %}جميع الرسائل{% else %}All Messages{% endif %}</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  (function() {
+    var templates = {
+      {% for template in saved_templates %}
+      "{{ template.id }}": {
+        type: "{{ template.notification_type|escapejs }}",
+        days: "{{ template.days_before }}",
+        body: "{{ template.body|escapejs }}"
+      }{% if not forloop.last %},{% endif %}
+      {% endfor %}
+    };
+    var templateSelect = document.getElementById("{{ form.template.id_for_label }}");
+    var typeSelect = document.getElementById("{{ form.notification_type.id_for_label }}");
+    var daysInput = document.getElementById("{{ form.days_before.id_for_label }}");
+    var bodyInput = document.getElementById("{{ form.message_body.id_for_label }}");
+    if (!templateSelect) return;
+    templateSelect.addEventListener("change", function() {
+      var selected = templates[templateSelect.value];
+      if (!selected) return;
+      if (typeSelect) typeSelect.value = selected.type;
+      if (daysInput) daysInput.value = selected.days;
+      if (bodyInput) bodyInput.value = selected.body;
+    });
+  })();
+
+  (function() {
+    var startButton = document.querySelector("[data-start-custom-message]");
+    var templateSelect = document.getElementById("{{ form.template.id_for_label }}");
+    var typeSelect = document.getElementById("{{ form.notification_type.id_for_label }}");
+    var daysInput = document.getElementById("{{ form.days_before.id_for_label }}");
+    var bodyInput = document.getElementById("{{ form.message_body.id_for_label }}");
+    if (!startButton || !bodyInput) return;
+
+    startButton.addEventListener("click", function() {
+      if (templateSelect) templateSelect.value = "";
+      if (typeSelect) typeSelect.value = "manual";
+      if (daysInput) daysInput.value = "0";
+      bodyInput.value = "";
+      bodyInput.dispatchEvent(new Event("input", { bubbles: true }));
+      bodyInput.focus();
+      bodyInput.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  })();
+
+  (function() {
+    var bodyInput = document.getElementById("{{ form.message_body.id_for_label }}");
+    var count = document.querySelector("[data-message-count]");
+    if (!bodyInput) return;
+
+    function updateMessageCount() {
+      if (count) {
+        count.textContent = bodyInput.value.length + " {% if LANGUAGE_CODE == 'ar' %}حرف{% else %}characters{% endif %}";
+      }
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-emoji]"), function(button) {
+      button.addEventListener("click", function() {
+        var emoji = button.getAttribute("data-emoji") || "";
+        var start = bodyInput.selectionStart == null ? bodyInput.value.length : bodyInput.selectionStart;
+        var end = bodyInput.selectionEnd == null ? start : bodyInput.selectionEnd;
+        bodyInput.value = bodyInput.value.slice(0, start) + emoji + bodyInput.value.slice(end);
+        bodyInput.focus();
+        bodyInput.setSelectionRange(start + emoji.length, start + emoji.length);
+        bodyInput.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+    });
+
+    bodyInput.addEventListener("input", updateMessageCount);
+    updateMessageCount();
+  })();
+
+  (function() {
+    var select = document.getElementById("{{ form.salons.id_for_label }}");
+    var picker = document.querySelector("[data-recipient-picker]");
+    if (!select || !picker) return;
+
+    var list = picker.querySelector("[data-recipient-list]");
+    var search = picker.querySelector("[data-recipient-search]");
+    var count = picker.querySelector("[data-recipient-count]");
+    var empty = picker.querySelector("[data-recipient-empty]");
+    var selectAll = picker.querySelector("[data-recipient-select-all]");
+    var clear = picker.querySelector("[data-recipient-clear]");
+    var isArabic = "{{ LANGUAGE_CODE }}" === "ar";
+    var items = [];
+
+    Array.prototype.forEach.call(select.options, function(option) {
+      var label = document.createElement("label");
+      label.className = "srb-recipient-item";
+      label.dataset.searchText = (option.text || "").toLowerCase();
+
+      var checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = option.selected;
+
+      var name = document.createElement("span");
+      name.className = "srb-recipient-name";
+      name.textContent = option.text;
+      name.title = option.text;
+
+      label.appendChild(checkbox);
+      label.appendChild(name);
+      list.appendChild(label);
+
+      function syncSelected() {
+        option.selected = checkbox.checked;
+        label.classList.toggle("is-selected", checkbox.checked);
+        updateCount();
+      }
+
+      checkbox.addEventListener("change", syncSelected);
+      syncSelected();
+      items.push({ option: option, checkbox: checkbox, element: label });
+    });
+
+    function updateCount() {
+      var selected = items.filter(function(item) { return item.option.selected; }).length;
+      var total = items.length;
+      count.textContent = isArabic ? selected + " من " + total + " مختار" : selected + " of " + total + " selected";
+    }
+
+    function applyFilter() {
+      var term = (search.value || "").trim().toLowerCase();
+      var visible = 0;
+      items.forEach(function(item) {
+        var match = !term || item.element.dataset.searchText.indexOf(term) !== -1;
+        item.element.style.display = match ? "" : "none";
+        if (match) visible += 1;
+      });
+      empty.style.display = visible ? "none" : "block";
+    }
+
+    search.addEventListener("input", applyFilter);
+
+    selectAll.addEventListener("click", function() {
+      items.forEach(function(item) {
+        item.checkbox.checked = true;
+        item.option.selected = true;
+        item.element.classList.add("is-selected");
+      });
+      updateCount();
+    });
+
+    clear.addEventListener("click", function() {
+      items.forEach(function(item) {
+        item.checkbox.checked = false;
+        item.option.selected = false;
+        item.element.classList.remove("is-selected");
+      });
+      updateCount();
+    });
+
+    applyFilter();
+    updateCount();
+
+    var sendForm = document.querySelector("[data-srb-whatsapp-send-form]");
+    if (sendForm) {
+      sendForm.addEventListener("submit", function(event) {
+        var selected = items.filter(function(item) { return item.option.selected; }).length;
+        if (!selected) {
+          event.preventDefault();
+          window.alert(isArabic ? "اختر صالونًا واحدًا على الأقل قبل الإرسال." : "Select at least one salon before sending.");
+          return;
+        }
+        var prompt = isArabic
+          ? "سيتم تجهيز الرسائل لـ " + selected + " صالون. هل تريد المتابعة؟"
+          : "Messages will be prepared for " + selected + " salon(s). Continue?";
+        if (!window.confirm(prompt)) event.preventDefault();
+      });
+    }
+  })();
+</script>
+{% endblock %}

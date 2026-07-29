@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load i18n %}{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% block content %}{% include "subscriptions/srb_whatsapp/_styles.html" %}
+<section class="srb-wa-page" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}"><div class="srb-wa-shell">
+  <header class="srb-wa-hero"><div><h1>{% if template %}{% if template_kind == "automation" %}{% trans "Edit notification template" %}{% else %}{% trans "Edit message template" %}{% endif %}{% else %}{% if template_kind == "automation" %}{% trans "Create notification template" %}{% else %}{% trans "Create message template" %}{% endif %}{% endif %}</h1><p>{% if template_kind == "automation" %}{% trans "This template is available only to automatic notifications." %}{% else %}{% trans "This template is available only to manual messages." %}{% endif %}</p></div><a class="srb-wa-btn light" href="{% url 'srb_whatsapp_templates' %}?kind={{ template_kind }}">{% trans "Back" %}</a></header>
+  <form class="srb-wa-card" method="post" novalidate id="templateForm">{% csrf_token %}
+    <div class="srb-wa-form-grid">
+    {% for field in form %}
+      {% if field.name == "usage_type" %}{{ field }}
+      {% elif field.name == "body" %}
+        <div class="srb-wa-field full"><label>{{ field.label }}</label><div class="srb-wa-editor"><div class="srb-wa-editor-toolbar">
+          {% include "subscriptions/srb_whatsapp/_emoji_picker.html" with target_id="id_body" %}
+          <div class="srb-wa-vars">{% for key,label in available_variables.items %}<button type="button" class="srb-wa-var" data-variable="{{ key }}">{ {{ key }} } — {{ label }}</button>{% endfor %}</div>
+        </div>{{ field }}<div class="srb-wa-editor-foot"><span><b id="templateCharacterCount">0</b> {% trans "characters" %}</span><span>{% trans "Click a variable or emoji to insert it at the cursor." %}</span></div></div>{{ field.errors }}<div class="srb-wa-error" id="templateBodyError" hidden></div></div>
+      {% elif field.name == "is_active" %}
+        <div class="srb-wa-field"><label class="srb-wa-switch"><span><strong>{{ field.label }}</strong><small>{% trans "Make this template available for use." %}</small></span>{{ field }}<i class="srb-wa-switch-track {% if field.value %}is-on{% endif %}"></i></label>{{ field.errors }}</div>
+      {% else %}<div class="srb-wa-field">{{ field.label_tag }}{{ field }}{{ field.errors }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}</div>{% endif %}
+    {% endfor %}
+      <div class="srb-wa-field full"><label>{% trans "Message preview" %}</label><div class="srb-wa-preview" id="templatePreview"></div></div>
+    </div>
+    <button class="srb-wa-btn primary mt-4" type="submit">{% trans "Save template" %}</button>
+  </form>
+</div></section>
+{% include "subscriptions/srb_whatsapp/_emoji_picker_script.html" %}
+<script>
+(function(){var body=document.getElementById("id_body"),preview=document.getElementById("templatePreview"),count=document.getElementById("templateCharacterCount");function sync(){preview.textContent=body.value||"{% trans 'Your message preview will appear here.' %}";count.textContent=body.value.length}document.querySelectorAll(".srb-wa-var").forEach(function(button){button.onclick=function(){var token="{"+button.dataset.variable+"}",start=body.selectionStart||0,end=body.selectionEnd||0;body.value=body.value.slice(0,start)+token+body.value.slice(end);body.focus();body.selectionStart=body.selectionEnd=start+token.length;sync()}});body.addEventListener("input",sync);document.getElementById("templateForm").addEventListener("submit",function(e){var error=document.getElementById("templateBodyError");error.hidden=true;if(!body.value.trim()){e.preventDefault();error.textContent="{% trans 'Please enter the message content.' %}";error.hidden=false}});sync()})();
+</script>{% endblock %}

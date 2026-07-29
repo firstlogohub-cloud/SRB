@@ -5,15 +5,32 @@
 <div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
     <div class="card"  style="width: 700px;">
         <div class="card-body">
-                <div class="d-flex justify-content-center mb-2">
-                    <img src="{{ MEDIA_URL }}icons/meta.svg" class="svgimg-lg"  />
-                </div>
-            <h3 class="text-center mb-3 fst">{% trans "WhatsApp Cloud API" %}</h3>
-            <p class="text-muted text-center">{% trans "Configure your WhatsApp Business API settings" %}</p>
+            <h3 class="text-center mb-3 fst">{% trans "WhatsApp Business" %}</h3>
+            <p class="text-muted text-center">{% trans "Configure WhatsApp messaging for this salon." %}</p>
             <hr class="horizontal dark mt-0">
 
             <form method="POST">
                 {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">{% trans "Provider" %}</label>
+                    {{ form.provider }}
+                    <small class="text-muted d-block mt-1">{% trans "Use Cartat for direct text messages, or Meta for approved templates." %}</small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">{% trans "Cartat Access Token" %}</label>
+                    {{ form.cartat_access_token }}
+                    <small class="text-muted d-block mt-1">{% trans "Leave empty to use the SRB Cartat token from system settings." %}</small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">{% trans "Cartat Text Endpoint" %}</label>
+                    {{ form.cartat_text_endpoint }}
+                </div>
+
+                <hr class="horizontal dark">
+                <p class="text-muted text-center mb-3">{% trans "Meta settings are only needed when the provider is Meta." %}</p>
 
                 <div class="mb-3">
                     <label class="form-label">{% trans "Business ID (WABA ID)" %}</label>

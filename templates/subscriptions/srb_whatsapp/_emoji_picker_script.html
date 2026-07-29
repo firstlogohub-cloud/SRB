@@ -1,0 +1,26 @@
+{% load i18n %}
+<script>
+(function(){
+  if(window.SRBEmojiPickerReady)return;window.SRBEmojiPickerReady=true;
+  var categories=[
+    ["😀","{% trans 'Faces' %}","😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😝 😜 🤪 🤨 🧐 🤓 😎 🤩 🥳 😏 😒 😞 😔 😟 😕 🙁 ☹️ 😣 😖 😫 😩 🥺 😢 😭 😤 😠 😡 🤬 🤯 😳 🥵 🥶 😱 😨 😰 😥 😓 🤗 🤔 🫣 🤭 🫢 🫡 🤫 🫠 🤥 😶 🫥 😐 🫤 😑 😬 🙄 😯 😦 😧 😮 😲 🥱 😴 🤤 😪 😵 🤐 🥴 🤢 🤮 🤧 😷 🤒 🤕"],
+    ["👋","{% trans 'People' %}","👋 🤚 🖐️ ✋ 🖖 🫱 🫲 🫳 🫴 👌 🤌 🤏 ✌️ 🤞 🫰 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ 👍 👎 ✊ 👊 🤛 🤜 👏 🙌 🫶 👐 🤲 🤝 🙏 ✍️ 💅 🤳 💪 🦾 🦿 🦵 🦶 👂 👃 🧠 🫀 🫁 🦷 👀 👁️ 👅 👄 🫦 👶 🧒 👦 👧 🧑 👱 👨 🧔 👩 🧓 👴 👵 🙍 🙎 🙅 🙆 💁 🙋 🧏 🙇 🤦 🤷"],
+    ["🐶","{% trans 'Animals' %}","🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐻‍❄️ 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🙈 🙉 🙊 🐒 🐔 🐧 🐦 🐤 🦆 🦅 🦉 🦇 🐺 🐗 🐴 🦄 🐝 🪲 🐛 🦋 🐌 🐞 🐜 🪰 🪱 🦟 🦗 🕷️ 🦂 🐢 🐍 🦎 🐙 🦑 🦀 🐠 🐟 🐡 🦈 🐬 🐳 🐊 🐆 🦓 🦍 🐘 🦛 🦏 🐪 🦒 🦘 🦬 🐃 🐎 🐖 🐏 🐑 🦙 🐐 🦌 🐕 🐈 🪶 🐾"],
+    ["🍎","{% trans 'Food' %}","🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍈 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🍆 🥑 🥦 🥬 🥒 🌶️ 🫑 🌽 🥕 🫒 🧄 🧅 🥔 🍠 🫘 🥐 🥯 🍞 🥖 🥨 🧀 🥚 🍳 🧈 🥞 🧇 🥓 🥩 🍗 🍖 🌭 🍔 🍟 🍕 🫓 🥪 🥙 🧆 🌮 🌯 🥗 🥘 🫕 🍝 🍜 🍲 🍛 🍣 🍱 🥟 🦪 🍤 🍙 🍚 🍘 🍥 🥠 🥮 🍢 🍡 🍧 🍨 🍦 🥧 🧁 🍰 🎂 🍮 🍭 🍬 🍫 🍿 🍩 🍪 ☕ 🍵 🧃 🥤"],
+    ["⚽","{% trans 'Activities' %}","⚽ 🏀 🏈 ⚾ 🥎 🎾 🏐 🏉 🥏 🎱 🪀 🏓 🏸 🏒 🏑 🥍 🏏 🪃 🥅 ⛳ 🪁 🏹 🎣 🤿 🥊 🥋 🎽 🛹 🛼 🛷 ⛸️ 🥌 🎿 ⛷️ 🏂 🪂 🏋️ 🤼 🤸 ⛹️ 🤺 🤾 🏌️ 🏇 🧘 🏄 🏊 🤽 🚣 🧗 🚴 🚵 🏆 🥇 🥈 🥉 🎖️ 🏅 🎗️ 🎫 🎪 🤹 🎭 🎨 🎬 🎤 🎧 🎼 🎹 🥁 🎷 🎺 🎸 🎻 🎲 ♟️ 🎯 🎳 🎮 🧩"],
+    ["🚗","{% trans 'Travel' %}","🚗 🚕 🚙 🚌 🚎 🏎️ 🚓 🚑 🚒 🚐 🛻 🚚 🚛 🚜 🏍️ 🛵 🚲 🛴 🛹 🛼 🚨 🚔 🚍 🚘 🚖 ✈️ 🛫 🛬 🛩️ 💺 🚁 🚟 🚠 🚡 🛰️ 🚀 🛸 🚉 🚄 🚅 🚈 🚂 🚆 🚇 🚊 🚝 🚞 🚋 ⛵ 🛥️ 🚤 ⛴️ 🛳️ 🚢 ⚓ 🛟 ⛽ 🚧 🚦 🚥 🗺️ 🗿 🗽 🗼 🏰 🏯 🏟️ 🎡 🎢 🎠 ⛲ ⛺ 🌁 🌃 🏙️ 🌄 🌅 🌆 🌇 🌉 ♨️ 🎑 🏞️ 🏖️ 🏝️ 🏜️ 🌋 ⛰️ 🏕️"],
+    ["💡","{% trans 'Objects' %}","⌚ 📱 💻 ⌨️ 🖥️ 🖨️ 🖱️ 🖲️ 🕹️ 🗜️ 💽 💾 💿 📀 📼 📷 📸 📹 🎥 📞 ☎️ 📟 📠 📺 📻 🎙️ 🎚️ 🎛️ 🧭 ⏱️ ⏲️ ⏰ 🕰️ ⌛ ⏳ 📡 🔋 🪫 🔌 💡 🔦 🕯️ 🧯 🛢️ 💸 💵 💴 💶 💷 🪙 💳 💎 ⚖️ 🪜 🧰 🪛 🔧 🔨 ⚒️ 🛠️ ⛏️ 🪚 🔩 ⚙️ 🧱 ⛓️ 🧲 🔫 💣 🧨 🪓 🔪 🗡️ ⚔️ 🛡️ 🚬 ⚰️ 🪦 ⚱️ 🏺 🔮 📿 🧿 🪬 💈 ⚗️ 🔭 🔬 🕳️ 🩹 🩺 💊 💉 🩸 🧬 🦠 🧹 🧺 🧻 🚽 🚿 🛁 🧼 🪥 🪒 🧴"],
+    ["❤️","{% trans 'Symbols' %}","❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❤️‍🔥 ❤️‍🩹 ❣️ 💕 💞 💓 💗 💖 💘 💝 💟 ☮️ ✝️ ☪️ 🕉️ ☸️ ✡️ 🔯 🕎 ☯️ ☦️ 🛐 ⛎ ♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓ 🆔 ⚛️ ☢️ ☣️ 📴 📳 🈶 🈚 🈸 🈺 🈷️ ✴️ 🆚 💮 🉐 ㊙️ ㊗️ 🈴 🈵 🈹 🈲 🅰️ 🅱️ 🆎 🆑 🅾️ 🆘 ❌ ⭕ 🛑 ⛔ 📛 🚫 💯 💢 ♨️ 🚷 🚯 🚳 🚱 🔞 📵 🚭 ❗ ❕ ❓ ❔ ‼️ ⁉️ 🔅 🔆 ⚠️ 🚸 🔱 ⚜️ 🔰 ♻️ ✅ 🈯 💹 ❇️ ✳️ ❎ 🌐 💠 Ⓜ️ 🌀 💤 🏧 🚾 ♿ 🅿️ 🛗 🛂 🛃 🛄 🛅"],
+    ["🎉","{% trans 'Celebrations' %}","🎉 🎊 🎈 🎂 🎁 🎀 🪄 ✨ 🌟 ⭐ 💫 🔥 💥 💯 🥳 🥂 🍾 🏆 🥇 👑 💐 🌹 🌷 🌸 🌺 🌻 🌼 🪷 🪻 🌱 ☘️ 🍀 🎄 🎃 🎗️ 📣 📢 🔔 🎵 🎶 💌 💍 💎 🙏 🤲 🫶 🤍 ✅ ☑️ ✔️ 📅 ⏰ 📍 📞 📲 💬 🛍️ 🛒 💳 💰 🧾 📦 🚚"]
+  ].map(function(c){return {icon:c[0],name:c[1],items:c[2].split(" ")}});
+  function insert(target,text){var start=target.selectionStart||0,end=target.selectionEnd||0;target.value=target.value.slice(0,start)+text+target.value.slice(end);target.focus();target.selectionStart=target.selectionEnd=start+text.length;target.dispatchEvent(new Event("input",{bubbles:true}))}
+  document.addEventListener("click",function(event){
+    var toggle=event.target.closest(".srb-emoji-toggle");
+    if(toggle){var id=toggle.dataset.emojiTarget,panel=document.querySelector('[data-emoji-panel="'+id+'"]');document.querySelectorAll(".srb-emoji-panel.is-open").forEach(function(p){if(p!==panel)p.classList.remove("is-open")});panel.classList.toggle("is-open");if(!panel.dataset.ready)init(panel,id);event.stopPropagation();return}
+    if(!event.target.closest(".srb-emoji-panel"))document.querySelectorAll(".srb-emoji-panel.is-open").forEach(function(p){p.classList.remove("is-open")});
+  });
+  function init(panel,id){panel.dataset.ready="1";var tabs=panel.querySelector(".srb-emoji-tabs"),grid=panel.querySelector(".srb-emoji-grid"),search=panel.querySelector(".srb-emoji-search"),active=0;
+    function draw(){var q=search.value.trim(),items=q?categories.reduce(function(a,c){return a.concat(c.items)},[]):categories[active].items;grid.innerHTML="";items.filter(function(e){return !q||e.indexOf(q)>=0}).forEach(function(e){var b=document.createElement("button");b.type="button";b.className="srb-emoji-item";b.textContent=e;b.onclick=function(){var target=document.getElementById(id);if(target)insert(target,e)};grid.appendChild(b)})}
+    categories.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.className="srb-emoji-tab"+(i===0?" is-active":"");b.textContent=c.icon+" "+c.name;b.onclick=function(){active=i;tabs.querySelectorAll(".srb-emoji-tab").forEach(function(x){x.classList.remove("is-active")});b.classList.add("is-active");search.value="";draw()};tabs.appendChild(b)});search.addEventListener("input",draw);draw()}
+})();
+</script>

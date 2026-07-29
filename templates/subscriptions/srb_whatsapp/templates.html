@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{% block content %}
+<style>
+  .srb-template-list {
+    border: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 55px rgba(49, 31, 99, 0.08);
+  }
+
+  .srb-template-list .card-header {
+    background: linear-gradient(310deg, #7f58d6 0%, #43218f 100%);
+    color: #fff;
+    padding: 18px 24px;
+  }
+
+  .srb-template-list .card-header h3 {
+    color: #fff;
+    font-weight: 900;
+  }
+
+  .srb-template-list .btn-create,
+  .srb-template-list .btn-edit {
+    border-radius: 999px;
+    font-weight: 900;
+  }
+
+  .srb-template-list .btn-create {
+    background: #fff;
+    color: #4a2795;
+  }
+
+  .srb-template-note {
+    border: 1px solid rgba(126, 86, 214, 0.16);
+    border-radius: 14px;
+    background: #fbf8ff;
+    color: #514865;
+    padding: 13px 15px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+  }
+
+  .srb-template-type {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    background: #f2ecfb;
+    color: #5e35b1;
+    font-weight: 900;
+    padding: 7px 11px;
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .srb-template-preview {
+    color: #6b6079;
+    line-height: 1.8;
+    max-width: 620px;
+    white-space: normal;
+  }
+
+  .srb-template-empty {
+    padding: 34px 16px;
+    color: #81758f;
+    text-align: center;
+  }
+
+  .srb-template-list table th {
+    color: #17101f;
+    font-weight: 900;
+  }
+</style>
+
+<div class="row">
+  <div class="col-xl-11 col-lg-12 col-md-12">
+    <div class="card srb-template-list mb-4 {% if LANGUAGE_BIDI %}dir-rtl{% endif %}">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h3 class="mb-0">{% if LANGUAGE_CODE == "ar" %}قوالب واتساب{% else %}WhatsApp Templates{% endif %}</h3>
+        <a class="btn btn-create mb-0" href="{% url 'srb_whatsapp_template_create' %}">
+          {% if LANGUAGE_CODE == "ar" %}إنشاء قالب{% else %}Create Template{% endif %}
+        </a>
+      </div>
+      <div class="card-body p-4">
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }} text-white">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+
+        <div class="srb-template-note">
+          {% if LANGUAGE_CODE == "ar" %}
+            القوالب هنا نصوص جاهزة ينشئها فريق الدعم لاستخدامها في الإرسال اليدوي أو أي متابعة يحتاجها العمل.
+          {% else %}
+            Templates here are ready message texts created by support for manual sending or any workflow follow-up.
+          {% endif %}
+        </div>
+
+        <div class="table-responsive">
+          <table class="table align-items-center mb-0">
+            <thead>
+              <tr>
+                <th>{% if LANGUAGE_CODE == "ar" %}اسم القالب{% else %}Template name{% endif %}</th>
+                <th>{% if LANGUAGE_CODE == "ar" %}نوع الإشعار{% else %}Notification type{% endif %}</th>
+                <th>{% if LANGUAGE_CODE == "ar" %}محتوى الرسالة{% else %}Message content{% endif %}</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for template in templates %}
+              <tr>
+                <td class="font-weight-bold">{{ template.name }}</td>
+                <td><span class="srb-template-type">{{ template.display_notification_type }}</span></td>
+                <td>
+                  <div class="srb-template-preview">{{ template.body|truncatechars:140 }}</div>
+                </td>
+                <td class="text-end">
+                  <a class="btn btn-sm btn-light btn-edit mb-0" href="{% url 'srb_whatsapp_template_edit' template.id %}">
+                    {% if LANGUAGE_CODE == "ar" %}تعديل{% else %}Edit{% endif %}
+                  </a>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="4" class="srb-template-empty">
+                  {% if LANGUAGE_CODE == "ar" %}لا توجد قوالب حتى الآن.{% else %}No templates yet.{% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+
+{% block content %}
+<style>
+  .seg-page{max-width:1180px;margin:0 auto}.seg-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}.seg-head h2{margin:0;font-weight:900;color:#17101f}.seg-grid{display:grid;grid-template-columns:320px 1fr;gap:16px}.seg-card{border:1px solid #eeeaf7;border-radius:8px;background:#fff;box-shadow:0 14px 34px rgba(24,16,52,.07)}.seg-list{padding:12px}.seg-item{display:block;padding:14px;border-radius:8px;color:#17101f;text-decoration:none;border:1px solid transparent}.seg-item:hover,.seg-item.active{background:#f7f4ff;border-color:#d9cef7;color:#17101f}.seg-item strong{display:flex;justify-content:space-between;font-weight:900}.seg-item p{margin:6px 0 0;color:#6b6478;font-size:12px;font-weight:800}.seg-table{padding:14px}.seg-actions .btn{border-radius:999px;font-weight:900}@media(max-width:850px){.seg-grid{grid-template-columns:1fr}.seg-head{display:block}.seg-actions{margin-top:10px}}
+</style>
+<section class="seg-page {% if LANGUAGE_BIDI %}dir-rtl{% endif %}">
+  <div class="seg-head">
+    <div>
+      <h2>{% if LANGUAGE_CODE == "ar" %}شرائح العملاء{% else %}Customer Segments{% endif %}</h2>
+      <p class="text-muted mb-0">{% if LANGUAGE_CODE == "ar" %}اختر شريحة، راجع العملاء، ثم أرسل حملة مباشرة.{% else %}Pick a segment, review customers, then send a campaign.{% endif %}</p>
+    </div>
+    <div class="seg-actions">
+      <a class="btn bg-gradient-primary mb-0" href="{% url 'whatsapp_app:campaign_create' %}?segment={{ selected_segment }}">{% if LANGUAGE_CODE == "ar" %}إرسال حملة{% else %}Send Campaign{% endif %}</a>
+    </div>
+  </div>
+  <div class="seg-grid">
+    <aside class="seg-card seg-list">
+      {% for segment in segments %}
+        <a class="seg-item {% if selected_segment == segment.key %}active{% endif %}" href="?segment={{ segment.key }}">
+          <strong><span>{% if LANGUAGE_CODE == "ar" %}{{ segment.label_ar }}{% else %}{{ segment.label_en }}{% endif %}</span><span>{{ segment.count }}</span></strong>
+          <p>{% if LANGUAGE_CODE == "ar" %}{{ segment.description_ar }}{% else %}{{ segment.description_en }}{% endif %}</p>
+        </a>
+      {% endfor %}
+    </aside>
+    <main class="seg-card seg-table">
+      <div class="table-responsive">
+        <table class="table align-items-center">
+          <thead><tr><th>{% if LANGUAGE_CODE == "ar" %}العميل{% else %}Customer{% endif %}</th><th>{% if LANGUAGE_CODE == "ar" %}الجوال{% else %}Phone{% endif %}</th><th>{% if LANGUAGE_CODE == "ar" %}آخر زيارة{% else %}Last Visit{% endif %}</th><th>{% if LANGUAGE_CODE == "ar" %}الزيارات{% else %}Visits{% endif %}</th></tr></thead>
+          <tbody>
+            {% for customer in customers %}
+              <tr>
+                <td><a href="{% url 'customer_profile' customer.id %}">{{ customer.name|default:"-" }}</a></td>
+                <td>{{ customer.phone }}</td>
+                <td>{% if customer.last_completed_visit %}{{ customer.last_completed_visit|date:"Y-m-d" }}{% else %}-{% endif %}</td>
+                <td>{{ customer.completed_visits|default:0 }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4" class="text-center text-muted">{% if LANGUAGE_CODE == "ar" %}لا يوجد عملاء في هذه الشريحة.{% else %}No customers in this segment.{% endif %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</section>
+{% endblock %}

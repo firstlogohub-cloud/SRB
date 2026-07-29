@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+
+{% block content %}
+<style>
+  .crm-page { max-width: 1180px; margin: 0 auto; }
+  .crm-hero { display:flex; justify-content:space-between; gap:16px; align-items:center; padding:22px; border-radius:8px; color:#fff; background:linear-gradient(90deg,#442686,#7958c0); box-shadow:0 16px 36px rgba(68,38,134,.18); }
+  .crm-hero h2 { margin:0; color:#fff; font-weight:900; }
+  .crm-hero p { margin:6px 0 0; color:rgba(255,255,255,.9); font-weight:800; }
+  .crm-actions { display:flex; flex-wrap:wrap; gap:8px; }
+  .crm-actions .btn { border-radius:999px; font-weight:900; }
+  .crm-stats { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:14px; margin:18px 0; }
+  .crm-card { border:1px solid #eeeaf7; border-radius:8px; background:#fff; box-shadow:0 14px 34px rgba(24,16,52,.07); }
+  .crm-stat { padding:18px; }
+  .crm-stat span { color:#6b6478; font-size:12px; font-weight:900; }
+  .crm-stat strong { display:block; margin-top:8px; color:#17101f; font-size:28px; font-weight:900; }
+  .crm-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .crm-card h3 { margin:0; padding:16px 18px; border-bottom:1px solid #eeeaf7; color:#17101f; font-size:17px; font-weight:900; }
+  .crm-list { padding:12px 18px 18px; }
+  .crm-row { display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px solid #f0edf7; }
+  .crm-row:last-child { border-bottom:0; }
+  .crm-row strong { color:#17101f; }
+  .crm-muted { color:#6b6478; font-size:12px; font-weight:800; }
+  @media(max-width:900px){ .crm-stats,.crm-grid{grid-template-columns:1fr 1fr;} }
+  @media(max-width:620px){ .crm-hero{display:block}.crm-actions{margin-top:12px}.crm-stats,.crm-grid{grid-template-columns:1fr;} }
+</style>
+
+<section class="crm-page {% if LANGUAGE_BIDI %}dir-rtl{% endif %}">
+  <div class="crm-hero">
+    <div>
+      <h2>{% if LANGUAGE_CODE == "ar" %}لوحة عملاء CRM{% else %}CRM Dashboard{% endif %}</h2>
+      <p>{% if LANGUAGE_CODE == "ar" %}ملخص العملاء والشرائح والحملات داخل واتساب CRM.{% else %}Customers, segments, and WhatsApp campaigns in one place.{% endif %}</p>
+    </div>
+    <div class="crm-actions">
+      <a class="btn btn-light" href="{% url 'whatsapp_app:crm_segments' %}">{% if LANGUAGE_CODE == "ar" %}الشرائح{% else %}Segments{% endif %}</a>
+      <a class="btn btn-light" href="{% url 'whatsapp_app:campaign_create' %}">{% if LANGUAGE_CODE == "ar" %}حملة جديدة{% else %}New Campaign{% endif %}</a>
+      <a class="btn btn-light" href="{% url 'whatsapp_app:crm_settings' %}">{% if LANGUAGE_CODE == "ar" %}الإعدادات{% else %}Settings{% endif %}</a>
+    </div>
+  </div>
+
+  <div class="crm-stats">
+    <div class="crm-card crm-stat"><span>{% if LANGUAGE_CODE == "ar" %}كل العملاء{% else %}Total Customers{% endif %}</span><strong>{{ segment_counts.all|default:0 }}</strong></div>
+    <div class="crm-card crm-stat"><span>{% if LANGUAGE_CODE == "ar" %}نشط{% else %}Active{% endif %}</span><strong>{{ segment_counts.active_30|default:0 }}</strong></div>
+    <div class="crm-card crm-stat"><span>{% if LANGUAGE_CODE == "ar" %}غير نشط{% else %}Inactive{% endif %}</span><strong>{{ segment_counts.inactive_30|default:0 }}</strong></div>
+    <div class="crm-card crm-stat"><span>{% if LANGUAGE_CODE == "ar" %}VIP{% else %}VIP{% endif %}</span><strong>{{ segment_counts.vip|default:0 }}</strong></div>
+    <div class="crm-card crm-stat"><span>{% if LANGUAGE_CODE == "ar" %}أعلى صرف{% else %}High spenders{% endif %}</span><strong>{{ segment_counts.high_spenders|default:0 }}</strong></div>
+    <div class="crm-card crm-stat"><span>{% if LANGUAGE_CODE == "ar" %}متابعة{% else %}Follow-up{% endif %}</span><strong>{{ segment_counts.follow_up|default:0 }}</strong></div>
+  </div>
+
+  <div class="crm-grid">
+    <div class="crm-card">
+      <h3>{% if LANGUAGE_CODE == "ar" %}أفضل العملاء{% else %}Top Customers{% endif %}</h3>
+      <div class="crm-list">
+        {% for customer in stats.top_customers %}
+          <div class="crm-row">
+            <div><strong>{{ customer.name|default:"-" }}</strong><div class="crm-muted">{{ customer.phone }}</div></div>
+            <div><strong>{{ customer.total_spend|default:0|floatformat:"2" }}</strong><div class="crm-muted">SAR</div></div>
+          </div>
+        {% empty %}
+          <div class="crm-muted">{% if LANGUAGE_CODE == "ar" %}لا توجد بيانات بعد.{% else %}No data yet.{% endif %}</div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="crm-card">
+      <h3>{% if LANGUAGE_CODE == "ar" %}آخر النشاطات{% else %}Recent Activity{% endif %}</h3>
+      <div class="crm-list">
+        {% for order in stats.recent_activity %}
+          <div class="crm-row">
+            <div><strong>{{ order.customer.name|default:"-" }}</strong><div class="crm-muted">{{ order.date_created|date:"Y-m-d H:i" }}</div></div>
+            <div><strong>{{ order.total|floatformat:"2" }}</strong><div class="crm-muted">SAR</div></div>
+          </div>
+        {% empty %}
+          <div class="crm-muted">{% if LANGUAGE_CODE == "ar" %}لا توجد نشاطات حديثة.{% else %}No recent activity.{% endif %}</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -19,7 +19,7 @@ def send_whatsapp_message_task(tenant_schema_name: str, message_log_id: int):
 
         if config is None or not config.is_active:
             message_log.status = WhatsAppBusinessMessageLog.STATUS_FAILED
-            message_log.error_message = "WhatsApp Cloud API configuration missing or inactive."
+            message_log.error_message = "WhatsApp configuration missing or inactive."
             message_log.save(update_fields=["status", "error_message"])
             return
 

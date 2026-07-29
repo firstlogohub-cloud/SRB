@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% load i18n %}{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% block content %}{% include "subscriptions/srb_whatsapp/_styles.html" %}
+<section class="srb-wa-page" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}"><div class="srb-wa-shell">
+  <header class="srb-wa-hero"><div><h1>{% trans "Send manual message" %}</h1><p>{% trans "Send to one salon, selected salons, or all salons." %}</p></div><a class="srb-wa-btn light" href="{% url 'srb_whatsapp_campaigns' %}">{% trans "Message logs" %}</a></header>
+  <form class="srb-wa-card" method="post" id="campaignForm" novalidate>{% csrf_token %}
+    <div class="srb-wa-form-grid">
+      <div class="srb-wa-field">{{ form.name.label_tag }}{{ form.name }}{{ form.name.errors }}</div>
+      <div class="srb-wa-field">{{ form.message_type.label_tag }}{{ form.message_type }}{{ form.message_type.errors }}</div>
+      <div class="srb-wa-field full">{{ form.template.label_tag }}{{ form.template }}{{ form.template.errors }}<small>{% trans "Only manual-message templates are shown." %}</small></div>
+      <div class="srb-wa-field full">
+        <label>{% trans "Choose salons" %}</label>
+        <div class="srb-wa-picker"><div class="srb-wa-picker-head"><div class="srb-wa-toolbar">
+          <input class="form-control grow" id="salonSearch" type="search" placeholder="{% trans 'Search by salon name or phone' %}">
+          <button class="srb-wa-btn soft" type="button" id="selectAll">{% trans "Select all salons" %}</button>
+          <button class="srb-wa-btn soft" type="button" id="clearSelection">{% trans "Clear selection" %}</button>
+          <span class="srb-wa-badge"><b id="selectedCount">0</b>&nbsp;{% trans "selected" %}</span>
+        </div></div><div id="salonResults" class="srb-wa-picker-list"></div></div>
+        {{ form.salon_ids }}{{ form.all_salons }}{{ form.salon_ids.errors }}<div class="srb-wa-error" id="salonError" hidden></div>
+      </div>
+      <div class="srb-wa-field full"><label>{{ form.message_body.label }}</label>
+        <div class="srb-wa-editor"><div class="srb-wa-editor-toolbar">
+          {% include "subscriptions/srb_whatsapp/_emoji_picker.html" with target_id="id_message_body" %}
+          <div class="srb-wa-vars">{% for key,label in available_variables.items %}<button type="button" class="srb-wa-var" data-variable="{{ key }}" data-target="id_message_body">{ {{ key }} } — {{ label }}</button>{% endfor %}</div>
+        </div>{{ form.message_body }}<div class="srb-wa-editor-foot"><span><b id="characterCount">0</b> {% trans "characters" %}</span><span>{% trans "All variables are validated before sending." %}</span></div></div>
+        {{ form.message_body.errors }}<div class="srb-wa-error" id="messageError" hidden></div>
+      </div>
+      <div class="srb-wa-field full"><label>{% trans "Message preview" %}</label><div class="srb-wa-preview" id="previewText"></div><div class="mt-2">{% trans "Recipients" %}: <b id="previewCount">0</b></div></div>
+    </div>
+    <button class="srb-wa-btn primary mt-4" id="sendButton" type="submit">{% trans "Confirm and send message" %}</button>
+  </form>
+</div></section>
+{{ template_body_map|json_script:"manual-template-bodies" }}
+{% include "subscriptions/srb_whatsapp/_emoji_picker_script.html" %}
+<script>
+(function(){
+  var selected=new Map(),search=document.getElementById("salonSearch"),results=document.getElementById("salonResults"),ids=document.getElementById("id_salon_ids"),all=document.getElementById("id_all_salons"),body=document.getElementById("id_message_body"),total=0,templateBodies=JSON.parse(document.getElementById("manual-template-bodies").textContent);
+  function sync(){ids.value=Array.from(selected.keys()).join(",");var n=all.value==="1"?total:selected.size;document.getElementById("selectedCount").textContent=n;document.getElementById("previewCount").textContent=n;document.getElementById("previewText").textContent=body.value||"{% trans 'Your message preview will appear here.' %}";document.getElementById("characterCount").textContent=body.value.length;results.querySelectorAll(".srb-wa-salon").forEach(function(c){c.classList.toggle("is-selected",all.value==="1"||selected.has(Number(c.dataset.id)))})}
+  function load(){fetch("{% url 'srb_whatsapp_salon_search' %}?q="+encodeURIComponent(search.value)).then(function(r){return r.json()}).then(function(data){total=data.total_count;results.innerHTML="";data.results.forEach(function(s){var b=document.createElement("button");b.type="button";b.className="srb-wa-salon";b.dataset.id=s.id;b.innerHTML='<i class="srb-wa-salon-check"></i><span class="srb-wa-salon-copy"><strong></strong><span></span></span>';b.querySelector("strong").textContent=s.name;b.querySelector(".srb-wa-salon-copy span").textContent=s.phone||"{% trans 'No valid phone number' %}";b.onclick=function(){all.value="";selected.has(s.id)?selected.delete(s.id):selected.set(s.id,s);sync()};results.appendChild(b)});sync()})}
+  var timer;search.addEventListener("input",function(){clearTimeout(timer);timer=setTimeout(load,250)});
+  document.getElementById("selectAll").onclick=function(){all.value="1";selected.clear();sync()};
+  document.getElementById("clearSelection").onclick=function(){all.value="";selected.clear();sync()};
+  document.getElementById("id_template").addEventListener("change",function(){if(this.value&&templateBodies[this.value]!==undefined){body.value=templateBodies[this.value];body.dispatchEvent(new Event("input",{bubbles:true}))}});
+  body.addEventListener("input",sync);
+  document.querySelectorAll(".srb-wa-var").forEach(function(b){b.onclick=function(){var token="{"+b.dataset.variable+"}",start=body.selectionStart||0,end=body.selectionEnd||0;body.value=body.value.slice(0,start)+token+body.value.slice(end);body.focus();body.selectionStart=body.selectionEnd=start+token.length;sync()}});
+  document.getElementById("campaignForm").addEventListener("submit",function(e){var salonError=document.getElementById("salonError"),messageError=document.getElementById("messageError"),invalid=false;salonError.hidden=messageError.hidden=true;if(!all.value&&!selected.size){salonError.textContent="{% trans 'Select at least one salon.' %}";salonError.hidden=false;invalid=true}if(!body.value.trim()){messageError.textContent="{% trans 'Please enter the message content.' %}";messageError.hidden=false;invalid=true}if(invalid){e.preventDefault();return}var button=document.getElementById("sendButton");button.disabled=true;button.textContent="{% trans 'Preparing messages...' %}"});
+  load();sync();
+})();
+</script>{% endblock %}

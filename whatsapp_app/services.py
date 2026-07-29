@@ -22,16 +22,67 @@ def build_headers(config: WhatsAppBusinessConfig):
     }
 
 
+def template_name_and_language(template):
+    if hasattr(template, "name"):
+        return template.name, template.language
+    return str(template), getattr(settings, "WHATSAPP_OTP_TEMPLATE_LANGUAGE", "ar")
+
+
+def normalize_meta_whatsapp_phone(phone):
+    return "".join(ch for ch in str(phone or "") if ch.isdigit())
+
+
+def normalize_cartat_whatsapp_phone(phone):
+    digits = normalize_meta_whatsapp_phone(phone)
+    default_country_code = getattr(settings, "WHATSAPP_OTP_DEFAULT_COUNTRY_CODE", "966").lstrip("+")
+    if digits.startswith("00"):
+        digits = digits[2:]
+    if digits.startswith("0") and default_country_code:
+        digits = default_country_code + digits[1:]
+    elif len(digits) == 9 and default_country_code:
+        digits = default_country_code + digits
+    return digits
+
+
+def send_cartat_message(config: WhatsAppBusinessConfig, to_phone: str, message_text: str):
+    access_token = getattr(config, "cartat_access_token", "")
+    endpoint = getattr(config, "cartat_text_endpoint", "") or "https://api.cartat.net/message/text"
+    if not access_token:
+        raise WhatsAppCloudAPIError("Cartat access token is missing.")
+
+    payload = {
+        "number": normalize_cartat_whatsapp_phone(to_phone),
+        "message": message_text,
+    }
+    headers = {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {access_token}",
+    }
+    response = requests.post(endpoint, json=payload, headers=headers, timeout=20)
+    try:
+        data = response.json()
+    except ValueError:
+        data = {}
+
+    if response.status_code >= 400 or data.get("status") == "fail":
+        raise WhatsAppCloudAPIError(data.get("message") or f"Cartat WhatsApp API error: {response.status_code} {response.text}")
+
+    return {"messages": [{"id": data.get("id", "")}]}
+
+
 def send_template_message(config: WhatsAppBusinessConfig, to_phone: str, template: WhatsAppBusinessTemplate, variables: list):
     """
     Send a template message via WhatsApp Cloud API.
     variables: list of strings matching {{1}}, {{2}}, ...
     """
-    base_url = getattr(settings, "WHATSAPP_API_BASE_URL", "https://graph.facebook.com/v22.0")
-    # url = f"{base_url}/{config.phone_number_id}/messages"
+    if getattr(config, "provider", WhatsAppBusinessConfig.PROVIDER_META) == WhatsAppBusinessConfig.PROVIDER_CARTAT:
+        message_text = variables[0] if variables else ""
+        return send_cartat_message(config, to_phone, message_text)
 
-    #test
-    url = f"{base_url}/912190148649763/messages"
+    base_url = getattr(settings, "WHATSAPP_API_BASE_URL", "https://graph.facebook.com/v22.0")
+    url = f"{base_url}/{config.phone_number_id}/messages"
+    template_name, template_language = template_name_and_language(template)
 
     components = []
     if variables:
@@ -40,37 +91,16 @@ def send_template_message(config: WhatsAppBusinessConfig, to_phone: str, templat
             "parameters": [{"type": "text", "text": v} for v in variables],
         })
 
-    # payload = {
-    #     "messaging_product": "whatsapp",
-    #     "to": to_phone,
-    #     "type": "template",
-    #     "template": {
-    #         "name": template.name,
-    #         "language": {"code": template.language},
-    #         "components": components,
-    #     },
-    # }
-
-# test
     payload = {
         "messaging_product": "whatsapp",
-        "to": "966559039573",
+        "to": normalize_meta_whatsapp_phone(to_phone),
         "type": "template",
         "template": {
-            "name": "jaspers_market_plain_text_v1",
-            "language": {"code": "en_US"},
-            "components": [
-            {
-                "type": "body",
-                "parameters": [
-                    {"type": "text", "text": "test message"}
-                ]
-            }
-        ]
+            "name": template_name,
+            "language": {"code": template_language},
+            "components": components,
         },
     }
-
-
 
     response = requests.post(url, json=payload, headers=build_headers(config), timeout=10)
     if response.status_code >= 400:

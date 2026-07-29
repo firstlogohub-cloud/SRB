@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "subscriptions/srb_whatsapp/_styles.html" %}
+<section class="srb-wa-page" dir="rtl">
+  <div class="srb-wa-shell">
+    <header class="srb-wa-hero">
+      <div><h1>تصنيفات قوالب واتساب SRB</h1><p>إدارة التصنيفات من لوحة التحكم دون تعديل الكود.</p></div>
+      <a class="btn btn-light" href="{% url 'srb_whatsapp_templates' %}">العودة إلى القوالب</a>
+    </header>
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <form method="post" class="srb-wa-card">
+          {% csrf_token %}
+          <h5>{% if editing %}تعديل التصنيف{% else %}إضافة تصنيف{% endif %}</h5>
+          {% for field in form %}
+          <div class="srb-wa-field"><label>{{ field.label }}</label>{{ field }}
+            {% for error in field.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
+          </div>
+          {% endfor %}
+          <button class="btn bg-gradient-primary w-100" type="submit">حفظ التصنيف</button>
+        </form>
+      </div>
+      <div class="col-lg-7">
+        <div class="srb-wa-card"><div class="table-responsive">
+          <table class="srb-wa-table">
+            <thead><tr><th>الاسم</th><th>المعرّف</th><th>الترتيب</th><th>الحالة</th><th></th></tr></thead>
+            <tbody>
+            {% for item in categories %}
+              <tr><td><strong>{{ item.name }}</strong></td><td dir="ltr">{{ item.slug }}</td><td>{{ item.sort_order }}</td>
+                <td>{{ item.is_active|yesno:"مفعّل,متوقف" }}</td>
+                <td><a class="btn btn-sm btn-light" href="?edit={{ item.id }}">تعديل</a>
+                  <form method="post" action="{% url 'srb_whatsapp_template_category_toggle' item.id %}" class="d-inline">
+                    {% csrf_token %}<button class="btn btn-sm btn-outline-primary" type="submit">{% if item.is_active %}إيقاف{% else %}تفعيل{% endif %}</button>
+                  </form>
+                </td>
+              </tr>
+            {% empty %}<tr><td colspan="5" class="srb-wa-empty">لا توجد تصنيفات</td></tr>{% endfor %}
+            </tbody>
+          </table>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

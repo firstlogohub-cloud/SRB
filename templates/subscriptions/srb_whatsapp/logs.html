@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% block content %}
+<div class="row">
+  <div class="col-12">
+    <div class="card mb-4 {% if LANGUAGE_BIDI %}dir-rtl{% endif %}">
+      <div class="card-header pb-0 d-flex justify-content-between align-items-center">
+        <div>
+          <h3 class="mb-0">{% trans "SRB WhatsApp Logs" %}</h3>
+          {% if show_recent %}
+            <small class="text-success">{% trans "Showing only the results of the latest send operation." %}</small>
+          {% endif %}
+        </div>
+        <div class="d-flex gap-2">
+          {% if show_recent %}
+            <a class="btn btn-sm btn-light" href="{% url 'srb_whatsapp_logs' %}">{% trans "All Messages" %}</a>
+          {% endif %}
+          <a class="btn btn-sm bg-gradient-primary" href="{% url 'srb_whatsapp_send' %}">{% trans "Send Message" %}</a>
+        </div>
+      </div>
+      <div class="card-body px-3 pt-3 pb-2">
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }} text-white">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+        <div class="table-responsive">
+          <table class="table align-items-center mb-0">
+            <thead>
+              <tr>
+                <th>{% trans "salon" %}</th>
+                <th>{% trans "branch" %}</th>
+                <th>{% trans "phone" %}</th>
+                <th>{% trans "status" %}</th>
+                <th>{% trans "Message" %}</th>
+                <th>{% trans "Error" %}</th>
+                <th>{% trans "created at" %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for log in logs %}
+                <tr>
+                  <td>{{ log.salon.name }}</td>
+                  <td>{{ log.branch_name }}</td>
+                  <td>{{ log.to_phone }}</td>
+                  <td>
+                    {% if log.status == "SENT" %}
+                      <span class="badge bg-success">{{ log.status }}</span>
+                    {% elif log.status == "FAILED" %}
+                      <span class="badge bg-danger">{{ log.status }}</span>
+                    {% elif log.status == "SKIPPED" %}
+                      <span class="badge bg-warning">{{ log.status }}</span>
+                    {% else %}
+                      <span class="badge bg-info">{{ log.status }}</span>
+                    {% endif %}
+                  </td>
+                  <td style="min-width: 260px;">{{ log.message_body|truncatechars:120 }}</td>
+                  <td>{{ log.short_error }}</td>
+                  <td>{{ log.created_at }}</td>
+                </tr>
+              {% empty %}
+                <tr>
+                  <td colspan="7" class="text-center">{% trans "No data" %}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

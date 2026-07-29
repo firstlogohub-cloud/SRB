@@ -1,0 +1,794 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{% block content %}
+<style>
+  .srb-template-shell {
+    max-width: 1480px;
+    margin: 0 auto;
+  }
+
+  .srb-template-card {
+    border: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 22px 60px rgba(49, 31, 99, 0.08);
+  }
+
+  .srb-template-card .card-header {
+    background: linear-gradient(310deg, #7f58d6 0%, #43218f 100%);
+    color: #fff;
+    padding: 18px 24px;
+  }
+
+  .srb-template-card .card-header h3 {
+    color: #fff;
+    font-weight: 900;
+    line-height: 1.4;
+  }
+
+  .srb-template-back {
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    color: #4a2795;
+    font-weight: 800;
+    padding: 9px 18px;
+  }
+
+  .srb-template-body {
+    background:
+      linear-gradient(180deg, rgba(249, 246, 255, 0.78) 0%, rgba(255, 255, 255, 1) 100%);
+  }
+
+  .srb-template-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border: 1px solid rgba(126, 86, 214, 0.14);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.82);
+    padding: 14px 16px;
+    margin-bottom: 22px;
+  }
+
+  .srb-template-intro strong {
+    display: block;
+    color: #20172f;
+    font-weight: 900;
+    margin-bottom: 3px;
+  }
+
+  .srb-template-intro span {
+    color: #6f647d;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .srb-template-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    background: #eefaf3;
+    color: #178a4a;
+    font-weight: 900;
+    padding: 8px 12px;
+    white-space: nowrap;
+  }
+
+  .srb-editor-panel,
+  .srb-preview-panel {
+    border: 1px solid rgba(126, 86, 214, 0.12);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 18px;
+    height: 100%;
+  }
+
+  .srb-template-field {
+    margin-bottom: 18px;
+  }
+
+  .srb-template-field label,
+  .srb-panel-title {
+    color: #17101f;
+    font-weight: 900;
+    margin-bottom: 9px;
+  }
+
+  .srb-template-field .form-control {
+    border: 0;
+    border-radius: 999px;
+    min-height: 50px;
+    background: #fff;
+    color: #21172c;
+    box-shadow: inset 0 0 0 1px rgba(126, 86, 214, 0.15);
+    transition: box-shadow 0.18s ease, transform 0.18s ease;
+  }
+
+  .srb-template-field .form-control:focus {
+    box-shadow: inset 0 0 0 2px rgba(94, 53, 177, 0.36), 0 12px 28px rgba(94, 53, 177, 0.08);
+  }
+
+  .srb-message-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: 1px solid rgba(126, 86, 214, 0.12);
+    border-radius: 16px 16px 0 0;
+    background: #fbf9ff;
+    padding: 10px 12px;
+    position: relative;
+  }
+
+  .srb-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .srb-emoji-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 36px;
+    border: 1px solid rgba(126, 86, 214, 0.18);
+    border-radius: 999px;
+    background: #fff;
+    color: #4a2795;
+    font-size: 13px;
+    font-weight: 900;
+    padding: 8px 13px;
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+
+  .srb-emoji-toggle:hover,
+  .srb-emoji-toggle:focus,
+  .srb-emoji-toggle.is-open {
+    border-color: rgba(94, 53, 177, 0.34);
+    box-shadow: 0 10px 22px rgba(94, 53, 177, 0.12);
+    transform: translateY(-1px);
+    outline: none;
+  }
+
+  .srb-emoji-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    inset-inline-end: 12px;
+    z-index: 30;
+    width: min(390px, calc(100vw - 56px));
+    border: 1px solid rgba(126, 86, 214, 0.18);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 24px 55px rgba(49, 31, 99, 0.18);
+    padding: 12px;
+    display: none;
+  }
+
+  .srb-emoji-menu.is-open {
+    display: block;
+  }
+
+  .srb-emoji-search {
+    border: 0;
+    border-radius: 999px;
+    width: 100%;
+    min-height: 40px;
+    background: #fbf9ff;
+    color: #21172c;
+    padding: 0 14px;
+    box-shadow: inset 0 0 0 1px rgba(126, 86, 214, 0.14);
+    margin-bottom: 10px;
+  }
+
+  .srb-emoji-search:focus {
+    outline: none;
+    box-shadow: inset 0 0 0 2px rgba(94, 53, 177, 0.34);
+  }
+
+  .srb-emoji-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+  }
+
+  .srb-emoji-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(126, 86, 214, 0.15);
+    border-radius: 999px;
+    background: #fff;
+    color: #5e35b1;
+    min-width: 38px;
+    height: 34px;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .srb-emoji-tab.is-active {
+    background: #f2ecfb;
+    border-color: rgba(94, 53, 177, 0.34);
+    box-shadow: inset 0 0 0 1px rgba(94, 53, 177, 0.12);
+  }
+
+  .srb-emoji-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 250px;
+    overflow-y: auto;
+    padding: 4px;
+  }
+
+  .srb-emoji-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .srb-emoji-btn:hover,
+  .srb-emoji-btn:focus {
+    background: #f2ecfb;
+    outline: none;
+  }
+
+  .srb-emoji-empty {
+    grid-column: 1 / -1;
+    color: #81758f;
+    padding: 22px 10px;
+    text-align: center;
+    font-size: 13px;
+  }
+
+  .srb-char-count {
+    color: #7a7088;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .srb-template-field textarea.form-control {
+    border-radius: 0 0 16px 16px;
+    min-height: 260px;
+    resize: vertical;
+    line-height: 1.9;
+    padding: 16px;
+    box-shadow: inset 0 -1px 0 1px rgba(126, 86, 214, 0.15);
+  }
+
+  .srb-template-hint {
+    display: block;
+    color: #81758f;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 8px;
+  }
+
+  .srb-preview-panel {
+    background: linear-gradient(180deg, #ffffff 0%, #fbf9ff 100%);
+  }
+
+  .srb-preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .srb-preview-type {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    background: #f2ecfb;
+    color: #5e35b1;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 7px 11px;
+    max-width: 190px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .srb-phone-preview {
+    border: 1px solid rgba(126, 86, 214, 0.14);
+    border-radius: 24px;
+    background: #f7f3fb;
+    padding: 14px;
+    min-height: 330px;
+  }
+
+  .srb-phone-top {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border-radius: 16px;
+    background: #fff;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+  }
+
+  .srb-phone-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(310deg, #7f58d6 0%, #43218f 100%);
+    color: #fff;
+    font-weight: 900;
+  }
+
+  .srb-phone-name {
+    color: #21172c;
+    font-weight: 900;
+    font-size: 13px;
+  }
+
+  .srb-phone-status {
+    color: #81758f;
+    font-size: 11px;
+  }
+
+  .srb-message-bubble {
+    width: min(100%, 92%);
+    margin-inline-start: auto;
+    border-radius: 18px 18px 5px 18px;
+    background: #fff;
+    color: #21172c;
+    padding: 14px 15px;
+    box-shadow: 0 12px 26px rgba(49, 31, 99, 0.08);
+    min-height: 116px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .srb-preview-empty {
+    color: #9a90a6;
+  }
+
+  .srb-template-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .srb-template-actions .btn {
+    border-radius: 999px;
+    font-weight: 900;
+    min-width: 116px;
+  }
+
+  .srb-template-errors {
+    border-radius: 14px;
+    background: #fff2f4;
+    color: #d7193f;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 992px) {
+    .srb-preview-panel {
+      margin-top: 18px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .srb-template-card .card-header,
+    .srb-template-intro,
+    .srb-message-toolbar {
+      align-items: flex-start !important;
+      flex-direction: column;
+    }
+
+    .srb-template-actions {
+      flex-direction: column-reverse;
+    }
+
+    .srb-template-actions .btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<div class="srb-template-shell">
+  <div class="card srb-template-card mb-4 {% if LANGUAGE_BIDI %}dir-rtl{% endif %}">
+    <div class="card-header d-flex align-items-center justify-content-between">
+      <h3 class="mb-0">
+        {% if template %}
+          {% if LANGUAGE_CODE == "ar" %}تعديل قالب رسائل{% else %}Edit Message Template{% endif %}
+        {% else %}
+          {% if LANGUAGE_CODE == "ar" %}إنشاء قالب رسائل{% else %}Create Message Template{% endif %}
+        {% endif %}
+      </h3>
+      <a class="btn srb-template-back mb-0" href="{% url 'srb_whatsapp_templates' %}">
+        {% if LANGUAGE_CODE == "ar" %}القوالب{% else %}Templates{% endif %}
+      </a>
+    </div>
+
+    <div class="card-body p-4 srb-template-body">
+      <div class="srb-template-intro">
+        <div>
+          <strong>{% if LANGUAGE_CODE == "ar" %}قالب حر لفريق الدعم{% else %}Free Support Template{% endif %}</strong>
+          <span>
+            {% if LANGUAGE_CODE == "ar" %}
+              اكتب الرسالة بالشكل النهائي الذي سيظهر للعميل، مع إمكانية إضافة إيموجي داخل النص.
+            {% else %}
+              Write the final message as the customer will see it, with optional emoji inside the text.
+            {% endif %}
+          </span>
+        </div>
+        <span class="srb-template-pill">{% if LANGUAGE_CODE == "ar" %}بدون اختيارات إجبارية{% else %}No forced choices{% endif %}</span>
+      </div>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+          <div class="srb-template-errors">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="row">
+          <div class="col-xl-8 col-lg-7 col-md-12">
+            <div class="srb-editor-panel">
+              <div class="row">
+                <div class="col-lg-6 col-md-12 srb-template-field">
+                  <label class="form-label" for="{{ form.name.id_for_label }}">
+                    {% if LANGUAGE_CODE == "ar" %}اسم القالب{% else %}Template name{% endif %}
+                  </label>
+                  {{ form.name }}
+                  {% for error in form.name.errors %}
+                    <small class="text-danger d-block mt-2">{{ error }}</small>
+                  {% endfor %}
+                </div>
+
+                <div class="col-lg-6 col-md-12 srb-template-field">
+                  <label class="form-label" for="{{ form.notification_type.id_for_label }}">
+                    {% if LANGUAGE_CODE == "ar" %}نوع الإشعار{% else %}Notification type{% endif %}
+                  </label>
+                  {{ form.notification_type }}
+                  <span class="srb-template-hint">
+                    {% if LANGUAGE_CODE == "ar" %}
+                      مثال: متابعة عميل، عرض تسويقي، تنبيه دعم، تجديد اشتراك.
+                    {% else %}
+                      Example: customer follow-up, marketing offer, support alert, renewal.
+                    {% endif %}
+                  </span>
+                  {% for error in form.notification_type.errors %}
+                    <small class="text-danger d-block mt-2">{{ error }}</small>
+                  {% endfor %}
+                </div>
+
+                <div class="col-12 srb-template-field mb-0">
+                  <label class="form-label" for="{{ form.body.id_for_label }}">
+                    {% if LANGUAGE_CODE == "ar" %}محتوى الرسالة{% else %}Message content{% endif %}
+                  </label>
+                  <div class="srb-message-toolbar">
+                    <div class="srb-toolbar-left">
+                      <button class="srb-emoji-toggle" type="button" id="emojiMenuToggle" aria-expanded="false" aria-controls="emojiMenu">
+                        <span>😊</span>
+                        <span>{% if LANGUAGE_CODE == "ar" %}إيموجي{% else %}Emoji{% endif %}</span>
+                      </button>
+                      <div class="srb-emoji-menu" id="emojiMenu" aria-hidden="true">
+                        <input class="srb-emoji-search" id="emojiSearch" type="search" autocomplete="off" placeholder="{% if LANGUAGE_CODE == 'ar' %}ابحث عن إيموجي{% else %}Search emoji{% endif %}">
+                        <div class="srb-emoji-tabs" id="emojiTabs"></div>
+                        <div class="srb-emoji-grid" id="emojiGrid"></div>
+                      </div>
+                    </div>
+                    <span class="srb-char-count" id="templateCharCount">0</span>
+                  </div>
+                  {{ form.body }}
+                  {% for error in form.body.errors %}
+                    <small class="text-danger d-block mt-2">{{ error }}</small>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-4 col-lg-5 col-md-12">
+            <div class="srb-preview-panel">
+              <div class="srb-preview-header">
+                <div class="srb-panel-title mb-0">
+                  {% if LANGUAGE_CODE == "ar" %}معاينة الرسالة{% else %}Message Preview{% endif %}
+                </div>
+                <span class="srb-preview-type" id="templateTypePreview">
+                  {% if LANGUAGE_CODE == "ar" %}نوع الإشعار{% else %}Notification type{% endif %}
+                </span>
+              </div>
+
+              <div class="srb-phone-preview">
+                <div class="srb-phone-top">
+                  <span class="srb-phone-avatar">S</span>
+                  <div>
+                    <div class="srb-phone-name" id="templateNamePreview">
+                      {% if LANGUAGE_CODE == "ar" %}اسم القالب{% else %}Template name{% endif %}
+                    </div>
+                    <div class="srb-phone-status">
+                      {% if LANGUAGE_CODE == "ar" %}SRB WhatsApp{% else %}SRB WhatsApp{% endif %}
+                    </div>
+                  </div>
+                </div>
+                <div class="srb-message-bubble srb-preview-empty" id="templateBodyPreview">
+                  {% if LANGUAGE_CODE == "ar" %}ستظهر الرسالة هنا أثناء الكتابة{% else %}Your message will appear here while typing{% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="srb-template-actions">
+          <a class="btn btn-light mb-0" href="{% url 'srb_whatsapp_templates' %}">
+            {% if LANGUAGE_CODE == "ar" %}إلغاء{% else %}Cancel{% endif %}
+          </a>
+          <button class="btn bg-gradient-primary mb-0" type="submit">
+            {% if LANGUAGE_CODE == "ar" %}حفظ القالب{% else %}Save Template{% endif %}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    var nameInput = document.getElementById("{{ form.name.id_for_label }}");
+    var typeInput = document.getElementById("{{ form.notification_type.id_for_label }}");
+    var bodyInput = document.getElementById("{{ form.body.id_for_label }}");
+    var namePreview = document.getElementById("templateNamePreview");
+    var typePreview = document.getElementById("templateTypePreview");
+    var bodyPreview = document.getElementById("templateBodyPreview");
+    var countPreview = document.getElementById("templateCharCount");
+    var emojiToggle = document.getElementById("emojiMenuToggle");
+    var emojiMenu = document.getElementById("emojiMenu");
+    var emojiSearch = document.getElementById("emojiSearch");
+    var emojiTabs = document.getElementById("emojiTabs");
+    var emojiGrid = document.getElementById("emojiGrid");
+    var emptyBodyText = "{% if LANGUAGE_CODE == 'ar' %}ستظهر الرسالة هنا أثناء الكتابة{% else %}Your message will appear here while typing{% endif %}";
+    var emptyNameText = "{% if LANGUAGE_CODE == 'ar' %}اسم القالب{% else %}Template name{% endif %}";
+    var emptyTypeText = "{% if LANGUAGE_CODE == 'ar' %}نوع الإشعار{% else %}Notification type{% endif %}";
+    var activeEmojiCategory = "faces";
+    var emojiCategories = [
+      {
+        key: "faces",
+        icon: "😊",
+        label: "Smileys",
+        emojis: "😀 😃 😄 😁 😆 😅 😂 🤣 🙂 🙃 😉 😊 😇 🥰 😍 🤩 😘 😗 ☺️ 😚 😙 🥲 😋 😛 😜 🤪 😝 🤑 🤗 🤭 🫢 🫣 🤫 🤔 🫡 🤐 🤨 😐 😑 😶 🫥 😏 😒 🙄 😬 🤥 😌 😔 😪 🤤 😴 😷 🤒 🤕 🤢 🤮 🤧 🥵 🥶 🥴 😵 😵‍💫 🤯 🤠 🥳 🥸 😎 🤓 🧐 😕 🫤 😟 🙁 ☹️ 😮 😯 😲 😳 🥺 🥹 😦 😧 😨 😰 😥 😢 😭 😱 😖 😣 😞 😓 😩 😫 🥱 😤 😡 😠 🤬 😈 👿 💀 ☠️ 💩 🤡 👻 👽 🤖 🎃".split(" ")
+      },
+      {
+        key: "hands",
+        icon: "👍",
+        label: "Hands",
+        emojis: "👋 🤚 🖐️ ✋ 🖖 🫱 🫲 🫳 🫴 👌 🤌 🤏 ✌️ 🤞 🫰 🤟 🤘 🤙 👈 👉 👆 🖕 👇 ☝️ 🫵 👍 👎 ✊ 👊 🤛 🤜 👏 🙌 🫶 👐 🤲 🤝 🙏 ✍️ 💅 🤳 💪 🦾 🦿 🦵 🦶 👂 🦻 👃 🧠 🫀 🫁 🦷 🦴 👀 👁️ 👅 👄 🫦".split(" ")
+      },
+      {
+        key: "people",
+        icon: "👤",
+        label: "People",
+        emojis: "👶 🧒 👦 👧 🧑 👱 👨 🧔 🧔‍♂️ 🧔‍♀️ 👨‍🦰 👨‍🦱 👨‍🦳 👨‍🦲 👩 👩‍🦰 🧑‍🦰 👩‍🦱 🧑‍🦱 👩‍🦳 🧑‍🦳 👩‍🦲 🧑‍🦲 👱‍♀️ 👱‍♂️ 🧓 👴 👵 🙍 🙎 🙅 🙆 💁 🙋 🧏 🙇 🤦 🤷 🧑‍⚕️ 👨‍⚕️ 👩‍⚕️ 🧑‍🎓 👨‍🎓 👩‍🎓 🧑‍💼 👨‍💼 👩‍💼 🧑‍🔧 👨‍🔧 👩‍🔧 🧑‍💻 👨‍💻 👩‍💻 🧑‍🎨 👨‍🎨 👩‍🎨 🧑‍🚀 👨‍🚀 👩‍🚀 🧑‍⚖️ 👨‍⚖️ 👩‍⚖️ 👮 🕵️ 💂 🥷 👷 🫅 🤴 👸 👳 👲 🧕 🤵 👰 🤰 🫃 🫄 👼 🎅 🤶 🧑‍🎄 🦸 🦹 🧙 🧚 🧛 🧜 🧝 🧞 🧟 💆 💇 🚶 🧍 🧎 🏃 💃 🕺".split(" ")
+      },
+      {
+        key: "hearts",
+        icon: "💜",
+        label: "Hearts",
+        emojis: "💌 💘 💝 💖 💗 💓 💞 💕 💟 ❣️ 💔 ❤️‍🔥 ❤️‍🩹 ❤️ 🩷 🧡 💛 💚 💙 🩵 💜 🤎 🖤 🩶 🤍 💋 💯 💢 💥 💫 💦 💨 🕳️ 💬 👁️‍🗨️ 🗨️ 🗯️ 💭 💤".split(" ")
+      },
+      {
+        key: "nature",
+        icon: "🌿",
+        label: "Nature",
+        emojis: "🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐻‍❄️ 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🙈 🙉 🙊 🐒 🐔 🐧 🐦 🐤 🐣 🐥 🦆 🦅 🦉 🦇 🐺 🐗 🐴 🦄 🐝 🪱 🐛 🦋 🐌 🐞 🐜 🪰 🪲 🪳 🦟 🦗 🕷️ 🕸️ 🦂 🐢 🐍 🦎 🦖 🦕 🐙 🦑 🦐 🦞 🦀 🪼 🐡 🐠 🐟 🐬 🐳 🐋 🦈 🐊 🐅 🐆 🦓 🫏 🦍 🦧 🦣 🐘 🦛 🦏 🐪 🐫 🦒 🦘 🦬 🐃 🐂 🐄 🐎 🐖 🐏 🐑 🦙 🐐 🦌 🐕 🐩 🦮 🐕‍🦺 🐈 🐈‍⬛ 🪶 🐓 🦃 🦤 🦚 🦜 🪽 🐇 🦝 🦨 🦡 🦫 🦦 🦥 🐁 🐀 🐿️ 🦔 🌵 🎄 🌲 🌳 🌴 🪹 🪺 🪵 🌱 🌿 ☘️ 🍀 🎍 🪴 🎋 🍃 🍂 🍁 🍄 🐚 🪨 🌾 💐 🌷 🌹 🥀 🪷 🌺 🌸 🌼 🌻 🌞 🌝 🌛 🌜 🌚 🌕 🌖 🌗 🌘 🌑 🌒 🌓 🌔 🌙 🌎 🌍 🌏 🪐 💫 ⭐ 🌟 ✨ ⚡ ☄️ 💥 🔥 🌪️ 🌈 ☀️ 🌤️ ⛅ 🌥️ ☁️ 🌦️ 🌧️ ⛈️ 🌩️ 🌨️ ❄️ ☃️ ⛄ 🌬️ 💨 💧 💦 ☔ ☂️ 🌊".split(" ")
+      },
+      {
+        key: "food",
+        icon: "🍽️",
+        label: "Food",
+        emojis: "🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍈 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🫒 🥑 🍆 🥔 🥕 🌽 🌶️ 🫑 🥒 🥬 🥦 🧄 🧅 🥜 🫘 🌰 🫚 🫛 🍞 🥐 🥖 🫓 🥨 🥯 🥞 🧇 🧀 🍖 🍗 🥩 🥓 🍔 🍟 🍕 🌭 🥪 🌮 🌯 🫔 🥙 🧆 🥚 🍳 🥘 🍲 🫕 🥣 🥗 🍿 🧈 🧂 🥫 🍱 🍘 🍙 🍚 🍛 🍜 🍝 🍠 🍢 🍣 🍤 🍥 🥮 🍡 🥟 🥠 🥡 🦪 🍦 🍧 🍨 🍩 🍪 🎂 🍰 🧁 🥧 🍫 🍬 🍭 🍮 🍯 🍼 🥛 ☕ 🫖 🍵 🍶 🍾 🍷 🍸 🍹 🍺 🍻 🥂 🥃 🫗 🥤 🧋 🧃 🧉 🧊 🥢 🍽️ 🍴 🥄 🔪 🫙".split(" ")
+      },
+      {
+        key: "travel",
+        icon: "🚗",
+        label: "Travel",
+        emojis: "🚗 🚕 🚙 🚌 🚎 🏎️ 🚓 🚑 🚒 🚐 🛻 🚚 🚛 🚜 🦯 🦽 🦼 🛴 🚲 🛵 🏍️ 🛺 🚨 🚔 🚍 🚘 🚖 🚡 🚠 🚟 🚃 🚋 🚞 🚝 🚄 🚅 🚈 🚂 🚆 🚇 🚊 🚉 ✈️ 🛫 🛬 🛩️ 💺 🛰️ 🚀 🛸 🚁 🛶 ⛵ 🚤 🛥️ 🛳️ ⛴️ 🚢 ⚓ 🛟 🪝 ⛽ 🚧 🚦 🚥 🚏 🗺️ 🗿 🗽 🗼 🏰 🏯 🏟️ 🎡 🎢 🎠 ⛲ ⛱️ 🏖️ 🏝️ 🏜️ 🌋 ⛰️ 🏔️ 🗻 🏕️ ⛺ 🛖 🏠 🏡 🏘️ 🏚️ 🏗️ 🏭 🏢 🏬 🏣 🏤 🏥 🏦 🏨 🏪 🏫 🏩 💒 🏛️ ⛪ 🕌 🛕 🕍 🕋 ⛩️ 🛤️ 🛣️ 🗾 🎑 🏞️ 🌅 🌄 🌠 🎇 🎆 🌇 🌆 🏙️ 🌃 🌌 🌉 🌁".split(" ")
+      },
+      {
+        key: "activities",
+        icon: "🎉",
+        label: "Activities",
+        emojis: "⚽ 🏀 🏈 ⚾ 🥎 🎾 🏐 🏉 🥏 🎱 🪀 🏓 🏸 🏒 🏑 🥍 🏏 🪃 🥅 ⛳ 🪁 🏹 🎣 🤿 🥊 🥋 🎽 🛹 🛼 🛷 ⛸️ 🥌 🎿 ⛷️ 🏂 🪂 🏋️ 🤼 🤸 ⛹️ 🤺 🤾 🏌️ 🏇 🧘 🏄 🏊 🤽 🚣 🧗 🚵 🚴 🏆 🥇 🥈 🥉 🏅 🎖️ 🏵️ 🎗️ 🎫 🎟️ 🎪 🤹 🎭 🩰 🎨 🎬 🎤 🎧 🎼 🎹 🥁 🪘 🎷 🎺 🪗 🎸 🪕 🎻 🪈 🎲 ♟️ 🎯 🎳 🎮 🎰 🧩 🎁 🎈 🎏 🎀 🪄 🪅 🎊 🎉 🪩 🧨 ✨".split(" ")
+      },
+      {
+        key: "objects",
+        icon: "💡",
+        label: "Objects",
+        emojis: "⌚ 📱 📲 💻 ⌨️ 🖥️ 🖨️ 🖱️ 🖲️ 🕹️ 🗜️ 💽 💾 💿 📀 📼 📷 📸 📹 🎥 📽️ 🎞️ 📞 ☎️ 📟 📠 📺 📻 🎙️ 🎚️ 🎛️ 🧭 ⏱️ ⏲️ ⏰ 🕰️ ⌛ ⏳ 📡 🔋 🪫 🔌 💡 🔦 🕯️ 🪔 🧯 🛢️ 💸 💵 💴 💶 💷 🪙 💰 💳 🧾 💎 ⚖️ 🪜 🧰 🪛 🔧 🔨 ⚒️ 🛠️ ⛏️ 🪚 🔩 ⚙️ 🪤 🧱 ⛓️ 🧲 🔫 💣 🧨 🪓 🔪 🗡️ ⚔️ 🛡️ 🚬 ⚰️ 🪦 ⚱️ 🏺 🔮 📿 🧿 🪬 💈 ⚗️ 🔭 🔬 🕳️ 🩹 🩺 🩻 🩼 💊 💉 🩸 🧬 🦠 🧫 🧪 🌡️ 🧹 🪠 🧺 🧻 🚽 🚰 🚿 🛁 🛀 🧼 🪥 🪒 🧽 🪣 🧴 🛎️ 🔑 🗝️ 🚪 🪑 🛋️ 🛏️ 🛌 🧸 🪆 🖼️ 🪞 🪟 🛍️ 🛒 🎁 🎈 🎀 🧧 ✉️ 📩 📨 📧 💌 📥 📤 📦 🏷️ 🪧 📪 📫 📬 📭 📮 📯 📜 📃 📄 📑 🧾 📊 📈 📉 🗒️ 🗓️ 📆 📅 🗑️ 📇 🗃️ 🗳️ 🗄️ 📋 📁 📂 🗂️ 🗞️ 📰 📓 📔 📒 📕 📗 📘 📙 📚 📖 🔖 🧷 🔗 📎 🖇️ 📐 📏 🧮 📌 📍 ✂️ 🖊️ 🖋️ ✒️ 🖌️ 🖍️ 📝 ✏️ 🔍 🔎 🔏 🔐 🔒 🔓".split(" ")
+      },
+      {
+        key: "symbols",
+        icon: "✅",
+        label: "Symbols",
+        emojis: "❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 💟 ☮️ ✝️ ☪️ 🕉️ ☸️ ✡️ 🔯 🕎 ☯️ ☦️ 🛐 ⛎ ♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓ 🆔 ⚛️ 🉑 ☢️ ☣️ 📴 📳 🈶 🈚 🈸 🈺 🈷️ ✴️ 🆚 💮 🉐 ㊙️ ㊗️ 🈴 🈵 🈹 🈲 🅰️ 🅱️ 🆎 🆑 🅾️ 🆘 ❌ ⭕ 🛑 ⛔ 📛 🚫 💯 💢 ♨️ 🚷 🚯 🚳 🚱 🔞 📵 🚭 ❗ ❕ ❓ ❔ ‼️ ⁉️ 🔅 🔆 〽️ ⚠️ 🚸 🔱 ⚜️ 🔰 ♻️ ✅ 🈯 💹 ❇️ ✳️ ❎ 🌐 💠 Ⓜ️ 🌀 💤 🏧 🚾 ♿ 🅿️ 🛗 🈳 🈂️ 🛂 🛃 🛄 🛅 🚹 🚺 🚼 ⚧️ 🚻 🚮 🎦 📶 🈁 🔣 ℹ️ 🔤 🔡 🔠 🆖 🆗 🆙 🆒 🆕 🆓 0️⃣ 1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣ 6️⃣ 7️⃣ 8️⃣ 9️⃣ 🔟 🔢 #️⃣ *️⃣ ⏏️ ▶️ ⏸️ ⏯️ ⏹️ ⏺️ ⏭️ ⏮️ ⏩ ⏪ ⏫ ⏬ ◀️ 🔼 🔽 ➡️ ⬅️ ⬆️ ⬇️ ↗️ ↘️ ↙️ ↖️ ↕️ ↔️ ↪️ ↩️ ⤴️ ⤵️ 🔀 🔁 🔂 🔄 🔃 🎵 🎶 ➕ ➖ ➗ ✖️ 🟰 ♾️ 💲 💱 ™️ ©️ ®️ 〰️ ➰ ➿ 🔚 🔙 🔛 🔝 🔜 ✔️ ☑️ 🔘 🔴 🟠 🟡 🟢 🔵 🟣 ⚫ ⚪ 🟤 🔺 🔻 🔸 🔹 🔶 🔷 🔳 🔲 ▪️ ▫️ ◾ ◽ ◼️ ◻️ 🟥 🟧 🟨 🟩 🟦 🟪 ⬛ ⬜ 🟫".split(" ")
+      },
+      {
+        key: "flags",
+        icon: "🏳️",
+        label: "Flags",
+        emojis: "🏁 🚩 🎌 🏴 🏳️ 🏳️‍🌈 🏳️‍⚧️ 🏴‍☠️ 🇸🇦 🇪🇬 🇦🇪 🇰🇼 🇶🇦 🇧🇭 🇴🇲 🇯🇴 🇱🇧 🇸🇾 🇮🇶 🇵🇸 🇾🇪 🇲🇦 🇩🇿 🇹🇳 🇱🇾 🇸🇩 🇺🇸 🇬🇧 🇫🇷 🇩🇪 🇮🇹 🇪🇸 🇵🇹 🇳🇱 🇧🇪 🇨🇭 🇦🇹 🇸🇪 🇳🇴 🇩🇰 🇫🇮 🇬🇷 🇹🇷 🇷🇺 🇺🇦 🇵🇱 🇨🇿 🇷🇴 🇧🇬 🇭🇺 🇨🇳 🇯🇵 🇰🇷 🇮🇳 🇵🇰 🇧🇩 🇮🇩 🇲🇾 🇸🇬 🇹🇭 🇵🇭 🇻🇳 🇦🇺 🇳🇿 🇨🇦 🇲🇽 🇧🇷 🇦🇷 🇨🇱 🇨🇴 🇿🇦 🇳🇬 🇰🇪 🇪🇹".split(" ")
+      }
+    ];
+
+    function updatePreview() {
+      var nameValue = nameInput ? nameInput.value.trim() : "";
+      var typeValue = typeInput ? typeInput.value.trim() : "";
+      var bodyValue = bodyInput ? bodyInput.value : "";
+
+      if (namePreview) {
+        namePreview.textContent = nameValue || emptyNameText;
+      }
+
+      if (typePreview) {
+        typePreview.textContent = typeValue || emptyTypeText;
+      }
+
+      if (bodyPreview) {
+        bodyPreview.textContent = bodyValue.trim() ? bodyValue : emptyBodyText;
+        bodyPreview.classList.toggle("srb-preview-empty", !bodyValue.trim());
+      }
+
+      if (countPreview) {
+        countPreview.textContent = String(bodyValue.length);
+      }
+    }
+
+    function insertAtCursor(input, text) {
+      if (!input) return;
+      input.focus();
+      var start = input.selectionStart || input.value.length;
+      var end = input.selectionEnd || input.value.length;
+      input.value = input.value.slice(0, start) + text + input.value.slice(end);
+      var cursor = start + text.length;
+      input.selectionStart = cursor;
+      input.selectionEnd = cursor;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+
+    function getAllEmojis() {
+      return emojiCategories.reduce(function(items, category) {
+        return items.concat(category.emojis.map(function(emoji) {
+          return { emoji: emoji, label: category.label, category: category.key };
+        }));
+      }, []);
+    }
+
+    function renderEmojiTabs() {
+      if (!emojiTabs) return;
+      emojiTabs.innerHTML = "";
+      emojiCategories.forEach(function(category) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "srb-emoji-tab" + (category.key === activeEmojiCategory ? " is-active" : "");
+        button.textContent = category.icon;
+        button.title = category.label;
+        button.setAttribute("aria-label", category.label);
+        button.addEventListener("click", function() {
+          activeEmojiCategory = category.key;
+          if (emojiSearch) {
+            emojiSearch.value = "";
+          }
+          renderEmojiTabs();
+          renderEmojiGrid();
+        });
+        emojiTabs.appendChild(button);
+      });
+    }
+
+    function renderEmojiGrid() {
+      if (!emojiGrid) return;
+      var query = emojiSearch ? emojiSearch.value.trim().toLowerCase() : "";
+      var activeCategory = emojiCategories.find(function(category) {
+        return category.key === activeEmojiCategory;
+      }) || emojiCategories[0];
+      var items = query
+        ? getAllEmojis().filter(function(item) {
+            return item.emoji.indexOf(query) !== -1 || item.label.toLowerCase().indexOf(query) !== -1 || item.category.indexOf(query) !== -1;
+          })
+        : activeCategory.emojis.map(function(emoji) {
+            return { emoji: emoji, label: activeCategory.label, category: activeCategory.key };
+          });
+
+      emojiGrid.innerHTML = "";
+      if (!items.length) {
+        var empty = document.createElement("div");
+        empty.className = "srb-emoji-empty";
+        empty.textContent = "{% if LANGUAGE_CODE == 'ar' %}لا توجد نتائج{% else %}No emoji found{% endif %}";
+        emojiGrid.appendChild(empty);
+        return;
+      }
+
+      items.forEach(function(item) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "srb-emoji-btn";
+        button.textContent = item.emoji;
+        button.title = item.emoji;
+        button.addEventListener("click", function() {
+          insertAtCursor(bodyInput, item.emoji);
+        });
+        emojiGrid.appendChild(button);
+      });
+    }
+
+    function setEmojiMenuOpen(open) {
+      if (!emojiMenu || !emojiToggle) return;
+      emojiMenu.classList.toggle("is-open", open);
+      emojiToggle.classList.toggle("is-open", open);
+      emojiToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      emojiMenu.setAttribute("aria-hidden", open ? "false" : "true");
+      if (open && emojiSearch) {
+        emojiSearch.focus();
+      }
+    }
+
+    if (emojiToggle) {
+      emojiToggle.addEventListener("click", function(event) {
+        event.stopPropagation();
+        setEmojiMenuOpen(!(emojiMenu && emojiMenu.classList.contains("is-open")));
+      });
+    }
+
+    if (emojiMenu) {
+      emojiMenu.addEventListener("click", function(event) {
+        event.stopPropagation();
+      });
+    }
+
+    if (emojiSearch) {
+      emojiSearch.addEventListener("input", renderEmojiGrid);
+    }
+
+    document.addEventListener("click", function() {
+      setEmojiMenuOpen(false);
+    });
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") {
+        setEmojiMenuOpen(false);
+      }
+    });
+
+    [nameInput, typeInput, bodyInput].forEach(function(input) {
+      if (input) {
+        input.addEventListener("input", updatePreview);
+      }
+    });
+
+    renderEmojiTabs();
+    renderEmojiGrid();
+    updatePreview();
+  })();
+</script>
+{% endblock %}
