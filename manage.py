@@ -6,7 +6,12 @@ import sys
 
 def main():
     """Run administrative tasks."""
-    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'mysalon.settings')
+    default_settings = (
+        "mysalon.settings_local"
+        if os.environ.get("DJANGO_ENV", "").lower() == "local"
+        else "mysalon.settings"
+    )
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", default_settings)
     try:
         from django.core.management import execute_from_command_line
     except ImportError as exc:

@@ -14,6 +14,26 @@ from pathlib import Path
 from django.utils.translation import gettext_lazy as _
 import os
 
+
+def env(name, default=None):
+    value = os.environ.get(name)
+    return default if value is None else value
+
+
+def env_bool(name, default=False):
+    return str(env(name, default)).lower() in {"1", "true", "yes", "on"}
+
+
+IS_PRODUCTION = env_bool("IS_PRODUCTION", True)
+ALLOW_DESTRUCTIVE_SALON_DELETE = env_bool("ALLOW_DESTRUCTIVE_SALON_DELETE", False)
+
+
+def required_env(name):
+    value = os.environ.get(name)
+    if IS_PRODUCTION and not value:
+        raise RuntimeError(f"Required production environment variable is missing: {name}")
+    return value or ""
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -25,14 +45,14 @@ BASE_DOMAIN = "app.srbapp.com"
 # See https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-9_a2%58da3)4cl)0bof501_us4&-0r7txwx0io$g-ce258@e5o'
+SECRET_KEY = required_env("SECRET_KEY") or "local-development-only-secret-key"
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# SECURITY WARNING: don't run with debug turned on in production.
+DEBUG = env_bool("DEBUG", False)
 
-GROQ_API_KEY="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"
-GROQ_MODEL="llama-3.3-70b-versatile"
-GROQ_TIMEOUT = 30000
+GROQ_API_KEY = env("GROQ_API_KEY", "")
+GROQ_MODEL = env("GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_TIMEOUT = int(env("GROQ_TIMEOUT", "30000"))
 
 
 ALLOWED_HOSTS = ['app.srbapp.com','.app.srbapp.com']#188.49.55.65
@@ -130,15 +150,16 @@ CSRF_COOKIE_DOMAIN = ".app.srbapp.com"
 
 CSRF_TRUSTED_ORIGINS = [ "https://app.srbapp.com", "https://*.app.srbapp.com", ]
 
-# SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 SESSION_ENGINE = "django.contrib.sessions.backends.db"
-SESSION_SAVE_EVERY_REQUEST = True
+SESSION_SAVE_EVERY_REQUEST = False
+SESSION_COOKIE_AGE = int(os.environ.get("SESSION_COOKIE_AGE", "10800"))
 
 # CSRF_COOKIE_SAMESITE = "None"
 # SESSION_COOKIE_SAMESITE = "None"
 SESSION_COOKIE_SAMESITE = "Lax"
-SESSION_COOKIE_SECURE = False   #  HTTP on local false
-CSRF_COOKIE_SECURE = False
+SESSION_COOKIE_SECURE = env_bool("SESSION_COOKIE_SECURE", IS_PRODUCTION)
+CSRF_COOKIE_SECURE = env_bool("CSRF_COOKIE_SECURE", IS_PRODUCTION)
 
 # CSRF_USE_SESSIONS = True
 
@@ -187,6 +208,10 @@ TEMPLATES = [
                 'django.template.context_processors.static',
                 'django.template.context_processors.tz',
                 'bookings.context_processors.booking_count',
+                'main.context_processors.current_subscription_status',
+                'main.context_processors.current_salon_brand',
+                'main.context_processors.current_notifications',
+                'main.context_processors.current_plan_features',
             ],
             'libraries':{
             'has_group': 'main.templatetags.has_group',
@@ -200,69 +225,32 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'mysalon.wsgi.application'
 
-X_FRAME_OPTIONS = 'ALLOWALL'
+X_FRAME_OPTIONS = env("X_FRAME_OPTIONS", "SAMEORIGIN" if IS_PRODUCTION else "ALLOWALL")
 
 XS_SHARING_ALLOWED_METHODS = ['POST','GET','OPTIONS', 'PUT', 'DELETE']
 
 # Database
 # https://docs.djangoproject.com/en/3.2/ref/settings/#databases
 
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.mysql',
-#         # 'NAME': BASE_DIR / 'db.sqlite3',
-#         'NAME': 'fotarh_srb',
-#         'USER': 'fotarh_srb',
-#         'PASSWORD': 'F0558789958@',
-#         'HOST': 'localhost',   # Or an IP Address that your DB is hosted on
-#         'PORT': '3306',
-#     }
-# }
-
 DATABASES = {
-    # 'default': {
-    #     'ENGINE': 'django.db.backends.mysql',
-    #     # 'NAME': BASE_DIR / 'db.sqlite3',
-    #     'NAME': 'srbappcom_srbnew',
-    #     'USER': 'srbappcom_srbnew',
-    #     'PASSWORD': '0559039573new',
-    #     'HOST': 'localhost',   # Or an IP Address that your DB is hosted on
-    #     'PORT': '3306',
-    # },
-    #  'default': {
-    #     'ENGINE': 'django.db.backends.mysql',
-    #     # 'NAME': BASE_DIR / 'db.sqlite3',
-    #     'NAME': 'mysalon',
-    #     'USER': 'root',
-    #     'PASSWORD': '',
-    #     'HOST': 'localhost',   # Or an IP Address that your DB is hosted on
-    #     'PORT': '3306',
-    # },
-    # 'pgsql': {
-    #     'ENGINE': 'django.db.backends.postgresql_psycopg2',
-    #     'NAME': 'srbappcom_srbapppg',
-    #     'USER': 'srbappcom_pg',
-    #     'PASSWORD': '0558789958mohammedpg',
-    #     'HOST': '127.0.0.1',
-    #     'PORT': '5432',
-    # }
-
     "default": {
         "ENGINE": "django_tenants.postgresql_backend",
-        "NAME": "srbappcom_srbpg",
-        "USER": "srbappcom_userpg",
-        "PASSWORD": "serb@newpg13",
-        "HOST": "localhost",
-        "PORT": "5432",
+        "NAME": required_env("PRODUCTION_DB_NAME"),
+        "USER": required_env("PRODUCTION_DB_USER"),
+        "PASSWORD": required_env("PRODUCTION_DB_PASSWORD"),
+        "HOST": required_env("PRODUCTION_DB_HOST"),
+        "PORT": env("PRODUCTION_DB_PORT", "5432"),
+        "CONN_MAX_AGE": int(os.environ.get("DB_CONN_MAX_AGE", "60")),
     },
     'legacy': {
         'ENGINE': 'django.db.backends.mysql',
         # 'NAME': BASE_DIR / 'db.sqlite3',
-        'NAME': 'srbappcom_srbnew',
-        'USER': 'srbappcom_srbnew',
-        'PASSWORD': '0559039573new',
-        'HOST': 'localhost',   # Or an IP Address that your DB is hosted on
-        'PORT': '3306',
+        'NAME': env("LEGACY_DB_NAME", ""),
+        'USER': env("LEGACY_DB_USER", ""),
+        'PASSWORD': env("LEGACY_DB_PASSWORD", ""),
+        'HOST': env("LEGACY_DB_HOST", "127.0.0.1"),
+        'PORT': env("LEGACY_DB_PORT", "3306"),
+        'CONN_MAX_AGE': int(os.environ.get("LEGACY_DB_CONN_MAX_AGE", "60")),
     },
 }
 
@@ -305,7 +293,7 @@ USE_L10N = False #affects decimal separator sign to (,) if true
 USE_TZ = False
 
 KSA_VAT = 15
-GOOGLE_MAP_KEY = "AIzaSyDD3gatyN8gJPXZo_850PoId473PXPkbe4"
+GOOGLE_MAP_KEY = env("GOOGLE_MAP_KEY", "")
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/3.2/howto/static-files/
@@ -358,9 +346,39 @@ MEDIA_URL = '/media/'
 # MEDIA_URL = '/home/srbappcom/public_html/app.srbapp.com/media/'
 # LOGIN_REDIRECT_URL='members/login_user/'
 # LOGOUT_REDIRECT_URL = "https://app.srbapp.com/members/login_users"
+
+EMAIL_BACKEND = os.environ.get("EMAIL_BACKEND", "django.core.mail.backends.smtp.EmailBackend")
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "localhost")
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "25"))
+EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "False").lower() in {"1", "true", "yes", "on"}
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", EMAIL_HOST_USER or "no-reply@srbapp.com")
+
+WHATSAPP_API_BASE_URL = os.environ.get("WHATSAPP_API_BASE_URL", "https://graph.facebook.com/v22.0")
+WHATSAPP_OTP_PROVIDER = os.environ.get("WHATSAPP_OTP_PROVIDER", "meta")
+WHATSAPP_OTP_PHONE_NUMBER_ID = os.environ.get("WHATSAPP_OTP_PHONE_NUMBER_ID", "")
+WHATSAPP_OTP_ACCESS_TOKEN = os.environ.get("WHATSAPP_OTP_ACCESS_TOKEN", "")
+WHATSAPP_OTP_TEMPLATE_NAME = os.environ.get("WHATSAPP_OTP_TEMPLATE_NAME", "password_reset_otp")
+WHATSAPP_OTP_TEMPLATE_LANGUAGE = os.environ.get("WHATSAPP_OTP_TEMPLATE_LANGUAGE", "ar")
+WHATSAPP_OTP_DEFAULT_COUNTRY_CODE = os.environ.get("WHATSAPP_OTP_DEFAULT_COUNTRY_CODE", "966")
+WHATSAPP_OTP_ALLOW_LOCAL_SEND = os.environ.get("WHATSAPP_OTP_ALLOW_LOCAL_SEND", "False").lower() in {"1", "true", "yes", "on"}
+# Temporary UI switch for salon users. The WhatsApp Business code and data
+# remain available while its navigation entry points are hidden.
+WHATSAPP_BUSINESS_VISIBLE = os.environ.get(
+    "WHATSAPP_BUSINESS_VISIBLE", "False"
+).lower() in {"1", "true", "yes", "on"}
+TWILIO_ACCOUNT_SID = os.environ.get("TWILIO_ACCOUNT_SID", "")
+TWILIO_AUTH_TOKEN = os.environ.get("TWILIO_AUTH_TOKEN", "")
+TWILIO_WHATSAPP_FROM = os.environ.get("TWILIO_WHATSAPP_FROM", "")
+CARTAT_ACCESS_TOKEN = os.environ.get("CARTAT_ACCESS_TOKEN", "")
+CARTAT_TEXT_ENDPOINT = os.environ.get("CARTAT_TEXT_ENDPOINT", "https://api.cartat.net/message/text")
 AUTO_LOGOUT = {'SESSION_TIME': 10800}
 
-SECURE_SSL_REDIRECT = False
+SECURE_SSL_REDIRECT = env_bool("SECURE_SSL_REDIRECT", IS_PRODUCTION)
+SECURE_HSTS_SECONDS = int(env("SECURE_HSTS_SECONDS", "3600" if IS_PRODUCTION else "0"))
+SECURE_HSTS_INCLUDE_SUBDOMAINS = env_bool("SECURE_HSTS_INCLUDE_SUBDOMAINS", False)
+SECURE_HSTS_PRELOAD = env_bool("SECURE_HSTS_PRELOAD", False)
 ALLOW_UNICODE_SLUGS = True
 
 # CRONJOBS = [
@@ -391,9 +409,10 @@ TWILIO_WHATSAPP_PDF_INVOICE_TEMPLATE_NAME = "pdf_invoice_message"
 
 FRONTEND_BASE_URL = "https://app.srbapp.com"
 
-REDIS_URL = "redis://127.0.0.1:6379/0"
+REDIS_URL = os.environ.get("REDIS_URL", "redis://127.0.0.1:6379/0")
+SUPPORT_WHATSAPP_NUMBER = os.environ.get("SUPPORT_WHATSAPP_NUMBER", "966506639127")
 
-WHATSAPP_API_BASE_URL = "https://graph.facebook.com/v22.0"
+WHATSAPP_API_BASE_URL = os.environ.get("WHATSAPP_API_BASE_URL", "https://graph.facebook.com/v22.0")
 
 
 LOGGING = {

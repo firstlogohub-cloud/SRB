@@ -12,7 +12,8 @@ sys.path.append(BASE_DIR)
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "mysalon.settings")
 django.setup()
 
-redis_conn = Redis()
+redis_url = os.environ.get("REDIS_URL", "redis://127.0.0.1:6379/0")
+redis_conn = Redis.from_url(redis_url)
 queue = Queue("default", connection=redis_conn)
 
 if __name__ == "__main__":
