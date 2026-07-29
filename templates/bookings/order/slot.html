@@ -6,52 +6,358 @@
   hr{
     color: #c3c3c3 !important;
   }
-</style> 
+  .booking-slot-page {
+    min-height: calc(100vh - 120px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 42px 16px;
+    background: #f5f2ee;
+  }
+  .booking-slot-card {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #ece7df;
+    border-radius: 18px;
+    box-shadow: 0 24px 70px rgba(24, 21, 18, 0.07);
+    padding: 34px;
+  }
+  .booking-slot-title {
+    color: #181512 !important;
+    font-size: 34px;
+    font-weight: 900;
+    margin-bottom: 8px;
+    letter-spacing: 0;
+  }
+  .booking-slot-subtitle {
+    color: #5f5870;
+    font-weight: 700;
+    margin: 0;
+  }
+  .booking-steps {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    color: #8a8178;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 18px;
+  }
+  .booking-steps span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .booking-steps span:not(:last-child)::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #d8d1c8;
+  }
+  .booking-steps .active {
+    color: #181512;
+  }
+  .booking-slot-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+    gap: 30px;
+    align-items: start;
+  }
+  .slot-list-panel {
+    min-width: 0;
+  }
+  .slot-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    max-height: 520px;
+    overflow: auto;
+    padding: 3px;
+  }
+  .slot-option {
+    position: relative;
+  }
+  .slot-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .slot-option label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 58px;
+    margin: 0;
+    border: 1px solid #e8e1d8;
+    border-radius: 999px;
+    background: #fff;
+    color: #181512;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: border-color .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease;
+  }
+  .slot-option label:hover {
+    border-color: #7e57c2;
+    color: #5e35b1;
+    box-shadow: 0 10px 24px rgba(24, 21, 18, 0.08);
+    transform: translateY(-1px);
+  }
+  .slot-option input:checked + label {
+    border-color: #5e35b1;
+    color: #fff;
+    background: linear-gradient(135deg, #5e35b1, #7e57c2);
+    box-shadow: 0 16px 30px rgba(24, 21, 18, 0.16);
+  }
+  .booking-summary-panel {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+  }
+  .booking-summary-panel .wave {
+    border: 1px solid #e8e1d8;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: none;
+  }
+  .booking-summary-panel .card-body {
+    padding: 16px !important;
+  }
+  .booking-summary-head {
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+    text-align: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee8df;
+  }
+  .booking-summary-head img {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid #e8e1d8;
+  }
+  .booking-summary-head h5 {
+    color: #181512;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .booking-summary-section {
+    padding: 12px 0;
+    border-bottom: 1px solid #f1ece5;
+  }
+  .details-table {
+    width: 100%;
+    table-layout: fixed;
+  }
+  .details-table td {
+    padding: 5px 3px;
+    vertical-align: top;
+    font-size: 13px;
+  }
+  .summary-service-name,
+  .summary-service-price {
+    color: #181512;
+    font-weight: 800;
+  }
+  .summary-service-muted {
+    color: #5f5870;
+    font-weight: 700;
+  }
+  .sum_tag {
+    padding-top: 10px;
+    text-align: center;
+  }
+  .sum_tag .summary-total-label {
+    color: #5f5870;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .slot-empty-state {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    padding: 48px 22px;
+    border: 1px dashed #d8d1c8;
+    border-radius: 18px;
+    background: #fbfaf8;
+    text-align: center;
+  }
+  .slot-empty-state i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    color: #fff;
+    background: linear-gradient(135deg, #5e35b1, #7e57c2);
+    font-size: 24px;
+  }
+  .slot-empty-state h4 {
+    color: #181512;
+    font-weight: 900;
+    margin: 0;
+  }
+  .slot-empty-state p {
+    color: #5f5870;
+    font-weight: 700;
+    margin: 0;
+    max-width: 420px;
+  }
+  .booking-slot-actions .btn {
+    border-radius: 999px;
+    min-height: 54px;
+    box-shadow: none;
+  }
+  .booking-slot-actions .btn-primary {
+    background: linear-gradient(135deg, #5e35b1, #7e57c2) !important;
+    border-color: #5e35b1 !important;
+  }
+  .booking-slot-actions a.btn-primary {
+    background: #fff !important;
+    border-color: #d8d1c8 !important;
+    color: #181512 !important;
+  }
+
+  .booking-slot-card,
+  .booking-summary-panel .wave,
+  .slot-option label {
+    border-color: #eadcfb !important;
+  }
+
+  .slot-option label:hover {
+    border-color: #7e57c2 !important;
+    color: #5e35b1 !important;
+    background: #fbf8ff !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .slot-option input:checked + label {
+    border-color: #5e35b1 !important;
+    color: #fff !important;
+    background: linear-gradient(135deg, #5e35b1, #7e57c2) !important;
+    box-shadow: 0 12px 24px rgba(94, 53, 177, 0.16) !important;
+  }
+
+  .slot-empty-state {
+    border-color: #d8c7f4 !important;
+    background: #fbf8ff !important;
+  }
+
+  .slot-empty-state i {
+    background: linear-gradient(135deg, #5e35b1, #7e57c2) !important;
+  }
+
+  .booking-slot-actions .btn-primary {
+    background: linear-gradient(135deg, #5e35b1, #7e57c2) !important;
+    border-color: #5e35b1 !important;
+    color: #fff !important;
+  }
+
+  .booking-slot-actions a.btn-primary {
+    background: #fff !important;
+    border-color: #d8c7f4 !important;
+    color: #5e35b1 !important;
+  }
+
+  .booking-summary-panel .sum_tag {
+    background: linear-gradient(135deg, #5e35b1, #7e57c2) !important;
+    border-radius: 0 0 16px 16px;
+  }
+
+  .booking-summary-panel .sum_tag h1,
+  .booking-summary-panel .sum_tag h3,
+  .booking-summary-panel .sum_tag .summary-total-label {
+    color: #fff !important;
+  }
+  @media (max-width: 991.98px) {
+    .booking-slot-layout {
+      grid-template-columns: 1fr;
+    }
+    .booking-summary-panel {
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .slot-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .booking-slot-card {
+      padding: 22px;
+    }
+  }
+  @media (max-width: 575.98px) {
+    .slot-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .booking-slot-title {
+      font-size: 23px;
+    }
+  }
+</style>
 <section>
-  <div class="page-header">
-      <div class="row">
+  <div class="page-header booking-slot-page">
+      <div class="row booking-slot-card">
         <div class="col-xl-12 col-lg-12 col-md-12 d-flex flex-column mx-auto">
-          <div class="card card-plain mt-5 {% if LANGUAGE_BIDI %}dir-rtl{%endif%} pt-5" style="background: #fff;">
-            <div class="card-header pb-0 text-left bg-transparent">
+          <div class="card card-plain m-0 p-0 {% if LANGUAGE_BIDI %}dir-rtl{%endif%}" style="background: #fff;">
+            <div class="card-header p-0 text-left bg-transparent">
               <div style="text-align: center;">
-                <h3 class="font-weight-bolder text-info">{% trans 'Which time would you like to come ?' %}</h3>
-              </div> 
+                <h3 class="booking-slot-title">{% trans 'Which time would you like to come ?' %}</h3>
+                <div class="booking-steps" aria-hidden="true">
+                  <span>{% trans 'services' %}</span>
+                  <span>{% trans 'employee' %}</span>
+                  <span>{% trans 'date' %}</span>
+                  <span class="active">{% trans 'time' %}</span>
+                </div>
+                <p class="booking-slot-subtitle">{% trans 'Choose one available appointment time to complete your booking.' %}</p>
+              </div>
             </div>
-            <div class="card-body">
-              {% include "bookings/templates/booked.html" %}              
-                <form action="{% url 'select_slot' %}" method="POST">
-                {% csrf_token %} 
+            <div class="card-body p-0 pt-4">
+              {% include "bookings/templates/booked.html" %}
+                <form action="{% url 'select_slot' %}" method="POST" id="booking-slot-form">
+                {% csrf_token %}
+                <input type="hidden" name="customer_phone" id="booking-customer-phone">
                 {% if if_shift %}
-                <div class="row">
-                  <div class="col-xl-4 col-md-4 col-sm-12 col-xs-12 mb-xl-0 pt-4">
+                <div class="booking-slot-layout">
+                  <div class="slot-list-panel">
+                    {% if slots %}
+                    <div class="slot-grid">
+                      {% for slot in slots %}
+                      <div class="slot-option">
+                        <input type="radio" required name="slot" value="{{slot|date:'H:i:s'}}" data-slot="{{slot|date:'h:i A'}}" id="slot_{{slot|date:'His'}}" class="{{slot|date:'His'}}"/>
+                        <label for="slot_{{slot|date:'His'}}">{{slot|date:'h:i A'}}</label>
+                      </div>
+                      {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="slot-empty-state">
+                      <i class="ni ni-time-alarm"></i>
+                      <h4>{% trans 'No appointments available' %}</h4>
+                      <p>{% trans 'There are no available times for this employee on the selected date. Please choose another date or return to select another employee.' %}</p>
+                      {% if next_available_date %}
+                      <button type="submit" name="date" value="{{ next_available_date }}" formaction="{% url 'select_date' %}" class="btn btn-primary btn-lg px-5 mt-2">
+                        {% trans 'go to next available date' %}
+                      </button>
+                      {% else %}
+                      <a href="{% url 'select_date' %}" class="btn btn-primary btn-lg px-5 mt-2" role="button">{% trans 'choose another date' %}</a>
+                      {% endif %}
+                    </div>
+                    {% endif %}
+                  </div>
+                  <aside class="booking-summary-panel">
                     {% include "bookings/templates/booking_data.html" %}
+                  </aside>
                   </div>
-                  <div class="col-xl-8 col-md-8 col-sm-8 col-xs-12 mb-xl-0 overflow-auto" style="max-height: 600px;">
-                    <div class="row overflow-auto pt-3">
-                {% for slot in slots %}                                         
-                <div class="col-xl-3 col-3 col-md-3 col-sm-4 col-xs-3 mb-xl-0 ">                    
-                <input type="radio" required name="slot" value="{{slot|date:'H:i:s'}}" data-slot="{{slot|date:'h:i A'}}" id="{{slot|date:'H:i:s'}}" class="service-image invisible {{slot|date:'His'}}"/>
-                    <label class="service-image border border-secondary border-0" for="{{slot|date:'H:i:s'}}">
-                        <div class="card">
-                            <div class="card-body p-1 py-3">
-                              <div class="row">
-                                <div class="col-12">
-                                  <div class="numbers">
-                                    <h5 class="font-weight-bolder mb-0" >
-                                      {{slot|date:'h:i A'}} 
-                                    </h5>
-                                  </div>
-                                </div>                                   
-                              </div>
-                            </div>
-                          </div>
-                    </label>                        
-                  </div>                      
-                  {% endfor %}  
-                  </div>
-                  </div>                          
-                  </div>
-                  {% if booking_template == 'base.html' %}
+                  {% if slots and booking_template == 'base.html' %}
                   <div class="row mt-5 mb-5">
                     <p class="new">{% trans "choose customer" %}</p>
                     <select name="customer" id="customer-list" class="with-search form-control" data-live-search="true" required>
@@ -62,35 +368,114 @@
                     </select>
                   </div>
                   {% endif %}
-                <div class="row pt-5">    
+                {% if slots %}
+                <div class="row pt-5 booking-slot-actions">
                   <div class="col-md-6 col-sm-6 col-xs-6">
                     <a href="{% url 'select_date' %}" class="btn btn-primary btn-lg w-100 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}" role="button" aria-pressed="true"><i class="fa {% if LANGUAGE_BIDI%} fa-arrow-right {%else%} fa-arrow-left {%endif%}"></i> {% trans "back" %}</a>
-                    </div>               
+                    </div>
                   <div class="col-md-6 col-sm-6 col-xs-6">
-                    <button type="submit" class="btn btn-primary btn-lg w-100 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "finish" %}</button>
+                    <button type="{% if booking_template == 'bookings/templates/main.html' %}button{% else %}submit{% endif %}" id="finish-booking-button" class="btn btn-primary btn-lg w-100 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "finish" %}</button>
                    </div>
-                  
+
                 </div>
-                {% else %} 
-                <div class="alert alert-primary alert-dismissible fade show text-center" role="alert">
-                  <span class="alert-icon"><i class="ni ni-scissors text-white h4"></i></span>
-                  <span class="alert-text text-white text-center h5">---- {% trans 'Booking is off today' %} ---- </span>
-                  <span class="alert-icon"><i class="ni ni-scissors text-white h4"></i></span>
-                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
-                      <span aria-hidden="true">&times;</span>
+                {% endif %}
+                {% else %}
+                <div class="slot-empty-state">
+                  <i class="ni ni-calendar-grid-58"></i>
+                  <h4>{% trans 'Booking is off today' %}</h4>
+                  <p>{% trans 'This date is not available for booking. Please choose another date to continue.' %}</p>
+                  {% if next_available_date %}
+                  <button type="submit" name="date" value="{{ next_available_date }}" formaction="{% url 'select_date' %}" class="btn btn-primary btn-lg px-5 mt-2">
+                    {% trans 'go to next available date' %}
                   </button>
+                  {% else %}
+                  <a href="{% url 'select_date' %}" class="btn btn-primary btn-lg px-5 mt-2" role="button">{% trans 'choose another date' %}</a>
+                  {% endif %}
                 </div>
-                <center><a href="{% url 'select_date' %}" class="btn btn-primary btn-lg active p-3 m-5" role="button" aria-pressed="true">{% trans 'choose another date' %}</a></center>
                 {% endif %}
                </form>
             </div>
           </div>
         </div>
-        <div class="col-xl-4 col-lg-5 col-md-6 d-flex flex-column mx-auto">              
+        <div class="col-xl-4 col-lg-5 col-md-6 d-flex flex-column mx-auto">
         </div>
       </div>
   </div>
 </section>
+{% if booking_template == 'bookings/templates/main.html' %}
+<div class="booking-identity-modal" id="booking-identity-modal" hidden>
+  <div class="booking-identity-backdrop" data-close-booking-modal></div>
+  <div class="booking-identity-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-identity-title">
+    <button type="button" class="booking-modal-close" data-close-booking-modal aria-label="{% if LANGUAGE_BIDI %}إغلاق{% else %}Close{% endif %}">&times;</button>
+    <div class="booking-modal-icon"><i class="fa fa-mobile-alt"></i></div>
+    <div id="booking-lookup-stage">
+      <h3 id="booking-identity-title">{% if LANGUAGE_BIDI %}تأكيد بيانات الحجز{% else %}Confirm your booking details{% endif %}</h3>
+      <p>{% if LANGUAGE_BIDI %}اكتب رقم جوالك المسجل لدى هذا الفرع للمتابعة. لن يتم إنشاء عميل جديد من هنا.{% else %}Enter the mobile number registered with this branch. A new customer will not be created here.{% endif %}</p>
+      <label for="booking-phone-input">{% if LANGUAGE_BIDI %}رقم الجوال المسجل{% else %}Registered mobile number{% endif %}</label>
+      <div class="booking-phone-field">
+        <i class="fa fa-phone"></i>
+        <input type="tel" id="booking-phone-input" inputmode="numeric" autocomplete="tel" placeholder="05XXXXXXXX" maxlength="16">
+      </div>
+      <div class="booking-modal-error" id="booking-modal-error" hidden></div>
+      <button type="button" class="booking-modal-primary" id="lookup-booking-customer">
+        {% if LANGUAGE_BIDI %}متابعة{% else %}Continue{% endif %}
+      </button>
+      <small>{% if LANGUAGE_BIDI %}إذا لم يكن رقمك مسجلًا، تواصل مع الفرع لإضافتك إلى العملاء أولًا.{% else %}If your number is not registered, contact the branch to add you as a customer first.{% endif %}</small>
+    </div>
+    <div id="booking-confirm-stage" hidden>
+      <h3>{% if LANGUAGE_BIDI %}راجع بياناتك{% else %}Review your details{% endif %}</h3>
+      <p>{% if LANGUAGE_BIDI %}تم العثور على بياناتك المسجلة لدى الفرع.{% else %}We found your registered customer details.{% endif %}</p>
+      <div class="booking-customer-preview">
+        <div><span>{% if LANGUAGE_BIDI %}الاسم{% else %}Name{% endif %}</span><strong id="booking-preview-name"></strong></div>
+        <div><span>{% if LANGUAGE_BIDI %}رقم الجوال{% else %}Mobile{% endif %}</span><strong id="booking-preview-phone"></strong></div>
+      </div>
+      <div class="booking-modal-error" id="booking-confirm-error" hidden></div>
+      <button type="button" class="booking-modal-primary" id="confirm-public-booking">
+        {% if LANGUAGE_BIDI %}تأكيد الحجز{% else %}Confirm booking{% endif %}
+      </button>
+      <button type="button" class="booking-modal-secondary" id="change-booking-phone">
+        {% if LANGUAGE_BIDI %}تغيير الرقم{% else %}Change number{% endif %}
+      </button>
+    </div>
+    <div id="booking-success-stage" hidden>
+      <div class="booking-success-check"><i class="fa fa-check"></i></div>
+      <h3>{% if LANGUAGE_BIDI %}تم إرسال طلب الحجز{% else %}Booking request submitted{% endif %}</h3>
+      <p id="booking-success-message"></p>
+      <div class="booking-customer-preview" id="booking-success-details"></div>
+      <a href="{% url 'select_branch_services' branch_data.slug %}" class="booking-modal-primary booking-modal-link">
+        {% if LANGUAGE_BIDI %}العودة إلى صفحة الفرع{% else %}Return to branch page{% endif %}
+      </a>
+    </div>
+  </div>
+</div>
+<style>
+  .booking-identity-modal[hidden]{display:none}
+  .booking-identity-modal{position:fixed;inset:0;z-index:11000;display:grid;place-items:center;padding:20px}
+  .booking-identity-backdrop{position:absolute;inset:0;background:rgba(22,14,39,.62);backdrop-filter:blur(7px)}
+  .booking-identity-dialog{position:relative;width:min(100%,480px);max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:28px;padding:34px;box-shadow:0 30px 80px rgba(36,20,66,.28);text-align:start}
+  .booking-modal-close{position:absolute;inset-inline-start:20px;top:16px;border:0;background:#f4f0fa;width:38px;height:38px;border-radius:50%;font-size:25px;line-height:1;color:#332445}
+  .booking-modal-icon{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;margin:0 auto 18px;background:linear-gradient(135deg,#4b2695,#835bd0);color:#fff;font-size:27px}
+  .booking-identity-dialog h3{text-align:center;font-size:25px;font-weight:900;margin:0 0 9px;color:#17101f}
+  .booking-identity-dialog p{text-align:center;color:#81758f;line-height:1.8;margin-bottom:24px}
+  .booking-identity-dialog label{display:block;font-weight:900;color:#251936;margin-bottom:8px}
+  .booking-phone-field{display:flex;align-items:center;gap:10px;border:1.5px solid #ded3f1;border-radius:16px;padding:0 15px;background:#fbf9ff}
+  .booking-phone-field:focus-within{border-color:#6840bd;box-shadow:0 0 0 4px rgba(104,64,189,.11)}
+  .booking-phone-field i{color:#6840bd}
+  .booking-phone-field input{width:100%;height:54px;border:0!important;outline:0!important;background:transparent;text-align:start;font-size:17px;font-weight:800}
+  .booking-modal-primary,.booking-modal-secondary{width:100%;min-height:52px;border:0;border-radius:16px;font-weight:900;margin-top:16px}
+  .booking-modal-primary{display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#4b2695,#7c50c8);color:#fff!important}
+  .booking-modal-primary:disabled{opacity:.65;cursor:wait}
+  .booking-modal-secondary{background:#f3eefb;color:#4b2695}
+  .booking-identity-dialog small{display:block;text-align:center;color:#91869d;margin-top:14px;line-height:1.7}
+  .booking-modal-error{margin-top:12px;padding:11px 13px;border-radius:12px;background:#fff0f2;color:#b42336;font-weight:800;line-height:1.6}
+  .booking-customer-preview{display:grid;gap:10px;background:#f8f5fd;border:1px solid #e7ddf5;border-radius:18px;padding:16px}
+  .booking-customer-preview>div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:5px}
+  .booking-customer-preview span{color:#8b8098}.booking-customer-preview strong{color:#231633}
+  .booking-success-check{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;background:#e6f8ee;color:#169b52;font-size:32px}
+  .booking-modal-link{text-decoration:none}
+  @media(max-width:576px){.booking-identity-dialog{padding:28px 20px;border-radius:22px}.booking-identity-dialog h3{font-size:21px}}
+</style>
+{% endif %}
 {% if booking_template == 'bookings/templates/main.html' %}
 <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
 {% endif %}
@@ -105,6 +490,104 @@
   {% endif %}
   })
   </script>
+{% if booking_template == 'bookings/templates/main.html' %}
+<script>
+(function () {
+  const modal = document.getElementById('booking-identity-modal');
+  const form = document.getElementById('booking-slot-form');
+  const finishButton = document.getElementById('finish-booking-button');
+  const phoneInput = document.getElementById('booking-phone-input');
+  const phoneHidden = document.getElementById('booking-customer-phone');
+  const lookupStage = document.getElementById('booking-lookup-stage');
+  const confirmStage = document.getElementById('booking-confirm-stage');
+  const successStage = document.getElementById('booking-success-stage');
+  const lookupError = document.getElementById('booking-modal-error');
+  const confirmError = document.getElementById('booking-confirm-error');
+  const csrfToken = form.querySelector('[name=csrfmiddlewaretoken]').value;
+
+  function showError(element, message) {
+    element.textContent = message;
+    element.hidden = !message;
+  }
+  function setStage(stage) {
+    [lookupStage, confirmStage, successStage].forEach(item => item.hidden = item !== stage);
+  }
+  function openModal() {
+    if (!form.querySelector('input[name=slot]:checked')) {
+      alert('{% if LANGUAGE_BIDI %}يرجى اختيار وقت الحجز أولًا.{% else %}Please select a booking time first.{% endif %}');
+      return;
+    }
+    showError(lookupError, '');
+    setStage(lookupStage);
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => phoneInput.focus(), 50);
+  }
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+  async function parseResponse(response) {
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.ok) throw new Error(data.message || '{% if LANGUAGE_BIDI %}تعذر إكمال الطلب. حاول مرة أخرى.{% else %}Unable to complete the request. Please try again.{% endif %}');
+    return data;
+  }
+
+  finishButton.addEventListener('click', openModal);
+  modal.querySelectorAll('[data-close-booking-modal]').forEach(item => item.addEventListener('click', closeModal));
+  document.getElementById('lookup-booking-customer').addEventListener('click', async function () {
+    const phone = phoneInput.value.trim();
+    showError(lookupError, '');
+    if (!/^(\+?966|00966|0)?5\d{8}$/.test(phone.replace(/[\s-]/g, ''))) {
+      showError(lookupError, '{% if LANGUAGE_BIDI %}اكتب رقم جوال سعودي صحيح، مثل 05XXXXXXXX.{% else %}Enter a valid Saudi mobile number, for example 05XXXXXXXX.{% endif %}');
+      return;
+    }
+    this.disabled = true;
+    try {
+      const body = new URLSearchParams({phone, csrfmiddlewaretoken: csrfToken});
+      const data = await parseResponse(await fetch('{% url "booking_customer_lookup" %}', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded', 'X-Requested-With': 'XMLHttpRequest'},
+        body
+      }));
+      phoneHidden.value = phone;
+      document.getElementById('booking-preview-name').textContent = data.customer.name;
+      document.getElementById('booking-preview-phone').textContent = data.customer.phone;
+      setStage(confirmStage);
+    } catch (error) {
+      showError(lookupError, error.message);
+    } finally {
+      this.disabled = false;
+    }
+  });
+  document.getElementById('change-booking-phone').addEventListener('click', () => setStage(lookupStage));
+  document.getElementById('confirm-public-booking').addEventListener('click', async function () {
+    showError(confirmError, '');
+    this.disabled = true;
+    try {
+      const data = await parseResponse(await fetch(form.action, {
+        method: 'POST',
+        headers: {'X-Requested-With': 'XMLHttpRequest'},
+        body: new FormData(form)
+      }));
+      document.getElementById('booking-success-message').textContent = data.message;
+      const booking = data.booking;
+      document.getElementById('booking-success-details').innerHTML =
+        '<div><span>{% if LANGUAGE_BIDI %}العميل{% else %}Customer{% endif %}</span><strong></strong></div>' +
+        '<div><span>{% if LANGUAGE_BIDI %}الموظف{% else %}Employee{% endif %}</span><strong></strong></div>' +
+        '<div><span>{% if LANGUAGE_BIDI %}الموعد{% else %}Appointment{% endif %}</span><strong></strong></div>';
+      const values = [booking.customer_name + ' — ' + booking.customer_phone, booking.employee, booking.date + ' — ' + booking.start];
+      document.querySelectorAll('#booking-success-details strong').forEach((node, index) => node.textContent = values[index]);
+      setStage(successStage);
+    } catch (error) {
+      showError(confirmError, error.message);
+    } finally {
+      this.disabled = false;
+    }
+  });
+})();
+</script>
+{% endif %}
   <script>
     $(document).on('keyup change','.search-txt', function() {
         var value = $(this).val();

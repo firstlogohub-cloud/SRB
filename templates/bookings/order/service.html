@@ -1,119 +1,1123 @@
 {% extends booking_template %}
+{% load static %}
 {% load i18n %}
-{% get_current_language_bidi as LANGUAGE_BIDI %}
 {% load mathfilters %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% get_current_language as LANGUAGE_CODE %}
+
 {% block content %}
 <style>
-  hr{
-    color: #c3c3c3 !important;
+  .booking-service-page {
+    min-height: calc(100vh - 74px);
+    padding: 34px 16px 48px;
+    position: relative;
+    background:
+      linear-gradient(90deg, rgba(16, 14, 12, 0.78), rgba(16, 14, 12, 0.5) 46%, rgba(247, 242, 235, 0.96) 46%, rgba(247, 242, 235, 0.96)),
+      url("{% if branch_data.banner %}{{ MEDIA_URL }}{{ branch_data.banner }}{% else %}{% static 'img/barbershop.jpg' %}{% endif %}") center/cover no-repeat;
+  }
+  .booking-service-shell {
+    width: min(1180px, 100%);
+    margin: 0 auto;
+  }
+  .booking-service-shell .messages {
+    margin: 0 0 18px !important;
+    list-style: none;
+  }
+  .booking-service-shell .alert {
+    border: 0;
+    border-radius: 14px;
+    box-shadow: 0 18px 45px rgba(24, 21, 18, 0.14);
+  }
+  .booking-service-stage {
+    display: grid;
+    grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+  .booking-salon-panel {
+    min-height: 560px;
+    padding: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    color: #fff;
+    background: rgba(16, 14, 12, 0.5);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  .booking-salon-identity {
+    display: grid;
+    gap: 18px;
+  }
+  .booking-salon-logo {
+    width: 92px;
+    height: 92px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 18px;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .booking-salon-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 8px;
+  }
+  .booking-salon-kicker {
+    margin: 0 0 8px;
+    color: #d6c5a4;
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+  .booking-salon-title {
+    margin: 0;
+    color: #fff;
+    font-size: 30px;
+    line-height: 1.25;
+    font-weight: 950;
+  }
+  .booking-salon-subtitle {
+    margin: 12px 0 0;
+    max-width: 330px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 14px;
+    line-height: 1.8;
+    font-weight: 700;
+  }
+  .booking-progress-list {
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 12px;
+  }
+  .booking-progress-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .booking-progress-list i {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #181512;
+    background: #d6c5a4;
+    font-size: 12px;
+  }
+  .booking-service-workspace {
+    min-width: 0;
+  }
+  .booking-service-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .booking-service-title {
+    margin: 0;
+    color: #181512;
+    font-size: 28px;
+    line-height: 1.25;
+    font-weight: 950;
+  }
+  .booking-service-subtitle {
+    margin: 8px 0 0;
+    color: #70675d;
+    font-size: 14px;
+    line-height: 1.7;
+    font-weight: 700;
+  }
+  .booking-service-count {
+    min-width: 148px;
+    min-height: 42px;
+    padding: 0 17px;
+    border-radius: 999px;
+    color: #fff;
+    background: #181512;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 900;
+    box-shadow: 0 14px 30px rgba(24, 21, 18, 0.18);
+  }
+  .booking-service-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 16px;
+    align-items: start;
+  }
+  .booking-services-panel,
+  .booking-summary-panel {
+    border: 1px solid rgba(24, 21, 18, 0.08);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 24px 60px rgba(24, 21, 18, 0.1);
+  }
+  .booking-services-panel {
+    padding: 14px;
+  }
+  .booking-services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-height: 610px;
+    overflow: auto;
+    padding: 2px;
+  }
+  .booking-service-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .booking-service-card {
+    min-height: 112px;
+    margin: 0;
+    padding: 14px;
+    border: 1px solid rgba(24, 21, 18, 0.08);
+    border-radius: 14px;
+    background: #fff;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    gap: 12px;
+    position: relative;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  }
+  .booking-service-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(178, 142, 83, 0.55);
+    box-shadow: 0 14px 32px rgba(24, 21, 18, 0.11);
+  }
+  .booking-service-input:checked + .booking-service-card {
+    border-color: #b28e53;
+    background: #fffaf2;
+    box-shadow: 0 18px 38px rgba(178, 142, 83, 0.22);
+  }
+  .booking-service-input:checked + .booking-service-card::after {
+    content: "\f00c";
+    position: absolute;
+    top: 12px;
+    inset-inline-end: 12px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    color: #181512;
+    background: #d6c5a4;
+    font-family: "Font Awesome 6 Free", "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 12px;
+    line-height: 24px;
+    text-align: center;
+  }
+  .booking-service-media {
+    width: 54px;
+    height: 54px;
+    align-self: center;
+    border-radius: 14px;
+    background: #f3eee7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .booking-service-media img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+  }
+  .booking-service-media i {
+    color: #8b6b38;
+    font-size: 14px;
+    transition: transform 0.3s ease;
+  }
+
+  .booking-service-card:hover .booking-service-media i {
+    transform: scale(1.2);
+  }
+
+  @media (max-width: 768px) {
+    .booking-service-media i {
+      font-size: 12px;
+    }
+  }
+  .booking-service-name {
+    margin: 0 0 8px;
+    padding-inline-end: 28px;
+    color: #181512;
+    font-size: 14px;
+    line-height: 1.55;
+    font-weight: 950;
+  }
+  .booking-service-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  .booking-service-price,
+  .booking-service-pill {
+    border-radius: 999px;
+    padding: 7px 10px;
+    font-size: 12px;
+    line-height: 1;
+    font-weight: 900;
+  }
+  .booking-service-price {
+    color: #181512;
+    background: #f3eee7;
+  }
+  .booking-service-pill {
+    color: #7b5c2d;
+    background: #f8ead2;
+  }
+  .booking-empty-state {
+    grid-column: 1 / -1;
+    padding: 44px 18px;
+    text-align: center;
+    color: #70675d;
+    font-weight: 800;
+  }
+  .booking-next-wrap {
+    margin-top: 14px;
+  }
+  .booking-next-btn {
+    min-height: 54px;
+    margin: 0;
+    border: 0;
+    border-radius: 14px;
+    color: #fff;
+    background: #181512;
+    font-size: 14px;
+    font-weight: 950;
+    box-shadow: 0 18px 38px rgba(24, 21, 18, 0.18);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+  }
+  .booking-next-btn:hover {
+    color: #fff;
+    background: #2a241f;
+    transform: translateY(-1px);
+  }
+  .booking-summary-panel {
+    position: sticky;
+    top: 92px;
+    overflow: hidden;
+  }
+  .booking-summary-panel .wave {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .booking-summary-panel .card-body {
+    padding: 0 !important;
+  }
+  .booking-summary-head {
+    padding: 22px 20px 16px;
+    text-align: center;
+    border-bottom: 1px solid rgba(24, 21, 18, 0.08);
+    background: #fbf7f1;
+  }
+  .booking-summary-head img {
+    width: 86px;
+    height: 70px;
+    object-fit: contain;
+    margin-bottom: 10px;
+  }
+  .booking-summary-head h5 {
+    margin: 0;
+    color: #181512 !important;
+    font-size: 15px;
+    font-weight: 950;
+  }
+  .booking-summary-section {
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(24, 21, 18, 0.08);
+  }
+  .details-table {
+    width: 100%;
+    table-layout: auto !important;
+  }
+  .details-table tr {
+    border-bottom: 1px dashed rgba(24, 21, 18, 0.14);
+  }
+  .details-table tr:last-child {
+    border-bottom: 0;
+  }
+  .details-table td {
+    padding: 8px 4px;
+    vertical-align: middle;
+  }
+  .summary-service-name {
+    color: #181512;
+    font-size: 12px;
+    font-weight: 950;
+  }
+  .summary-service-muted {
+    color: #7a7067;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .summary-service-price {
+    color: #181512;
+    font-size: 12px;
+    font-weight: 950;
+    white-space: nowrap;
+  }
+  .sum_tag {
+    padding: 17px 18px 20px;
+    background: #181512;
+  }
+  .sum_tag h3,
+  .sum_tag h1 {
+    margin: 0;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 950;
+  }
+  .sum_tag .summary-total-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #d6c5a4;
+    font-size: 12px;
+    font-weight: 900;
+  }
+  @media (max-width: 1199.98px) {
+    .booking-service-page {
+      background:
+        linear-gradient(180deg, rgba(16, 14, 12, 0.76) 0, rgba(16, 14, 12, 0.58) 320px, rgba(247, 242, 235, 0.98) 320px),
+        url("{% if branch_data.banner %}{{ MEDIA_URL }}{{ branch_data.banner }}{% else %}{% static 'img/barbershop.jpg' %}{% endif %}") center/cover no-repeat;
+    }
+    .booking-service-stage,
+    .booking-service-layout {
+      grid-template-columns: 1fr;
+    }
+    .booking-salon-panel {
+      min-height: auto;
+    }
+    .booking-summary-panel {
+      position: static;
+      order: -1;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .booking-service-page {
+      min-height: calc(100vh - 118px);
+      padding: 18px 10px 34px;
+    }
+    .booking-salon-panel {
+      padding: 20px;
+      border-radius: 16px;
+    }
+    .booking-salon-title,
+    .booking-service-title {
+      font-size: 23px;
+    }
+    .booking-service-hero {
+      align-items: stretch;
+      flex-direction: column;
+    }
+    .booking-service-count {
+      width: 100%;
+    }
+    .booking-services-grid {
+      grid-template-columns: 1fr;
+      max-height: none;
+    }
+    .booking-service-card {
+      min-height: 104px;
+    }
+  }
+
+  .booking-service-page {
+    min-height: calc(100vh - 74px);
+    padding: clamp(22px, 3vw, 46px) clamp(12px, 3vw, 40px) 56px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(246, 246, 246, 0.94)),
+      url("{% static 'css/body-bg.jpg' %}") center/cover fixed no-repeat;
+  }
+  .booking-service-shell {
+    width: min(1440px, 100%);
+  }
+  .booking-service-shell .messages {
+    width: min(860px, 100%);
+    margin: 0 auto 22px !important;
+  }
+  .booking-service-shell .messages .col-xl-12 {
+    padding: 0;
+  }
+  .booking-service-shell .alert {
+    min-height: 54px;
+    padding: 14px 48px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #cf1688, #792bc8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .booking-service-shell .alert .alert-text {
+    margin: 0;
+    font-size: 15px !important;
+    line-height: 1.6;
+    font-weight: 900;
+  }
+  .booking-service-stage {
+    grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+    gap: clamp(18px, 2.6vw, 34px);
+  }
+  .booking-salon-panel {
+    min-height: 640px;
+    border-radius: 16px;
+    border-color: rgba(255, 255, 255, 0.12);
+    background: linear-gradient(180deg, #191919 0%, #0f0f0f 100%);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+  }
+  .booking-salon-kicker {
+    color: #d7bd84;
+  }
+  .booking-salon-title {
+    color: #fff;
+    text-shadow: none;
+  }
+  .booking-salon-subtitle,
+  .booking-progress-list li {
+    color: rgba(255, 255, 255, 0.84);
+  }
+  .booking-service-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+    gap: clamp(16px, 2vw, 24px);
+  }
+  .booking-service-workspace {
+    padding-top: 6px;
+  }
+  .booking-service-hero {
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .booking-service-title {
+    max-width: 760px;
+    font-size: clamp(24px, 2.1vw, 34px);
+  }
+  .booking-service-subtitle {
+    max-width: 690px;
+  }
+  .booking-services-panel,
+  .booking-summary-panel {
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.96);
+  }
+  .booking-services-panel {
+    padding: 18px;
+  }
+  .booking-services-grid {
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    max-height: none;
+    gap: 14px;
+  }
+  .booking-service-card {
+    min-height: 122px;
+    border-radius: 12px;
+    grid-template-columns: 60px minmax(0, 1fr);
+  }
+  .booking-service-media {
+    width: 60px;
+    height: 60px;
+  }
+  .booking-service-name {
+    overflow-wrap: anywhere;
+  }
+  .booking-summary-panel {
+    top: 94px;
+  }
+  .booking-next-wrap {
+    width: min(520px, 100%);
+  }
+  .booking-next-btn {
+    border-radius: 12px;
+  }
+  html[dir="rtl"] .booking-service-card,
+  .dir-rtl .booking-service-card {
+    text-align: right;
+  }
+
+  @media (min-width: 1600px) {
+    .booking-service-shell {
+      width: min(1560px, 100%);
+    }
+    .booking-service-stage {
+      grid-template-columns: 390px minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 1199.98px) {
+    .booking-service-page {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(246, 246, 246, 0.95)),
+        url("{% static 'css/body-bg.jpg' %}") center/cover fixed no-repeat;
+    }
+    .booking-salon-panel {
+      min-height: auto;
+    }
+    .booking-summary-panel {
+      order: 0;
+    }
+  }
+  @media (max-width: 991.98px) {
+    .booking-service-stage,
+    .booking-service-layout {
+      grid-template-columns: 1fr;
+    }
+    .booking-summary-panel {
+      position: static;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .booking-service-page {
+      padding: 16px 10px 34px;
+    }
+    .booking-service-shell .alert {
+      padding: 12px 42px;
+      align-items: flex-start;
+    }
+    .booking-service-shell .alert .alert-text {
+      font-size: 13px !important;
+    }
+    .booking-service-hero {
+      align-items: stretch;
+    }
+    .booking-services-panel {
+      padding: 12px;
+    }
+    .booking-services-grid {
+      grid-template-columns: 1fr;
+    }
+    .booking-summary-panel {
+      order: -1;
+    }
+    .booking-next-wrap {
+      width: 100%;
+      position: sticky;
+      bottom: 10px;
+      z-index: 5;
+    }
+  }
+
+  .booking-salon-panel {
+    color: #171717 !important;
+    border: 1px solid #eadcfb !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    box-shadow: 0 18px 45px rgba(94, 61, 179, 0.08) !important;
+  }
+  .booking-salon-kicker {
+    color: #5e3db3 !important;
+  }
+  .booking-salon-title {
+    color: #171717 !important;
+    text-shadow: none !important;
+  }
+  .booking-salon-subtitle {
+    color: #5f5f5f !important;
+  }
+  .booking-progress-list li {
+    color: #343434 !important;
+  }
+  .booking-progress-list i {
+    color: #fff !important;
+    background: #5e3db3 !important;
+  }
+
+  .booking-services-panel,
+  .booking-summary-panel {
+    box-shadow: none !important;
+  }
+
+  .booking-services-panel {
+    border: 1px solid #eadcfb !important;
+    background: #fff !important;
+    padding: 16px !important;
+  }
+
+  .booking-service-card {
+    min-height: 116px !important;
+    padding: 16px 16px 16px 18px !important;
+    border: 1px solid #eadcfb !important;
+    border-radius: 16px !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    grid-template-columns: minmax(0, 1fr) 58px !important;
+    align-items: center !important;
+    gap: 14px !important;
+  }
+
+  .booking-service-card:hover {
+    border-color: #7e57c2 !important;
+    background: #fbf8ff !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .booking-service-input:checked + .booking-service-card {
+    border-color: #5e35b1 !important;
+    background: #fbf8ff !important;
+    color: #181512 !important;
+    box-shadow: inset 0 0 0 1px #5e35b1 !important;
+  }
+
+  .booking-service-input:checked + .booking-service-card::after {
+    content: none !important;
+  }
+
+  .booking-service-input:checked + .booking-service-card::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: #5e35b1;
+  }
+
+  .booking-service-card,
+  .booking-service-card *,
+  .booking-service-name,
+  .booking-service-price,
+  .booking-service-pill {
+    text-shadow: none !important;
+  }
+
+  .booking-service-content {
+    min-width: 0;
+  }
+
+  .booking-service-name {
+    padding-inline-end: 34px !important;
+    font-size: 15px !important;
+    line-height: 1.45 !important;
+  }
+
+  .booking-service-media {
+    width: 58px !important;
+    height: 58px !important;
+    border-radius: 14px !important;
+    background: #f5efff !important;
+    border: 1px solid #eadcfb;
+  }
+
+  .booking-service-media img {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .booking-service-check {
+    position: absolute;
+    top: 12px;
+    inset-inline-end: 12px;
+    width: 26px;
+    height: 26px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #5e35b1, #7e57c2);
+    color: #fff;
+    opacity: 0;
+    transform: scale(.82) translateY(-2px);
+    transition: opacity .18s ease, transform .18s ease, box-shadow .18s ease;
+    font-size: 12px;
+    z-index: 2;
+    box-shadow: 0 8px 18px rgba(94, 53, 177, 0.18);
+  }
+
+  .booking-service-check i {
+    display: none !important;
+  }
+
+  .booking-service-check::before {
+    content: "\2713";
+    color: #fff;
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 1;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .booking-service-input:checked + .booking-service-card .booking-service-check {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+  .booking-service-input:checked + .booking-service-card .booking-service-name,
+  .booking-service-input:checked + .booking-service-card .booking-service-price,
+  .booking-service-input:checked + .booking-service-card .booking-service-pill {
+    color: #181512 !important;
+  }
+
+  .booking-service-input:checked + .booking-service-card .booking-service-price,
+  .booking-service-input:checked + .booking-service-card .booking-service-pill {
+    background: #efe8ff !important;
+  }
+
+  .booking-service-input:checked + .booking-service-card .booking-service-media {
+    background: #efe8ff !important;
+    border-color: #d8c7f4 !important;
+  }
+
+  .booking-summary-panel {
+    border: 1px solid #eadcfb !important;
+    background: #fff !important;
+  }
+
+  .booking-summary-head {
+    background: #fff !important;
+  }
+
+  .sum_tag {
+    background: linear-gradient(135deg, #5e35b1, #7e57c2) !important;
+  }
+
+  .booking-service-count,
+  .booking-next-btn {
+    background: linear-gradient(135deg, #5e35b1, #7e57c2) !important;
+    box-shadow: 0 14px 28px rgba(94, 61, 179, 0.16) !important;
+  }
+
+  .booking-service-price {
+    background: #f2edf8 !important;
+  }
+
+  .booking-service-pill {
+    color: #5e3db3 !important;
+    background: #f5efff !important;
+  }
+
+  .booking-services-panel,
+  .booking-summary-panel,
+  .booking-salon-panel {
+    border-color: #eadcfb !important;
+  }
+
+  .booking-service-card {
+    border-color: #eadcfb !important;
+  }
+
+  .booking-summary-panel .sum_tag {
+    background: linear-gradient(135deg, #5e35b1, #7e57c2) !important;
+  }
+
+  .booking-summary-panel .sum_tag h1,
+  .booking-summary-panel .sum_tag h3,
+  .booking-summary-panel .sum_tag .summary-total-label {
+    color: #fff !important;
+  }
+
+  .booking-salon-panel {
+    min-height: auto !important;
+    position: sticky;
+    top: 94px;
+    padding: 24px !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  .booking-salon-identity {
+    justify-items: center;
+    text-align: center;
+    gap: 14px !important;
+  }
+
+  .booking-salon-logo {
+    width: 74px !important;
+    height: 74px !important;
+    border-radius: 18px !important;
+    border-color: #eadcfb !important;
+    box-shadow: none !important;
+  }
+
+  .booking-salon-kicker {
+    margin: 0 0 6px !important;
+    font-size: 12px !important;
+    letter-spacing: 0 !important;
+  }
+
+  .booking-salon-title {
+    font-size: 25px !important;
+    line-height: 1.35 !important;
+    margin: 0 !important;
+  }
+
+  .booking-salon-subtitle {
+    max-width: 280px !important;
+    margin: 10px auto 0 !important;
+    font-size: 13px !important;
+    line-height: 1.75 !important;
+  }
+
+  .booking-progress-list {
+    margin: 28px 0 0 !important;
+    padding: 18px !important;
+    border: 1px solid #eadcfb;
+    border-radius: 16px;
+    background: #fbf8ff;
+    gap: 14px !important;
+  }
+
+  .booking-progress-list li {
+    justify-content: space-between;
+    gap: 12px !important;
+    color: #181512 !important;
+  }
+
+  .booking-progress-list i {
+    order: 2;
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px;
+    background: #5e35b1 !important;
+    box-shadow: none !important;
+  }
+
+  .booking-progress-list span {
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .booking-service-stage {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 340px) !important;
+  }
+
+  .booking-service-stage > .booking-salon-panel {
+    order: 2;
+  }
+
+  .booking-service-stage > .booking-service-workspace {
+    order: 1;
+  }
+
+  @media (max-width: 991.98px) {
+    .booking-service-stage {
+      grid-template-columns: 1fr !important;
+    }
+
+    .booking-salon-panel {
+      position: static;
+      order: -1 !important;
+    }
   }
 </style>
-<section>
-  <div class="page-header">
-      <div class="row">            
-        <div class="col-xl-12 col-lg-12 col-md-12 d-flex flex-column mx-auto">
-          <div class="card card-plain mt-5 pt-5 {% if LANGUAGE_BIDI %}dir-rtl{%endif%}" style="background: rgba(255, 255, 255, 1);">
-            <div class="card-header pb-0 text-left bg-transparent">
-              <div style="text-align: center;">
-                <h3 class="font-weight-bolder text-info">{% trans 'Please tap the services you would like to do' %}</h3>
-              </div>    
-            </div>
-            <div class="card-body">
-            {% include "bookings/templates/booked.html" %}
-            {% if is_admin %}
-                {% if not flag %}
-                    <center><u><a href="{% url 'booking_shifts' %}">{% trans 'create booking shift here' %}</a></u></center>
+
+<section class="booking-service-page">
+  <div class="booking-service-shell {% if LANGUAGE_BIDI %}dir-rtl{% endif %}">
+    {% include "bookings/templates/booked.html" %}
+
+    {% if is_admin and not flag %}
+      <div class="alert alert-warning text-center">
+        <a href="{% url 'booking_shifts' %}" class="font-weight-bold">{% trans 'create booking shift here' %}</a>
+      </div>
+    {% endif %}
+
+    <form action="{% url 'select_service' %}" method="POST">
+      {% csrf_token %}
+      <div class="booking-service-stage">
+        <aside class="booking-salon-panel">
+          <div class="booking-salon-identity">
+            <span class="booking-salon-logo">
+              {% if branch_data.salon.logo %}
+                <img src="{{ MEDIA_URL }}{{ branch_data.salon.logo }}" alt="{{ branch_data.salon.name }}">
+              {% else %}
+                <img src="{% static 'img/logo.svg' %}" alt="SRB">
+              {% endif %}
+            </span>
+            <div>
+              <p class="booking-salon-kicker">{% if LANGUAGE_CODE == "ar" %}حجز موعد{% else %}Book an appointment{% endif %}</p>
+              <h1 class="booking-salon-title">
+                {% if branch_data.salon %}{{ branch_data.salon.name }}{% else %}SRB APP{% endif %}
+              </h1>
+              <p class="booking-salon-subtitle">
+                {% if branch_data.description %}
+                  {{ branch_data.description|truncatechars:160 }}
+                {% elif LANGUAGE_CODE == "ar" %}
+                  اختر الخدمة المناسبة، ثم حدد الموظف والوقت المتاح لإكمال الحجز بسهولة.
+                {% else %}
+                  Choose your services, then pick the specialist and available time to complete your booking.
                 {% endif %}
-            {% endif %}
-                <form action="{% url 'select_service'  %}"  method="POST">
-                    {% csrf_token %}
-               <div class="row">   
-                 
-                <div class="col-xl-4 col-md-4 col-sm-12 col-xs-12 mb-xl-0 pt-4">
-                  {% include "bookings/templates/booking_data.html" %}
-                </div>
-                <div class="col-xl-8 col-md-8 col-sm-8 col-xs-12 mb-xl-0 overflow-auto" style="max-height: 600px;">
-                  <div class="row overflow-auto">
-                    {% for service in services %}                    
-                <div class="col-xl-6 col-md-6 col-sm-6 col-xs-12 mb-xl-0 over">
-                    <input type="checkbox" name="services" data-name="{{service.name}}" data-price="{{service.price}}" data-duration="{{service.duration}}" value="{{service.id}}" id="{{service.id}}" class="service-image services invisible" />
-                    <label class="service-image border border-secondary border-0" for="{{service.id}}">
-                        <div class="card">
-                            <div class="card-body p-1 py-3">
-                              <div class="row">
-                                <div class="col-9">
-                                  <div class="numbers">
-                                    <h5 class="font-weight-bolder mb-0">
-                                      {{service.name}}
-                                    </h5>
-                                    <p class="text-sm mb-0 text-capitalize font-weight-bold"><b>{{service.price}}</b> {% trans 'SAR' %}
-                                        {% if service.duration < 60 %}
-                                        ({{service.duration}} {% trans 'minutes' %})    
-                                        {% else %}
-                                        ({{ service.duration|div:60 }} {% trans 'hour' %})
-                                        {% endif %}
-                                      </p>
-                                  </div>
-                                </div>
-                                <div class="col-3 text-end">
-                                    <div class="icon icon-shape  text-center border-radius-md">
-                                      <img src="{{ MEDIA_URL }}/{{service.image.image}}"  class="border-0" />
-                                    </div>
-                                  </div>
-                              </div>
-                            </div>
-                          </div>
-                    </label>                        
-                  </div>
-                  {% endfor %}
-                  </div>
-                </div>    
-                  </div>
-                  <div class="row mt-5"> 
-                    <div class="col-md-6 col-sm-6 col-xs-6 m-auto">
-                      <button type="submit" onclick="return validate();" class="btn btn-primary btn-lg p-3 w-100 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "next" %} <i class="fa {% if LANGUAGE_BIDI%} fa-arrow-left {%else%} fa-arrow-right {%endif%}"></i></button>
-                     </div>
-               </form>
+              </p>
             </div>
           </div>
-        </div>
-        <div class="col-xl-4 col-lg-5 col-md-6 d-flex flex-column mx-auto">              
+
+          <ul class="booking-progress-list">
+            <li><i class="fa fa-scissors"></i><span>{% if LANGUAGE_CODE == "ar" %}اختيار الخدمات{% else %}Select services{% endif %}</span></li>
+            <li><i class="fa fa-user"></i><span>{% if LANGUAGE_CODE == "ar" %}اختيار الموظف{% else %}Choose specialist{% endif %}</span></li>
+            <li><i class="fa fa-calendar-check"></i><span>{% if LANGUAGE_CODE == "ar" %}تأكيد الموعد{% else %}Confirm time{% endif %}</span></li>
+          </ul>
+        </aside>
+
+        <div class="booking-service-workspace">
+          <div class="booking-service-hero">
+            <div>
+              <h2 class="booking-service-title">{% trans 'Please tap the services you would like to do' %}</h2>
+              <p class="booking-service-subtitle">
+                {% if LANGUAGE_CODE == "ar" %}
+                  اختر خدمة أو أكثر، وسيتم تحديث ملخص الحجز تلقائيا قبل الانتقال للخطوة التالية.
+                {% else %}
+                  Select one or more services. Your booking summary updates automatically before the next step.
+                {% endif %}
+              </p>
+            </div>
+            <div class="booking-service-count">
+              <span id="selectedServicesCount">0</span>
+              <span>{% if LANGUAGE_CODE == "ar" %}خدمات مختارة{% else %}{% trans "selected services" %}{% endif %}</span>
+            </div>
+          </div>
+
+          <div class="booking-service-layout">
+            <div>
+              <div class="booking-services-panel">
+                <div class="booking-services-grid">
+                  {% for service in services %}
+                    <div class="booking-service-option">
+                      <input type="checkbox"
+                             name="services"
+                             data-name="{{ service.name }}"
+                             data-price="{{ service.price }}"
+                             data-duration="{{ service.duration }}"
+                             value="{{ service.id }}"
+                             id="service-{{ service.id }}"
+                             class="booking-service-input services" />
+                      <label class="booking-service-card" for="service-{{ service.id }}">
+                        <span class="booking-service-content">
+                          <h3 class="booking-service-name">{{ service.name }}</h3>
+                          <span class="booking-service-meta">
+                            <span class="booking-service-price">{{ service.price }} {% trans 'SAR' %}</span>
+                            <span class="booking-service-pill">
+                              {% if service.duration < 60 %}
+                                {{ service.duration }} {% trans 'minutes' %}
+                              {% else %}
+                                {{ service.duration|div:60 }} {% trans 'hour' %}
+                              {% endif %}
+                            </span>
+                          </span>
+                        </span>
+                        <span class="booking-service-media">
+                          {% if service.image and service.image.image %}
+                            <img src="{{ MEDIA_URL }}{{ service.image.image }}" alt="{{ service.name }}">
+                          {% else %}
+                            <i class="fa fa-scissors"></i>
+                          {% endif %}
+                        </span>
+                        <span class="booking-service-check" aria-hidden="true">
+                          <i class="fa fa-check"></i>
+                        </span>
+                      </label>
+                    </div>
+                  {% empty %}
+                    <div class="booking-empty-state">
+                      {% if LANGUAGE_CODE == "ar" %}لا توجد خدمات متاحة حاليا لهذا الفرع.{% else %}No services are available for this branch yet.{% endif %}
+                    </div>
+                  {% endfor %}
+                </div>
+              </div>
+
+              <div class="booking-next-wrap">
+                <button type="submit" onclick="return validate();" class="btn booking-next-btn btn-lg w-100 text-white">
+                  <span>{% trans "next" %}</span>
+                  <i class="fa {% if LANGUAGE_BIDI %}fa-arrow-left{% else %}fa-arrow-right{% endif %}"></i>
+                </button>
+              </div>
+            </div>
+
+            <aside class="booking-summary-panel">
+              {% include "bookings/templates/booking_data.html" %}
+            </aside>
+          </div>
         </div>
       </div>
+    </form>
   </div>
 </section>
+
 <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
 <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-  $(document).ready(function() {
-    $('input:checkbox').change(function() {
-      $('.details-table').html('');
-      $('.sum_tag').html('')
-      sum = 0;
-      $(":checkbox:checked").each(function () {
-        var name = $(this).data('name');
-        var price = $(this).data('price');
-        var duration = $(this).data('duration');
-        var data = `<tr class="col-12"><center>
-          <td class="font-weight-bolder text-center">`+name+`</td>
-          <td class="text-sm m-0 text-center">`+duration+` {% trans 'mnts' %}</td>
-          <td class="font-weight-bolder text-center">`+price+`</td></center></tr>`;
-          $('.details-table').append(data);
-          sum+=parseInt(price);
-      })
-      if(sum>0)
-      $('.sum_tag').html(`<hr><div class="col-12"><center><h1 class="font-weight-bolder">`+sum+` {% trans 'SR' %}</h1></center></div>`)
+  function moneyValue(value) {
+    var number = parseFloat(value || 0);
+    if (Number.isInteger(number)) return number.toString();
+    return number.toFixed(2);
+  }
+
+  function renderBookingSummary() {
+    $('.details-table').html('');
+    $('.sum_tag').html('');
+    var sum = 0;
+    var count = 0;
+
+    $('input[name="services"]:checked').each(function () {
+      var name = $(this).data('name');
+      var price = parseFloat($(this).data('price') || 0);
+      var duration = $(this).data('duration');
+      var data = '<tr>' +
+        '<td class="summary-service-name">' + name + '</td>' +
+        '<td class="summary-service-muted text-center">' + duration + ' {% trans "mnts" %}</td>' +
+        '<td class="summary-service-price text-end">' + moneyValue(price) + '</td>' +
+        '</tr>';
+      $('.details-table').append(data);
+      sum += price;
+      count += 1;
     });
+
+    $('#selectedServicesCount').text(count);
+    if (sum > 0) {
+      $('.sum_tag').html(
+        '<span class="summary-total-label">{% if LANGUAGE_CODE == "ar" %}الإجمالي{% else %}{% trans "total" %}{% endif %}</span>' +
+        '<h3>' + moneyValue(sum) + ' {% trans "SR" %}</h3>'
+      );
+    }
+  }
+
+  $(document).ready(function() {
+    $('input[name="services"]').change(renderBookingSummary);
     loadPrevious();
-  }); 
+    renderBookingSummary();
+  });
 
   function loadPrevious(){
-  {% if b_service_ids %}
-  {% for id in b_service_ids %}
-  $('input:checkbox#{{ id }}').prop('checked', true)
-  {% endfor %}
-  {% endif %}
+    {% if b_service_ids %}
+    {% for id in b_service_ids %}
+    $('input:checkbox#service-{{ id }}').prop('checked', true);
+    {% endfor %}
+    {% endif %}
   }
-  function validate(){return!($('input[name="services"]:checked').length<1)||(Swal.fire({position:"top-end",icon:"error",title:'{% trans "select a service" %}',showConfirmButton:!1,timer:1500}),!1)}
-  </script>
+
+  function validate(){
+    if ($('input[name="services"]:checked').length < 1) {
+      Swal.fire({
+        position: "top-end",
+        icon: "error",
+        title: '{% trans "select a service" %}',
+        showConfirmButton: false,
+        timer: 1500
+      });
+      return false;
+    }
+    return true;
+  }
+</script>
 {% endblock %}

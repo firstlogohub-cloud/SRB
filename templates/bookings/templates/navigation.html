@@ -1,64 +1,65 @@
 {% load static %}
 {% load i18n %}
 {% get_current_language_bidi as LANGUAGE_BIDI %}
-<nav
-  class="navbar navbar-expand-lg navbar-light bg-white z-index-3 py-3 ">
-  <div class="container">
-    <img src="{% static 'img/logo.svg' %}" onclick="window.location.href='{% url "home" %}'" class="m-auto pb-2 pt-2" style="max-width: 100px;margin-top: 20px;margin-bottom:20px;cursor:pointer" alt="main_logo">
-           
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="navbar-collapse" id="navigation">
-      <ul class="navbar-nav navbar-nav-hover {% if LANGUAGE_BIDI %} mr-auto {%else%} ml-auto {% endif %}">
-        <div class="row">         
-          <div class="col-auto mt-1">
-            <form action="{% url 'set_language' %}" method="post" style="display:flex !important">
-                {% csrf_token %}
-            <select name="language" class="lang" style="padding:1px;">
-                {% get_current_language as LANGUAGE_CODE %}
-                {% get_available_languages as LANGUAGES %}
-                {% get_language_info_list for LANGUAGES as languages %}
-                {% for language in languages %}
-                    <option value="{{ language.code }}" {% if language.code == LANGUAGE_CODE %} selected{% endif %}>
-                        {{ language.name_local }}
-                    </option>
-                {% endfor %}
-            </select>
-            <input type="submit" value="{% trans 'switch' %}" class="py-0">
-            </form>        
-          </div>
-          {% if not request.user.is_anonymous %}
-          <div class="col-auto">
-            <a href="/members/logout_user/" class="nav-link text-body font-weight-bold px-0 ">
-                <i class="fa fa-sign-out me-sm-1" aria-hidden="true"></i>
-                <span style="font-weight: normal;" class="d-sm-inline ">{% trans 'logout' %}</span>
-              </a>           
-          </div>
+{% get_current_language as LANGUAGE_CODE %}
+{% get_available_languages as LANGUAGES %}
+{% get_language_info_list for LANGUAGES as languages %}
 
-          <div class="col-auto">
-            <a href="{% url 'booking_settings_profile' %}" class="nav-link text-body font-weight-bold px-0 ">
-              <i class="fas fa-user"></i>
-                <span style="font-weight: normal;" class="d-sm-inline ">{% trans 'profile' %}</span>
-              </a>           
-          </div>
-          <div class="col-auto">
-            <a href="{% url 'customer_dashboard' %}" class="nav-link text-body font-weight-bold px-0 ">
-              <i class="fas fa-home"></i>
-                <span style="font-weight: normal;" class="d-sm-inline ">{% trans 'home' %}</span>
-              </a>           
-          </div> 
-          {%else%}
-          <div class="col-auto">
-            <a href="{% url 'login' %}" class="nav-link text-body font-weight-bold px-0 ">
-                <i class="fa fa-sign-in me-sm-1" aria-hidden="true"></i>
-                <span style="font-weight: normal;" class="d-sm-inline ">{% trans 'login' %}</span>
-              </a>           
-          </div>
-          {%endif%}
-                
-        </div>
-      </ul>
+<nav class="booking-public-nav {% if LANGUAGE_BIDI %}dir-rtl{% endif %}">
+  <div class="booking-public-nav__inner">
+    <a class="booking-public-brand" href="{% if branch_data %}{% url 'select_branch_services' slug=branch_data.slug %}{% else %}{% url 'home' %}{% endif %}">
+      <span class="booking-public-brand__mark">
+        {% if branch_data and branch_data.salon.logo %}
+          <img src="{{ MEDIA_URL }}{{ branch_data.salon.logo }}" alt="{{ branch_data.salon.name }}">
+        {% else %}
+          <img src="{% static 'img/logo.svg' %}" alt="SRB">
+        {% endif %}
+      </span>
+      <span class="booking-public-brand__text">
+        <strong>{% if branch_data and branch_data.salon %}{{ branch_data.salon.name }}{% else %}SRB APP{% endif %}</strong>
+        {% if branch_data %}
+          <small>{{ branch_data.name }}</small>
+        {% else %}
+          <small>{% trans "booking" %}</small>
+        {% endif %}
+      </span>
+    </a>
+
+    <div class="booking-public-actions">
+      <div class="booking-language-switch" aria-label="{% trans 'language' %}">
+        {% for lang in languages %}
+          {% if lang.code == "ar" or lang.code == "en" %}
+            <form action="{% url 'set_language' %}" method="post">
+              {% csrf_token %}
+              <input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <input type="hidden" name="language" value="{{ lang.code }}">
+              <button type="submit" class="{% if lang.code == LANGUAGE_CODE %}is-active{% endif %}">
+                {% if lang.code == "ar" %}العربية{% else %}English{% endif %}
+              </button>
+            </form>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      {% if not request.user.is_anonymous %}
+        <a class="booking-public-link" href="{% url 'customer_dashboard' %}">
+          <i class="fas fa-home"></i>
+          <span>{% trans 'home' %}</span>
+        </a>
+        <a class="booking-public-link" href="{% url 'booking_settings_profile' %}">
+          <i class="fas fa-user"></i>
+          <span>{% trans 'profile' %}</span>
+        </a>
+        <a class="booking-public-link" href="/members/logout_user/">
+          <i class="fa fa-sign-out" aria-hidden="true"></i>
+          <span>{% trans 'logout' %}</span>
+        </a>
+      {% else %}
+        <a class="booking-public-link" href="{% url 'login' %}">
+          <i class="fa fa-sign-in" aria-hidden="true"></i>
+          <span>{% trans 'login' %}</span>
+        </a>
+      {% endif %}
     </div>
   </div>
 </nav>

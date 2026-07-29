@@ -10,6 +10,7 @@ from .forms import *
 from datetime import datetime,timedelta
 from django.contrib import messages
 from django.utils.translation import ugettext as _
+from django.utils import translation
 from django.urls import resolve
 import json
 from django.db.models.functions import TruncMonth, datetime
@@ -34,12 +35,13 @@ from django.core.exceptions import ObjectDoesNotExist
 from .utils import get_current_month_days, get_hours_of_current_day, get_shift_hours, getLastSixMonths,get_six_months_sales,get_six_months_purchases,get_current_month_sales,get_current_month_purchases
 from tenants.models import Salon
 from django.contrib.auth.decorators import login_required
-from django.db import transaction
+from django.db import connection, transaction
 from django.db.models import Q
 from bookings.models import BookingShifts
 from global_permissions.models import GlobalPermission
 from main.utils import check_branch_access
 from django.core.paginator import Paginator
+from django.conf import settings
 from decimal import Decimal
 import json
 import hashlib
@@ -64,8 +66,20 @@ import uuid
 import json
 from django.apps import apps
 import os
+from urllib.parse import urlencode
 
 from django_tenants.utils import schema_context
+from whatsapp_app.crm import (
+    ACTIVE_CUSTOMERS_FILTER,
+    ALL_CUSTOMERS_FILTER,
+    CRM_CUSTOMER_FILTERS,
+    FOLLOW_UP_FILTER,
+    HIGH_SPENDERS_FILTER,
+    INACTIVE_CUSTOMERS_FILTER,
+    VIP_CUSTOMERS_FILTER,
+    crm_segment_counts,
+    get_crm_customers,
+)
 
 
 # the main website
@@ -83,7 +97,7 @@ def branch_details(request,slug):
     branch = Branch.objects.get(slug=slug)
     context = {
         'branch':branch,
-        'shifts':BookingShifts.objects.filter(branch_id=branch.id).all() 
+        'shifts':BookingShifts.objects.filter(branch_id=branch.id).all()
     }
     return render(request, 'site/branch_details.html', context)
 
@@ -109,6 +123,26 @@ def index(request):
         # Branch no longer exists in this tenant; clear session and redirect
         request.session.pop('branch_id', None)
         return redirect("login")
+
+    if user_branch.date_to and user_branch.date_to < date.today():
+        language_code = getattr(request, "LANGUAGE_CODE", None) or translation.get_language() or "ar"
+        support_whatsapp_number = getattr(settings, "SUPPORT_WHATSAPP_NUMBER", "966506639127")
+        if getattr(settings, "IS_PRODUCTION", True):
+            public_login_url = "https://app.srbapp.com/login_user/"
+        else:
+            public_base_url = getattr(settings, "FRONTEND_BASE_URL", "http://localhost:8000")
+            public_login_url = f"{public_base_url.rstrip('/')}/login_user/"
+        return render(
+            request,
+            "subscriptions/locked.html",
+            {
+                "branch": user_branch,
+                "expired_until": user_branch.date_to,
+                "payment_url": f"{reverse('subscription_payment')}?branch_id={user_branch.id}&lang={language_code}",
+                "support_whatsapp_url": f"https://wa.me/{support_whatsapp_number}",
+                "public_login_url": public_login_url,
+            },
+        )
 
     # Shift handling
     shift = Shift.objects.filter(branch=user_branch).last()
@@ -284,6 +318,23 @@ def index(request):
     total_remaining_commissions_for_today = zero_if_none(commissions_qs.filter(date__range=(shift_start, shift_end)).aggregate(sum=Sum('remaining')).get('sum'))
 
     hours = get_hours_of_current_day(request)
+    salon = getattr(request.user, "user_salon", None)
+    branch_profile_incomplete = not all([
+        getattr(user_branch, "street_name", ""),
+        getattr(user_branch, "building_number", ""),
+        getattr(user_branch, "city_name", ""),
+        getattr(user_branch, "postal_code", ""),
+    ])
+    salon_profile_incomplete = bool(
+        salon
+        and (
+            not getattr(salon, "logo", None)
+            or not getattr(salon, "phone", "")
+            or (getattr(salon, "tax_status", False) and not getattr(salon, "tax_number", ""))
+            or not getattr(salon, "cr_number", "")
+            or branch_profile_incomplete
+        )
+    )
 
     context = {
         'total_commissions_for_today': total_commissions_for_today,
@@ -350,11 +401,12 @@ def index(request):
         'best_employees_this_month': best_employees_this_month,
         'best_employees_today': best_employees_today,
         'today': now,
+        'salon_profile_incomplete': salon_profile_incomplete,
     }
 
     return render(request, 'cashier/index.html', context)
 
-    
+
 @login_required(login_url='/members/login_user')
 @allowed_users(allowed_roles=['salon manager','cashier'])
 def employees(request):
@@ -471,7 +523,7 @@ def delete_employee(request, pk):
         employee.delete()
         messages.success(request, _("employee deleted successfully"))
         return redirect("employees")
-        
+
 
     context = {
         'employee' : employee
@@ -488,10 +540,9 @@ def services(request):
 
     services_qs = Service.objects.filter(branch=branch).order_by('-id')
 
-    paginator = Paginator(services_qs, 15) 
+    paginator = Paginator(services_qs, 15)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
-
     current_url = resolve(request.path_info).url_name
 
     context = {
@@ -571,7 +622,7 @@ def delete_service(request, pk):
         service.delete()
         messages.success(request, _("service deleted successfully"))
         return redirect("services")
-        
+
 
     context = {
         'service' : service
@@ -661,7 +712,7 @@ def delete_product(request, pk):
         product.delete()
         messages.success(request, _("product deleted successfully"))
         return redirect("products")
-        
+
 
     context = {
         'product' : product
@@ -740,7 +791,7 @@ def delete_incidental_product(request, pk):
         product.delete()
         messages.success(request, _("product deleted successfully"))
         return redirect("incidental_products")
-        
+
 
     context = {
         'product' : product
@@ -751,15 +802,31 @@ def delete_incidental_product(request, pk):
 @allowed_users(allowed_roles=['salon manager'],allowed_perm='customers')
 def customers(request):
     user_branch = request.session['branch_id']
+    customer_filter = request.GET.get("segment", ALL_CUSTOMERS_FILTER)
+    if customer_filter not in CRM_CUSTOMER_FILTERS:
+        customer_filter = ALL_CUSTOMERS_FILTER
+    search_query = (request.GET.get("q") or "").strip()
 
-    customers_qs = Customer.objects.filter(
-        branch__in=[user_branch]
-    ).order_by('-id')
+    customers_qs = get_crm_customers(user_branch, customer_filter=customer_filter)
+    if search_query:
+        customers_qs = customers_qs.filter(
+            Q(name__icontains=search_query)
+            | Q(phone__icontains=search_query)
+            | Q(tags__icontains=search_query)
+        )
 
     # Pagination
     paginator = Paginator(customers_qs, 15)  # 50 customers per page
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
+    pagination_query = urlencode({
+        key: value
+        for key, value in {
+            "segment": customer_filter,
+            "q": search_query,
+        }.items()
+        if value
+    })
 
     current_url = resolve(request.path_info).url_name
 
@@ -767,8 +834,110 @@ def customers(request):
         'page_obj': page_obj,
         'customers': page_obj.object_list,
         'current_url': current_url,
+        'customer_filter': customer_filter,
+        'customer_search': search_query,
+        'pagination_query': pagination_query,
+        'customer_filters': {
+            'all': ALL_CUSTOMERS_FILTER,
+            'vip': VIP_CUSTOMERS_FILTER,
+            'inactive_30': INACTIVE_CUSTOMERS_FILTER,
+            'active_30': ACTIVE_CUSTOMERS_FILTER,
+            'high_spenders': HIGH_SPENDERS_FILTER,
+            'follow_up': FOLLOW_UP_FILTER,
+        },
+        'segment_counts': crm_segment_counts(user_branch),
     }
     return render(request, 'customers/index.html', context)
+
+
+def _customer_allowed_for_branch(request, customer):
+    branch_id = request.session.get("branch_id")
+    if not branch_id or not customer.branch.filter(id=branch_id).exists():
+        return HttpResponse(_("You are not allowed to access this customer's data."), status=403)
+    return None
+
+
+def _customer_whatsapp_link(phone):
+    digits = "".join(ch for ch in str(phone or "") if ch.isdigit())
+    if digits.startswith("05") and len(digits) == 10:
+        digits = "966" + digits[1:]
+    elif digits.startswith("5") and len(digits) == 9:
+        digits = "966" + digits
+    if not digits:
+        return ""
+    return "https://wa.me/%s" % digits
+
+
+@login_required(login_url='/members/login_user')
+@allowed_users(allowed_roles=['salon manager'], allowed_perm='customers')
+def customer_profile(request, pk):
+    customer = get_object_or_404(Customer, id=pk)
+    deny = _customer_allowed_for_branch(request, customer)
+    if deny:
+        return deny
+
+    user_branch = request.session.get("branch_id")
+    orders_qs = Order.objects.filter(customer=customer, branch_id=user_branch).exclude(status="deleted").order_by("-date_created")
+    completed_bookings_qs = Bookings.objects.filter(customer=customer, branch_id=user_branch, status=True).order_by("-appointment_date")
+    # A completed salon visit is represented by a real, non-deleted sales
+    # invoice. Some legacy visits were created directly at the POS without a
+    # booking, so counting bookings made the customer list/profile show zero.
+    total_visits = orders_qs.count()
+    total_spend = orders_qs.aggregate(total=Sum("total")).get("total") or Decimal("0")
+    avg_spend = total_spend / total_visits if total_visits else Decimal("0")
+    last_order = orders_qs.first()
+
+    service_stats = (
+        OrderService.objects
+        .filter(order__customer=customer, order__branch_id=user_branch)
+        .values("service_name", "service__name")
+        .annotate(total=Count("id"))
+        .order_by("-total")
+        .first()
+    )
+    favorite_service = ""
+    if service_stats:
+        favorite_service = service_stats.get("service_name") or service_stats.get("service__name") or ""
+
+    try:
+        booking_qs = (
+            Bookings.objects
+            .filter(customer=customer, branch_id=user_branch)
+            .select_related("employee")
+            .prefetch_related("bookingservice_set__service")
+            .order_by("-appointment_date", "-schedule_start")
+        )
+    except Exception:
+        booking_qs = []
+
+    recent_orders = orders_qs.prefetch_related("orderservice_set__service", "orderproduct_set__product")[:8]
+    recent_bookings = booking_qs[:8] if hasattr(booking_qs, "__getitem__") else []
+    last_booking = booking_qs.first() if hasattr(booking_qs, "first") else None
+    last_visit_date = (
+        timezone.localtime(last_order.date_created).date()
+        if last_order and last_order.date_created
+        else None
+    )
+    days_since_last_visit = (timezone.now().date() - last_visit_date).days if last_visit_date else None
+
+    tag_list = [tag.strip() for tag in (customer.tags or "").split(",") if tag.strip()]
+    is_vip = customer.customer_level == Customer.VIP or total_spend >= Decimal("2500")
+
+    context = {
+        "customer": customer,
+        "total_visits": total_visits,
+        "total_spend": total_spend,
+        "avg_spend": avg_spend,
+        "favorite_service": favorite_service,
+        "recent_orders": recent_orders,
+        "recent_bookings": recent_bookings,
+        "last_visit_date": last_visit_date,
+        "days_since_last_visit": days_since_last_visit,
+        "tag_list": tag_list,
+        "is_vip": is_vip,
+        "whatsapp_link": _customer_whatsapp_link(customer.phone),
+    }
+    return render(request, "customers/profile.html", context)
 
 
 
@@ -780,22 +949,29 @@ def create_customer(request):
 
     if request.method == "POST":
         form = CustomerForm(request.POST, user=request.user)
-        if form.is_valid:
+        if form.is_valid():
             customer = form.save(commit=False)
-            print(customer.phone)
             user_existing = Customer.objects.filter(phone=customer.phone).count()
             if user_existing < 1:
                 customer.save()
                 customer.branch.add(branch)
+                saved_customer = customer
             else:
                 existing_customer=Customer.objects.filter(phone=customer.phone).first()
                 existing_customer.branch.add(branch)
+                if not existing_customer.notes and customer.notes:
+                    existing_customer.notes = customer.notes
+                if not existing_customer.tags and customer.tags:
+                    existing_customer.tags = customer.tags
+                existing_customer.customer_level = customer.customer_level or existing_customer.customer_level
+                existing_customer.save()
+                saved_customer = existing_customer
 
             if request.is_ajax():
-                return JsonResponse({'customer_name':customer.name,'customer_id':customer.id,'customer_phone':customer.phone})
+                return JsonResponse({'customer_name': saved_customer.name, 'customer_id': saved_customer.id, 'customer_phone': saved_customer.phone})
             else:
                 messages.success(request, _("customer added successfully"))
-                return redirect("customers")
+                return redirect("customer_profile", pk=saved_customer.id)
     else:
         context = {
             'form':form
@@ -805,26 +981,25 @@ def create_customer(request):
 @login_required(login_url='/members/login_user')
 @allowed_users(allowed_roles=['salon manager'],allowed_perm='customers')
 def update_customer(request, pk):
-        customer = Customer.objects.get(id=pk)
+    customer = Customer.objects.get(id=pk)
+    deny = _customer_allowed_for_branch(request, customer)
+    if deny:
+        return deny
 
-            # Reusable permission check
-    # =======================
-        deny = check_branch_access(request, customer)
-        if deny: return deny
-        form = CustomerForm(user = request.user, instance=customer)
+    form = CustomerForm(user=request.user, instance=customer)
+    if request.method == "POST":
+        form = CustomerForm(request.POST, user=request.user, instance=customer)
+        if form.is_valid():
+            customer = form.save(commit=False)
+            customer.save()
+            messages.success(request, _("customer updated successfully"))
+            return redirect("customer_profile", pk=customer.id)
 
-        if request.method == "POST":
-            if form.is_valid:
-                form = CustomerForm(request.POST,user = request.user, instance=customer)
-                customer= form.save(commit= False)
-                customer.save()
-                messages.success(request, _("customer updated successfully"))
-                return redirect("customers")
-        else:
-            context = {
-                    'form':form
-                }
-            return render(request, 'customers/update.html', context)
+    context = {
+        'form': form,
+        'customer': customer,
+    }
+    return render(request, 'customers/update.html', context)
 
 @login_required(login_url='/members/login_user')
 @allowed_users(allowed_roles=['salon manager'],allowed_perm='customers')
@@ -832,13 +1007,13 @@ def delete_customer(request, pk):
     customer = Customer.objects.get(id=pk)
     # Reusable permission check
     # =======================
-    deny = check_branch_access(request, customer)
+    deny = _customer_allowed_for_branch(request, customer)
     if deny: return deny
     if request.method == "POST":
         customer.delete()
         messages.success(request, _("customer deleted successfully"))
         return redirect("customers")
-        
+
 
     context = {
         'customer' : customer
@@ -852,7 +1027,7 @@ def delete_customer(request, pk):
 def providers(request):
     providers_qs = Provider.objects.all().order_by('-id')
 
-    paginator = Paginator(providers_qs, 15)  
+    paginator = Paginator(providers_qs, 15)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
 
@@ -925,7 +1100,7 @@ def delete_provider(request, pk):
         provider.delete()
         messages.success(request, _("provider deleted successfully"))
         return redirect("providers")
-        
+
 
     context = {
         'provider' : provider
@@ -942,7 +1117,7 @@ def purchases(request):
         branch=request.session['branch_id']
     ).order_by('-id')
 
-    paginator = Paginator(purchases_qs, 15)  
+    paginator = Paginator(purchases_qs, 15)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
 
@@ -992,7 +1167,7 @@ def create_purchase(request):
 
         if request.POST.get('discount'):
             purchase.discount = request.POST.get('discount')
-        
+
         if request.POST.get('vat') and Decimal(request.POST.get('vat')) > 0:
             purchase.vat_amount = request.POST.get('vat')
 
@@ -1060,7 +1235,7 @@ def incidental_purchases(request):
         branch=request.session['branch_id']
     ).order_by('-id')
 
-    paginator = Paginator(purchases_qs, 15)  
+    paginator = Paginator(purchases_qs, 15)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
 
@@ -1110,7 +1285,7 @@ def create_incidental_purchase(request):
 
         if request.POST.get('discount'):
             purchase.discount = request.POST.get('discount')
-        
+
         if request.POST.get('vat') and Decimal(request.POST.get('vat')) > 0:
             purchase.vat_amount = request.POST.get('vat')
 
@@ -1346,13 +1521,13 @@ def create_order(request,from_booking=False):
 
         order = Order()
         order.employee = Employee.objects.get(id = request.POST.get('employee'))
-        
+
         if request.POST.get('rep-employee'):
             representative_employee = Employee.objects.get(id = request.POST.get('rep-employee'))
             order.representative_employee = Employee.objects.get(id = request.POST.get('rep-employee'))
         else:
             representative_employee = None
-        
+
         if(request.POST.get('customer')):
             order.customer = Customer.objects.get(id = request.POST.get('customer'))
         order.total = request.POST.get('total')
@@ -1365,8 +1540,8 @@ def create_order(request,from_booking=False):
         if not 'is_booking' in request.POST:
             order.is_booking = '0'
         else:
-            order.is_booking = '1'            
-            
+            order.is_booking = '1'
+
         order.total_ex_vat = order_total
 
         order.payment_method = request.POST.get('payment_method')
@@ -1374,7 +1549,7 @@ def create_order(request,from_booking=False):
             discount_amount = request.POST.get('discount')
             order.discount = request.POST.get('discount')
         else:
-            discount_amount = 0 
+            discount_amount = 0
         order.user = request.user
         # order.salon = request.user.salon
         order.branch = branch
@@ -1397,7 +1572,7 @@ def create_order(request,from_booking=False):
             order.tips_payment_method = request.POST.get('tips_payment_method')
 
         # order.total = order_total
-        
+
 
         if request.POST.get('payment_method') == 'cash':
             # request.user.cashier_cash += Decimal(request.POST.get('total'))
@@ -1410,7 +1585,7 @@ def create_order(request,from_booking=False):
                 if request.POST.get('tips'):
                     request.user.cashier_cash += Decimal(request.POST.get('tips'))
 
-            
+
             request.user.save()
         if order.employee.deal_type == "only commission" or order.employee.deal_type == "salary and commission":
             if order.employee.commission_type == "fixed commission":
@@ -1428,8 +1603,8 @@ def create_order(request,from_booking=False):
             if branch_manager.deal_type == "only commission" or branch_manager.deal_type == "salary and commission":
                 branch_manager_commission = round((Decimal(order.total_ex_vat)) * Decimal(branch_manager.fixed_commission) / 100,2)
                 order.branch_manager_commission = branch_manager_commission
-                
-                
+
+
         if representative_employee is not None:
             if representative_employee.deal_type == "only commission" or representative_employee.deal_type == "salary and commission":
                 representative_employee_commission = round((Decimal(order.total_ex_vat)) * Decimal(representative_employee.fixed_commission) / 100,2)
@@ -1437,7 +1612,7 @@ def create_order(request,from_booking=False):
 
         shift = Shift.objects.filter(branch=branch).last()
         order.shift = shift
-        
+
         order_before = Order.objects.filter(branch = branch).filter(shift=shift).last()
         if order_before:
             if order_before.order_number is not None:
@@ -1576,8 +1751,8 @@ def create_order(request,from_booking=False):
                         commission_archive.shift = shift
                         commission_archive.commission = commission
                         commission_archive.save()
-                        
-                        
+
+
 # -------------------------------------------------------------------calculate representative emp commission -----------------------------------------
         if representative_employee is not None:
             if representative_employee.deal_type == "only commission" or representative_employee.deal_type == "salary and commission":
@@ -1670,7 +1845,7 @@ def create_order(request,from_booking=False):
             emp_total_income_orders = Order.objects.filter(branch=branch).exclude(status="deleted").filter(date_created__range=[last_shift_date.start_at,datetime.now()]).filter(employee=order.employee).aggregate(sum=Sum('total_ex_vat')).get('sum')
             # emp_total_income_tips = Order.objects.filter(branch=branch).exclude(status="deleted").filter(date_created__range=[last_shift_date.start_at,datetime.now()]).filter(employee=order.employee).aggregate(sum=Sum('tips')).get('sum')
             emp_total_income = Decimal(emp_total_income_orders)# + Decimal(emp_total_income_tips)
-            
+
             target = order.employee.total_income_target
             last_shift_date = Shift.objects.filter(branch=branch).last()
 
@@ -1726,7 +1901,7 @@ def create_order(request,from_booking=False):
                 emp_total_income_orders = Order.objects.filter(branch=branch).exclude(status="deleted").filter(date_created__range=[last_shift_date.start_at,datetime.now()]).aggregate(sum=Sum('total_ex_vat')).get('sum')
                 # emp_total_income_tips = Order.objects.filter(branch=branch).exclude(status="deleted").filter(date_created__range=[last_shift_date.start_at,datetime.now()]).filter(employee=order.employee).aggregate(sum=Sum('tips')).get('sum')
                 emp_total_income = Decimal(emp_total_income_orders)# + Decimal(emp_total_income_tips)
-                
+
                 target = branch_manager.total_income_target
                 last_shift_date = Shift.objects.filter(branch=branch).last()
 
@@ -1774,8 +1949,8 @@ def create_order(request,from_booking=False):
                         commission_archive.shift = shift
                         commission_archive.commission = commission
                         commission_archive.save()
-                        
-                        
+
+
 #-----------------------------------------------------------------------total income commission calculation (representative emp) --------------------------------------------------------------
         if representative_employee is not None:
             if order.representative_employee.total_income_target is not None and order.employee.total_income_commission is not None:
@@ -1783,7 +1958,7 @@ def create_order(request,from_booking=False):
                 emp_total_income_orders = Order.objects.filter(branch=branch).exclude(status="deleted").filter(date_created__range=[last_shift_date.start_at,datetime.now()]).filter(representative_employee=order.representative_employee).aggregate(sum=Sum('total_ex_vat')).get('sum')
                 # emp_total_income_tips = Order.objects.filter(branch=branch).exclude(status="deleted").filter(date_created__range=[last_shift_date.start_at,datetime.now()]).filter(employee=order.employee).aggregate(sum=Sum('tips')).get('sum')
                 emp_total_income = Decimal(emp_total_income_orders)# + Decimal(emp_total_income_tips)
-                
+
                 target = order.representative_employee.total_income_target
                 last_shift_date = Shift.objects.filter(branch=branch).last()
 
@@ -1862,7 +2037,7 @@ def create_order(request,from_booking=False):
         'customer_form':customer_form,
         'booking':booking,
         'booking_customer_id':booking_customer_id,
-    }  
+    }
     return render(request, 'orders/create.html', context)
 
 ####################################################### order can not be updated ##############################################
@@ -1878,7 +2053,7 @@ def create_order(request,from_booking=False):
 def report_simplified_invoice(request, order, invoice_type_code='388', instruction_note=''):
     """
     Report invoice to ZATCA
-    
+
     Args:
         invoice_type_code: '388' (invoice), '381' (credit note), '383' (debit note)
         instruction_note: Reason for credit/debit note
@@ -1905,7 +2080,7 @@ def report_simplified_invoice(request, order, invoice_type_code='388', instructi
         else:
             icv = last_invoice.icv + 1
             pih = last_invoice.invoice_hash
-        
+
         # 2️⃣ Create Invoice model
         invoice = Invoice.objects.create(
             order=order,
@@ -1923,7 +2098,7 @@ def report_simplified_invoice(request, order, invoice_type_code='388', instructi
         # 3️⃣ Load invoice XML template
         invoicing_app = apps.get_app_config('invoicing')
         xml_template_path = os.path.join(invoicing_app.path, 'inv_template', 'invoice.xml')
-        
+
         parser = etree.XMLParser(remove_blank_text=False)
         base_document = etree.parse(xml_template_path, parser)
 
@@ -1977,7 +2152,7 @@ def report_simplified_invoice(request, order, invoice_type_code='388', instructi
                 else Invoice.ZatcaStatus.FAILED
             )
             invoice.save()
-            
+
             # Log the type
             note_type = {
                 '388': 'Standard Invoice',
@@ -1987,7 +2162,7 @@ def report_simplified_invoice(request, order, invoice_type_code='388', instructi
             print(f"✅ ZATCA {note_type} reported successfully.")
         else:
             return
-        
+
 # views.py
 
 @login_required
@@ -2007,28 +2182,28 @@ def create_credit_note(request, order_id):
     """Create credit note for an existing order"""
     original_order = get_object_or_404(Order, id=order_id)
     branch = Branch.objects.get(id=request.session['branch_id'])
-    
+
     # Check permission
     deny = check_branch_access(request, original_order)
     if deny:
         return deny
-    
+
     if request.method == "POST":
         reason = request.POST.get('credit_note_reason', '').strip()
-        
+
         if not reason:
             messages.error(request, _("Credit note reason is required"))
             return redirect('orders')
-        
+
         # 1. Call delete_order logic to reverse commissions
         # (We'll extract this into a helper function)
         reverse_order_commissions(original_order, branch)
-        
+
         # 2. Update original order status
         original_order.status = "deleted_for_credit_note"
         original_order.credit_note_reason = reason
         original_order.save()
-        
+
         # 3. Create credit note order record (negative amounts)
         credit_note_order = Order.objects.create(
             employee=original_order.employee,
@@ -2050,7 +2225,7 @@ def create_credit_note(request, order_id):
             representative_commission=0,
             profit=0
         )
-        
+
         for order_product in original_order.orderproduct_set.all():
             credit_note_order.product.add(
                 order_product.product,
@@ -2062,7 +2237,7 @@ def create_credit_note(request, order_id):
                     'price_after_discount': order_product.price_after_discount
                 }
             )
-        
+
         for order_service in original_order.orderservice_set.all():
             credit_note_order.service.add(
                 order_service.service,
@@ -2075,7 +2250,7 @@ def create_credit_note(request, order_id):
                     'employee': original_order.employee
                 }
             )
-        
+
         # 4. Report credit note to ZATCA
         report_simplified_invoice(
             request,
@@ -2083,10 +2258,10 @@ def create_credit_note(request, order_id):
             invoice_type_code='381',
             instruction_note=reason
         )
-        
+
         messages.success(request, _("Credit note created successfully"))
         return redirect('orders')
-    
+
     # GET request - show confirmation form
     context = {
         'order': original_order
@@ -2110,46 +2285,46 @@ def create_debit_note(request, order_id):
     """Create debit note for an existing order"""
     original_order = get_object_or_404(Order, id=order_id)
     branch = Branch.objects.get(id=request.session['branch_id'])
-    
+
     # Check permission
     deny = check_branch_access(request, original_order)
     if deny:
         return deny
-    
+
     if request.method == "POST":
         # Parse new/updated services and products
         products_final = []
         services_final = []
-        
+
         products = request.POST.getlist('products-list[]')
         if products:
             products_str = json.dumps(products).replace("\"{", "{").replace("}\"", "}").replace("\\", "")
             products_final = json.loads(products_str)
-        
+
         services = request.POST.getlist('services-list[]')
         if services:
             services_str = json.dumps(services).replace("\"{", "{").replace("}\"", "}").replace("\\", "")
             services_final = json.loads(services_str)
-        
+
         # Calculate differences (delta)
         delta_services = []
         delta_products = []
         delta_total = Decimal('0.00')
-        
+
         # Check for service additions/increases
         for service_item in services_final:
             original_service = original_order.orderservice_set.filter(
                 service_id=service_item['id']
             ).first()
-            
+
             new_price = Decimal(str(service_item['service_price']))
             new_qty = int(service_item['quantity'])
-            
+
             if original_service:
                 # Service exists - check for price/quantity increase
                 original_total = Decimal(str(original_service.sale_price)) * original_service.quantity
                 new_total = new_price * new_qty
-                
+
                 if new_total > original_total:
                     delta = new_total - original_total
                     delta_services.append({
@@ -2169,20 +2344,20 @@ def create_debit_note(request, order_id):
                     'price': new_price
                 })
                 delta_total += delta
-        
+
         # Similar logic for products
         for product_item in products_final:
             original_product = original_order.orderproduct_set.filter(
                 product_id=product_item['id']
             ).first()
-            
+
             new_price = Decimal(str(product_item['product_price']))
             new_qty = int(product_item['quantity'])
-            
+
             if original_product:
                 original_total = Decimal(str(original_product.sale_price)) * original_product.quantity
                 new_total = new_price * new_qty
-                
+
                 if new_total > original_total:
                     delta = new_total - original_total
                     delta_products.append({
@@ -2201,20 +2376,20 @@ def create_debit_note(request, order_id):
                     'price': new_price
                 })
                 delta_total += delta
-        
+
         # If no changes, don't save
         if delta_total <= 0:
             messages.warning(request, _("No increases detected. Debit note not created."))
             return redirect('orders')
-        
+
         # Calculate VAT on delta
         if request.POST.get('vat'):
             delta_vat = Decimal(request.POST.get('vat'))
         else:
             delta_vat = delta_total * Decimal('0.15')
-        
+
         delta_total_with_vat = delta_total + delta_vat
-        
+
         # Create debit note order
         debit_note_order = Order.objects.create(
             employee=original_order.employee,
@@ -2235,7 +2410,7 @@ def create_debit_note(request, order_id):
             representative_commission=0,
             profit=delta_total  # Simplified
         )
-        
+
         # Add only delta items to debit note
         for delta_service in delta_services:
             service = Service.objects.get(id=delta_service['service_id'])
@@ -2250,7 +2425,7 @@ def create_debit_note(request, order_id):
                     'employee': original_order.employee
                 }
             )
-        
+
         for delta_product in delta_products:
             product = Product.objects.get(id=delta_product['product_id'])
             debit_note_order.product.add(
@@ -2263,11 +2438,11 @@ def create_debit_note(request, order_id):
                     'price_after_discount': delta_product['delta_amount'] / delta_product['quantity_diff'] if delta_product['quantity_diff'] > 0 else delta_product['delta_amount']
                 }
             )
-        
+
         # Update original order's products/services
         # (This updates the original order with new totals)
         # Add commission calculations if needed...
-        
+
         # Report debit note to ZATCA
         report_simplified_invoice(
             request,
@@ -2275,17 +2450,17 @@ def create_debit_note(request, order_id):
             invoice_type_code='383',
             instruction_note=f"Additional charges to invoice {original_order.invoice_no}"
         )
-        
+
         messages.success(request, _("Debit note created successfully"))
         return redirect('orders')
-    
+
     # GET request - render form with pre-filled data
     products = Product.objects.filter(branch=branch)
     services = Service.objects.filter(branch=branch)
     customers = Customer.objects.filter(branch=branch)
     employees = Employee.objects.filter(branch=branch).filter(status="active").exclude(position="branch manager").exclude(position="representative")
     representative_employees = Employee.objects.filter(branch=branch).filter(status="active").filter(position="representative")
-    
+
     context = {
         'products': products,
         'services': services,
@@ -2303,59 +2478,59 @@ def reverse_order_commissions(order, branch):
     Helper function to reverse commissions (extracted from delete_order)
     """
     branch_manager = Employee.objects.filter(branch=branch).filter(position="branch manager").first()
-    
+
     # Reverse cashier cash
     if order.payment_method == 'cash':
         order.user.cashier_cash = Decimal(order.user.cashier_cash) - Decimal(order.total)
         if order.tips_payment_method == 'cash' and order.tips:
             order.user.cashier_cash = Decimal(order.user.cashier_cash) + Decimal(order.tips)
         order.user.save()
-    
+
     # Reverse employee commission
     if order.employee.fixed_commission is not None and order.employee_commission:
         commission = Commission.objects.filter(employee=order.employee).last()
         commission_archive = CommissionArchive.objects.filter(employee=order.employee).last()
-        
+
         if commission is not None:
             commission.commission_amount = Decimal(commission.commission_amount) - Decimal(order.employee_commission)
             commission.remaining = Decimal(commission.remaining) - Decimal(order.employee_commission)
             commission.save()
-        
+
         if commission_archive is not None:
             commission_archive.commission_amount = Decimal(commission_archive.commission_amount) - Decimal(order.employee_commission)
             commission_archive.remaining = Decimal(commission_archive.remaining) - Decimal(order.employee_commission)
             commission_archive.save()
-    
+
     # Reverse branch manager commission
     if branch_manager and branch_manager.fixed_commission is not None and order.branch_manager_commission:
         commission = Commission.objects.filter(employee=branch_manager).last()
         commission_archive = CommissionArchive.objects.filter(employee=branch_manager).last()
-        
+
         if commission is not None:
             commission.commission_amount = Decimal(commission.commission_amount) - Decimal(order.branch_manager_commission)
             commission.remaining = Decimal(commission.remaining) - Decimal(order.branch_manager_commission)
             commission.save()
-        
+
         if commission_archive is not None:
             commission_archive.commission_amount = Decimal(commission_archive.commission_amount) - Decimal(order.branch_manager_commission)
             commission_archive.remaining = Decimal(commission_archive.remaining) - Decimal(order.branch_manager_commission)
             commission_archive.save()
-    
+
     # Reverse representative employee commission
     if order.representative_employee and order.representative_employee.fixed_commission is not None and order.representative_commission:
         commission = Commission.objects.filter(employee=order.representative_employee).last()
         commission_archive = CommissionArchive.objects.filter(employee=order.representative_employee).last()
-        
+
         if commission is not None:
             commission.commission_amount = Decimal(commission.commission_amount) - Decimal(order.representative_commission)
             commission.remaining = Decimal(commission.remaining) - Decimal(order.representative_commission)
             commission.save()
-        
+
         if commission_archive is not None:
             commission_archive.commission_amount = Decimal(commission_archive.commission_amount) - Decimal(order.representative_commission)
             commission_archive.remaining = Decimal(commission_archive.remaining) - Decimal(order.representative_commission)
             commission_archive.save()
-    
+
 # ---------------------------------------------------------- target commission update ------------------------------------------------------------------
     if order.employee.total_income_commission is not None:
         last_shift = Shift.objects.filter(branch=branch).filter(end_at=None).last()
@@ -2369,7 +2544,7 @@ def reverse_order_commissions(order, branch):
                 # if emp_total_income_tips is None:
                 #     emp_total_income_tips = 0
                 emp_total_income = Decimal(emp_total_income_orders) #+ Decimal(emp_total_income_tips)
-                
+
                 target = order.employee.total_income_target
                 last_shift_date = Shift.objects.filter(branch=branch).last()
 
@@ -2438,7 +2613,7 @@ def reverse_order_commissions(order, branch):
                     # if emp_total_income_tips is None:
                     #     emp_total_income_tips = 0
                     emp_total_income = Decimal(emp_total_income_orders) #+ Decimal(emp_total_income_tips)
-                    
+
                     target = branch_manager.total_income_target
                     last_shift_date = Shift.objects.filter(branch=branch).last()
 
@@ -2493,8 +2668,8 @@ def reverse_order_commissions(order, branch):
                             emp_target_record.delete()
                             emp_target_record_archive = CommissionArchive.objects.filter(branch=branch).filter(shift=last_shift).filter(employee=branch_manager).filter(commission=emp_target_record).last()
                             emp_target_record_archive.delete()
-                            
-                            
+
+
 # ---------------------------------------------------------- target commission update (representative emp) ------------------------------------------------------------------
     if order.representative_employee is not None:
         if order.representative_employee.total_income_commission is not None:
@@ -2509,7 +2684,7 @@ def reverse_order_commissions(order, branch):
                     # if emp_total_income_tips is None:
                     #     emp_total_income_tips = 0
                     emp_total_income = Decimal(emp_total_income_orders) #+ Decimal(emp_total_income_tips)
-                    
+
                     target = order.representative_employee.total_income_target
                     last_shift_date = Shift.objects.filter(branch=branch).last()
 
@@ -2564,7 +2739,7 @@ def reverse_order_commissions(order, branch):
                             emp_target_record.delete()
                             emp_target_record_archive = CommissionArchive.objects.filter(branch=branch).filter(shift=last_shift).filter(employee=order.representative_employee).filter(commission=emp_target_record).last()
                             emp_target_record_archive.delete()
-                            
+
 
 
 @login_required(login_url='/members/login_user')
@@ -2612,7 +2787,7 @@ def delete_order(request, pk):
                     commission_archive.commission_amount = Decimal(commission_archive.commission_amount) - Decimal(order.branch_manager_commission)
                     commission_archive.remaining = Decimal(commission_archive.remaining) - Decimal(order.branch_manager_commission)
                     commission_archive.save()
-                    
+
 # representative employee commission
         if order.representative_employee is not None:
             if order.representative_employee.fixed_commission is not None:
@@ -2640,7 +2815,7 @@ def delete_order(request, pk):
                     # if emp_total_income_tips is None:
                     #     emp_total_income_tips = 0
                     emp_total_income = Decimal(emp_total_income_orders) #+ Decimal(emp_total_income_tips)
-                    
+
                     target = order.employee.total_income_target
                     last_shift_date = Shift.objects.filter(branch=branch).last()
 
@@ -2709,7 +2884,7 @@ def delete_order(request, pk):
                         # if emp_total_income_tips is None:
                         #     emp_total_income_tips = 0
                         emp_total_income = Decimal(emp_total_income_orders) #+ Decimal(emp_total_income_tips)
-                        
+
                         target = branch_manager.total_income_target
                         last_shift_date = Shift.objects.filter(branch=branch).last()
 
@@ -2764,8 +2939,8 @@ def delete_order(request, pk):
                                 emp_target_record.delete()
                                 emp_target_record_archive = CommissionArchive.objects.filter(branch=branch).filter(shift=last_shift).filter(employee=branch_manager).filter(commission=emp_target_record).last()
                                 emp_target_record_archive.delete()
-                                
-                                
+
+
 # ---------------------------------------------------------- target commission update (representative emp) ------------------------------------------------------------------
         if order.representative_employee is not None:
             if order.representative_employee.total_income_commission is not None:
@@ -2780,7 +2955,7 @@ def delete_order(request, pk):
                         # if emp_total_income_tips is None:
                         #     emp_total_income_tips = 0
                         emp_total_income = Decimal(emp_total_income_orders) #+ Decimal(emp_total_income_tips)
-                        
+
                         target = order.representative_employee.total_income_target
                         last_shift_date = Shift.objects.filter(branch=branch).last()
 
@@ -2835,12 +3010,12 @@ def delete_order(request, pk):
                                 emp_target_record.delete()
                                 emp_target_record_archive = CommissionArchive.objects.filter(branch=branch).filter(shift=last_shift).filter(employee=order.representative_employee).filter(commission=emp_target_record).last()
                                 emp_target_record_archive.delete()
-                                
+
         order.status="deleted"
         order.save()
         messages.success(request, _("order deleted successfully"))
         return redirect("orders")
-        
+
 
     context = {
         'order' : order
@@ -2866,7 +3041,7 @@ def get_invoice(request,pk):
         total_amount=order.total, # or 100.0, 100.00, "100.0", "100.00"
         tax_amount=order.vat_amount, # or 15.0, 15.00, "15.0", "15.00"
     )
-    base_tlv = fatoora_obj.base64    
+    base_tlv = fatoora_obj.base64
 #---------------------------------------------------------------------------------------------------------------------------------------------
     total_no_vat = Decimal(order.total)
     total_no_vat_no_discount = total_no_vat + Decimal(order.discount)
@@ -3055,23 +3230,307 @@ def branches_list(request):
 
     from django.db.models import Q
 
-    branches = Branch.objects.filter(
-        id__in=user_branch_ids,
-        status=True
-    ).filter(
-        Q(date_to__isnull=True) | Q(date_to__gte=today)
-    )
+    tenant_schema = getattr(getattr(request, "tenant", None), "schema_name", None)
+    if tenant_schema and tenant_schema != "public":
+        with schema_context(tenant_schema):
+            if "main_branch" in connection.introspection.table_names():
+                assigned_branches = Branch.objects.filter(id__in=user_branch_ids)
+                branches = list(
+                    assigned_branches.filter(status=True).filter(
+                        Q(date_to__isnull=True) | Q(date_to__gte=today)
+                    )
+                )
+                expired_branches = list(assigned_branches.filter(date_to__isnull=False, date_to__lt=today))
+            else:
+                branches = []
+                expired_branches = []
+    else:
+        assigned_branches = Branch.objects.filter(id__in=user_branch_ids)
+        branches = list(
+            assigned_branches.filter(status=True).filter(
+                Q(date_to__isnull=True) | Q(date_to__gte=today)
+            )
+        )
+        expired_branches = list(assigned_branches.filter(date_to__isnull=False, date_to__lt=today))
+
+    latest_expired_branch = sorted(
+        expired_branches,
+        key=lambda branch: branch.date_to or date.min,
+        reverse=True,
+    )[0] if expired_branches else None
+    support_whatsapp_number = getattr(settings, "SUPPORT_WHATSAPP_NUMBER", "966506639127")
+    language_cookie_name = getattr(settings, "LANGUAGE_COOKIE_NAME", "django_language")
+    selected_language = request.COOKIES.get(language_cookie_name) or request.session.get("_language")
+    salon_logo_url = None
+    salon = getattr(user, "user_salon", None)
+    if salon and salon.logo:
+        try:
+            salon_logo_url = salon.logo.url
+        except Exception:
+            salon_logo_url = None
+
+    if getattr(settings, "IS_PRODUCTION", True):
+        public_login_url = "https://app.srbapp.com/login_user/"
+    else:
+        public_base_url = getattr(settings, "FRONTEND_BASE_URL", "http://localhost:8000")
+        public_login_url = f"{public_base_url.rstrip('/')}/login_user/"
 
     context = {
         "user_branches": branches,
         "user": user,
+        "salon_logo_url": salon_logo_url,
+        "subscription_expired": bool(user_branch_ids) and not branches and bool(expired_branches),
+        "expired_until": latest_expired_branch.date_to if latest_expired_branch else None,
+        "expired_branch": latest_expired_branch,
+        "support_whatsapp_url": f"https://wa.me/{support_whatsapp_number}",
+        "public_login_url": public_login_url,
+        "use_english": selected_language == "en",
     }
     return render(request, "authenticate/select_branch.html", context)
+
+
+@login_required(login_url='/members/login_user')
+def subscription_payment(request):
+    selected_language = request.GET.get("lang") or request.POST.get("lang")
+    available_languages = {code for code, _name in getattr(settings, "LANGUAGES", [])}
+    if selected_language in available_languages:
+        translation.activate(selected_language)
+        request.LANGUAGE_CODE = selected_language
+    else:
+        selected_language = getattr(request, "LANGUAGE_CODE", None) or translation.get_language() or "ar"
+
+    user = request.user
+    user_branch_ids = user.branch_ids or []
+    branch_id = request.GET.get("branch_id")
+    package_id = request.POST.get("package_id") or request.GET.get("package_id")
+    subscription_type = request.POST.get("subscription_type") or request.GET.get("subscription_type")
+    valid_subscription_types = {Salon.SUBSCRIPTION_MONTHLY, Salon.SUBSCRIPTION_SECONDARY}
+    if subscription_type not in valid_subscription_types:
+        subscription_type = getattr(getattr(user, "user_salon", None), "subscription_type", None) or Salon.SUBSCRIPTION_MONTHLY
+    today = date.today()
+    tenant_schema = getattr(getattr(request, "tenant", None), "schema_name", None)
+    branch = None
+    if tenant_schema and tenant_schema != "public":
+        with schema_context(tenant_schema):
+            if "main_branch" in connection.introspection.table_names():
+                assigned_branches = Branch.objects.filter(id__in=user_branch_ids)
+                if branch_id and str(branch_id).isdigit():
+                    branch = assigned_branches.filter(id=branch_id).first()
+                if not branch:
+                    branch = assigned_branches.filter(date_to__isnull=False, date_to__lt=today).order_by("-date_to").first()
+    else:
+        assigned_branches = Branch.objects.filter(id__in=user_branch_ids)
+        if branch_id and str(branch_id).isdigit():
+            branch = assigned_branches.filter(id=branch_id).first()
+        if not branch:
+            branch = assigned_branches.filter(date_to__isnull=False, date_to__lt=today).order_by("-date_to").first()
+    if not branch:
+        return redirect("branches_list")
+
+    from members.models import Package
+    from subscriptions.models import Notification, Payments, Subscription
+
+    salon_id = user.user_salon_id
+    with schema_context("public"):
+        subscription = (
+            Subscription.objects.select_related("package")
+            .filter(salon_id=salon_id, branch_id=branch.id)
+            .order_by("-date_to", "-created_at")
+            .first()
+        )
+        package = Package.objects.filter(id=package_id, show_on_picker=True).first() if str(package_id or "").isdigit() else None
+        if not package:
+            package = subscription.package if subscription and subscription.package_id else None
+        if not package:
+            package = Package.objects.filter(show_on_picker=True).order_by("sort_order", "price").first()
+
+        picker_packages = Package.objects.filter(show_on_picker=True).order_by("sort_order", "price", "name")
+        package_options_qs = []
+        for access_level in (Package.ACCESS_BASIC, Package.ACCESS_PREMIUM):
+            option = picker_packages.filter(access_level=access_level).first()
+            if option:
+                package_options_qs.append(option)
+        if len(package_options_qs) < 2:
+            for option in picker_packages:
+                if option not in package_options_qs:
+                    package_options_qs.append(option)
+                if len(package_options_qs) == 2:
+                    break
+
+        price = package.secondary_display_price if package and subscription_type == Salon.SUBSCRIPTION_SECONDARY else (package.price if package else Decimal("0"))
+        tax_percent = Decimal(str(getattr(settings, "KSA_VAT", 15)))
+        tax_amount = (price * tax_percent / Decimal("100")).quantize(Decimal("0.01"))
+        total = price + tax_amount
+
+        if request.method == "POST":
+            method = request.POST.get("payment_method") or "bank_transfer"
+            reference = (request.POST.get("reference") or "").strip()
+            is_manual_review = method == Payments.METHOD_BANK_TRANSFER
+            subscription_days = 365 if subscription_type == Salon.SUBSCRIPTION_SECONDARY else (getattr(package, "days", None) or 30)
+            starts_at = today
+            expires_at = starts_at + timedelta(days=subscription_days)
+            subscription = Subscription.objects.create(
+                salon_id=salon_id,
+                branch_id=branch.id,
+                date_from=starts_at,
+                date_to=expires_at,
+                price=price,
+                tax=tax_amount,
+                total=total,
+                paid=Decimal("0") if is_manual_review else total,
+                package=package,
+                support=user,
+            )
+            salon = Salon.objects.filter(id=salon_id).first()
+            if salon and package and not is_manual_review:
+                salon.subscription_plan = package.access_level
+                salon.subscription_type = subscription_type
+                salon.crm_enabled = package.access_level == Salon.PLAN_PREMIUM
+                salon.booking_enabled = package.access_level == Salon.PLAN_PREMIUM
+                salon.save(update_fields=[
+                    "subscription_plan",
+                    "subscription_type",
+                    "crm_enabled",
+                    "booking_enabled",
+                ])
+            payment = Payments.objects.create(
+                subscription=subscription,
+                amount=total,
+                branch_id=branch.id,
+                support=user,
+                payment_method=method,
+                status=Payments.STATUS_PENDING_REVIEW if is_manual_review else Payments.STATUS_PAID,
+                reference=reference,
+                receipt_file=request.FILES.get("receipt_file"),
+                card_brand=(request.POST.get("card_brand") or "").strip()[:30],
+                card_last4=(request.POST.get("card_last4") or "").strip()[-4:],
+                metadata={
+                    "gateway_phone": (request.POST.get("gateway_phone") or "").strip(),
+                    "gateway_note": (request.POST.get("gateway_note") or "").strip(),
+                },
+            )
+            Notification.objects.create(
+                title=_("Payment request"),
+                body=_("A customer submitted a bank transfer receipt for subscription activation.") if is_manual_review else _("A customer completed subscription payment and the branch was activated."),
+                scope=Notification.SCOPE_SRB,
+                notification_type=Notification.TYPE_FINANCE,
+                priority=Notification.PRIORITY_INFO if is_manual_review else Notification.PRIORITY_SUCCESS,
+                salon_id=salon_id,
+                branch_id=branch.id,
+                metadata={
+                    "branch_name": branch.name,
+                    "package_id": package.id if package else None,
+                    "payment_method": method,
+                    "payment_status": payment.status,
+                    "subscription_type": subscription_type,
+                    "reference": reference,
+                    "receipt_file": payment.receipt_file.name if payment.receipt_file else "",
+                    "card_brand": payment.card_brand,
+                    "card_last4": payment.card_last4,
+                    "amount": str(total),
+                    "subscription_id": subscription.id,
+                    "date_to": expires_at.isoformat(),
+                },
+            )
+
+            if not is_manual_review:
+                with schema_context(user.user_salon.schema_name):
+                    Branch.objects.filter(id=branch.id).update(
+                        date_from=starts_at,
+                        date_to=expires_at,
+                        status=True,
+                    )
+
+            if is_manual_review:
+                review_message = (
+                    "تم ارسال تأكيد الدفع. سيتم التأكد من تفاصيل التحويل من قبل فريق سرب والمتابعة خلال ايام للتفعيل."
+                    if selected_language == "ar"
+                    else "Payment confirmation has been sent. The SRB team will verify the transfer details and follow up within a few days for activation."
+                )
+                messages.success(request, review_message)
+                return redirect(f"{reverse('subscription_payment')}?{urlencode({'branch_id': branch.id, 'package_id': package.id if package else '', 'subscription_type': subscription_type, 'lang': selected_language})}")
+
+            messages.success(request, _("Payment completed successfully. Your salon has been reactivated."))
+            return redirect("index")
+
+    package_options = []
+    for option in package_options_qs:
+        option_price = option.secondary_display_price if subscription_type == Salon.SUBSCRIPTION_SECONDARY else option.price
+        package_options.append({
+            "package": option,
+            "price": option_price,
+            "is_selected": bool(package and option.id == package.id),
+            "select_url": f"{reverse('subscription_payment')}?{urlencode({'branch_id': branch.id, 'package_id': option.id, 'subscription_type': subscription_type, 'lang': selected_language})}",
+        })
+
+    context = {
+        "branch": branch,
+        "subscription": subscription,
+        "package": package,
+        "package_options": package_options,
+        "price": price,
+        "tax_amount": tax_amount,
+        "total": total,
+        "tax_percent": tax_percent,
+        "subscription_type": subscription_type,
+        "change_package_url": f"{reverse('renew_subscription_package')}?{urlencode({'branch_id': branch.id, 'lang': selected_language})}",
+        "bank_name": getattr(settings, "SRB_BANK_NAME", "SRB Bank Account"),
+        "bank_account_name": getattr(settings, "SRB_BANK_ACCOUNT_NAME", "SRB APP"),
+        "bank_iban": getattr(settings, "SRB_BANK_IBAN", "SA00 0000 0000 0000 0000 0000"),
+        "selected_language": selected_language,
+    }
+    return render(request, "subscriptions/payment.html", context)
+
+
+@login_required(login_url='/members/login_user')
+def renew_subscription_package(request):
+    selected_language = request.GET.get("lang")
+    available_languages = {code for code, _name in getattr(settings, "LANGUAGES", [])}
+    if selected_language in available_languages:
+        translation.activate(selected_language)
+        request.LANGUAGE_CODE = selected_language
+    else:
+        selected_language = getattr(request, "LANGUAGE_CODE", None) or translation.get_language() or "ar"
+
+    user = request.user
+    user_branch_ids = user.branch_ids or []
+    branch_id = request.GET.get("branch_id")
+    tenant_schema = getattr(getattr(request, "tenant", None), "schema_name", None)
+    branch = None
+    if branch_id and str(branch_id).isdigit():
+        if tenant_schema and tenant_schema != "public":
+            with schema_context(tenant_schema):
+                if "main_branch" in connection.introspection.table_names():
+                    branch = Branch.objects.filter(id=branch_id, id__in=user_branch_ids).first()
+        else:
+            branch = Branch.objects.filter(id=branch_id, id__in=user_branch_ids).first()
+    if not branch:
+        return redirect("branches_list")
+
+    from subscriptions.views import build_package_picker_items
+
+    return render(
+        request,
+        "subscriptions/choose_plan.html",
+        {
+            "plan_items": build_package_picker_items(),
+            "renewal_mode": True,
+            "renewal_branch": branch,
+            "renewal_branch_id": branch.id,
+            "renewal_payment_url": reverse("subscription_payment"),
+            "selected_language": selected_language,
+        },
+    )
 
 @login_required(login_url='/members/login_user')
 def select_branch(request, pk):
     # Branch exists only inside tenant schema
-    branch = get_object_or_404(Branch, id=pk)
+    tenant_schema = getattr(getattr(request, "tenant", None), "schema_name", None)
+    if tenant_schema and tenant_schema != "public":
+        with schema_context(tenant_schema):
+            branch = get_object_or_404(Branch, id=pk)
+    else:
+        branch = get_object_or_404(Branch, id=pk)
 
     # User allowed branches (JSON field in public user)
     user_branch_ids = request.user.branch_ids or []
@@ -3089,13 +3548,17 @@ def select_branch(request, pk):
     # user_salon is public FK → safe to use
     request.session["salon"] = request.user.user_salon.id
     request.session["salon_name"] = request.user.user_salon.name
-    request.session["salon_logo"] = request.user.user_salon.logo.url
+    request.session["salon_logo"] = ""
+    if request.user.user_salon.logo:
+        try:
+            request.session["salon_logo"] = request.user.user_salon.logo.url
+        except Exception:
+            request.session["salon_logo"] = ""
 
-    # Optional but recommended
-    # request.session.modified = True
+    request.session.modified = True
 
     # Redirect to tenant dashboard
-    return redirect("index")
+    return redirect("/dashboard")
 # def select_branch(request,pk):
 #     branch=Branch.objects.get(id=pk)
 #     if branch not in request.user.branch.all():
@@ -3144,7 +3607,7 @@ def perform_end_shift(request):
             cashier_cash_progress.purchases_amount = total_purchases_amount
         else:
             cashier_cash_progress.purchases_amount = 0
-        
+
         total_incidental_purchases_amount = IncidentalPurchase.objects.filter(branch=user_branch).filter(date_created__range=(shift.start_at,shift.end_at)).aggregate(sum=Sum(F("total"))).get('sum')
         if total_incidental_purchases_amount is not None:
             cashier_cash_progress.Incidental_purchases_amount = total_incidental_purchases_amount
@@ -3177,7 +3640,7 @@ def perform_end_shift(request):
         branch_credit_progress = BranchCreditProgress()
         branch_credit_progress.date = shift.end_at
         branch_credit_progress.start_credit_amount = start_credit_amount
-        
+
         cash_payment_orders = Order.objects.filter(branch=user_branch).exclude(status="deleted").filter(date_created__range=(shift.start_at,shift.end_at)).filter(payment_method="cash").aggregate(sum=Sum(F('total_ex_vat') - F('tips'), output_field=FloatField())).get('sum')
         if cash_payment_orders is None:
             cash_payment_orders = 0
@@ -3230,13 +3693,13 @@ def perform_end_shift(request):
         else:
             branch_credit_progress.total_remaining_commissions = 0
 
-        
+
         total_purchases_amount = Purchase.objects.filter(branch=user_branch).filter(date_created__range=(shift.start_at,shift.end_at)).aggregate(sum=Sum("total")).get('sum')
         if total_purchases_amount is not None:
             branch_credit_progress.total_purchases_amount = total_purchases_amount
         else:
             branch_credit_progress.total_purchases_amount = 0
-        
+
         total_incidental_purchases_amount = IncidentalPurchase.objects.filter(branch=user_branch).filter(date_created__range=(shift.start_at,shift.end_at)).aggregate(sum=Sum(F("total"))).get('sum')
         if total_incidental_purchases_amount is not None:
             branch_credit_progress.total_incidental_purchases_amount = total_incidental_purchases_amount
@@ -3274,7 +3737,7 @@ def perform_end_shift(request):
         day_report.total_incidental_purchases = total_incidental_purchases_amount
         day_report.branch = user_branch
         day_report.save()
-        
+
 
 
         #------------------------------------------------- fill employee credit data ---------------------------------------
@@ -3346,7 +3809,7 @@ def perform_end_shift(request):
             cashier = CustomUser.objects.filter(user_salon_id=request.session["salon"]).filter(branch_ids__contains=user_branch.id).filter(groups__name__in=['cashier']).first()
             cashier.cashier_cash = cashier_cash_progress.current_cash_amount
             cashier.save()
-        
+
 
         # template_path='commissions/report.html'
 
@@ -3396,7 +3859,7 @@ def perform_end_shift(request):
 @allowed_users(allowed_roles=['salon manager'],allowed_perm='cashier_cash_progress')
 def cashier_cash_progress(request):
     user_branch = Branch.objects.get(id=request.session['branch_id'])
-    
+
     # Distinct dates for reference (optional)
     dates = CashierCashProgress.objects.filter(branch=user_branch).values('date__date').distinct()
 
@@ -3655,7 +4118,7 @@ def get_day_commission_report(request,pk):
     cashier_name = cashier.first_name +" "+ cashier.last_name
 
     template_path='commissions/report.html'
-    
+
     if total_purchases_amount is None:
         total_purchases_amount=0
     if total_incidental_purchases_amount is None:
@@ -4061,7 +4524,7 @@ def total_commissions_report(request):
 
     return render(request, "reports/total_commissions_report.html", context)
 
-    
+
 
 @login_required(login_url='/members/login_user')
 @allowed_users(allowed_roles=['salon manager'],allowed_perm='total_employee_report')
@@ -4082,7 +4545,7 @@ def employee_report(request):
         shifts = Shift.objects.filter(branch=user_branch)
         orders = Order.objects.values("shift").filter(branch=user_branch).exclude(status="deleted").filter(employee=selected_employee).filter(date_created__range=(from_shift.start_at,to_shift_end)).annotate(total_invoices=Count("id")).annotate(total_income=Sum("total"))
         commissions = Commission.objects.values("shift").filter(branch=user_branch).filter(employee=selected_employee).filter(date__range=(from_shift.start_at,to_shift_end)).annotate(total_commissions=Sum("commission_amount")).annotate(total_paid=Sum("paid_amount")).annotate(total_remaining=Sum("remaining"))
-        
+
         employee_join_date = selected_employee.join_date
         now_date = datetime.now().date()
 
@@ -4095,13 +4558,13 @@ def employee_report(request):
             number_of_months = 1
         emp_month_sales_avarage = Decimal(total_employee_sales) / number_of_months
         emp_month_invoices_avarage = Decimal(total_employee_invoices) / number_of_months
-        
+
         tfoot_total_employee_sales = Order.objects.filter(branch=user_branch).exclude(status="deleted").filter(employee=selected_employee).filter(date_created__range=(from_shift.start_at,to_shift_end)).aggregate(sum=Sum("total_ex_vat")).get('sum')
         tfoot_total_employee_invoices = Order.objects.filter(branch=user_branch).exclude(status="deleted").filter(employee=selected_employee).filter(date_created__range=(from_shift.start_at,to_shift_end)).aggregate(sum=Count("total")).get('sum')
         tfoot_total_employee_commissions = Commission.objects.filter(branch=user_branch).filter(employee=selected_employee).filter(date__range=(from_shift.start_at,to_shift_end)).aggregate(sum=Sum("commission_amount")).get('sum')
         tfoot_total_paid_commissions = Commission.objects.filter(branch=user_branch).filter(employee=selected_employee).filter(date__range=(from_shift.start_at,to_shift_end)).aggregate(sum=Sum("paid_amount")).get('sum')
         tfoot_total_remaining_commissions = Commission.objects.filter(branch=user_branch).filter(employee=selected_employee).filter(date__range=(from_shift.start_at,to_shift_end)).aggregate(sum=Sum("remaining")).get('sum')
-        
+
         context={
             'selected_employee': selected_employee,
             'employees': employees,
@@ -4147,7 +4610,7 @@ def detailed_employee_report(request):
             to_shift_end = to_shift.end_at
         shifts = Shift.objects.filter(branch=user_branch)
         orders = Order.objects.filter(branch=user_branch).exclude(status="deleted").filter(employee=selected_employee).filter(date_created__range=(from_shift.start_at,to_shift_end))
-        
+
         employee_join_date = selected_employee.join_date.date()
         now_date = datetime.now().date()
 
@@ -4182,11 +4645,11 @@ def detailed_employee_report(request):
 
         total_cash = Order.objects.filter(branch=request.session['branch_id']).exclude(status="deleted").filter(employee=selected_employee).filter(date_created__range=(from_shift.start_at,to_shift_end)).filter(payment_method = "cash").aggregate(sum = Sum('total')).get('sum')
         total_credit = Order.objects.filter(branch=request.session['branch_id']).exclude(status="deleted").filter(employee=selected_employee).filter(date_created__range=(from_shift.start_at,to_shift_end)).filter(payment_method = "online").aggregate(sum = Sum('total')).get('sum')
-        
+
         tfoot_total_employee_sales = Order.objects.filter(branch=user_branch).exclude(status="deleted").filter(employee=selected_employee).filter(date_created__range=(from_shift.start_at,to_shift_end)).aggregate(sum=Sum("total")).get('sum')
         tfoot_total_employee_invoices = Order.objects.filter(branch=user_branch).exclude(status="deleted").filter(employee=selected_employee).filter(date_created__range=(from_shift.start_at,to_shift_end)).aggregate(sum=Count("total")).get('sum')
         tfoot_total_employee_commissions = Commission.objects.filter(branch=user_branch).filter(employee=selected_employee).filter(date__range=(from_shift.start_at,to_shift_end)).aggregate(sum=Sum("commission_amount")).get('sum')
-        
+
         context={
             'selected_employee': selected_employee,
             'employees': employees,
@@ -4359,7 +4822,7 @@ def create_deduction(request):
     context={
         'employees':employees
     }
-    return render(request,'deductions/create.html',context) 
+    return render(request,'deductions/create.html',context)
 
 @login_required(login_url='/members/login_user')
 @allowed_users(allowed_roles=['salon manager'],allowed_perm='deductions')
@@ -4425,7 +4888,7 @@ def delete_deduction(request,pk):
         deduction.delete()
         # messages.success(request, _("deduction deleted successfully"))
         return redirect("deductions")
-        
+
     context = {
         'deduction' : deduction
     }
@@ -4494,7 +4957,7 @@ def create_advance(request):
     context={
         'employees':employees
     }
-    return render(request,'advances/create.html',context) 
+    return render(request,'advances/create.html',context)
 
 @login_required(login_url='/members/login_user')
 @allowed_users(allowed_roles=['salon manager'],allowed_perm='advances')
@@ -4557,7 +5020,7 @@ def delete_advance(request,pk):
         advance.delete()
         # messages.success(request, _("advance deleted successfully"))
         return redirect("advances")
-        
+
     context = {
         'advance' : advance
     }
@@ -4575,17 +5038,17 @@ def reopen_last_shift(request):
         if reckoning_after_shift:
             messages.error(request, _("you cannot re-open the last shift because you've already make reckoning for the shift"))
             return redirect("index")
-            
+
         cashier_feed_after_shift = CashierFeed.objects.filter(branch=user_branch).filter(date_created__gt=shift.end_at)
         if cashier_feed_after_shift:
             messages.error(request, _("you cannot re-open the last shift, please delete cashier feed first"))
             return redirect("index")
-            
+
         cashier_deduct_after_shift = CashierDeduct.objects.filter(branch=user_branch).filter(date_created__gt=shift.end_at)
         if cashier_deduct_after_shift:
             messages.error(request, _("you cannot re-open the last shift, please delete cashier deduct first"))
             return redirect("index")
-            
+
         shift.end_at = None
         shift.save()
         cashier_cash_progress = CashierCashProgress.objects.filter(branch=user_branch).filter(shift=shift).last()
@@ -4624,7 +5087,7 @@ def reopen_last_shift(request):
 
         branch_credit_progress.delete()
 
-        
+
 
         # employee_credits = EmployeeCredit.objects.filter(branch=user_branch).filter(shift=shift)
         # for emp_credit in employee_credits:
@@ -4657,7 +5120,7 @@ def reopen_last_shift(request):
             employee_credit_to_delete.delete()
 
         last_cashier_cash_progress = CashierCashProgress.objects.filter(branch=user_branch).order_by('-date').first()
-        
+
         if last_cashier_cash_progress is None:
             current_cash_amount = 0
         else:
@@ -4671,7 +5134,7 @@ def reopen_last_shift(request):
             cashier = CustomUser.objects.filter(user_salon_id=request.session["salon"]).filter(branch_ids__contains=user_branch.id).filter(groups__name__in=['cashier']).first()
             cashier.cashier_cash = current_cash_amount
             cashier.save()
-            
+
         messages.success(request, _("last shift re-opened successfully"))
         return redirect("index")
     else:
@@ -4970,7 +5433,7 @@ def create_reckoning(request):
                 cashier_cash_progress.branch = user_branch
                 cashier_cash_progress.Incidental_purchases_amount = 0
                 cashier_cash_progress.purchases_amount = 0
-                cashier_cash_progress.save()  
+                cashier_cash_progress.save()
 
         cashier_final_credit = cashier_cash_progress.current_cash_amount
         cashier_cash_after = CashierCashProgress.objects.filter(branch=user_branch).filter(date__gt=cashier_cash_progress.date)
@@ -5040,7 +5503,7 @@ def create_reckoning(request):
 
 
 
-        
+
 
 #-------------------------------------------------------------update main commission table-------------------------------------------------------
         total_dues = 0
@@ -5097,7 +5560,7 @@ def create_reckoning(request):
 
                         commission.paid_amount = Decimal(commission.paid_amount) + Decimal(commission.remaining)
                         commission.remaining = 0
-                    
+
 
                     else:
                         reckoning_detail = ReckoningDetail()
@@ -5125,7 +5588,7 @@ def create_reckoning(request):
                 else:
                     deduction_amount = 0
                 if Decimal(deduction_amount)>0:
-                    # employee_final_credit = EmployeeCredit.objects.filter(branch=user_branch).filter(employee=current_employee).last() 
+                    # employee_final_credit = EmployeeCredit.objects.filter(branch=user_branch).filter(employee=current_employee).last()
                     employee_final_credit = EmployeeCredit.objects.filter(branch=user_branch).filter(employee=current_employee).filter(date__lte=to_shift+timedelta(seconds=5)).order_by('-date').first()
                     if employee_final_credit is not None:
                         start_credit_amount = employee_final_credit.final_credit
@@ -5153,7 +5616,7 @@ def create_reckoning(request):
                             emp_credit.final_credit = Decimal(previous_final_credit) + Decimal(emp_credit.creditor) - Decimal(emp_credit.debitor)
                             emp_credit.save()
                             previous_final_credit = emp_credit.final_credit
-                            
+
                 index+=1
 #----------------------------------------------------------------------------------------------------------------------------------------------------
         # messages.success(request, _("Reckoning has been saved successfully"))
@@ -5167,7 +5630,7 @@ def create_reckoning(request):
 def delete_reckoning(request,pk):
     user_branch = Branch.objects.get(id=request.session['branch_id'])
     reckoning_to_delete = Reckoning.objects.filter(branch=user_branch).get(id=pk)
-    
+
 #disable deleting if there is any reckonings or commissions reckonings after
     reckonings_after = Reckoning.objects.filter(branch=user_branch).filter(id__gt=reckoning_to_delete.id)
     if reckonings_after:
@@ -5178,7 +5641,7 @@ def delete_reckoning(request,pk):
     if commissions_reckonings_after:
         messages.error(request, _("there is commissions reckonings after this reckoning you cannot delete this reckoning unless you delete every commission reckoning after"))
         return redirect("reckoning_report")
-        
+
 #--------update cashier cash progress-------------
 
     cashier_cash_progress_to_delete = CashierCashProgress.objects.filter(branch=user_branch).get(id=reckoning_to_delete.cashier_cash_progress.id)
@@ -5210,7 +5673,7 @@ def delete_reckoning(request,pk):
                 cashier_cash_progress.current_cash_amount = Decimal(initial_amount) + Decimal(cashier_cash_progress.income_amount) - Decimal(cashier_cash_progress.purchases_amount) - Decimal(cashier_cash_progress.Incidental_purchases_amount) - Decimal(cashier_cash_progress.paid_commissions_amount)
             cashier_cash_progress.save()
             initial_amount = cashier_cash_progress.current_cash_amount
-    
+
     cashier_cash_progress_to_delete.delete()
 #--------update branch credit progress-------------
 
@@ -5304,7 +5767,7 @@ def cashier_reckoning(request):
 
         employees_id_list = Commission.objects.filter(branch=user_branch).filter(date__range=[from_shift.start_at,to_shift.end_at]).values_list('employee_id').distinct()
         employees = Employee.objects.filter(branch=user_branch).filter(id__in=employees_id_list)
-        
+
         commissions = Commission.objects.values("employee").filter(branch=user_branch).filter(date__range=[from_shift.start_at,to_shift.end_at]).annotate(total_remaining=Sum("remaining"))
         # target_commissions = TargetCommission.objects.values("employee").filter(branch=user_branch).filter(date__range=[from_shift.start_at,to_shift.end_at]).annotate(total_remaining=Sum("remaining"))
         context = {
@@ -5316,7 +5779,7 @@ def cashier_reckoning(request):
             'from_shift':from_shift,
             'to_shift':to_shift
         }
-        
+
         return render(request,'cashier_reckoning.html',context)
 
     first_shift = Shift.objects.filter(branch=user_branch).first()
@@ -5540,7 +6003,7 @@ def create_cashier_reckoning(request):
             index+=1
 
 
- 
+
 #----------------------------------------------------------------------------------------------------------------------------------------------------
         # messages.success(request, _("Reckoning has been saved successfully, you can see changes in branch credit and employee credit reports"))
         messages.success(request, commission_reckoning.id)
@@ -5672,7 +6135,7 @@ def create_cashier_reckoning(request):
 #                         amount_to_pay=0
 #                         commission.save()
 
-                    
+
 #             index+=1
 
 # #----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -5686,7 +6149,7 @@ def create_cashier_reckoning(request):
 def delete_cashier_reckoning(request,pk):
     user_branch = Branch.objects.get(id=request.session['branch_id'])
     reckoning_to_delete = CommissionReckoning.objects.filter(branch=user_branch).get(id=pk)
-    
+
  #disable deleting if there is any reckonings or commissions reckonings after
     reckonings_after = Reckoning.objects.filter(branch=user_branch).filter(date__gt=reckoning_to_delete.date)
     if reckonings_after:
@@ -5697,7 +6160,7 @@ def delete_cashier_reckoning(request,pk):
     if commissions_reckonings_after:
         messages.error(request, _("there is commissions reckonings after this reckoning you cannot delete this reckoning unless you delete every commission reckoning after"))
         return redirect("commissions_reckoning_report")
-        
+
 #--------update cashier cash progress-------------
 
     cashier_cash_progress_to_delete = CashierCashProgress.objects.filter(branch=user_branch).get(id=reckoning_to_delete.cashier_cash_progress.id)
@@ -5725,7 +6188,7 @@ def delete_cashier_reckoning(request,pk):
             else:
                 cashier_cash_progress.current_cash_amount = Decimal(cashier_cash_progress.start_cash_amount) + Decimal(cashier_cash_progress.income_amount) + Decimal(cashier_cash_progress.feed_amount) - Decimal(cashier_cash_progress.purchases_amount) - Decimal(cashier_cash_progress.Incidental_purchases_amount) - Decimal(cashier_cash_progress.paid_commissions_amount)
 
- 
+
             cashier_cash_progress.save()
             initial_amount = cashier_cash_progress.current_cash_amount
     cashier_cash_progress_to_delete.delete()
@@ -5852,7 +6315,7 @@ def commissions_reckoning_report(request):
         )
 
         # Pagination
-        paginator = Paginator(reckonings_qs, 15)  
+        paginator = Paginator(reckonings_qs, 15)
         page_number = request.GET.get('page')
         page_obj = paginator.get_page(page_number)
 
@@ -5899,7 +6362,7 @@ def users(request):
 
 @login_required(login_url='/members/login_user')
 @allowed_users(allowed_roles=['salon manager'])
-def create_user(request): 
+def create_user(request):
 
     form = CreateUserForm()
     branch= Branch.objects.get(id=request.session['branch_id'])
@@ -5919,7 +6382,7 @@ def create_user(request):
             # user.branch.add(branch)
             user.groups.add(group)
 
-            
+
             messages.success(request, _("user added successfully"))
             return redirect("users")
     else:
@@ -5940,25 +6403,25 @@ def update_user(request, pk):
     form = CreateUserForm(instance=user)
 
     if request.method == "POST":
-        user = CustomUser.objects.get(id=pk)        
-        first_name = request.POST.get('first_name', None).strip() 
-        last_name = request.POST.get('last_name', None).strip()  
-        email = request.POST.get('email', None).strip()  
-        username = request.POST.get('username', None).strip()  
-        password1 = request.POST.get('password1', None).strip()  
-        password2 = request.POST.get('password2', None).strip() 
+        user = CustomUser.objects.get(id=pk)
+        first_name = request.POST.get('first_name', None).strip()
+        last_name = request.POST.get('last_name', None).strip()
+        email = request.POST.get('email', None).strip()
+        username = request.POST.get('username', None).strip()
+        password1 = request.POST.get('password1', None).strip()
+        password2 = request.POST.get('password2', None).strip()
         if not first_name or not last_name or not email or not username :
             messages.error(request,_('Please fill all the data'))
-            return redirect('update_user',pk=pk) 
+            return redirect('update_user',pk=pk)
         else:
             user_existing = CustomUser.objects.filter(Q(email=email) | Q(username=username) ).filter(~Q(id=pk)).count()
             if user_existing > 0:
                 messages.error(request,_('either username or email is already existing'))
-                return redirect('update_user',pk=pk) 
-            user.first_name = first_name    
-            user.last_name = last_name    
-            user.email = email    
-            user.username = username    
+                return redirect('update_user',pk=pk)
+            user.first_name = first_name
+            user.last_name = last_name
+            user.email = email
+            user.username = username
 
         if (password1 and not password2) or (password2 and not password1) :
             messages.error(request,_('Please fill both passwords'))
@@ -5975,11 +6438,11 @@ def update_user(request, pk):
             user.set_password(password1)
             user.save()
             messages.error(request,_('success'))
-            return redirect('users') 
-        
+            return redirect('users')
+
         user.save()
         messages.error(request,_('success'))
-        return redirect('users') 
+        return redirect('users')
     else:
         context = {
                 'form':form,
@@ -6257,18 +6720,18 @@ def salary_path_report(request):
         emp_salaries = EmpSalary.objects.values('employee').filter(branch=user_branch).filter(date__year=selected_year,date__month=selected_month).annotate(wage=Coalesce(Sum("amount"),Decimal(0.00)))
         commissions = Commission.objects.values('employee').filter(branch=user_branch).filter(date__year=selected_year,date__month=selected_month).annotate(total_remaining=Coalesce(Sum("commission_amount"),Decimal(0.00)))
         # should get deductions and advances from reckoning details for each employee
-        
+
         reckonings = Reckoning.objects.filter(branch=user_branch).filter(date_from__year=selected_year,date_from__month=selected_month).filter(date_to__year=selected_year,date_to__month=selected_month)
         deductions = ReckoningDetail.objects.values('employee').filter(reckoning__in=reckonings).filter(statement="take deduction").annotate(total_deductions=Sum('deducted_amount'))
         advances = ReckoningDetail.objects.values('employee').filter(reckoning__in=reckonings).filter(statement="take advance").annotate(total_advances=Sum('deducted_amount'))
-        
+
         empsalaries = EmpSalary.objects.filter(branch=user_branch).filter(date__year=selected_year,date__month=selected_month)
         salary_deductions = SalaryReckoning.objects.values('employee').filter(empsalary__in=empsalaries).filter(statement="take deduction").annotate(total_deductions=Sum('deduction_amount'))
         salary_advance_deductions = SalaryReckoning.objects.values('employee').filter(empsalary__in=empsalaries).filter(statement="take advance").annotate(total_deductions=Sum('deduction_amount'))
-        
-        
+
+
         total_emp_deduction_amount={}
-        
+
         for employee in employees:
             total_emp_deduction_amount[employee.id] = 0
             for deduction in deductions:
@@ -6277,21 +6740,21 @@ def salary_path_report(request):
                         total_emp_deduction_amount[employee.id] = deduction["total_deductions"]
                     else:
                         total_emp_deduction_amount[employee.id] = 0
-                    
-                    
-                    
-                    
+
+
+
+
             for salary_deduction in salary_deductions:
                 if salary_deduction['employee'] == employee.id:
                     if  employee.id in total_emp_deduction_amount:
                         total_emp_deduction_amount[employee.id] = Decimal(total_emp_deduction_amount[employee.id]) + Decimal(salary_deduction['total_deductions'])
                     else:
                         total_emp_deduction_amount[employee.id] = 0
-                        
-                        
-        
+
+
+
         total_emp_advance_deduction_amount={}
-        
+
         for employee in employees:
             total_emp_advance_deduction_amount[employee.id] = 0
             for advance in advances:
@@ -6300,20 +6763,20 @@ def salary_path_report(request):
                         total_emp_advance_deduction_amount[employee.id] = advance["total_advances"]
                     else:
                         total_emp_advance_deduction_amount[employee.id] = 0
-                        
-                    
-                    
-                    
+
+
+
+
             for salary_deduction in salary_advance_deductions:
                 if salary_deduction['employee'] == employee.id:
                     if  employee.id in total_emp_advance_deduction_amount:
                         total_emp_advance_deduction_amount[employee.id] = Decimal(total_emp_advance_deduction_amount[employee.id]) + Decimal(salary_deduction['total_deductions'])
                     else:
                         total_emp_advance_deduction_amount[employee.id] = 0
-                    
-        
-        
-        
+
+
+
+
         total_dues_dict = {}
         net_amount_dict = {}
         foot_total_dues=0
@@ -6349,7 +6812,7 @@ def salary_path_report(request):
         foot_total_dues = Decimal(foot_total_salaries) + Decimal(foot_total_commissions)
         salary_and_commission_emps = Employee.objects.filter(branch=user_branch).filter(deal_type__in=["salary and commission","only salary"])
         foot_total_commissions_for_salary_emps = Commission.objects.filter(branch=user_branch).filter(employee__in=salary_and_commission_emps).filter(date__year=selected_year,date__month=selected_month).aggregate(sum=Sum("commission_amount")).get('sum')
-        
+
 
         total_commissions_deductions = ReckoningDetail.objects.filter(reckoning__in=reckonings).filter(statement="take deduction").aggregate(sum=Sum('deducted_amount')).get('sum')
         if total_commissions_deductions is None:
@@ -6357,20 +6820,20 @@ def salary_path_report(request):
         total_salary_deductions = SalaryReckoning.objects.filter(empsalary__in=empsalaries).filter(statement="take deduction").aggregate(sum=Sum('deduction_amount')).get('sum')
         if total_salary_deductions is None:
             total_salary_deductions = 0
-        
+
 
         foot_total_deductions = Decimal(total_commissions_deductions) + Decimal(total_salary_deductions)
         if foot_total_deductions is None:
             foot_total_deductions = 0
         # foot_total_advances = Advance.objects.filter(branch=user_branch).filter(date__year=selected_year,date__month=selected_month).aggregate(sum=Sum('amount')).get('sum')
-        
+
         total_commissions_advances = ReckoningDetail.objects.filter(reckoning__in=reckonings).filter(statement="take advance").aggregate(sum=Sum('deducted_amount')).get('sum')
         if total_commissions_advances is None:
             total_commissions_advances = 0
         total_salary_advances = SalaryReckoning.objects.filter(empsalary__in=empsalaries).filter(statement="take advance").aggregate(sum=Sum('deduction_amount')).get('sum')
         if total_salary_advances is None:
             total_salary_advances = 0
-        
+
         foot_total_advances = Decimal(total_commissions_advances) + Decimal(total_salary_advances)
         if foot_total_advances is None:
             foot_total_advances = 0
@@ -6424,7 +6887,7 @@ def print_reckoning(request,pk):
             mydate_from = first_shift.start_at
         else:
             mydate_from = datetime.now()
-        
+
     cash_income_orders = Order.objects.filter(branch=user_branch).exclude(status="deleted").filter(date_created__range=(reckoning.date_from,reckoning.date_to)).filter(payment_method='cash').aggregate(sum=Sum(F('total') - F('tips'),output_field=FloatField())).get('sum')
     cash_income_tips = Order.objects.filter(branch=user_branch).exclude(status="deleted").filter(date_created__range=(reckoning.date_from,reckoning.date_to)).filter(tips_payment_method='cash').aggregate(sum=Sum('tips')).get('sum')
 
@@ -6505,10 +6968,10 @@ def print_cashier_reckoning(request,pk):
             mydate_from = first_shift.start_at
         else:
             mydate_from = datetime.now()
-        
+
 
     reckoning_details = CommissionReckoningDetail.objects.values('employee').filter(commission_reckoning = reckoning).annotate(total_remaining=Sum('remaining_dues'),total_paid=Sum('paid_amount'))
-    
+
     # total_remainings = Reckoning.objects.filter(branch = user_branch).filter(date__date__range=(reckoning.date_from,reckoning.date_to)).aggregate(sum=Sum('remaining_amount')).get('sum')
     # total_deductions = Reckoning.objects.filter(branch = user_branch).filter(date__date__range=(reckoning.date_from,reckoning.date_to)).aggregate(sum=Sum('deduction_amount')).get('sum')
 
@@ -6542,7 +7005,7 @@ def print_cashier_reckoning(request,pk):
 def service_providers(request):
     providers_qs = ServiceProvider.objects.all().order_by('-id')
 
-    paginator = Paginator(providers_qs, 15)  
+    paginator = Paginator(providers_qs, 15)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
 
@@ -6621,7 +7084,7 @@ def delete_service_provider(request, pk):
         provider.delete()
         messages.success(request, _("service provider deleted successfully"))
         return redirect("service_providers")
-        
+
 
     context = {
         'provider' : provider
@@ -6691,7 +7154,7 @@ def delete_general_expenses_item(request,pk):
         item.delete()
         messages.success(request, _("general expenses item deleted successfully"))
         return redirect("general_expenses_items")
-        
+
 
     context = {
         'item' : item
@@ -6709,7 +7172,7 @@ def taxable_general_expenses(request):
         vat_amount__gt=0
     ).order_by('-id')
 
-    paginator = Paginator(expenses_qs, 15)  
+    paginator = Paginator(expenses_qs, 15)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
 
@@ -6745,7 +7208,7 @@ def create_taxable_general_expenses(request):
 
         messages.success(request, _("general expense invoice added successfully"))
         return redirect("taxable_general_expenses")
-        
+
     items = GeneralExpensesItem.objects.filter(branch=user_branch).filter(tax_status=True)
     service_providers = ServiceProvider.objects.filter(tax_status=True)
     context={
@@ -6761,7 +7224,7 @@ def delete_taxable_general_expenses(request,pk):
     user_branch = Branch.objects.get(id=request.session['branch_id'])
     general_expense = GeneralExpense.objects.filter(branch=user_branch).get(id=pk)
     if request.method == "POST":
-        
+
         general_expense.delete()
 
         messages.success(request, _("general expense invoice deleted successfully"))
@@ -6816,7 +7279,7 @@ def create_untaxable_general_expenses(request):
 
         messages.success(request, _("general expense invoice added successfully"))
         return redirect("untaxable_general_expenses")
-        
+
     items = GeneralExpensesItem.objects.filter(branch=user_branch).filter(tax_status=False)
     service_providers = ServiceProvider.objects.filter(salon=user_salon).filter(tax_status=False)
     context={
@@ -6832,7 +7295,7 @@ def delete_untaxable_general_expenses(request,pk):
     user_branch = Branch.objects.get(id=request.session['branch_id'])
     general_expense = GeneralExpense.objects.filter(branch=user_branch).get(id=pk)
     if request.method == "POST":
-        
+
         general_expense.delete()
 
         messages.success(request, _("general expense invoice deleted successfully"))
@@ -6928,13 +7391,13 @@ def create_cashier_feed(request):
     cashier_cash_progress.cashier_feed = cashier_feed
     cashier_cash_progress.date=datetime.now().replace(microsecond=0)
     cashier_cash_progress.save()
-    
+
     cashier = CustomUser.objects.filter(user_salon_id=request.session["salon"]).filter(groups__name="cashier").filter(branch_ids__contains = user_branch.id).first()
     if cashier is not None:
         cashier.cashier_cash+=Decimal(feed_amount)
         cashier.save()
-    
-    
+
+
 
     messages.success(request, cashier_feed.id)
     # messages.success(request, _("you have successfully add amount to cashier cash"))
@@ -6992,13 +7455,13 @@ def create_cashier_deduct(request):
     cashier_cash_progress.cashier_deduct = cashier_deduct
     cashier_cash_progress.date=datetime.now().replace(microsecond=0)
     cashier_cash_progress.save()
-    
+
     cashier = CustomUser.objects.filter(user_salon_id=request.session["salon"]).filter(groups__name="cashier").filter(branch_ids__contains = user_branch.id).first()
     if cashier is not None:
         cashier.cashier_cash-=Decimal(deduct_amount)
         cashier.save()
-    
-    
+
+
 
     messages.info(request, cashier_deduct.id)
     # messages.success(request, _("you have successfully add amount to cashier cash"))
@@ -7335,7 +7798,7 @@ def get_purchases_print(request,pk):
     #     total_amount=order.total, # or 100.0, 100.00, "100.0", "100.00"
     #     tax_amount=order.vat_amount, # or 15.0, 15.00, "15.0", "15.00"
     # )
-    # base_tlv = fatoora_obj.base64    
+    # base_tlv = fatoora_obj.base64
 #---------------------------------------------------------------------------------------------------------------------------------------------
     total_no_vat = Decimal(purchase.total) - Decimal(purchase.vat_amount)
     total_no_vat_no_discount = total_no_vat + Decimal(purchase.discount)
@@ -7406,7 +7869,7 @@ def print_day_commission_report(request,pk):
     cashier_name = cashier.first_name +" "+ cashier.last_name
 
     # template_path='commissions/report.html'
-    
+
     if total_purchases_amount is None:
         total_purchases_amount=0
     if total_incidental_purchases_amount is None:
@@ -7542,7 +8005,7 @@ def print_purchases_report(request):
         from_shift = first_shift
     else:
         from_shift = Shift.objects.filter(branch=user_branch).get(id=request.GET.get('from_shift'))
-        
+
 
     if request.GET.get('to_shift')=="nothing":
         to_shift = now
@@ -7603,13 +8066,13 @@ def advances_deductions_report(request):
             to_shift_end = datetime.now()
         else:
             to_shift_end = to_shift.end_at
-        
+
         employee = Employee.objects.get(id=request.POST.get("employee"))
         employee_credits = EmployeeCredit.objects.filter(branch=user_branch).filter(date__year__range=[from_shift.start_at.year,to_shift_end.year]).filter(employee=employee).filter(Q(reckoning__isnull=False) | Q(deduction__isnull=False) | Q(advance__isnull=False)).order_by('date')
 
         foot_total_creditor = EmployeeCredit.objects.filter(branch=user_branch).filter(date__year__range=[from_shift.start_at.year,to_shift_end.year]).filter(employee=employee).filter(Q(reckoning__isnull=False) | Q(deduction__isnull=False) | Q(advance__isnull=False)).aggregate(sum=Sum("advances_and_deductions")).get("sum")
         foot_total_debitor = EmployeeCredit.objects.filter(branch=user_branch).filter(date__year__range=[from_shift.start_at.year,to_shift_end.year]).filter(employee=employee).filter(Q(reckoning__isnull=False) | Q(deduction__isnull=False) | Q(advance__isnull=False)).aggregate(sum=Sum("debitor")).get("sum")
-        
+
         context={
             'shifts':shifts,
             'employees':employees,
@@ -7626,8 +8089,8 @@ def advances_deductions_report(request):
         'employees':employees,
     }
     return render(request,'reports/advances_deductions_report.html',context)
-    
-    
+
+
 @login_required(login_url='/members/login_user')
 @allowed_users(allowed_roles=['salon manager'],allowed_perm='services_report')
 def services_report(request):
@@ -7646,7 +8109,7 @@ def services_report(request):
         .order_by('-total_sum')
     )
 
-    paginator = Paginator(services_qs, 15)  
+    paginator = Paginator(services_qs, 15)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
 
@@ -7685,7 +8148,7 @@ def update_permissions(request):
         cashier.user_permissions.add(p)
     messages.success(request, _("cashier permissions updated successfully"))
     return redirect("manage_permissions")
-    
+
 @transaction.atomic
 def assign_permissions(request):
     salon = Salon.objects.get(id=request.session['salon'])
@@ -7696,7 +8159,7 @@ def assign_permissions(request):
         for perm in permissions:
             cashier.user_permissions.add(perm)
     return HttpResponse('ok')
-    
+
 @allowed_users(allowed_roles=['salon manager'])
 def profit_loss(request):
     branch = Branch.objects.get(id=request.session['branch_id'])
@@ -7709,9 +8172,9 @@ def profit_loss(request):
     if request.method == "POST":
         from_shift = Shift.objects.filter(branch=branch).get(id=request.POST.get('from_shift'))
         to_shift = Shift.objects.filter(branch=branch).get(id=request.POST.get('to_shift'))
-        
+
         shifts_count = Shift.objects.filter(branch=branch).filter(id__gte=from_shift.id).filter(id__lte=to_shift.id).count()
-        
+
         if to_shift.end_at is None:
             to_shift_date = datetime.now()
         else:
@@ -7720,7 +8183,7 @@ def profit_loss(request):
         selected_to_shift = Shift.objects.filter(branch=branch).get(id=request.POST.get('to_shift'))
         shifts = Shift.objects.filter(branch=branch).filter(pk__range=(from_shift.id,to_shift.id))
         #footer
-        
+
         foot_total_invoices = Order.objects.filter(branch=branch).exclude(status="deleted").filter(date_created__range=(from_shift.start_at,to_shift_date)).count()
         foot_total_cash = Order.objects.filter(branch=branch).exclude(status="deleted").filter(payment_method = "cash").filter(date_created__range=(from_shift.start_at,to_shift_date)).aggregate(sum = Sum('total')).get('sum') or 0
         foot_total_credit = Order.objects.filter(branch=branch).exclude(status="deleted").filter(payment_method = "online").filter(date_created__range=(from_shift.start_at,to_shift_date)).aggregate(sum = Sum('total')).get('sum') or 0
@@ -7732,57 +8195,57 @@ def profit_loss(request):
         foot_total_paid_commissions = Commission.objects.filter(branch=branch).filter(date__range=(from_shift.start_at,to_shift_date)).aggregate(sum=Sum('paid_amount')).get('sum') or 0
         foot_total_remaining_commissions = Commission.objects.filter(branch=branch).filter(date__range=(from_shift.start_at,to_shift_date)).aggregate(sum=Sum('remaining')).get('sum') or 0
         foot_total_commissions = foot_total_paid_commissions + foot_total_remaining_commissions
-        
+
         #end footer
         for shift in shifts:
             if shift.end_at is not None:
                 shift_end = shift.end_at
             total_invoices = Order.objects.filter(branch=branch).exclude(status="deleted").filter(shift=shift).count()
             # foot_total_invoices = Order.objects.filter(branch=branch).exclude(status="deleted").count()
-            
+
             total_cash = Order.objects.filter(branch=branch).exclude(status="deleted").filter(shift=shift).filter(payment_method = "cash").aggregate(sum = Sum('total')).get('sum') or 0
             # foot_total_cash = Order.objects.filter(branch=branch).exclude(status="deleted").filter(payment_method = "cash").aggregate(sum = Sum('total')).get('sum') or 0
-            
+
             total_credit = Order.objects.filter(branch=branch).exclude(status="deleted").filter(shift=shift).filter(payment_method = "online").aggregate(sum = Sum('total')).get('sum') or 0
             # foot_total_credit = Order.objects.filter(branch=branch).exclude(status="deleted").filter(payment_method = "online").aggregate(sum = Sum('total')).get('sum') or 0
-            
+
             total_sales = total_cash + total_credit
             # foot_total_sales = foot_total_cash + foot_total_credit
-            
+
             total_incidental_purchases = IncidentalPurchase.objects.filter(branch=branch).filter(date_created__range=(shift.start_at,shift_end)).aggregate(sum = Sum('total')).get('sum') or 0
             # foot_total_incidental_purchases = IncidentalPurchase.objects.filter(branch=branch).aggregate(sum = Sum('total')).get('sum') or 0
-            
+
             total_purchases = Purchase.objects.filter(branch=branch).filter(date_created__range=(shift.start_at,shift_end)).aggregate(sum = Sum('total')).get('sum') or 0
             # foot_total_purchases = Purchase.objects.filter(branch=branch).aggregate(sum = Sum('total')).get('sum') or 0
-            
+
             total_general_expenses = GeneralExpense.objects.filter(branch=branch).filter(date_created__range=(shift.start_at,shift_end)).aggregate(sum = Sum('total')).get('sum') or 0
             # foot_total_general_expenses = GeneralExpense.objects.filter(branch=branch).aggregate(sum = Sum('total')).get('sum') or 0
-            
+
             total_expenses = total_incidental_purchases + total_purchases + total_general_expenses
             # foot_total_expenses = foot_total_incidental_purchases + foot_total_purchases + foot_total_general_expenses
-            
+
             total_paid_commissions = Commission.objects.filter(branch=branch).filter(date__range=(shift.start_at,shift_end)).aggregate(sum=Sum('paid_amount')).get('sum') or 0
             # foot_total_paid_commissions = Commission.objects.filter(branch=branch).aggregate(sum=Sum('paid_amount')).get('sum') or 0
-            
+
             total_remaining_commissions = Commission.objects.filter(branch=branch).filter(date__range=(shift.start_at,shift_end)).aggregate(sum=Sum('remaining')).get('sum') or 0
             # foot_total_remaining_commissions = Commission.objects.filter(branch=branch).aggregate(sum=Sum('remaining')).get('sum') or 0
-            
+
             total_commissions = total_paid_commissions + total_remaining_commissions
             # foot_total_commissions = foot_total_paid_commissions + foot_total_remaining_commissions
-            
-            
-            employees = Employee.objects.filter(branch=branch).filter(deal_type__in=["salary and commission","only salary"]).filter(status="active") 
+
+
+            employees = Employee.objects.filter(branch=branch).filter(deal_type__in=["salary and commission","only salary"]).filter(status="active")
             total_salary = employees.aggregate(sum = Sum('salary')).get('sum')
-            
+
             salary_per_day = total_salary / 30 if total_salary else 0
             foot_salary_per_day = total_salary / 30 * shifts_count if total_salary else 0
-            
+
             total_wages = total_commissions + salary_per_day
             foot_total_wages = foot_total_commissions + foot_salary_per_day
-            
+
             net_profit = total_sales - total_expenses - total_wages
             foot_net_profit = foot_total_sales - foot_total_expenses - foot_total_wages
-            
+
             data.append({
             'date': shift.start_at,
             'total_invoices': total_invoices,
@@ -7821,59 +8284,59 @@ def profit_loss(request):
         'shifts':all_shifts
         }
         return render(request,'reports/profit_and_loss_report.html',context)
-            
+
     # post end
     for shift in shifts:
         if shift.end_at is not None:
             shift_end = shift.end_at
         total_invoices = Order.objects.filter(branch=branch).exclude(status="deleted").filter(shift=shift).count()
         foot_total_invoices = Order.objects.filter(branch=branch).exclude(status="deleted").count()
-        
+
         total_cash = Order.objects.filter(branch=branch).exclude(status="deleted").filter(shift=shift).filter(payment_method = "cash").aggregate(sum = Sum('total')).get('sum') or 0
         foot_total_cash = Order.objects.filter(branch=branch).exclude(status="deleted").filter(payment_method = "cash").aggregate(sum = Sum('total')).get('sum') or 0
-        
+
         total_credit = Order.objects.filter(branch=branch).exclude(status="deleted").filter(shift=shift).filter(payment_method = "online").aggregate(sum = Sum('total')).get('sum') or 0
         foot_total_credit = Order.objects.filter(branch=branch).exclude(status="deleted").filter(payment_method = "online").aggregate(sum = Sum('total')).get('sum') or 0
-        
+
         total_sales = total_cash + total_credit
         foot_total_sales = foot_total_cash + foot_total_credit
-        
+
         total_incidental_purchases = IncidentalPurchase.objects.filter(branch=branch).filter(date_created__range=(shift.start_at,shift_end)).aggregate(sum = Sum('total')).get('sum') or 0
         foot_total_incidental_purchases = IncidentalPurchase.objects.filter(branch=branch).aggregate(sum = Sum('total')).get('sum') or 0
-        
+
         total_purchases = Purchase.objects.filter(branch=branch).filter(date_created__range=(shift.start_at,shift_end)).aggregate(sum = Sum('total')).get('sum') or 0
         foot_total_purchases = Purchase.objects.filter(branch=branch).aggregate(sum = Sum('total')).get('sum') or 0
-        
+
         total_general_expenses = GeneralExpense.objects.filter(branch=branch).filter(date_created__range=(shift.start_at,shift_end)).aggregate(sum = Sum('total')).get('sum') or 0
         foot_total_general_expenses = GeneralExpense.objects.filter(branch=branch).aggregate(sum = Sum('total')).get('sum') or 0
-        
+
         total_expenses = total_incidental_purchases + total_purchases + total_general_expenses
         foot_total_expenses = foot_total_incidental_purchases + foot_total_purchases + foot_total_general_expenses
-        
+
         total_paid_commissions = Commission.objects.filter(branch=branch).filter(date__range=(shift.start_at,shift_end)).aggregate(sum=Sum('paid_amount')).get('sum') or 0
         foot_total_paid_commissions = Commission.objects.filter(branch=branch).aggregate(sum=Sum('paid_amount')).get('sum') or 0
-        
+
         total_remaining_commissions = Commission.objects.filter(branch=branch).filter(date__range=(shift.start_at,shift_end)).aggregate(sum=Sum('remaining')).get('sum') or 0
         foot_total_remaining_commissions = Commission.objects.filter(branch=branch).aggregate(sum=Sum('remaining')).get('sum') or 0
-        
+
         total_commissions = total_paid_commissions + total_remaining_commissions
         foot_total_commissions = foot_total_paid_commissions + foot_total_remaining_commissions
-        
-        
-        # employees = Employee.objects.filter(branch=branch).filter(salary__isnull = False).filter(status="active") 
-        employees = Employee.objects.filter(branch=branch).filter(deal_type__in=["salary and commission","only salary"]).filter(status="active") 
+
+
+        # employees = Employee.objects.filter(branch=branch).filter(salary__isnull = False).filter(status="active")
+        employees = Employee.objects.filter(branch=branch).filter(deal_type__in=["salary and commission","only salary"]).filter(status="active")
         # employees = Employee.objects.filter(branch=branch)filter(Q(deal_type__iexact="salary and commission") | Q(deal_type__iexact="only salary")).filter(status="active")
         total_salary = employees.aggregate(sum = Sum('salary')).get('sum')
-        
+
         salary_per_day = total_salary / 30 if total_salary else 0
         foot_salary_per_day = total_salary / 30 * shifts_count if total_salary else 0
-        
+
         total_wages = total_commissions + salary_per_day
         foot_total_wages = foot_total_commissions + foot_salary_per_day
-        
+
         net_profit = total_sales - total_expenses - total_wages
         foot_net_profit = foot_total_sales - foot_total_expenses - foot_total_wages
-        
+
         data.append({
         'date': shift.start_at,
         'total_invoices': total_invoices,
@@ -7910,8 +8373,8 @@ def profit_loss(request):
         'shifts':all_shifts
     }
     return render(request,'reports/profit_and_loss_report.html',context)
-    
-    
+
+
 @allowed_users(allowed_roles=['salon manager'])
 def profit_loss_range(request):
     user_branch = Branch.objects.get(id=request.session['branch_id'])
@@ -7919,43 +8382,43 @@ def profit_loss_range(request):
     first_shift = Shift.objects.filter(branch=user_branch).first()
     last_shift = Shift.objects.filter(branch=user_branch).last()
     now_date = datetime.now()
-    
+
     if request.method == "POST":
         from_shift = Shift.objects.filter(branch=user_branch).get(id=request.POST.get('from_shift'))
         to_shift = Shift.objects.filter(branch=user_branch).get(id=request.POST.get('to_shift'))
-        
+
         shifts_count = Shift.objects.filter(branch=user_branch).filter(id__gte=from_shift.id).filter(id__lte=to_shift.id).count()
-        
+
         if to_shift.end_at is None:
             to_shift_date = datetime.now()
         else:
             to_shift_date = to_shift.end_at
         selected_from_shift = Shift.objects.filter(branch=user_branch).get(id=request.POST.get('from_shift'))
         selected_to_shift = Shift.objects.filter(branch=user_branch).get(id=request.POST.get('to_shift'))
-        
+
         total_cash = Order.objects.filter(branch=user_branch).exclude(status="deleted").filter(date_created__range=(from_shift.start_at,to_shift_date)).filter(payment_method = "cash").aggregate(sum = Sum('total')).get('sum') or 0
         total_credit = Order.objects.filter(branch=user_branch).exclude(status="deleted").filter(date_created__range=(from_shift.start_at,to_shift_date)).filter(payment_method = "online").aggregate(sum = Sum('total')).get('sum') or 0
         total_sales = total_cash + total_credit
-        
+
         total_incidental_purchases = IncidentalPurchase.objects.filter(branch=user_branch).filter(date_created__range=(from_shift.start_at,to_shift_date)).aggregate(sum = Sum('total')).get('sum') or 0
         total_purchases = Purchase.objects.filter(branch=user_branch).filter(date_created__range=(from_shift.start_at,to_shift_date)).aggregate(sum = Sum('total')).get('sum') or 0
         total_general_expenses = GeneralExpense.objects.filter(branch=user_branch).filter(date_created__range=(from_shift.start_at,to_shift_date)).aggregate(sum = Sum('total')).get('sum') or 0
         total_expenses = total_incidental_purchases + total_purchases + total_general_expenses
-        
-        employees = Employee.objects.filter(branch=user_branch).filter(deal_type__in=["salary and commission","only salary"]).filter(status="active") 
+
+        employees = Employee.objects.filter(branch=user_branch).filter(deal_type__in=["salary and commission","only salary"]).filter(status="active")
         total_salary = employees.aggregate(sum = Sum('salary')).get('sum')
-        
+
         salary_per_day = total_salary / 30 if total_salary else 0
         final_salary = salary_per_day * shifts_count
 
         total_paid_commissions = Commission.objects.filter(branch=user_branch).filter(date__range=(from_shift.start_at,to_shift_date)).aggregate(sum=Sum('paid_amount')).get('sum') or 0
         total_remaining_commissions = Commission.objects.filter(branch=user_branch).filter(date__range=(from_shift.start_at,to_shift_date)).aggregate(sum=Sum('remaining')).get('sum') or 0
         total_commissions = total_paid_commissions + total_remaining_commissions
-        
+
         total_wages = final_salary + total_commissions
-        
+
         net_profit = total_sales - total_expenses - total_wages
-        
+
         context = {
             'shifts': shifts,
             'now_date':now_date,
@@ -7986,37 +8449,40 @@ def profit_loss_range(request):
 @login_required(login_url='/members/login_user')
 @allowed_users(allowed_roles=['salon manager'])
 def salon_update(request):
-    # Switch to public schema to load the Salon model
-    with schema_context("public"):
-        salon = request.tenant
+    salon = request.tenant
+    branch_id = request.session.get("branch_id")
+    branch = get_object_or_404(Branch, id=branch_id)
 
-        if request.method == "POST":
-            form = SalonUpdateForm(request.POST, request.FILES, instance=salon)
-            if form.is_valid():
-                form.save()
-                messages.success(request, _("Salon information updated successfully."))
-                return redirect("salon_update_data")
-        else:
-            form = SalonUpdateForm(instance=salon)
+    if request.method == "POST":
+        with schema_context("public"):
+            salon_form = SalonUpdateForm(request.POST, request.FILES, instance=salon, prefix="salon")
+        branch_form = BranchUpdateForm(request.POST, instance=branch, prefix="branch")
 
-    return render(request, "salon/salon_update.html", {"form": form})
+        if salon_form.is_valid() and branch_form.is_valid():
+            with schema_context("public"):
+                salon_form.save()
+            branch_form.save()
+            messages.success(request, _("Profile information updated successfully."))
+            return redirect("salon_update_data")
+    else:
+        with schema_context("public"):
+            salon_form = SalonUpdateForm(instance=salon, prefix="salon")
+        branch_form = BranchUpdateForm(instance=branch, prefix="branch")
+
+    return render(
+        request,
+        "salon/salon_update.html",
+        {
+            "salon_form": salon_form,
+            "branch_form": branch_form,
+            "branch": branch,
+        },
+    )
 
 
 @login_required(login_url='/members/login_user')
 @allowed_users(allowed_roles=['salon manager'])
 def branch_update(request):
-    branch_id = request.session.get("branch_id")
-    branch = get_object_or_404(Branch, id=branch_id)
-
-    if request.method == "POST":
-        form = BranchUpdateForm(request.POST, instance=branch)
-        if form.is_valid():
-            form.save()
-            messages.success(request, _("Branch information updated successfully."))
-            return redirect("branch_update_data")
-    else:
-        form = BranchUpdateForm(instance=branch)
-
-    return render(request, "salon/branch_update.html", {"form": form})
+    return redirect("salon_update_data")
 
 

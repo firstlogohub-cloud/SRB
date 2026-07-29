@@ -92,77 +92,49 @@
   -o-transition: all 0.2s ease-in;
   transition: all 0.2s ease-in;
   position: relative;
-  z-index: 0; }
+  z-index: 1;
+  font-weight: 800; }
 
   #calendar tbody td:after {
     position: absolute;
     top: 50%;
-    left: -74;
-    right: 0;
+    left: 50%;
+    right: auto;
     bottom: 0;
     content: '';
     width: 44px;
     height: 44px;
-    margin: 0 auto;
-    -webkit-transform: translateY(-50%);
-    -ms-transform: translateY(-50%);
-    transform: translateY(-50%);
+    margin: 0;
+    transform: translate(-50%, -50%);
     border-radius: 50%;
-    -webkit-transition: 0.3s;
-    -o-transition: 0.3s;
     transition: 0.3s;
-    z-index: -1; }
+    z-index: -1;
+  }
 
-    html[lang="ar"] #calendar tbody td:after {
-      position: absolute;
-      top: 50%;
-      right: -86 !important;
-      left: 0 !important;
-      bottom: 0;
-      content: '';
-      width: 44px;
-      height: 44px;
-      margin: 0 auto;
-      -webkit-transform: translateY(-50%);
-      -ms-transform: translateY(-50%);
-      transform: translateY(-50%);
-      border-radius: 50%;
-      -webkit-transition: 0.3s;
-      -o-transition: 0.3s;
-      transition: 0.3s;
-      z-index: -1; }
+  html[lang="ar"] #calendar tbody td:after {
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -50%);
+  }
     @media (prefers-reduced-motion: reduce) {
       #calendar tbody td:after {
         -webkit-transition: none;
         -o-transition: none;
         transition: none; } }
-        
+
     @media screen and (max-width:1295px){
     html[lang="ar"] #calendar tbody td:after {
-      position: absolute;
-      top: 50%;
-      right: -50 !important;
-      left: 0 !important;
-      bottom: 0;
-      content: '';
-      width: 44px;
-      height: 44px;
-      margin: 0 auto;
-      -webkit-transform: translateY(-50%);
-      -ms-transform: translateY(-50%);
-      transform: translateY(-50%);
-      border-radius: 50%;
-      -webkit-transition: 0.3s;
-      -o-transition: 0.3s;
-      transition: 0.3s;
-      z-index: -1; }
+      left: 50%;
+      right: auto;
+      transform: translate(-50%, -50%);
+    }
     }
 
 #calendar tbody td:hover, .selected {
   color: #fff;
   border: none; }
   #calendar tbody td:not(.disabled):hover:after, .selected:after {
-    background: #000000; }
+    background: #5e35b1; }
 
 #calendar tbody td:active {
   -webkit-transform: scale(0.7);
@@ -176,7 +148,7 @@
 
 .disabled {
   cursor: default;
-  background: #fff; 
+  background: #fff;
 pointer-events: none;}
 
 .disabled:hover {
@@ -211,139 +183,642 @@ pointer-events: none;}
   -ms-transform: scale(0.8);
   transform: scale(0.8); }
 
-</style>  
+  .booking-date-page {
+    min-height: calc(100vh - 120px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 42px 16px;
+    background: #f5f2ee;
+  }
+
+  .booking-date-card {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #ece7df;
+    border-radius: 18px;
+    box-shadow: 0 24px 70px rgba(24, 21, 18, 0.07);
+    padding: 34px;
+  }
+
+  .booking-date-title {
+    color: #181512 !important;
+    font-size: 34px;
+    font-weight: 900;
+    margin-bottom: 8px;
+    letter-spacing: 0;
+  }
+
+  .booking-date-subtitle {
+    color: #70675d;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 0;
+  }
+
+  .booking-steps {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    color: #8a8178;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 18px;
+  }
+
+  .booking-steps span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .booking-steps span:not(:last-child)::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #d8d1c8;
+  }
+
+  .booking-steps .active {
+    color: #181512;
+  }
+
+  .booking-date-message .messages {
+    margin: 0 0 18px 0 !important;
+  }
+
+  .booking-date-message .alert {
+    border-radius: 14px;
+    background: linear-gradient(135deg, #4f2c91, #7e57c2);
+  }
+
+  .booking-date-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+    gap: 30px;
+    align-items: start;
+    justify-content: center;
+  }
+
+  .date-calendar-panel {
+    min-width: 0;
+  }
+
+  .date-picker-panel {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .booking-summary-panel {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+  }
+
+  .booking-summary-panel .wave {
+    border: 1px solid #e8e1d8;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: none;
+  }
+
+  .booking-summary-panel .card-body {
+    padding: 16px !important;
+  }
+
+  .booking-summary-head {
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+    text-align: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee8df;
+  }
+
+  .booking-summary-head img {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid #e8e1d8;
+  }
+
+  .booking-summary-head h5 {
+    color: #181512;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .booking-summary-section {
+    padding: 12px 0;
+    border-bottom: 1px solid #f1ece5;
+  }
+
+  .details-table {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .details-table td {
+    padding: 5px 3px;
+    vertical-align: top;
+    font-size: 13px;
+  }
+
+  .summary-service-name {
+    color: #181512;
+    font-weight: 800;
+  }
+
+  .summary-service-muted {
+    color: #5f5870;
+    font-weight: 700;
+  }
+
+  .summary-service-price {
+    color: #181512;
+    font-weight: 800;
+  }
+
+  .sum_tag {
+    min-height: 72px;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 2px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+
+  .sum_tag .summary-total-label {
+    color: #5f5870;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .sum_tag h1,
+  .sum_tag h3 {
+    margin: 0 !important;
+    line-height: 1.1;
+  }
+
+  .date-picker-panel .elegant-calencar {
+    border: 1px solid #e8e1d8 !important;
+    border-radius: 16px;
+    box-shadow: 0 18px 45px rgba(24, 21, 18, 0.06);
+  }
+
+  .date-picker-panel .wrap-header {
+    width: 100%;
+    min-height: 78px;
+    background: linear-gradient(135deg, #5e35b1, #7e57c2);
+    color: #fff;
+  }
+
+  .date-picker-panel #header .pre-button i,
+  .date-picker-panel #header .next-button i {
+    color: #fff;
+  }
+
+  .date-picker-panel .head-day {
+    display: none;
+  }
+
+  .date-picker-panel .head-month {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .date-picker-panel .calendar-wrap {
+    padding: 28px 28px 30px 28px;
+  }
+
+  .date-picker-panel #calendar tr {
+    height: 3.25em;
+  }
+
+  .date-picker-panel #calendar tbody td:not(.disabled):hover:after,
+  .date-picker-panel .selected:after {
+    background: #5e35b1;
+  }
+
+  .date-picker-panel #calendar tbody td:not(.disabled):hover,
+  .date-picker-panel #calendar tbody td.selected,
+  .date-picker-panel #calendar tbody td#today:not(.disabled):hover,
+  .date-picker-panel #calendar tbody td#today.selected {
+    color: #fff !important;
+  }
+
+  .date-picker-panel #today {
+    color: #181512;
+    font-weight: 700;
+  }
+
+  .date-picker-panel #today:after {
+    background: #f0ebe4;
+  }
+
+  .date-picker-panel #reset {
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  .date-picker-panel #reset:hover {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.9);
+  }
+
+  .booking-date-actions .btn {
+    border-radius: 999px;
+    min-height: 54px;
+    box-shadow: none;
+  }
+
+  .booking-date-actions .btn-primary {
+    background: linear-gradient(135deg, #5e35b1, #7e57c2) !important;
+    border-color: #5e35b1 !important;
+  }
+
+  .booking-date-actions a.btn-primary {
+    background: #fff !important;
+    border-color: #d8d1c8 !important;
+    color: #181512 !important;
+  }
+
+  .date-picker-panel #calendar tbody td {
+    isolation: isolate;
+  }
+
+  .date-picker-panel #calendar tbody td.disabled,
+  .date-picker-panel #calendar tbody td#disabled {
+    color: #d3d0cc !important;
+    font-weight: 700;
+  }
+
+  @media (max-width: 991.98px) {
+    .booking-date-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .booking-summary-panel {
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .booking-date-card {
+      padding: 22px;
+    }
+
+    .booking-date-title {
+      font-size: 23px;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .date-picker-panel .calendar-wrap {
+      padding: 20px 12px 22px 12px;
+    }
+
+    .date-picker-panel #calendar tr {
+      height: 2.75em;
+    }
+
+    #calendar tbody td:after,
+    html[lang="ar"] #calendar tbody td:after {
+      width: 38px;
+      height: 38px;
+    }
+  }
+
+  .modern-date-picker {
+    border: 1px solid #e8e1d8;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 18px 45px rgba(24, 21, 18, 0.06);
+    padding: 22px;
+  }
+
+  .modern-date-picker-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #f1ece5;
+  }
+
+  .modern-date-picker-title {
+    color: #181512;
+    font-size: 18px;
+    font-weight: 900;
+    margin: 0;
+  }
+
+  .modern-date-picker-caption {
+    color: #70675d;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 4px 0 0;
+  }
+
+  .modern-date-input {
+    width: 180px;
+    min-height: 44px;
+    border: 1px solid #d8d1c8;
+    border-radius: 999px;
+    padding: 0 14px;
+    color: #181512;
+    font-weight: 800;
+    background: #fbfaf8;
+  }
+
+  .date-strip {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 18px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .date-choice {
+    width: 100%;
+    min-width: 0;
+    min-height: 96px;
+    border: 1px solid #e8e1d8;
+    border-radius: 16px;
+    padding: 8px 6px;
+    background: #fff;
+    color: #181512;
+    cursor: pointer;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 4px;
+    transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+
+  .date-choice:hover {
+    border-color: #7e57c2;
+    box-shadow: 0 12px 28px rgba(24, 21, 18, 0.08);
+    transform: translateY(-1px);
+  }
+
+  .date-choice.is-selected {
+    background: linear-gradient(135deg, #5e35b1, #7e57c2);
+    border-color: #5e35b1;
+    color: #fff;
+  }
+
+  .date-choice .weekday {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.25;
+    color: inherit;
+  }
+
+  .date-choice .day-number {
+    font-size: 28px;
+    font-weight: 950;
+    line-height: 1;
+    color: inherit;
+  }
+
+  .date-choice .month-name {
+    font-size: 12px;
+    font-weight: 800;
+    color: inherit;
+    opacity: .72;
+  }
+
+  .selected-date-note {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #fbfaf8;
+    color: #181512;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  @media (max-width: 991.98px) {
+    .date-strip {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .modern-date-picker-header {
+      display: grid;
+    }
+
+    .modern-date-input {
+      width: 100%;
+    }
+
+    .date-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .booking-date-card,
+  .modern-date-picker,
+  .booking-summary-panel .wave {
+    border-color: #eadcfb !important;
+  }
+
+  .date-choice:hover {
+    border-color: #7e57c2 !important;
+    background: #fbf8ff !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .date-choice.is-selected {
+    background: linear-gradient(135deg, #5e35b1, #7e57c2) !important;
+    border-color: #5e35b1 !important;
+    color: #fff !important;
+    box-shadow: 0 12px 24px rgba(94, 53, 177, 0.16) !important;
+  }
+
+  .modern-date-input:focus {
+    border-color: #7e57c2 !important;
+    box-shadow: 0 0 0 3px rgba(126, 87, 194, 0.14) !important;
+    outline: 0 !important;
+  }
+
+  .booking-date-actions .btn-primary {
+    background: linear-gradient(135deg, #5e35b1, #7e57c2) !important;
+    border-color: #5e35b1 !important;
+    color: #fff !important;
+  }
+
+  .booking-date-actions a.btn-primary {
+    background: #fff !important;
+    border-color: #d8c7f4 !important;
+    color: #5e35b1 !important;
+  }
+
+  .booking-summary-panel .sum_tag {
+    background: linear-gradient(135deg, #5e35b1, #7e57c2) !important;
+    border-radius: 0 0 16px 16px;
+  }
+
+  .booking-summary-panel .sum_tag h1,
+  .booking-summary-panel .sum_tag h3,
+  .booking-summary-panel .sum_tag .summary-total-label {
+    color: #fff !important;
+  }
+
+</style>
 <section>
-  <div class="page-header">
-      <div class="row">  
-                
+  <div class="page-header booking-date-page">
+      <div class="row booking-date-card">
+
         <div class="col-xl-12 col-lg-12 col-md-12 d-flex flex-column mx-auto">
-          <div class="card card-plain mt-5 pt-5 {% if LANGUAGE_BIDI %}dir-rtl{%endif%}" style="background: #ffffff;">  
-            <div class="card-header pb-0 text-left bg-transparent">
+          <div class="card card-plain m-0 p-0 {% if LANGUAGE_BIDI %}dir-rtl{%endif%}" style="background: #ffffff;">
+            <div class="card-header p-0 text-left bg-transparent">
               <div style="text-align: center;">
-                <h3 class="font-weight-bolder text-info">{% trans 'Which date would you like to come ?' %}</h3>                    
-              </div>    
-            </div>         
-            <div class="card-body">
-              {% include "bookings/templates/booked.html" %}
+                <h3 class="booking-date-title">{% trans 'Which date would you like to come ?' %}</h3>
+                <div class="booking-steps" aria-hidden="true">
+                  <span>{% trans 'services' %}</span>
+                  <span>{% trans 'employee' %}</span>
+                  <span class="active">{% trans 'date' %}</span>
+                  <span>{% trans 'time' %}</span>
+                </div>
+                <p class="booking-date-subtitle">{% if LANGUAGE_BIDI %}اختر التاريخ المناسب، وبعدها سنعرض لك الأوقات المتاحة فقط حسب مدة الخدمات والموظف.{% else %}{% trans 'Choose a date, then we will show only the times that can fit your selected services.' %}{% endif %}</p>
+              </div>
+            </div>
+            <div class="card-body p-0">
+              <div class="booking-date-message">
+                {% include "bookings/templates/booked.html" %}
+              </div>
                 <form action="{% url 'select_date' %}" method="POST">
                     {% csrf_token %}
-               <div class="row"> 
-                 
-                <div class="col-xl-4 col-md-4 col-sm-12 col-xs-12 mb-xl-0 pt-4 ">
-                  {% include "bookings/templates/booking_data.html" %}
-                </div>
-
-                <div class="col-xl-8 col-md-8 col-sm-8 col-xs-12 mb-xl-0 pt-4">                  
-                  <div class="elegant-calencar d-md-flex" style="border:1px solid #f1f1f1">
-                    <div class="wrap-header d-flex align-items-center">
-                      <p id="reset">reset</p>
-                      <div id="header" class="p-0">
-                        <div class="pre-button d-flex align-items-center justify-content-center"><i class="fa fa-chevron-left"></i></div>
-                        <div class="head-info">
-                            <div class="head-day"></div>
-                            <div class="head-month"></div>
-                        </div>
-                        <div class="next-button d-flex align-items-center justify-content-center"><i class="fa fa-chevron-right"></i></div>
+               <div class="booking-date-layout pt-4">
+                <div class="date-calendar-panel">
+                  <div class="modern-date-picker">
+                    <div class="modern-date-picker-header">
+                      <div>
+                        <h4 class="modern-date-picker-title">{% if LANGUAGE_BIDI %}حدد التاريخ{% else %}Select date{% endif %}</h4>
+                        <p class="modern-date-picker-caption">{% if LANGUAGE_BIDI %}اختر من الأيام القريبة أو حدد تاريخًا آخر.{% else %}Pick a nearby day or choose another date.{% endif %}</p>
                       </div>
+                      <input class="modern-date-input" type="date" id="date-input" min="{{ today }}" value="{{ today }}">
                     </div>
-                    <div class="calendar-wrap">
-                      <table id="calendar">
-                        <thead>
-                            <tr>
-                                <th>{% trans 'sun' %}</th>
-                                <th>{% trans 'mon' %}</th>
-                                <th>{% trans 'tues' %}</th>
-                                <th>{% trans 'wed' %}</th>
-                                <th>{% trans 'thurs' %}</th>
-                                <th>{% trans 'fri' %}</th>
-                                <th>{% trans 'sat' %}</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                          </tr>
-                          <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                          </tr>
-                          <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                          </tr>
-                          <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                          </tr>
-                          <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                          </tr>
-                          <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
+                    <div class="date-strip" id="date-strip" aria-label="{% trans 'date' %}"></div>
+                    <div class="selected-date-note" id="selected-date-note"></div>
                   </div>
+                </div>
+                <aside class="booking-summary-panel">
+                  {% include "bookings/templates/booking_data.html" %}
+                </aside>
                   </div>
-                  </div>
-               <div class="row mt-5"> 
+               <div class="row mt-4 booking-date-actions">
                 <div class="col-md-6 col-sm-6 col-xs-6">
                   <a href="{% url 'select_employee' %}" class="btn btn-primary w-100 btn-lg p-3 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}" role="button" aria-pressed="true"><i class="fa {% if LANGUAGE_BIDI%} fa-arrow-right {%else%} fa-arrow-left {%endif%}"></i> {% trans "back" %}</a>
                   </div>
                 <div class="col-md-6 col-sm-6 col-xs-6">
-                  <button type="submit" class="btn btn-primary btn-lg w-100 p-3 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "next" %} <i class="fa {% if LANGUAGE_BIDI%} fa-arrow-left {%else%} fa-arrow-right {%endif%}"></i></button>
+                  <button type="submit" onclick="return validateDateSelection()" class="btn btn-primary btn-lg w-100 p-3 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "next" %} <i class="fa {% if LANGUAGE_BIDI%} fa-arrow-left {%else%} fa-arrow-right {%endif%}"></i></button>
                  </div>
-                
+
               </div>
               <input type="hidden" name="date" id="date"/>
                </form>
             </div>
           </div>
         </div>
-        <div class="col-xl-4 col-lg-5 col-md-6 d-flex flex-column mx-auto">              
-        </div>
       </div>
   </div>
 </section>
-<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
-<script src="{% static 'calendar/js/main.js' %}"></script>
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-  $(document).ready(function(){   
-    $('.date_tag').html('<center>'+$('.head-info').text()+'</center>')
-  })
+  (function() {
+    var isRtl = document.documentElement.dir === 'rtl' || document.documentElement.lang === 'ar';
+    var dayNames = isRtl ? ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'] : ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    var monthNames = isRtl ? ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'] : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var strip = document.getElementById('date-strip');
+    var dateInput = document.getElementById('date-input');
+    var hiddenDate = document.getElementById('date');
+    var note = document.getElementById('selected-date-note');
+
+    function pad(value) {
+      return String(value).padStart(2, '0');
+    }
+
+    function toValue(date) {
+      return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate());
+    }
+
+    function renderNote(date) {
+      note.textContent = isRtl
+        ? 'التاريخ المختار: ' + dayNames[date.getDay()] + ' ' + date.getDate() + ' ' + monthNames[date.getMonth()] + ' ' + date.getFullYear()
+        : 'Selected date: ' + dayNames[date.getDay()] + ' ' + date.getDate() + ' ' + monthNames[date.getMonth()] + ' ' + date.getFullYear();
+    }
+
+    function selectDate(value) {
+      var date = new Date(value + 'T00:00:00');
+      hiddenDate.value = value;
+      dateInput.value = value;
+      renderNote(date);
+      Array.prototype.forEach.call(strip.querySelectorAll('.date-choice'), function(button) {
+        button.classList.toggle('is-selected', button.getAttribute('data-date') === value);
+      });
+      var dateTag = document.querySelector('.date_tag');
+      if (dateTag) {
+        dateTag.innerHTML = '<div class="text-center summary-service-muted">' + note.textContent.replace(/^.*: /, '') + '</div>';
+      }
+    }
+
+    function buildStrip() {
+      var today = new Date('{{ today }}T00:00:00');
+      strip.innerHTML = '';
+      for (var i = 0; i < 14; i++) {
+        var date = new Date(today);
+        date.setDate(today.getDate() + i);
+        var value = toValue(date);
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'date-choice';
+        button.setAttribute('data-date', value);
+        button.innerHTML =
+          '<span class="weekday">' + dayNames[date.getDay()] + '</span>' +
+          '<span class="day-number">' + date.getDate() + '</span>' +
+          '<span class="month-name">' + monthNames[date.getMonth()] + '</span>';
+        button.addEventListener('click', function() {
+          selectDate(this.getAttribute('data-date'));
+        });
+        strip.appendChild(button);
+      }
+      selectDate(toValue(today));
+    }
+
+    dateInput.addEventListener('change', function() {
+      if (this.value) {
+        selectDate(this.value);
+      }
+    });
+
+    buildStrip();
+  })();
+
+  function validateDateSelection(){
+    if (document.getElementById('date').value) {
+      return true;
+    }
+    Swal.fire({position:"top-end",icon:"error",title:'{% trans "select a date" %}',showConfirmButton:false,timer:1500});
+    return false;
+  }
 </script>
 {% endblock %}

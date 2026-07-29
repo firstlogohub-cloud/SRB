@@ -1,59 +1,497 @@
 {% extends booking_template %}
 {% load i18n %}
 {% get_current_language_bidi as LANGUAGE_BIDI %}
-{% block content %}  
+{% block content %}
 <style>
   hr{
     color: #c3c3c3 !important;
   }
+
+  .booking-employee-page {
+    min-height: calc(100vh - 120px);
+    padding: 42px 16px;
+    background: #f5f2ee;
+  }
+
+  .booking-employee-shell {
+    width: min(1180px, 100%);
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #ece7df;
+    border-radius: 18px;
+    box-shadow: 0 24px 70px rgba(24, 21, 18, 0.07);
+    padding: 34px;
+  }
+
+  .booking-employee-title {
+    color: #181512 !important;
+    font-size: 34px;
+    font-weight: 900;
+    margin-bottom: 8px;
+    letter-spacing: 0;
+  }
+
+  .booking-employee-subtitle {
+    color: #70675d;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 0;
+  }
+
+  .booking-steps {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    color: #8a8178;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 18px;
+  }
+
+  .booking-steps span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .booking-steps span:not(:last-child)::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #d8d1c8;
+  }
+
+  .booking-steps .active {
+    color: #181512;
+  }
+
+  .booking-employee-layout {
+    display: grid;
+    grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+  }
+
+  .employee-list-panel {
+    max-height: 600px;
+    overflow: auto;
+    padding: 2px;
+  }
+
+  .employee-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(240px, 1fr));
+    gap: 14px;
+  }
+
+  .booking-employee-summary {
+    min-width: 0;
+  }
+
+  .booking-employee-summary .wave {
+    border: 1px solid #e8e1d8;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: none;
+    background: #fff;
+  }
+
+  .booking-employee-summary .card-body {
+    padding: 16px !important;
+  }
+
+  .booking-employee-summary .booking-summary-head {
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+    text-align: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee8df;
+  }
+
+  .booking-employee-summary .booking-summary-head img {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid #e8e1d8;
+  }
+
+  .booking-employee-summary .booking-summary-head h5 {
+    color: #181512;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .booking-employee-summary .booking-summary-section {
+    padding: 12px 0;
+    border-bottom: 1px solid #f1ece5;
+  }
+
+  .booking-employee-summary .details-table {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .booking-employee-summary .details-table td {
+    padding: 5px 3px;
+    vertical-align: top;
+    font-size: 13px;
+  }
+
+  .booking-employee-summary .summary-service-name,
+  .booking-employee-summary .summary-service-price {
+    color: #181512;
+    font-weight: 800;
+  }
+
+  .booking-employee-summary .summary-service-muted {
+    color: #5f5870;
+    font-weight: 700;
+  }
+
+  .booking-employee-summary .sum_tag {
+    min-height: 72px;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 2px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+
+  .booking-employee-summary .sum_tag .summary-total-label {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .booking-employee-summary .sum_tag h1,
+  .booking-employee-summary .sum_tag h3 {
+    margin: 0 !important;
+    line-height: 1.1;
+  }
+
+  .employee-option {
+    position: relative;
+  }
+
+  .employee-option > input[type="radio"] {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .employee-card-label {
+    display: block;
+    cursor: pointer;
+    margin: 0;
+  }
+
+  .employee-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr) 28px;
+    align-items: center;
+    gap: 14px;
+    min-height: 88px;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #e8e1d8;
+    border-radius: 16px;
+    box-shadow: 0 8px 22px rgba(24, 21, 18, 0.04);
+    transition: border-color .18s ease, background .18s ease, box-shadow .18s ease, transform .18s ease;
+    overflow: hidden;
+  }
+
+  .employee-card:hover {
+    background: #fbfaf8;
+    border-color: #7e57c2;
+    box-shadow: 0 14px 30px rgba(24, 21, 18, 0.09);
+    transform: translateY(-1px);
+  }
+
+  .employee-option > input[type="radio"]:checked + .employee-card-label .employee-card {
+    background: linear-gradient(135deg, #5e35b1, #7e57c2);
+    border-color: #5e35b1;
+    color: #fff;
+    box-shadow: 0 18px 38px rgba(24, 21, 18, 0.18);
+  }
+
+  .employee-option > input[type="radio"]:checked + .employee-card-label .employee-card::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: #c8a35f;
+  }
+
+  .employee-avatar {
+    flex-shrink: 0;
+  }
+
+  .avatar-placeholder {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #f1ece5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #181512;
+    font-size: 18px;
+    font-weight: 950;
+    border: 1px solid #e2d8ca;
+  }
+
+  .employee-option > input[type="radio"]:checked + .employee-card-label .avatar-placeholder {
+    background: #fff;
+    color: #181512;
+    border-color: #fff;
+  }
+
+  .employee-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .employee-name {
+    font-size: 15px;
+    font-weight: 900;
+    margin: 0 0 5px 0;
+    color: #181512;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .employee-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #70675d;
+    margin: 0;
+  }
+
+  .employee-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2f9e44;
+  }
+
+  .employee-option > input[type="radio"]:checked + .employee-card-label .employee-name,
+  .employee-option > input[type="radio"]:checked + .employee-card-label .employee-status {
+    color: #fff;
+  }
+
+  .employee-check {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 14px;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity .18s ease, transform .18s ease;
+  }
+
+  .employee-option > input[type="radio"]:checked + .employee-card-label .employee-check {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  @media (max-width: 768px) {
+    .booking-employee-shell {
+      padding: 22px;
+    }
+
+    .booking-employee-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .employee-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .booking-employee-title {
+      font-size: 25px;
+    }
+
+    .employee-card {
+      padding: 14px;
+      gap: 10px;
+    }
+
+    .avatar-placeholder {
+      width: 48px;
+      height: 48px;
+      font-size: 16px;
+    }
+
+    .employee-name {
+      font-size: 13px;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .employee-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .booking-employee-actions .btn {
+    border-radius: 999px;
+    min-height: 54px;
+    box-shadow: none;
+  }
+
+  .booking-employee-actions .btn-primary {
+    background: linear-gradient(135deg, #5e35b1, #7e57c2) !important;
+    border-color: #5e35b1 !important;
+  }
+
+  .booking-employee-actions a.btn-primary {
+    background: #fff !important;
+    border-color: #d8d1c8 !important;
+    color: #181512 !important;
+  }
+
+  .booking-employee-shell,
+  .booking-employee-summary .wave,
+  .employee-card {
+    border-color: #eadcfb !important;
+  }
+
+  .employee-card:hover {
+    background: #fbf8ff !important;
+    border-color: #7e57c2 !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .employee-option > input[type="radio"]:checked + .employee-card-label .employee-card {
+    background: linear-gradient(135deg, #5e35b1, #7e57c2) !important;
+    border-color: #5e35b1 !important;
+    color: #fff !important;
+    box-shadow: 0 14px 30px rgba(94, 53, 177, 0.16) !important;
+  }
+
+  .employee-option > input[type="radio"]:checked + .employee-card-label .employee-card::before {
+    background: rgba(255, 255, 255, 0.42) !important;
+  }
+
+  .avatar-placeholder {
+    background: #f5efff !important;
+    border-color: #eadcfb !important;
+    color: #5e35b1 !important;
+  }
+
+  .employee-option > input[type="radio"]:checked + .employee-card-label .avatar-placeholder {
+    background: #fff !important;
+    color: #5e35b1 !important;
+    border-color: #fff !important;
+  }
+
+  .employee-check {
+    background: #fff !important;
+    color: #5e35b1 !important;
+  }
+
+  .booking-employee-actions .btn-primary {
+    background: linear-gradient(135deg, #5e35b1, #7e57c2) !important;
+    border-color: #5e35b1 !important;
+    color: #fff !important;
+  }
+
+  .booking-employee-actions a.btn-primary {
+    background: #fff !important;
+    border-color: #d8c7f4 !important;
+    color: #5e35b1 !important;
+  }
+
+  .booking-employee-summary .sum_tag {
+    background: linear-gradient(135deg, #5e35b1, #7e57c2) !important;
+    border-radius: 0 0 16px 16px;
+  }
+
+  .booking-employee-summary .sum_tag h1,
+  .booking-employee-summary .sum_tag h3,
+  .booking-employee-summary .sum_tag .summary-total-label {
+    color: #fff !important;
+  }
 </style>
 <section>
-  <div class="page-header">
-      <div class="row">            
+  <div class="page-header booking-employee-page">
+      <div class="booking-employee-shell">
         <div class="col-xl-12 col-lg-12 col-md-12 d-flex flex-column mx-auto">
-          <div class="card card-plain mt-5 pt-5 {% if LANGUAGE_BIDI %}dir-rtl{%endif%}" style="background: #ffffff;">
+          <div class="card card-plain m-0 p-0 {% if LANGUAGE_BIDI %}dir-rtl{%endif%}" style="background: #ffffff;">
             <div class="card-header pb-0 text-left bg-transparent">
               <div style="text-align: center;">
-                <h3 class="font-weight-bolder text-info">{% trans 'Which employee you would like preffer  ?' %}</h3>                    
-              </div>    
+                <h3 class="booking-employee-title">{% trans 'Which employee you would like preffer  ?' %}</h3>
+                <div class="booking-steps" aria-hidden="true">
+                  <span>{% trans 'services' %}</span>
+                  <span class="active">{% trans 'employee' %}</span>
+                  <span>{% trans 'date' %}</span>
+                  <span>{% trans 'time' %}</span>
+                </div>
+                <p class="booking-employee-subtitle">{% trans 'Choose the specialist you prefer before selecting the appointment date.' %}</p>
+              </div>
             </div>
             <div class="card-body">
               {% include "bookings/templates/booked.html" %}
                 <form action="{% url 'select_employee' %}" method="POST">
                 {% csrf_token %}
                 {% if employees %}
-               <div class="row mt-5 mb-5"> 
-                <div class="col-xl-4 col-md-4 col-sm-12 col-xs-12 mb-xl-0 pt-4">
+               <div class="booking-employee-layout mt-5 mb-5">
+                <aside class="booking-employee-summary">
                   {% include "bookings/templates/booking_data.html" %}
-                </div>
-                
-                <div class="col-xl-8 col-md-8 col-sm-12 col-xs-12 mb-xl-0 overflow-auto" style="max-height: 600px;">
-                  <div class="row overflow-auto">
-                
-                {% for employee in employees %}                    
-                <div class="col-xl-4 col-md-4 col-sm-6 col-xs-12 mb-xl-0 mt-2">
-                    <input type="radio" name="employee" value="{{employee.0}}" data-emp="{{employee.1}}" id="{{employee.0}}" class="service-image invisible" />
-                    <label class="service-image border border-secondary border-0" for="{{employee.0}}">
-                        <div class="card">
-                            <div class="card-body p-1 py-3">
-                              <div class="row">
-                                <div class="col-12">
-                                  <div class="numbers">
-                                    <h5 class="font-weight-bolder mb-0">
-                                      {{employee.1}}
-                                    </h5>
-                                  </div>
-                                </div>                                   
-                              </div>
+                </aside>
+
+                <div class="employee-list-panel">
+                  <div class="employee-grid">
+
+                {% for employee in employees %}
+                <div class="employee-option">
+                    <input type="radio" name="employee" value="{{employee.0}}" data-emp="{{employee.1}}" id="emp_{{employee.0}}" />
+                    <label class="employee-card-label" for="emp_{{employee.0}}">
+                        <div class="employee-card">
+                            <div class="employee-avatar">
+                                <div class="avatar-placeholder">
+                                    {{ employee.1|slice:":1" }}
+                                </div>
                             </div>
-                          </div>
-                    </label>                        
+                            <div class="employee-info">
+                                <h5 class="employee-name">{{employee.1}}</h5>
+                                <p class="employee-status">{% trans 'Available Now' %}</p>
+                            </div>
+                            <div class="employee-check">
+                                <i class="fas fa-check"></i>
+                            </div>
+                        </div>
+                    </label>
                   </div>
                   {% endfor %}
                   </div>
                   </div>
                   </div>
-                  {% else %} 
+                  {% else %}
                 <div class="alert alert-primary alert-dismissible fade show text-center mt-5 mb-5" role="alert">
                   <span class="alert-icon"><i class="ni ni-scissors text-white h4"></i></span>
                   <span class="alert-text text-white text-center h5">---- {% trans 'No employees available now' %} ---- </span>
@@ -63,7 +501,7 @@
                   </button>
                 </div>
                 {% endif %}
-               <div class="row"> 
+               <div class="row booking-employee-actions">
                 <div class="col-md-6 col-sm-6 col-xs-6 m-auto">
                   <a href="{% url 'select_branch_services' branch_data.slug %}" class="btn btn-primary w-100 btn-lg p-3 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}" role="button" aria-pressed="true"><i class="fa {% if LANGUAGE_BIDI%} fa-arrow-right {%else%} fa-arrow-left {%endif%}"></i> {% trans "back" %} </a>
                   </div>
@@ -72,13 +510,11 @@
                   <button type="submit" onclick="return validate()" class="btn btn-primary btn-lg w-100 p-3 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "next" %} <i class="fa {% if LANGUAGE_BIDI%} fa-arrow-left {%else%} fa-arrow-right {%endif%}"></i></button>
                  </div>
                  {% endif %}
-                
+
               </div>
                </form>
             </div>
           </div>
-        </div>
-        <div class="col-xl-4 col-lg-5 col-md-6 d-flex flex-column mx-auto">              
         </div>
       </div>
   </div>
@@ -94,8 +530,8 @@
           </div><hr>`);
     })
 
-    {% if booking_emp %}  
-    $('input:radio#{{ booking_emp.id }}').trigger('click')
+    {% if booking_emp %}
+    $('input:radio#emp_{{ booking_emp.id }}').trigger('click')
     {% endif %}
 
   })

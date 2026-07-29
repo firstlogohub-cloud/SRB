@@ -3,7 +3,6 @@
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
@@ -18,6 +17,253 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+# SRB WhatsApp final interface
+msgid "Back"
+msgstr "رجوع"
+
+msgid "Subscription expiring"
+msgstr "قرب انتهاء الاشتراك"
+
+msgid "Subscription expired"
+msgstr "انتهاء الاشتراك"
+
+msgid "Subscription renewed"
+msgstr "تم تجديد الاشتراك"
+
+msgid "Subscription activated"
+msgstr "تم تفعيل الاشتراك"
+
+msgid "Subscription deactivated"
+msgstr "تم إيقاف الاشتراك"
+
+msgid "Payment succeeded"
+msgstr "نجاح عملية الدفع"
+
+msgid "Payment failed"
+msgstr "فشل عملية الدفع"
+
+msgid "All salons"
+msgstr "جميع الصالونات"
+
+msgid "Selected salons"
+msgstr "صالونات محددة"
+
+msgid "General"
+msgstr "عامة"
+
+msgid "Marketing"
+msgstr "تسويقية"
+
+msgid "Greeting"
+msgstr "تهنئة"
+
+msgid "Administrative"
+msgstr "إدارية"
+
+msgid "Technical support"
+msgstr "دعم فني"
+
+msgid "Automatic notification"
+msgstr "إشعار تلقائي"
+
+msgid "Choose time"
+msgstr "اختر الوقت"
+
+msgid "Choose date"
+msgstr "اختر التاريخ"
+
+msgid "Send date"
+msgstr "تاريخ الإرسال"
+
+msgid "Edit automatic notification"
+msgstr "تعديل الإشعار التلقائي"
+
+msgid "Create automatic notification"
+msgstr "إنشاء إشعار تلقائي"
+
+msgid "Choose the event, notification template, schedule and target salons."
+msgstr "اختر الحدث وقالب الإشعار والتوقيت والصالونات المستهدفة."
+
+msgid "Search by salon name or phone"
+msgstr "ابحث باسم الصالون أو رقم الهاتف"
+
+msgid "Select all"
+msgstr "تحديد الكل"
+
+msgid "Clear selection"
+msgstr "إلغاء التحديد"
+
+msgid "selected"
+msgstr "محدد"
+
+msgid "Save notification"
+msgstr "حفظ الإشعار"
+
+msgid "Automatic notifications"
+msgstr "الإشعارات التلقائية"
+
+msgid "Manage events, timing, templates and recipients without changing code."
+msgstr "تحكم في الأحداث والتوقيت والقوالب والمستلمين دون تعديل الكود."
+
+msgid "Create notification"
+msgstr "إنشاء إشعار"
+
+msgid "Test send"
+msgstr "إرسال تجريبي"
+
+msgid "Disable"
+msgstr "إيقاف"
+
+msgid "Enable"
+msgstr "تفعيل"
+
+msgid "No automatic notifications found."
+msgstr "لا توجد إشعارات تلقائية."
+
+msgid "Send manual message"
+msgstr "إرسال رسالة يدوية"
+
+msgid "Send to one salon, selected salons, or all salons."
+msgstr "أرسل إلى صالون واحد أو صالونات محددة أو جميع الصالونات."
+
+msgid "Message logs"
+msgstr "سجلات الرسائل"
+
+msgid "Only manual-message templates are shown."
+msgstr "تظهر هنا قوالب الرسائل اليدوية فقط."
+
+msgid "Choose salons"
+msgstr "اختيار الصالونات"
+
+msgid "Select all salons"
+msgstr "تحديد جميع الصالونات"
+
+msgid "characters"
+msgstr "حرف"
+
+msgid "All variables are validated before sending."
+msgstr "يتم التحقق من جميع المتغيرات قبل الإرسال."
+
+msgid "Message preview"
+msgstr "معاينة الرسالة"
+
+msgid "Recipients"
+msgstr "المستلمون"
+
+msgid "Confirm and send message"
+msgstr "تأكيد وإرسال الرسالة"
+
+msgid "Your message preview will appear here."
+msgstr "ستظهر معاينة الرسالة هنا."
+
+msgid "No valid phone number"
+msgstr "لا يوجد رقم هاتف صالح"
+
+msgid "Please enter the message content."
+msgstr "يرجى إدخال محتوى الرسالة."
+
+msgid "Preparing messages..."
+msgstr "جارٍ تجهيز الرسائل..."
+
+msgid "Edit notification template"
+msgstr "تعديل قالب إشعار"
+
+msgid "Edit message template"
+msgstr "تعديل قالب رسالة"
+
+msgid "Create notification template"
+msgstr "إنشاء قالب إشعار"
+
+msgid "Create message template"
+msgstr "إنشاء قالب رسالة"
+
+msgid "This template is available only to automatic notifications."
+msgstr "هذا القالب متاح للإشعارات التلقائية فقط."
+
+msgid "This template is available only to manual messages."
+msgstr "هذا القالب متاح للرسائل اليدوية فقط."
+
+msgid "Click a variable or emoji to insert it at the cursor."
+msgstr "اضغط على المتغير أو الإيموجي لإضافته عند مؤشر الكتابة."
+
+msgid "Make this template available for use."
+msgstr "إتاحة هذا القالب للاستخدام."
+
+msgid "Save template"
+msgstr "حفظ القالب"
+
+msgid "Notification templates"
+msgstr "قوالب الإشعارات"
+
+msgid "Message templates"
+msgstr "قوالب الرسائل"
+
+msgid "Templates are separated by use so they never appear in the wrong workflow."
+msgstr "القوالب مفصولة حسب الاستخدام حتى لا تظهر في القسم غير المناسب."
+
+msgid "Create template"
+msgstr "إنشاء قالب"
+
+msgid "Search templates"
+msgstr "البحث في القوالب"
+
+msgid "Archive this template?"
+msgstr "هل تريد أرشفة هذا القالب؟"
+
+msgid "Archive"
+msgstr "أرشفة"
+
+msgid "No templates found."
+msgstr "لا توجد قوالب."
+
+msgid "Test notification"
+msgstr "اختبار الإشعار"
+
+msgid "The test is sent only to the number entered below."
+msgstr "يُرسل الاختبار إلى الرقم المُدخل فقط."
+
+msgid "This edit applies to this test only."
+msgstr "هذا التعديل خاص بهذا الاختبار فقط."
+
+msgid "Test preview"
+msgstr "معاينة الاختبار"
+
+msgid "Send test"
+msgstr "إرسال الاختبار"
+
+msgid "Emoji"
+msgstr "إيموجي"
+
+msgid "Search emoji"
+msgstr "ابحث عن إيموجي"
+
+msgid "Faces"
+msgstr "الوجوه"
+
+msgid "People"
+msgstr "الأشخاص"
+
+msgid "Animals"
+msgstr "الحيوانات"
+
+msgid "Food"
+msgstr "الطعام"
+
+msgid "Activities"
+msgstr "الأنشطة"
+
+msgid "Travel"
+msgstr "السفر"
+
+msgid "Objects"
+msgstr "الأدوات"
+
+msgid "Symbols"
+msgstr "الرموز"
+
+msgid "Celebrations"
+msgstr "المناسبات"
 
 #: bookings/models.py:10
 msgid "week_day"
@@ -5773,3 +6019,125 @@ msgstr "العملاء"
 
 #~ msgid "order_id"
 #~ msgstr "رقم الطلب"
+
+msgid "SRB WhatsApp"
+msgstr "واتساب SRB"
+
+msgid "SRB WhatsApp Notifications"
+msgstr "إشعارات واتساب SRB"
+
+msgid "SRB WhatsApp Settings"
+msgstr "إعدادات واتساب SRB"
+
+msgid "SRB WhatsApp Logs"
+msgstr "سجلات واتساب SRB"
+
+msgid "SRB WhatsApp is not configured or inactive."
+msgstr "واتساب SRB غير مهيأ أو غير مفعل."
+
+msgid "Configure now"
+msgstr "الإعداد الآن"
+
+msgid "Available placeholders:"
+msgstr "المتغيرات المتاحة:"
+
+msgid "Provider"
+msgstr "مزود الخدمة"
+
+msgid "Meta Phone Number ID"
+msgstr "معرف رقم الهاتف في Meta"
+
+msgid "Meta Access Token"
+msgstr "رمز الوصول في Meta"
+
+msgid "Meta Template Name"
+msgstr "اسم قالب Meta"
+
+msgid "Meta Template Language"
+msgstr "لغة قالب Meta"
+
+msgid "Meta WhatsApp Cloud API"
+msgstr "واتساب Meta Cloud API"
+
+msgid "Twilio WhatsApp Number"
+msgstr "رقم واتساب Twilio"
+
+msgid "Default country code"
+msgstr "كود الدولة الافتراضي"
+
+msgid "Support phone"
+msgstr "رقم الدعم"
+
+msgid "Active"
+msgstr "مفعل"
+
+msgid "Notification type"
+msgstr "نوع الإشعار"
+
+msgid "Days before expiry"
+msgstr "الأيام قبل انتهاء الاشتراك"
+
+msgid "Expired subscription"
+msgstr "اشتراك منتهي"
+
+msgid "Expiring soon"
+msgstr "سينتهي قريباً"
+
+msgid "Manual message"
+msgstr "رسالة يدوية"
+
+msgid "Salons"
+msgstr "الصالونات"
+
+msgid "Leave empty to use all matching salons."
+msgstr "اتركها فارغة لاستخدام كل الصالونات المطابقة."
+
+msgid "Hello {salon_name}, your subscription for {branch_name} expired on {expiry_date}. Please contact support or sales to learn about our latest subscriptions and discounts."
+msgstr "مرحباً {salon_name}، تم انتهاء اشتراك فرع {branch_name} بتاريخ {expiry_date}. يرجى التواصل مع الدعم أو قسم المبيعات لمعرفة أحدث الاشتراكات والخصومات لدينا."
+
+msgid "SRB WhatsApp configuration saved."
+msgstr "تم حفظ إعدادات واتساب SRB."
+
+msgid "WhatsApp notifications were prepared for sending."
+msgstr "تم تجهيز إشعارات واتساب للإرسال."
+
+msgid "No matching subscriptions found."
+msgstr "لم يتم العثور على اشتراكات مطابقة."
+msgid "The booking link is no longer available."
+msgstr "رابط الحجز لم يعد متاحًا."
+
+msgid "This phone number is not registered with the branch. Please contact the branch to register before booking."
+msgstr "رقم الجوال غير مسجل لدى هذا الفرع. يرجى التواصل مع الفرع لتسجيلك قبل الحجز."
+
+msgid "Please choose a registered customer."
+msgstr "يرجى اختيار عميل مسجل."
+
+msgid "Your booking request has been submitted successfully and is awaiting branch confirmation."
+msgstr "تم إرسال طلب حجزك بنجاح وهو الآن بانتظار تأكيد الفرع."
+
+msgid "A rejected booking cannot be confirmed because its time was released."
+msgstr "لا يمكن تأكيد حجز مرفوض لأن موعده أصبح متاحًا مرة أخرى."
+
+msgid "Booking confirmed successfully."
+msgstr "تم تأكيد الحجز بنجاح."
+
+msgid "Booking rejected and the appointment time is available again."
+msgstr "تم رفض الحجز وأصبح الموعد متاحًا مرة أخرى."
+
+msgid "Invalid action."
+msgstr "إجراء غير صالح."
+
+msgid "Invalid booking date."
+msgstr "تاريخ الحجز غير صالح."
+
+msgid "approval status"
+msgstr "حالة الموافقة"
+
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+msgid "Confirmed"
+msgstr "مؤكد"
+
+msgid "Rejected"
+msgstr "مرفوض"

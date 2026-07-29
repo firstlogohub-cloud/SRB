@@ -1,155 +1,277 @@
 {% extends 'base.html' %}
 {% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
 
 {% block content %}
-<div class="row">
-    <div class="col-12">
-      <div class="card mb-4">
-        <div class="card-header pb-0 mb-4" style="border-bottom: 1px solid #e3e3e3;">
-          <h3 class="" style="display: inline-block;">{% trans "customers" %}</h3>
-          <a href="{% url 'create_customer' %}" class="btn bg-gradient-primary {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "Create" %}</a>
-        </div>
-        <div class="card-body px-3 pt-0 pb-2">
-          <div class="table-responsive p-0">
-            {% if messages %}
-            {% for message in messages %}
-            <div class="alert alert-info alert-dismissible fade show" role="alert">
-              <span style="color:#fff">{{message}}</span>
-              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
-                  <span aria-hidden="true" style="color:#fff">&times;</span>
-              </button>
-          </div>
-            {% endfor %}
-            {% endif %}
+<style>
+  .customers-card {
+    border: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 18px 44px rgba(28, 18, 58, 0.08);
+  }
+  .customers-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 22px;
+    background: linear-gradient(310deg, #7928ca 0%, #ff0080 100%);
+    color: #fff;
+  }
+  .customers-header h3 {
+    margin: 0;
+    color: #fff;
+    font-weight: 900;
+  }
+  .customers-header .btn {
+    border-radius: 999px;
+    background: #fff;
+    color: #5e35b1;
+    font-weight: 900;
+  }
+  .customer-name-link {
+    color: #17101f;
+    font-weight: 900;
+  }
+  .customer-name-link:hover {
+    color: #cb0c9f;
+  }
+  .customer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .customer-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: #f7f1ff;
+    color: #5e35b1;
+    font-size: 11px;
+    font-weight: 900;
+  }
+  .customer-pill.vip {
+    background: #fff4d8;
+    color: #9f6b00;
+  }
+  .customer-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .customer-actions .btn {
+    border-radius: 999px;
+    font-weight: 900;
+  }
+  .crm-customer-toolbar {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .crm-customer-search {
+    display: flex;
+    gap: 8px;
+  }
+  .crm-customer-search input,
+  .crm-customer-search button,
+  .crm-filter-link {
+    min-height: 40px;
+    border-radius: 8px;
+    font-weight: 900;
+  }
+  .crm-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .crm-filter-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 12px;
+    background: #f1ecfb;
+    color: #442686;
+    border: 1px solid #eeeaf7;
+    text-decoration: none;
+    font-size: 12px;
+  }
+  .crm-filter-link.active {
+    color: #fff;
+    background: linear-gradient(90deg, #442686, #7958c0);
+  }
+  @media (max-width: 768px) {
+    .customers-header,
+    .customer-actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+    .crm-customer-toolbar,
+    .crm-customer-search {
+      grid-template-columns: 1fr;
+      flex-direction: column;
+    }
+  }
+</style>
 
-            {% if customers %}
+<div class="row">
+  <div class="col-12">
+    <div class="card customers-card mb-4 {% if LANGUAGE_BIDI %}dir-rtl{% endif %}">
+      <div class="customers-header">
+        <div>
+          <h3>{% if LANGUAGE_CODE == 'ar' %}العملاء{% else %}Customers{% endif %}</h3>
+          <small>{% if LANGUAGE_CODE == 'ar' %}ملفات العملاء، الملاحظات، التصنيفات وسجل التعامل.{% else %}Customer profiles, notes, tags, and history.{% endif %}</small>
+        </div>
+        <a href="{% url 'create_customer' %}" class="btn mb-0">
+          <i class="fa fa-plus mx-1"></i>{% if LANGUAGE_CODE == 'ar' %}إنشاء جديد{% else %}Create{% endif %}
+        </a>
+      </div>
+      <div class="card-body px-3 pt-3 pb-2">
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+              <span style="color:#fff">{{ message }}</span>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true" style="color:#fff">&times;</span>
+              </button>
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        {% if customers %}
+          <div class="crm-customer-toolbar">
+            <form class="crm-customer-search" method="get">
+              <input type="hidden" name="segment" value="{{ customer_filter }}">
+              <input class="form-control" type="search" name="q" value="{{ customer_search }}" placeholder="{% if LANGUAGE_CODE == 'ar' %}بحث بالاسم أو الجوال أو التصنيف{% else %}Search by name, phone, or tag{% endif %}">
+              <button class="btn bg-gradient-primary mb-0" type="submit">{% trans "search" %}</button>
+            </form>
+            {% if whatsapp_business_visible %}
+              <a class="btn btn-light mb-0" href="{% url 'whatsapp_app:crm_dashboard' %}">CRM</a>
+            {% endif %}
+          </div>
+          <div class="crm-filter-row">
+            <a class="crm-filter-link {% if customer_filter == customer_filters.all %}active{% endif %}" href="?segment={{ customer_filters.all }}{% if customer_search %}&q={{ customer_search }}{% endif %}">{% if LANGUAGE_CODE == 'ar' %}الكل{% else %}All{% endif %} ({{ segment_counts.all|default:0 }})</a>
+            <a class="crm-filter-link {% if customer_filter == customer_filters.vip %}active{% endif %}" href="?segment={{ customer_filters.vip }}{% if customer_search %}&q={{ customer_search }}{% endif %}">VIP ({{ segment_counts.vip|default:0 }})</a>
+            <a class="crm-filter-link {% if customer_filter == customer_filters.inactive_30 %}active{% endif %}" href="?segment={{ customer_filters.inactive_30 }}{% if customer_search %}&q={{ customer_search }}{% endif %}">{% if LANGUAGE_CODE == 'ar' %}لم يزر 30 يوم{% else %}Inactive 30{% endif %} ({{ segment_counts.inactive_30|default:0 }})</a>
+            <a class="crm-filter-link {% if customer_filter == customer_filters.high_spenders %}active{% endif %}" href="?segment={{ customer_filters.high_spenders }}{% if customer_search %}&q={{ customer_search }}{% endif %}">{% if LANGUAGE_CODE == 'ar' %}أعلى صرف{% else %}High spenders{% endif %} ({{ segment_counts.high_spenders|default:0 }})</a>
+            <a class="crm-filter-link {% if customer_filter == customer_filters.follow_up %}active{% endif %}" href="?segment={{ customer_filters.follow_up }}{% if customer_search %}&q={{ customer_search }}{% endif %}">{% if LANGUAGE_CODE == 'ar' %}متابعة{% else %}Follow-up{% endif %} ({{ segment_counts.follow_up|default:0 }})</a>
+          </div>
+          <div class="table-responsive p-0">
             <table class="table-striped table-hover table align-items-center mb-0" id="customers">
               <thead>
                 <tr>
-                  <th class="text-uppercase text-xs">{% trans "ID" %}</th>
-                  <th class="text-uppercase text-xs">{% trans "Name" %}</th>
-                  <th class="text-uppercase text-xs ps-2">{% trans "phone" %}</th>
-                  <th class=" text-uppercase text-xs"></th>
+                  <th class="text-uppercase text-xs">{% if LANGUAGE_CODE == 'ar' %}الرقم{% else %}ID{% endif %}</th>
+                  <th class="text-uppercase text-xs">{% if LANGUAGE_CODE == 'ar' %}العميل{% else %}Customer{% endif %}</th>
+                  <th class="text-uppercase text-xs ps-2">{% if LANGUAGE_CODE == 'ar' %}رقم الجوال{% else %}Phone{% endif %}</th>
+                  <th class="text-uppercase text-xs">{% if LANGUAGE_CODE == 'ar' %}الزيارات{% else %}Visits{% endif %}</th>
+                  <th class="text-uppercase text-xs">{% if LANGUAGE_CODE == 'ar' %}آخر زيارة{% else %}Last Visit{% endif %}</th>
+                  <th class="text-uppercase text-xs">{% if LANGUAGE_CODE == 'ar' %}التصنيفات{% else %}Tags{% endif %}</th>
+                  <th class="text-uppercase text-xs"></th>
                 </tr>
               </thead>
               <tbody>
-{% for customer in page_obj %}
-<tr>
-  <td>{{customer.id}}</td>
-    <td>
-      <div class="d-flex flex-column justify-content-center">
-        <p class="text-xs mb-0">{{ customer.name }}</p>
-      </div>
-    </td>
+                {% for customer in page_obj %}
+                  <tr>
+                    <td>{{ customer.id }}</td>
+                    <td>
+                      <a class="customer-name-link" href="{% url 'customer_profile' customer.id %}">{{ customer.name }}</a>
+                      <div class="customer-meta">
+                        <span class="customer-pill {% if customer.customer_level == 'vip' %}vip{% endif %}">
+                          {% if customer.customer_level == 'vip' %}{% if LANGUAGE_CODE == 'ar' %}عميل مميز{% else %}VIP{% endif %}{% elif customer.customer_level == 'follow_up' %}{% if LANGUAGE_CODE == 'ar' %}متابعة{% else %}Follow-up{% endif %}{% else %}{% if LANGUAGE_CODE == 'ar' %}عميل{% else %}Regular{% endif %}{% endif %}
+                        </span>
+                      </div>
+                    </td>
+                    <td><p class="text-xs mb-0">{{ customer.phone }}</p></td>
+                    <td>{{ customer.completed_visits|default:0 }}</td>
+                    <td>{% if customer.last_completed_visit %}{{ customer.last_completed_visit|date:"Y-m-d" }}{% else %}-{% endif %}</td>
+                    <td>
+                      {% if customer.tags %}
+                        <span class="customer-pill">{{ customer.tags|truncatechars:34 }}</span>
+                      {% else %}
+                        <span class="text-muted text-xs">-</span>
+                      {% endif %}
+                    </td>
+                    <td>
+                      <div class="customer-actions">
+                        <a href="{% url 'customer_profile' customer.id %}" class="btn bg-gradient-primary btn-sm mb-0">
+                          <i class="fa fa-user mx-1"></i>{% if LANGUAGE_CODE == 'ar' %}الملف{% else %}Profile{% endif %}
+                        </a>
+                        <a href="{% url 'update_customer' customer.id %}" class="btn bg-gradient-info btn-sm mb-0"><i class="fa fa-pen"></i></a>
+                        <a href="{% url 'delete_customer' customer.id %}" class="btn bg-gradient-danger btn-sm mb-0"><i class="fa fa-trash"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
 
-    <td>
-        <p class="text-xs mb-0">{{customer.phone}}</p>
-      </td>
-      <td>
-          <a href="{% url 'update_customer' customer.id %}" class="btn bg-gradient-info btn-sm"><i class="fa fa-pen"></i> {% trans "Edit" %}</a>
-          <a href="{% url 'delete_customer' customer.id %}" class="btn bg-gradient-danger btn-sm"><i class="fa fa-trash"></i> {% trans "Delete" %}</a>
-      </td>
-  </tr>
-{% endfor %}
-</tbody>
-</table>
+          {% if page_obj %}
+            <div class="pagination mt-3">
+              <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center">
+                  {% if page_obj.has_previous %}
+                    <li class="page-item"><a class="page-link" href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">{% trans "previous" %}</a></li>
+                  {% else %}
+                    <li class="page-item disabled"><span class="page-link">{% trans "previous" %}</span></li>
+                  {% endif %}
 
-{% if page_obj %}
-<div class="pagination mt-3">
-    <nav aria-label="Page navigation">
-        <ul class="pagination justify-content-center">
-
-            {% if page_obj.has_previous %}
-                <li class="page-item">
-                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
-                        {% trans "previous" %}
-                    </a>
-                </li>
-            {% else %}
-                <li class="page-item disabled"><span class="page-link">{% trans "previous" %}</span></li>
-            {% endif %}
-
-            {% if page_obj.number > 3 %}
-                <li class="page-item"><a class="page-link" href="?page=1">1</a></li>
-                <li class="page-item disabled"><span class="page-link">...</span></li>
-            {% endif %}
-
-            {% for num in page_obj.paginator.page_range %}
-                {% if num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
-                    {% if num == page_obj.number %}
+                  {% for num in page_obj.paginator.page_range %}
+                    {% if num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+                      {% if num == page_obj.number %}
                         <li class="page-item active"><span class="page-link">{{ num }}</span></li>
-                    {% else %}
-                        <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                      {% else %}
+                        <li class="page-item"><a class="page-link" href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ num }}">{{ num }}</a></li>
+                      {% endif %}
                     {% endif %}
-                {% endif %}
-            {% endfor %}
+                  {% endfor %}
 
-            {% if page_obj.number < page_obj.paginator.num_pages|add:"-2" %}
-                <li class="page-item disabled"><span class="page-link">...</span></li>
-                <li class="page-item">
-                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">
-                        {{ page_obj.paginator.num_pages }}
-                    </a>
-                </li>
-            {% endif %}
-
-            {% if page_obj.has_next %}
-                <li class="page-item">
-                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">
-                        {% trans "next" %}
-                    </a>
-                </li>
-            {% else %}
-                <li class="page-item disabled"><span class="page-link">{% trans "next" %}</span></li>
-            {% endif %}
-
-        </ul>
-    </nav>
-</div>
-{% endif %}
-
-
-
-{% else %}
-<p style="text-align: center;">{% trans "No data" %}</p>
-{% endif %}
-
-</div>
-</div>
-</div>
-</div>
+                  {% if page_obj.has_next %}
+                    <li class="page-item"><a class="page-link" href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}">{% trans "next" %}</a></li>
+                  {% else %}
+                    <li class="page-item disabled"><span class="page-link">{% trans "next" %}</span></li>
+                  {% endif %}
+                </ul>
+              </nav>
+            </div>
+          {% endif %}
+        {% else %}
+          <p class="text-center text-muted my-5">{% if LANGUAGE_CODE == 'ar' %}لا توجد بيانات{% else %}No data{% endif %}</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
   $(document).ready(function() {
-$('#customers').DataTable({
-    paging: false,
-    info: false,
-    responsive: true,
-    dom: 'Blfrtip',
-    buttons: [
+    $('#customers').DataTable({
+      paging: false,
+      searching: false,
+      info: false,
+      responsive: true,
+      dom: 'Brt',
+      buttons: [
         {
-            extend: 'excel',
-            title: 'Customers_List',
-            exportOptions: {
-                columns: [0,1,2]  // ID, Name, Phone
-            }
+          extend: 'excel',
+          title: 'Customers_List',
+          exportOptions: { columns: [0, 1, 2, 3] }
         }
-    ],
-    language: {
+      ],
+      language: {
         search: '{% trans "search" %}',
         paginate: {
-            previous: '{% trans "previous" %}',
-            next: '{% trans "next" %}'
+          previous: '{% trans "previous" %}',
+          next: '{% trans "next" %}'
         }
-    }
-});
-
-
-} );
+      }
+    });
+  });
 </script>
 {% endblock %}
-
-
-
-

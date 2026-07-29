@@ -1,6 +1,7 @@
 from email.policy import default
 from django.contrib.auth.models import Group
 from django.forms import ModelForm, widgets
+from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
 from django.core.validators import MaxLengthValidator
 from django import forms
@@ -118,12 +119,60 @@ class CustomerForm(ModelForm):
         user = kwargs.pop('user')
         super(CustomerForm, self).__init__(*args, **kwargs)
         # self.fields['branch'].queryset = Branch.objects.filter(customuser=user) #get only branches related to current logged in user
+        if (get_language() or "").startswith("ar"):
+            self.fields['name'].label = 'الاسم'
+            self.fields['phone'].label = 'رقم الجوال'
+            self.fields['gender'].label = 'الجنس'
+            self.fields['birth_date'].label = 'تاريخ الميلاد'
+            self.fields['customer_level'].label = 'مستوى العميل'
+            self.fields['tags'].label = 'التصنيفات'
+            self.fields['notes'].label = 'الملاحظات'
+            self.fields['whatsapp_opt_out'].label = 'لا ترسل رسائل تسويقية'
+            self.fields['customer_level'].choices = [
+                (Customer.REGULAR, 'عميل عادي'),
+                (Customer.VIP, 'عميل مميز'),
+                (Customer.FOLLOW_UP, 'يحتاج متابعة'),
+            ]
+            self.fields['name'].widget.attrs['placeholder'] = 'الاسم'
+            self.fields['phone'].widget.attrs['placeholder'] = 'رقم الجوال'
+            self.fields['tags'].widget.attrs['placeholder'] = 'عميل مميز، صبغة شعر، متابعة'
+            self.fields['notes'].widget.attrs['placeholder'] = 'ملاحظات وتفضيلات العميل'
+        else:
+            self.fields['name'].label = 'Name'
+            self.fields['phone'].label = 'Phone'
+            self.fields['gender'].label = 'Gender'
+            self.fields['birth_date'].label = 'Birth date'
+            self.fields['customer_level'].label = 'Customer level'
+            self.fields['tags'].label = 'Tags'
+            self.fields['notes'].label = 'Notes'
+            self.fields['whatsapp_opt_out'].label = 'Do not send marketing WhatsApp messages'
+            self.fields['customer_level'].choices = [
+                (Customer.REGULAR, 'Regular'),
+                (Customer.VIP, 'VIP'),
+                (Customer.FOLLOW_UP, 'Needs follow-up'),
+            ]
     class Meta:
         model = Customer
-        fields = ['name', 'phone']
+        fields = ['name', 'phone', 'gender', 'birth_date', 'customer_level', 'tags', 'notes', 'whatsapp_opt_out']
+        labels = {
+            'name': _('Name'),
+            'phone': _('phone'),
+            'gender': _('gender'),
+            'birth_date': _('birth date'),
+            'customer_level': _('customer level'),
+            'tags': _('tags'),
+            'notes': _('notes'),
+            'whatsapp_opt_out': _('do not send marketing WhatsApp messages'),
+        }
         widgets = {
             'name': forms.TextInput(attrs={'class': 'form-control', 'placeholder':_('Name')}),
             'phone': forms.TextInput(attrs={'class': 'form-control', 'placeholder':_('phone'),'maxlength':14}),
+            'gender': forms.Select(attrs={'class': 'form-control'}),
+            'birth_date': forms.DateInput(attrs={'class': 'form-control', 'type': 'date'}),
+            'customer_level': forms.Select(attrs={'class': 'form-control'}),
+            'tags': forms.TextInput(attrs={'class': 'form-control', 'placeholder': _('VIP, Hair Color, Follow-up')}),
+            'notes': forms.Textarea(attrs={'class': 'form-control', 'rows': 4, 'placeholder': _('Customer preferences and notes')}),
+            'whatsapp_opt_out': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
             # 'branch_id': forms.ModelChoiceField(queryset=None, widget=forms.Select(attrs={'class': 'form-control'}), required=True)
         }
 
@@ -220,13 +269,15 @@ class SalonUpdateForm(forms.ModelForm):
 
     class Meta:
         model = Salon
-        fields = ["tax_status", "tax_number", "cr_number", "phone"]
+        fields = ["name", "logo", "tax_status", "tax_number", "cr_number", "phone"]
 
         widgets={
+            "name": forms.TextInput(attrs={ "class": "form-control", "placeholder": _("Salon name"), }),
+            "logo": forms.ClearableFileInput(attrs={ "class": "form-control", "accept": "image/*", }),
             "tax_status": forms.CheckboxInput(attrs={ "class": "form-check-input", "role": "switch", "id": "taxStatusSwitch", }),
             "tax_number": forms.TextInput(attrs={ "class": "form-control", "placeholder": _("VAT Number (15 digits)"), }),
             "cr_number": forms.TextInput(attrs={ "class": "form-control", "placeholder": _("CR Number (10 digits)"), }),
-            "phone": forms.TextInput(attrs={ "class": "form-control", "placeholder": _("Phone Number (10 digits)"), }),
+            "phone": forms.TextInput(attrs={ "class": "form-control", "placeholder": _("Phone Number"), }),
         }
 
     def clean_tax_number(self):
@@ -257,8 +308,8 @@ class SalonUpdateForm(forms.ModelForm):
         if phone:
             if not phone.isdigit():
                 raise ValidationError(_("Phone number must contain digits only."))
-            if len(phone) != 10:
-                raise ValidationError(_("Phone number must be exactly 10 digits."))
+            if len(phone) < 6 or len(phone) > 20:
+                raise ValidationError(_("Phone number must be between 6 and 20 digits."))
 
         return phone
     

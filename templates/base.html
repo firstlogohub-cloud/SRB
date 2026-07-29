@@ -74,6 +74,280 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
     }
   </style>
   {% endif %}
+  <style>
+    .srb-wa-root-menu,.srb-wa-root-menu ul{list-style:none!important;border:0!important}
+    .srb-wa-root-menu{margin:8px 0 4px!important;padding:0 8px!important}
+    .srb-wa-sidebar-group{margin:7px 0!important;padding:0!important;list-style:none!important;border:0!important;background:transparent!important}
+    .srb-wa-sidebar-toggle{display:flex!important;align-items:center;justify-content:space-between;width:100%;min-height:42px;padding:7px 9px!important;border:0!important;outline:0!important;border-radius:13px;background:#f8f5fc!important;color:#5f5769;font-family:inherit;font-size:.86rem;font-weight:800;text-align:inherit;box-shadow:none!important;transition:background .18s ease,color .18s ease,transform .18s ease}
+    .srb-wa-sidebar-toggle:hover{background:#f0eafb!important;color:#43218f;transform:translateY(-1px)}
+    .srb-wa-sidebar-group.is-open>.srb-wa-sidebar-toggle{color:#43218f;background:#eee7fb!important}
+    .srb-wa-sidebar-toggle>span{display:flex;align-items:center;gap:8px}
+    .srb-wa-sidebar-toggle>span>i:first-child{display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;width:28px;height:28px;margin:0!important;border-radius:9px;color:#fff;background:linear-gradient(135deg,#805bd5,#5630ad);font-size:12px;box-shadow:0 5px 12px rgba(86,48,173,.2)}
+    .srb-wa-sidebar-arrow{margin:0 4px!important;color:#7553c1;font-size:11px;transition:transform .18s ease}.srb-wa-sidebar-group.is-open>.srb-wa-sidebar-toggle .srb-wa-sidebar-arrow{transform:rotate(180deg)}
+    .srb-wa-sidebar-items{display:none;margin:5px 0 9px!important;padding:0 8px!important;border:0!important;list-style:none!important}
+    .srb-wa-sidebar-items li{display:flex;align-items:center;gap:8px;min-height:34px;margin:3px 0!important;padding:5px 7px!important;border:0!important;border-radius:10px;background:transparent;color:#716879;line-height:1.35;list-style:none!important;transition:background .16s ease,color .16s ease,transform .16s ease}
+    .srb-wa-sidebar-items li::before,.srb-wa-sidebar-items li::marker{display:none!important;content:none!important}
+    .srb-wa-sidebar-items li>i{display:inline-flex;align-items:center;justify-content:center;flex:0 0 23px;width:23px;height:23px;margin:0!important;border-radius:8px;color:#6a43bd;background:#eee7fb;font-size:10px;transition:.16s ease}
+    .srb-wa-sidebar-items a{display:block;flex:1;color:inherit!important;font-size:.79rem;font-weight:700;text-decoration:none!important}
+    .srb-wa-sidebar-items li:hover{color:#43218f;background:#f6f1fc;transform:translateX(-2px)}
+    html[dir=ltr] .srb-wa-sidebar-items li:hover{transform:translateX(2px)}
+    .srb-wa-sidebar-items li:hover>i{color:#fff;background:linear-gradient(135deg,#805bd5,#5630ad)}
+    .srb-wa-sidebar-link-item{display:flex!important;align-items:center;width:100%;min-height:42px;margin:7px 0!important;padding:7px 9px!important;border:0!important;border-radius:13px;background:transparent!important;color:#5f5769;list-style:none!important;transition:background .18s ease,color .18s ease,transform .18s ease}
+    .srb-wa-sidebar-link-item>i{display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;width:28px;height:28px;margin:0 0 0 8px!important;border-radius:9px;color:#fff!important;background:linear-gradient(135deg,#805bd5,#5630ad);font-size:12px;line-height:1;box-shadow:0 5px 12px rgba(86,48,173,.2)}
+    .srb-wa-sidebar-link-item>i::before{display:block;color:#fff!important}
+    html[dir=ltr] .srb-wa-sidebar-link-item>i{margin:0 8px 0 0!important}
+    .srb-wa-sidebar-link-item>a{display:block;flex:1;color:inherit!important;font-size:.86rem;font-weight:800;text-decoration:none!important}
+    .srb-wa-sidebar-link-item:hover,.srb-wa-sidebar-link-item.font-weight-bolder{color:#43218f;background:#eee7fb!important;transform:translateY(-1px)}
+  </style>
+  <style>
+    html,
+    body {
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .main-content {
+      min-height: auto;
+      height: auto;
+      max-width: 100%;
+      overflow-x: hidden;
+      overflow-y: visible;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 0 !important;
+    }
+    .main-content > .container-fluid {
+      padding-bottom: 0.75rem !important;
+    }
+    .main-content > footer {
+      position: static !important;
+      left: auto !important;
+      bottom: auto !important;
+      transform: none !important;
+      margin-top: 0.75rem !important;
+      padding-bottom: 0.75rem;
+    }
+    .sidenav {
+      min-height: 100vh;
+      height: auto;
+      max-height: none;
+      overflow-x: hidden;
+      overflow-y: visible;
+      -webkit-overflow-scrolling: touch;
+    }
+    #sidenav-collapse-main {
+      max-height: none;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    body.mac-native-scroll,
+    body.mac-native-scroll .main-content {
+      overflow-x: hidden !important;
+      overflow-y: visible !important;
+      -webkit-overflow-scrolling: touch;
+    }
+    body.mac-native-scroll .main-content.ps,
+    body.mac-native-scroll .sidenav.ps,
+    body.mac-native-scroll .navbar-collapse.ps {
+      overflow-y: auto !important;
+    }
+    .current-subscription-status {
+      margin-top: 7px;
+      min-width: 135px;
+    }
+    .current-subscription-status .progress {
+      height: 13px !important;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+    }
+    .current-subscription-status .progress-bar {
+      height: 13px !important;
+      color: #000;
+      font-size: 11px;
+      line-height: 13px;
+      font-weight: 700;
+    }
+    .current-subscription-status small {
+      display: block;
+      margin-top: 3px;
+      color: #17101f;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .notification-nav {
+      position: relative;
+    }
+    .notification-toggle {
+      width: 42px;
+      height: 42px;
+      border: 0;
+      border-radius: 50%;
+      background: #fff;
+      color: #5e3db3;
+      box-shadow: 0 10px 28px rgba(94, 61, 179, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .notification-toggle:hover {
+      color: #3d237d;
+      transform: translateY(-1px);
+    }
+    .notification-badge {
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #ea3d5f;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 18px;
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      text-align: center;
+    }
+    .notification-badge.is-hidden {
+      display: none;
+    }
+    .notification-menu {
+      width: min(380px, calc(100vw - 32px));
+      border: 0;
+      border-radius: 14px;
+      box-shadow: 0 22px 70px rgba(34, 21, 71, 0.22);
+      padding: 0;
+      overflow: hidden;
+    }
+    .notification-menu-header,
+    .notification-menu-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: #fff;
+    }
+    .notification-menu-header {
+      border-bottom: 1px solid #f0edf8;
+    }
+    .notification-menu-header h6 {
+      margin: 0;
+      font-weight: 800;
+      color: #17101f;
+    }
+    .notification-menu-header .btn,
+    #notificationsPageMarkAll {
+      text-transform: none !important;
+      letter-spacing: 0 !important;
+    }
+    .notification-list {
+      max-height: 360px;
+      overflow-y: auto;
+      background: #fbfaff;
+    }
+    .notification-item {
+      display: flex;
+      gap: 12px;
+      padding: 13px 16px;
+      color: inherit;
+      border-bottom: 1px solid #f0edf8;
+      text-decoration: none;
+      background: #fff;
+    }
+    .notification-item:hover {
+      background: #f8f5ff;
+      color: inherit;
+    }
+    .notification-item.is-unread {
+      background: #fbf7ff;
+    }
+    .notification-icon {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      flex: 0 0 36px;
+      border-radius: 50%;
+      background: rgba(94, 61, 179, 0.12);
+      color: #5e3db3;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      line-height: 1;
+      text-align: center;
+      position: relative;
+    }
+    .notification-icon > i,
+    .notification-icon > svg {
+      display: none !important;
+    }
+    .notification-icon::before {
+      content: "\f05a";
+      display: block;
+      font-family: "Font Awesome 6 Free", "Font Awesome 5 Free";
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .notification-item.type-subscription .notification-icon::before {
+      content: "\f073";
+    }
+    .notification-item.type-booking .notification-icon::before {
+      content: "\f274";
+    }
+    .notification-item.type-whatsapp .notification-icon::before {
+      content: "\f232";
+      font-family: "Font Awesome 6 Brands", "Font Awesome 5 Brands";
+    }
+    .notification-item.priority-danger .notification-icon {
+      background: rgba(234, 61, 95, 0.12);
+      color: #ea3d5f;
+    }
+    .notification-item.priority-warning .notification-icon {
+      background: rgba(251, 193, 7, 0.18);
+      color: #9c7200;
+    }
+    .notification-content {
+      min-width: 0;
+      flex: 1;
+    }
+    .notification-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #17101f;
+      margin-bottom: 3px;
+      line-height: 1.45;
+    }
+    .notification-body {
+      color: #6f6581;
+      font-size: 12px;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .notification-time {
+      color: #938aa3;
+      font-size: 11px;
+      margin-top: 5px;
+      display: block;
+    }
+    .notification-empty {
+      padding: 32px 16px;
+      text-align: center;
+      color: #7c718f;
+      font-size: 13px;
+      background: #fff;
+    }
+  </style>
 
   <!-- <meta name="csrf-token" content="{% csrf_token %}"> -->
 </head>
@@ -82,7 +356,7 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
     <div class="loader-wrapper">
   <div class="loader"></div>
 </div>
-  <aside class="sidenav navbar navbar-vertical navbar-expand-xs border-0 border-radius-xl {% if LANGUAGE_BIDI %}border-from-left fixed-end rotate-angle{% else %}border-from-right fixed-start{% endif %} ps ps__rtl " id="sidenav-main">
+  <aside class="sidenav navbar navbar-vertical navbar-expand-xs border-0 border-radius-xl {% if LANGUAGE_BIDI %}border-from-left fixed-end rotate-angle{% else %}border-from-right fixed-start{% endif %}" id="sidenav-main">
     <div class="sidenav-header">
       <i class="fas fa-times p-3 cursor-pointer text-secondary opacity-5 position-absolute {% if LANGUAGE_BIDI %}start-0{% else %}end-0{% endif %} top-0 d-none d-xl-none" aria-hidden="true" id="iconSidenav"></i>
       <div>
@@ -93,17 +367,38 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
       </div>
     </div>
 <div class="d-flex align-items-center gap-2 mt-3" style="padding-left:1rem;padding-right:1rem">
-    {% if request.session.salon_logo%}
-    <img src="{{ request.session.salon_logo }}"
+    {% if current_salon_logo_url %}
+    <img src="{{ current_salon_logo_url }}"
          alt="Salon Logo"
          class="avatar-img p-1"
          style="width:50px; height:50px; border-radius:50%; object-fit:contain;border:1px solid #e3e3e3">
-    {%endif%}
+    {% else %}
+    <img src="{% static 'img/logo.svg' %}"
+         alt="Salon Logo"
+         class="avatar-img p-1"
+         style="width:50px; height:50px; border-radius:50%; object-fit:contain;border:1px solid #e3e3e3">
+    {% endif %}
     <div style="font-size:14px; color:#000000;">
-        {{ request.session.salon_name }}
+        {% if current_salon_name %}{{ current_salon_name }}{% else %}{{ request.session.salon_name }}{% endif %}
         <p style="font-size:13px; color:#868686; margin:0;">
             {{ request.session.branch_name }}
         </p>
+        {% if current_subscription_status %}
+        <div class="current-subscription-status">
+          <div class="progress">
+            <div class="progress-bar {{ current_subscription_status.color_class }}" role="progressbar" style="width: {{ current_subscription_status.percent }}%" aria-valuenow="{{ current_subscription_status.percent }}" aria-valuemin="0" aria-valuemax="100">
+              {{ current_subscription_status.percent }}%
+            </div>
+          </div>
+          <small>
+            {% if current_subscription_status.remaining_days == 0 %}
+              {% trans "today" %}
+            {% else %}
+              {{ current_subscription_status.remaining_days }} {% trans "days remaining" %}
+            {% endif %}
+          </small>
+        </div>
+        {% endif %}
     </div>
 </div>
 
@@ -112,7 +407,7 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
     <hr class="horizontal dark mt-0">
     <div class="collapse navbar-collapse w-auto" id="sidenav-collapse-main">
       <ul class="navbar-nav mainmenu">
-        {% if request.user|has_group:"support" == False %}
+        {% if not is_support_user %}
         <li class="nav-item">
           <a class="nav-link {% if current_url == 'index' %} active {% endif %}" href="{% url 'index' %}">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -123,6 +418,7 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
             </span>
           </a>
         </li>
+        {% if plan_features.users_permissions %}
         <li class="nav-item sub-menu">
           <a class="nav-link" href="#">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -136,16 +432,21 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
           <ul class="sub-ul {% if LANGUAGE_BIDI %}right-margin{% else %}left-margin{% endif %}" style="display:none;">
             {% if request.user|has_group:"salon manager" %}
             <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'employees' %}">{% trans "All employees" %}</a></li>
+            {% if plan_features.deductions_advances %}
             <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'employee_credits' %}">{% trans "employee credit report" %}</a></li>
+            {% endif %}
+            {% if plan_features.payroll %}
             <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'salary_reckoning' %}">{% trans "salaries" %}</a></li>
             <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'employees_reckonings_list' %}">{% trans "reckonings history" %}</a></li>
             {% endif %}
-            {% if request.user|has_group:"salon manager" or request.user|has_perm:"employees_commissions"%}
+            {% endif %}
+            {% if plan_features.commissions and request.user|has_group:"salon manager" or plan_features.commissions and request.user|has_perm:"employees_commissions"%}
             <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'commissions' %}">{% trans "commissions" %}</a></li>
             {%endif%}
           </ul>
         </li>
-        {% if request.user|has_group:"salon manager" or request.user|has_perm:"sales_invoices"%}
+        {% endif %}
+        {% if plan_features.sales and request.user|has_group:"salon manager" or plan_features.sales and request.user|has_perm:"sales_invoices"%}
         <li class="nav-item">
           <a class="nav-link {% if request.resolver_match.url_name == 'orders' %}active{% endif %}" href="{% url 'orders' %}">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -155,7 +456,7 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
           </a>
         </li>
         {%endif%}
-        {% if request.user|has_group:"salon manager" %}
+        {% if plan_features.sales and request.user|has_group:"salon manager" %}
         <li class="nav-item">
           <a class="nav-link {% if request.resolver_match.url_name == 'deleted_orders' %}active{% endif %}" href="{% url 'deleted_orders' %}">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -165,7 +466,7 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
           </a>
         </li>
         {% endif %}
-        {% if request.user|has_group:"salon manager" or request.user|has_perm:"pos"%}
+        {% if plan_features.cashbox and request.user|has_group:"salon manager" or plan_features.cashbox and request.user|has_perm:"pos"%}
         <li class="nav-item">
           <a class="nav-link {% if request.resolver_match.url_name == 'create_order' %}active{% endif %}" href="{% url 'create_order' %}">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -175,7 +476,7 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
           </a>
         </li>
         {%endif%}
-        {% if request.user|has_group:"salon manager" or request.user|has_perm:"customers"%}
+        {% if plan_features.customers_basic and request.user|has_group:"salon manager" or plan_features.customers_basic and request.user|has_perm:"customers"%}
         <li class="nav-item">
           <a class="nav-link {% if request.resolver_match.url_name == 'customers' %}active{% endif %}" href="{% url 'customers' %}">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -185,7 +486,7 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
           </a>
         </li>
         {%endif%}
-        {% if request.user|has_group:"salon manager" or request.user|has_perm:"service_providor"%}
+        {% if plan_features.suppliers and request.user|has_group:"salon manager" or plan_features.suppliers and request.user|has_perm:"service_providor"%}
         <li class="nav-item">
           <a class="nav-link {% if request.resolver_match.url_name == 'providers' %}active{% endif %}" href="{% url 'providers' %}">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -195,7 +496,7 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
           </a>
         </li>
         {%endif%}
-        {% if request.user|has_group:"salon manager" or request.user|has_perm:"general_service_providors"%}
+        {% if plan_features.suppliers and request.user|has_group:"salon manager" or plan_features.suppliers and request.user|has_perm:"general_service_providors"%}
         <li class="nav-item">
           <a class="nav-link {% if request.resolver_match.url_name == 'service_providers' %}active{% endif %}" href="{% url 'service_providers' %}">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -205,6 +506,7 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
           </a>
         </li>
         {%endif%}
+        {% if plan_features.purchases %}
         <li class="nav-item sub-menu">
           <a class="nav-link {% if 'purchase' in request.get_full_path and 'incidental' not in request.get_full_path %} active {% endif %}" href="#">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -239,7 +541,8 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
           </ul>
           </a>
         </li>
-        {% if request.user|has_group:"salon manager" or request.user|has_perm:"cashier_cash_progress"%}
+        {% endif %}
+        {% if plan_features.cashbox and request.user|has_group:"salon manager" or plan_features.cashbox and request.user|has_perm:"cashier_cash_progress"%}
         <li class="nav-item">
           <a class="nav-link {% if request.resolver_match.url_name == 'cashier_cash_progress' %}active{% endif %}" href="{% url 'cashier_cash_progress' %}">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -249,7 +552,7 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
           </a>
         </li>
         {%endif%}
-        {% if request.user|has_group:"salon manager" %}
+        {% if plan_features.cashbox and request.user|has_group:"salon manager" %}
         <li class="nav-item sub-menu">
           <a class="nav-link {% if 'branch_credit' in request.get_full_path %}  {% endif %}" href="#">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -265,7 +568,7 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
           </ul>
         </li>
         {% endif %}
-        {% if request.user|has_group:"salon manager" or request.user|has_perm:"deductions"%}
+        {% if plan_features.deductions_advances and request.user|has_group:"salon manager" or plan_features.deductions_advances and request.user|has_perm:"deductions"%}
         <li class="nav-item">
           <a class="nav-link {% if request.resolver_match.url_name == 'deductions' %}active{% endif %}" href="{% url 'deductions' %}">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -275,7 +578,7 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
           </a>
         </li>
         {%endif%}
-        {% if request.user|has_group:"salon manager" or request.user|has_perm:"advances"%}
+        {% if plan_features.deductions_advances and request.user|has_group:"salon manager" or plan_features.deductions_advances and request.user|has_perm:"advances"%}
         <li class="nav-item">
           <a class="nav-link {% if request.resolver_match.url_name == 'advances' %}active{% endif %}" href="{% url 'advances' %}">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -285,6 +588,7 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
           </a>
         </li>
         {%endif%}
+        {% if plan_features.basic_reports %}
         <li class="nav-item sub-menu">
           <a class="nav-link" href="#">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -305,39 +609,39 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
             {% if request.user|has_group:"salon manager" or request.user|has_perm:"services_report"%}
             <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'services_report' %}">{% trans "services report" %}</a></li>
             {%endif%}
-            {% if request.user|has_group:"salon manager" or request.user|has_perm:"products_purchases_report"%}
+            {% if plan_features.purchase_reports and request.user|has_group:"salon manager" or plan_features.purchase_reports and request.user|has_perm:"products_purchases_report"%}
             <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'purchases_report' %}">{% trans "purchases report" %}</a></li>
             {%endif%}
             <!--nnn-->
             
-            {% if request.user|has_group:"salon manager" or request.user|has_perm:"total_commissions_report"%}
+            {% if plan_features.commissions and request.user|has_group:"salon manager" or plan_features.commissions and request.user|has_perm:"total_commissions_report"%}
             <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'total_commissions_report' %}">{% trans "total commissions report" %}</a></li>
             {%endif%}
             {% if request.user|has_group:"salon manager" or request.user|has_perm:"total_employee_report"%}
             <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'employee_report' %}">{% trans "total employee report" %}</a></li>
             {%endif%}
-            {% if request.user|has_group:"salon manager" or request.user|has_perm:"detailed_employee_report"%}
+            {% if plan_features.detailed_employee_reports and request.user|has_group:"salon manager" or plan_features.detailed_employee_reports and request.user|has_perm:"detailed_employee_report"%}
             <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'detailed_employee_report' %}">{% trans "detailed employee report" %}</a></li>
             {%endif%}
             {% if request.user|has_group:"salon manager" or request.user|has_perm:"sales_tax_report"%}
             <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'sales_tax_report' %}">{% trans "sales tax report" %}</a></li>
             {%endif%}
-            {% if request.user|has_group:"salon manager" or request.user|has_perm:"purchases_tax_report"%}
+            {% if plan_features.purchase_reports and request.user|has_group:"salon manager" or plan_features.purchase_reports and request.user|has_perm:"purchases_tax_report"%}
             <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'purchases_tax_report' %}">{% trans "purchases tax report" %}</a></li>            
             {%endif%}
             {% if request.user|has_group:"salon manager" or request.user|has_perm:"reckoning_report"%}
             <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'reckoning_report' %}">{% trans "reckoning report" %}</a></li>
             {%endif%}
-            {% if request.user|has_group:"salon manager" or request.user|has_perm:"salary_path_report"%}
+            {% if plan_features.payroll and request.user|has_group:"salon manager" or plan_features.payroll and request.user|has_perm:"salary_path_report"%}
             <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'salary_path_report' %}">{% trans "salary path report" %}</a></li>
             {%endif%}
-            {% if request.user|has_group:"salon manager" or request.user|has_perm:"deductions_and_advances_report"%}
+            {% if plan_features.deductions_advances and request.user|has_group:"salon manager" or plan_features.deductions_advances and request.user|has_perm:"deductions_and_advances_report"%}
             <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'advances_deductions_report' %}">{% trans "advances and deductions report" %}</a></li>
             {%endif%}
-            {% if request.user|has_group:"salon manager" or request.user|has_perm:"commissions_reckoning_report"%}
+            {% if plan_features.commissions and request.user|has_group:"salon manager" or plan_features.commissions and request.user|has_perm:"commissions_reckoning_report"%}
             <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'commissions_reckoning_report' %}">{% trans "commission reckoning report" %}</a></li>
             {%endif%}
-            {% if request.user|has_group:"salon manager"%}
+            {% if plan_features.profit_loss and request.user|has_group:"salon manager"%}
             <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'profit_loss' %}">{% trans "Profit_and_loss_report" %}</a></li>
             {%endif%}
           </ul>
@@ -347,7 +651,7 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
             <h6 class="ps-4 ms-2 text-uppercase text-xs font-weight-bolder opacity-6">{% trans "settings" %}</h6>
           </a>         
         </li>
-        {% if request.user|has_group:"salon manager" or request.user|has_perm:"bookings"%}
+        {% if plan_features.bookings and request.user|has_group:"salon manager" or plan_features.bookings and request.user|has_perm:"bookings"%}
         <li class="nav-item sub-menu">
           <a class="nav-link" href="#">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -365,13 +669,17 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
             <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-circle{% else %}fa fa-angle-right{% endif %}" style="font-size:8px;"></i>  <a href="{% url 'booking_shifts' %}">{% trans "shifts" %}</a></li>
             <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-circle{% else %}fa fa-angle-right{% endif %}" style="font-size:8px;"></i>  <a href="{% url 'booking_settings' %}">{% trans "settings" %}</a></li>
             <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-circle{% else %}fa fa-angle-right{% endif %}" style="font-size:8px;"></i>  <a href="{% url 'admin_booking_slotes' %}">{% trans "slotes" %}</a></li>
+            {% if branch_slug %}
             <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-circle{% else %}fa fa-angle-right{% endif %}" style="font-size:8px;"></i>  <a href="{% url 'select_branch_services' slug=branch_slug  %}">{% trans "make booking" %}</a></li>
+            {% endif %}
+            {% if branch_link %}
             <li data-link="{{ request.get_host }}{{branch_link}}" onclick="copyToclipboard(this)" class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-circle{% else %}fa fa-angle-right{% endif %}" style="font-size:8px;"></i>  <a href="javascript:void(0);">{% trans "copy branch link" %}</a></li>
+            {% endif %}
             
           </ul>
         </li>
         {%endif%}
-        {% if request.user|has_group:"salon manager" or request.user|has_perm:"services"%}
+        {% if plan_features.services_products and request.user|has_group:"salon manager" or plan_features.services_products and request.user|has_perm:"services"%}
         <li class="nav-item">
           <a class="nav-link {% if request.resolver_match.url_name == 'services' %}active{% endif %}" href="{% url 'services' %}">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -381,7 +689,7 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
           </a>
         </li>
         {%endif%}
-        {% if request.user|has_group:"salon manager" or request.user|has_perm:"products"%}
+        {% if plan_features.services_products and request.user|has_group:"salon manager" or plan_features.services_products and request.user|has_perm:"products"%}
         <li class="nav-item">
           <a class="nav-link {% if request.resolver_match.url_name == 'products' %}active{% endif %}" href="{% url 'products' %}">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -391,7 +699,7 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
           </a>
         </li>
         {%endif%}
-        {% if request.user|has_group:"salon manager" or request.user|has_perm:"incidental_products"%}
+        {% if plan_features.services_products and request.user|has_group:"salon manager" or plan_features.services_products and request.user|has_perm:"incidental_products"%}
         <li class="nav-item">
           <a class="nav-link {% if request.resolver_match.url_name == 'incidental_products' %}active{% endif %}" href="{% url 'incidental_products' %}">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -401,7 +709,7 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
           </a>
         </li>
         {%endif%}
-        {% if request.user|has_group:"salon manager" or request.user|has_perm:"general_expenses_items"%}
+        {% if plan_features.purchases and request.user|has_group:"salon manager" or plan_features.purchases and request.user|has_perm:"general_expenses_items"%}
         <li class="nav-item">
           <a class="nav-link" href="{% url 'general_expenses_items' %}">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -411,7 +719,7 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
           </a>
         </li>
         {%endif%}
-        {% if request.user|has_group:"salon manager" %}
+        {% if plan_features.users_permissions and request.user|has_group:"salon manager" %}
         <li class="nav-item">
           <a class="nav-link {% if request.resolver_match.url_name == 'users' %}active{% endif %}" href="{% url 'users' %}">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -429,21 +737,14 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link {% if request.resolver_match.url_name == 'salon_update_data' %}active{% endif %}" href="{% url 'salon_update_data' %}">
+          <a class="nav-link {% if request.resolver_match.url_name == 'salon_update_data' or request.resolver_match.url_name == 'branch_update_data' %}active{% endif %}" href="{% url 'salon_update_data' %}">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
               <img src="{{ MEDIA_URL }}icons/settings.svg" class="svgimg"  />
             </div>
-            <span class="nav-link-text ms-1">{% trans "Salon Settings" %}</span>
+            <span class="nav-link-text ms-1">{% if LANGUAGE_CODE == "ar" %}تعديل البروفايل{% else %}Edit Profile{% endif %}</span>
           </a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link {% if request.resolver_match.url_name == 'branch_update_data' %}active{% endif %}" href="{% url 'branch_update_data' %}">
-            <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
-              <img src="{{ MEDIA_URL }}icons/branch-settings.svg" class="svgimg"  />
-            </div>
-            <span class="nav-link-text ms-1">{% trans "Branch Settings" %}</span>
-          </a>
-        </li>
+        {% if plan_features.zatca %}
         <li class="nav-item">
           <a class="nav-link {% if request.resolver_match.url_name == 'onboarding' %}active{% endif %}" href="{% url 'onboarding' %}">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -452,6 +753,7 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
             <span class="nav-link-text ms-1">{% trans "zatca" %}</span>
           </a>
         </li>
+        {% endif %}
         {% comment %} <li class="nav-item">
           <a class="nav-link {% if request.resolver_match.url_name == 'salon_twilio:twilio_config' %}active{% endif %}" href="{% url 'salon_twilio:twilio_config' %}">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -470,6 +772,7 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
           </a>
         </li> {% endcomment %}
 
+        {% if whatsapp_business_visible and plan_features.whatsapp and request.user.user_salon.has_crm_access %}
         <li class="nav-item sub-menu">
           <a class="nav-link" href="#">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -482,7 +785,11 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
           </a>
           <ul class="sub-ul {% if LANGUAGE_BIDI %}right-margin{% else %}left-margin{% endif %}" style="display:none;">
             {% if request.user|has_group:"salon manager" %}
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'whatsapp_app:crm_dashboard' %}">{% trans "CRM Dashboard" %}</a></li>
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'whatsapp_app:crm_segments' %}">{% trans "Customer Segments" %}</a></li>
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'whatsapp_app:campaign_list' %}">{% trans "Campaigns" %}</a></li>
             <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'whatsapp_app:whatsapp_business_config' %}">{% trans "Watsapp Config" %}</a></li>
+            <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'whatsapp_app:crm_settings' %}">{% trans "CRM Settings" %}</a></li>
             {% comment %} <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'whatsapp_app:template_list' %}">{% trans "Templates" %}</a></li> {% endcomment %}
             {% comment %} <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'whatsapp_app:template_create' %}">{% trans "Create Template" %}</a></li> {% endcomment %}
             <li class="custom-line-height"><i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>  <a href="{% url 'whatsapp_app:send_test' %}">{% trans "Send Message" %}</a></li>
@@ -490,7 +797,11 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
             {% endif %}
           </ul>
         </li>
+        {% endif %}
+        {% endif %}
 
+        {% endif %}
+        {% if plan_features.ai %}
         <li class="nav-item">
           <a class="nav-link {% if request.resolver_match.url_name == 'chat-page' %}active{% endif %}" href="{% url 'tenant_ai:chat-page' %}">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
@@ -523,24 +834,84 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
             <span class="nav-link-text ms-1">{% trans "add subscriptions" %} </span>
           </a>
         </li>
+        <li class="nav-item sub-menu">
+          <a class="nav-link {% if 'srb_whatsapp' in request.resolver_match.url_name %}active{% endif %}" href="#">
+            <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
+              <img src="{{ MEDIA_URL }}icons/users.svg" class="svgimg"  />
+            </div>
+            <span class="nav-link-text ms-1">{% trans "SRB WhatsApp" %} </span>
+            <i class="fa fa-angle-down arrow-icon {% if LANGUAGE_BIDI %}arrow-left{% else %}arrow-right{% endif %}" aria-hidden="true"></i>
+          </a>
+          <ul class="sub-ul srb-wa-root-menu {% if LANGUAGE_BIDI %}right-margin{% else %}left-margin{% endif %}" data-srb-root-open="{% if 'srb_whatsapp' in request.resolver_match.url_name %}1{% else %}0{% endif %}">
+            <li class="srb-wa-sidebar-group" data-open="{% if request.resolver_match.url_name == 'srb_whatsapp_automations' or request.resolver_match.url_name == 'srb_whatsapp_automation_create' or request.resolver_match.url_name == 'srb_whatsapp_automation_edit' or request.resolver_match.url_name == 'srb_whatsapp_automation_test' or request.resolver_match.url_name == 'srb_whatsapp_notification_logs' %}1{% else %}0{% endif %}">
+              <button class="srb-wa-sidebar-toggle" type="button">
+                <span><i class="fa fa-bell"></i> {% if LANGUAGE_CODE == "ar" %}الإشعارات التلقائية{% else %}Automatic notifications{% endif %}</span>
+                <i class="fa fa-angle-down srb-wa-sidebar-arrow"></i>
+              </button>
+              <ul class="srb-wa-sidebar-items">
+                <li><i class="fa fa-bell"></i> <a href="{% url 'srb_whatsapp_automations' %}">{% if LANGUAGE_CODE == "ar" %}إدارة الإشعارات{% else %}Manage notifications{% endif %}</a></li>
+                <li><i class="fa fa-plus"></i> <a href="{% url 'srb_whatsapp_automation_create' %}">{% if LANGUAGE_CODE == "ar" %}إنشاء إشعار{% else %}Create notification{% endif %}</a></li>
+                <li><i class="fa fa-list"></i> <a href="{% url 'srb_whatsapp_notification_logs' %}">{% if LANGUAGE_CODE == "ar" %}سجلات الإشعارات{% else %}Notification logs{% endif %}</a></li>
+              </ul>
+            </li>
+            <li class="srb-wa-sidebar-group" data-open="{% if request.resolver_match.url_name == 'srb_whatsapp_send' or request.resolver_match.url_name == 'srb_whatsapp_campaigns' or request.resolver_match.url_name == 'srb_whatsapp_campaign_detail' %}1{% else %}0{% endif %}">
+              <button class="srb-wa-sidebar-toggle" type="button">
+                <span><i class="fa fa-paper-plane"></i> {% if LANGUAGE_CODE == "ar" %}الرسائل اليدوية{% else %}Manual messages{% endif %}</span>
+                <i class="fa fa-angle-down srb-wa-sidebar-arrow"></i>
+              </button>
+              <ul class="srb-wa-sidebar-items">
+                <li><i class="fa fa-plus-circle"></i> <a href="{% url 'srb_whatsapp_send' %}">{% if LANGUAGE_CODE == "ar" %}إنشاء وإرسال رسالة{% else %}Create and send message{% endif %}</a></li>
+                <li><i class="fa fa-history"></i> <a href="{% url 'srb_whatsapp_campaigns' %}">{% if LANGUAGE_CODE == "ar" %}سجلات الرسائل{% else %}Message logs{% endif %}</a></li>
+              </ul>
+            </li>
+            <li class="srb-wa-sidebar-group" data-open="{% if request.resolver_match.url_name == 'srb_whatsapp_templates' or request.resolver_match.url_name == 'srb_whatsapp_template_create' or request.resolver_match.url_name == 'srb_whatsapp_template_edit' or request.resolver_match.url_name == 'srb_whatsapp_template_categories' %}1{% else %}0{% endif %}">
+              <button class="srb-wa-sidebar-toggle" type="button">
+                <span><i class="fa fa-file-alt"></i> {% if LANGUAGE_CODE == "ar" %}القوالب{% else %}Templates{% endif %}</span>
+                <i class="fa fa-angle-down srb-wa-sidebar-arrow"></i>
+              </button>
+              <ul class="srb-wa-sidebar-items">
+                <li><i class="fa fa-plus-square"></i> <a href="{% url 'srb_whatsapp_template_create' %}?kind=automation">{% if LANGUAGE_CODE == "ar" %}إنشاء قالب إشعار{% else %}Create notification template{% endif %}</a></li>
+                <li><i class="fa fa-file-alt"></i> <a href="{% url 'srb_whatsapp_templates' %}?kind=automation">{% if LANGUAGE_CODE == "ar" %}قوالب الإشعارات{% else %}Notification templates{% endif %}</a></li>
+                <li><i class="fa fa-plus-square"></i> <a href="{% url 'srb_whatsapp_template_create' %}?kind=manual">{% if LANGUAGE_CODE == "ar" %}إنشاء قالب رسالة{% else %}Create message template{% endif %}</a></li>
+                <li><i class="fa fa-file-alt"></i> <a href="{% url 'srb_whatsapp_templates' %}?kind=manual">{% if LANGUAGE_CODE == "ar" %}قوالب الرسائل{% else %}Message templates{% endif %}</a></li>
+                <li><i class="fa fa-tags"></i> <a href="{% url 'srb_whatsapp_template_categories' %}">{% if LANGUAGE_CODE == "ar" %}تصنيفات القوالب{% else %}Template categories{% endif %}</a></li>
+              </ul>
+            </li>
+            <li class="srb-wa-sidebar-link-item {% if request.resolver_match.url_name == 'srb_whatsapp_config' %}font-weight-bolder{% endif %}">
+              <i class="fas fa-plug" aria-hidden="true"></i>
+              <a href="{% url 'srb_whatsapp_config' %}">{% if LANGUAGE_CODE == "ar" %}ربط API{% else %}API Connection{% endif %}</a>
+            </li>
+          </ul>
+        </li>
         <li class="nav-item mt-3">
           <a class="nav-link  " href="javascript:void(0)">
             <h6 class="ps-4 ms-2 text-uppercase text-xs font-weight-bolder opacity-6">{% trans "packages" %}</h6>
-          </a>         
+          </a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link {% if 'users' in request.get_full_path %} active {% endif %}" href="{% url 'subscription_packages' %}">
+        <li class="nav-item sub-menu">
+          <a class="nav-link {% if request.resolver_match.url_name == 'choose_subscription_plan' or request.resolver_match.url_name == 'subscription_packages' or request.resolver_match.url_name == 'packages_edit' %}active{% endif %}" href="#">
             <div class="icon icon-shape icon-sm border-radius-md bg-custom-green text-center {% if LANGUAGE_BIDI %}ms-2{% else %}me-2{% endif %} d-flex align-items-center justify-content-center">
               <img src="{{ MEDIA_URL }}icons/users.svg" class="svgimg"  />
             </div>
             <span class="nav-link-text ms-1">{% trans "packages" %} </span>
+            <i class="fa fa-angle-down arrow-icon {% if LANGUAGE_BIDI %}arrow-left{% else %}arrow-right{% endif %}" aria-hidden="true"></i>
           </a>
+          <ul class="sub-ul {% if LANGUAGE_BIDI %}right-margin{% else %}left-margin{% endif %}" {% if request.resolver_match.url_name == 'choose_subscription_plan' or request.resolver_match.url_name == 'subscription_packages' or request.resolver_match.url_name == 'packages_edit' %}style="display:block;"{% else %}style="display:none;"{% endif %}>
+            <li class="custom-line-height {% if request.resolver_match.url_name == 'choose_subscription_plan' %}font-weight-bolder{% endif %}">
+              <i class="fa fa-layer-group" style="font-size:10px;"></i>
+              <a href="{% url 'choose_subscription_plan' %}">{% if LANGUAGE_CODE == "ar" %}اختيار الباقة{% else %}Choose package{% endif %}</a>
+            </li>
+            <li class="custom-line-height {% if request.resolver_match.url_name == 'subscription_packages' or request.resolver_match.url_name == 'packages_edit' %}font-weight-bolder{% endif %}">
+              <i class="{% if LANGUAGE_BIDI %}fa fa-arrow-left{% else %}fa fa-angle-right{% endif %}"></i>
+              <a href="{% url 'subscription_packages' %}">{% trans "packages" %}</a>
+            </li>
+          </ul>
         </li>
         {% endif %}
       </ul>
     </div>
   </aside>
-  <main class="main-content position-relative mt-1 border-radius-lg ps ps--active-y">
+  <main class="main-content position-relative mt-1 border-radius-lg">
 
   {% if messages %}
 <div class="toast-container position-fixed bottom-0 start-0 p-3" style="z-index: 1055;">
@@ -674,6 +1045,51 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
                 </div> -->
                 <!-- dropdown for reports -->
           <ul class="navbar-nav {% if LANGUAGE_BIDI %}me-auto ms-0{% endif %} justify-content-end">
+            <li class="nav-item dropdown notification-nav d-flex align-items-center mx-2">
+              <button class="notification-toggle" type="button" id="notificationsDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="{% if LANGUAGE_CODE == 'ar' %}التنبيهات{% else %}{% trans 'Notifications' %}{% endif %}">
+                <i class="fa fa-bell"></i>
+                <span id="notificationsBadge" class="notification-badge {% if not notifications_unread_count %}is-hidden{% endif %}">
+                  {{ notifications_unread_count|default:0 }}
+                </span>
+              </button>
+              <div class="dropdown-menu notification-menu {% if LANGUAGE_BIDI %}dropdown-menu-start{% else %}dropdown-menu-end{% endif %}" aria-labelledby="notificationsDropdown">
+                <div class="notification-menu-header">
+                  <h6>{% if LANGUAGE_CODE == "ar" %}التنبيهات{% else %}{% trans "Notifications" %}{% endif %}</h6>
+                  <button class="btn btn-link text-primary text-xs font-weight-bold p-0 m-0" type="button" id="notificationsMarkAll">
+                    {% if LANGUAGE_CODE == "ar" %}تعليم الكل كمقروء{% else %}{% trans "Mark all as read" %}{% endif %}
+                  </button>
+                </div>
+                <div class="notification-list" id="notificationsList">
+                  {% for notification in notifications_latest %}
+                  <a class="notification-item type-{{ notification.notification_type }} priority-{{ notification.priority }}" href="{% url 'notifications_open' notification.id %}">
+                    <span class="notification-icon">
+                      {% if notification.notification_type == "subscription" %}
+                      <i class="fa fa-calendar-days"></i>
+                      {% elif notification.notification_type == "booking" %}
+                      <i class="fa fa-calendar-check"></i>
+                      {% elif notification.notification_type == "whatsapp" %}
+                      <i class="fab fa-whatsapp"></i>
+                      {% else %}
+                      <i class="fa fa-circle-info"></i>
+                      {% endif %}
+                    </span>
+                    <span class="notification-content">
+                      <span class="notification-title">{{ notification.display_title }}</span>
+                      {% if notification.display_body %}
+                      <p class="notification-body">{{ notification.display_body|truncatechars:95 }}</p>
+                      {% endif %}
+                      <span class="notification-time">{{ notification.created_at|date:"Y-m-d H:i" }}</span>
+                    </span>
+                  </a>
+                  {% empty %}
+                  <div class="notification-empty">{% if LANGUAGE_CODE == "ar" %}لا توجد تنبيهات حتى الآن.{% else %}{% trans "No notifications yet." %}{% endif %}</div>
+                  {% endfor %}
+                </div>
+                <div class="notification-menu-footer">
+                  <a href="{% url 'notifications_page' %}" class="text-primary text-xs font-weight-bold">{% if LANGUAGE_CODE == "ar" %}عرض الكل{% else %}{% trans "View all" %}{% endif %}</a>
+                </div>
+              </div>
+            </li>
             <li class="nav-item d-flex align-items-center">
               <a href="{% url 'logout' %}" class="nav-link text-body font-weight-bold px-0 mx-4">
                 <img src="{{ MEDIA_URL }}icons/user-logout.svg" class="svgimg-sm colored"  />
@@ -712,7 +1128,6 @@ href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.
 </div>
 </div>
 </footer>
-
   </main>
 
 
@@ -732,6 +1147,99 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 </script>
+<script>
+function getNotificationCookie(name) {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop().split(';').shift();
+    return "";
+}
+
+function setNotificationBadge(count) {
+    const badge = document.getElementById("notificationsBadge");
+    if (!badge) return;
+    const safeCount = Number(count || 0);
+    badge.textContent = safeCount > 99 ? "99+" : safeCount;
+    badge.classList.toggle("is-hidden", safeCount < 1);
+}
+
+function notificationIcon(type) {
+    if (type === "subscription") return "fa fa-calendar-days";
+    if (type === "booking") return "fa fa-calendar-check";
+    if (type === "whatsapp") return "fab fa-whatsapp";
+    return "fa fa-circle-info";
+}
+
+function escapeNotificationHtml(value) {
+    return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function renderNotifications(items) {
+    const list = document.getElementById("notificationsList");
+    if (!list) return;
+    if (!items || !items.length) {
+        list.innerHTML = `<div class="notification-empty">{% if LANGUAGE_CODE == "ar" %}لا توجد تنبيهات حتى الآن.{% else %}{% trans "No notifications yet." %}{% endif %}</div>`;
+        return;
+    }
+    list.innerHTML = items.map(item => {
+        const openUrl = `{% url 'notifications_open' 999999 %}`.replace("999999", item.id);
+        const unreadClass = item.is_read ? "" : " is-unread";
+        const body = item.body ? `<p class="notification-body">${escapeNotificationHtml(item.body)}</p>` : "";
+        return `
+            <a class="notification-item type-${item.type} priority-${item.priority}${unreadClass}" href="${openUrl}">
+              <span class="notification-icon"><i class="${notificationIcon(item.type)}"></i></span>
+              <span class="notification-content">
+                <span class="notification-title">${escapeNotificationHtml(item.title)}</span>
+                ${body}
+                <span class="notification-time">${escapeNotificationHtml(item.created_at)}</span>
+              </span>
+            </a>
+        `;
+    }).join("");
+}
+
+function refreshNotifications() {
+    fetch("{% url 'notifications_feed' %}", {headers: {"X-Requested-With": "XMLHttpRequest"}})
+        .then(response => response.ok ? response.json() : null)
+        .then(data => {
+            if (!data) return;
+            setNotificationBadge(data.unread_count);
+            renderNotifications(data.notifications);
+        })
+        .catch(() => {});
+}
+
+function markNotificationsRead() {
+    fetch("{% url 'notifications_mark_read' %}", {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": getNotificationCookie("csrftoken"),
+            "X-Requested-With": "XMLHttpRequest"
+        }
+    })
+        .then(response => response.ok ? response.json() : null)
+        .then(data => {
+            if (!data) return;
+            setNotificationBadge(data.unread_count);
+            refreshNotifications();
+        })
+        .catch(() => {});
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    const markAll = document.getElementById("notificationsMarkAll");
+    const pageMarkAll = document.getElementById("notificationsPageMarkAll");
+    if (markAll) markAll.addEventListener("click", markNotificationsRead);
+    if (pageMarkAll) pageMarkAll.addEventListener("click", markNotificationsRead);
+    refreshNotifications();
+    setInterval(refreshNotifications, 60000);
+});
+</script>
   <script>
     //     $(document).ready(function(){
     //     $("select:not(.lang)").attr("class","form-control selectpicker");
@@ -739,11 +1247,48 @@ document.addEventListener("DOMContentLoaded", function () {
 
   </script>
   <script>
-  document.body.classList.add('loading');
-    window.addEventListener("load", function () {
-      document.body.classList.remove('loading');
-        document.querySelector(".loader-wrapper").style.display = "none";
-    });
+    (function () {
+      var platform = navigator.platform || "";
+      var userAgent = navigator.userAgent || "";
+      var isAppleDevice = /Mac|iPhone|iPad|iPod/.test(platform) || /Mac OS X/.test(userAgent);
+      if (isAppleDevice) {
+        document.body.classList.add("mac-native-scroll");
+        document.documentElement.classList.add("mac-native-scroll");
+      }
+
+      function removePerfectScrollbarLocks() {
+        if (!isAppleDevice) return;
+        document.querySelectorAll(".main-content, .sidenav, .navbar-collapse").forEach(function (element) {
+          element.classList.remove("ps", "ps--active-x", "ps--active-y", "ps__rtl");
+          element.querySelectorAll(".ps__rail-x, .ps__rail-y").forEach(function (rail) {
+            rail.remove();
+          });
+        });
+      }
+
+      function unlockPageScroll() {
+        removePerfectScrollbarLocks();
+        document.body.classList.remove("loading");
+        document.documentElement.classList.remove("loading");
+        document.body.style.overflowY = "auto";
+        document.body.style.overflowX = "hidden";
+        document.documentElement.style.overflowY = "auto";
+        document.documentElement.style.overflowX = "hidden";
+
+        var loader = document.querySelector(".loader-wrapper");
+        if (loader) {
+          loader.style.display = "none";
+          loader.style.pointerEvents = "none";
+        }
+      }
+
+      document.body.classList.add("loading");
+      removePerfectScrollbarLocks();
+      document.addEventListener("DOMContentLoaded", unlockPageScroll);
+      window.addEventListener("load", unlockPageScroll);
+      window.addEventListener("pageshow", unlockPageScroll);
+      setTimeout(unlockPageScroll, 1200);
+    })();
 </script>
 
   <script>
@@ -867,6 +1412,21 @@ $('#id_salon').addClass('form-control');
 $(".sub-menu a").click(function () {
 	$(this).parent(".sub-menu").children("ul").slideToggle("100");
 	$(this).find(".arrow-icon").toggleClass("fa-angle-up fa-angle-down");
+});
+$(".srb-wa-root-menu").each(function(){
+  var root=$(this);
+  if(root.data("srb-root-open")==1){root.show()}
+  root.find(".srb-wa-sidebar-group").each(function(){
+    var group=$(this);
+    if(group.data("open")==1){group.addClass("is-open");group.children(".srb-wa-sidebar-items").show()}
+  });
+});
+$(".srb-wa-sidebar-toggle").on("click",function(event){
+  event.preventDefault();
+  event.stopPropagation();
+  var group=$(this).closest(".srb-wa-sidebar-group");
+  group.toggleClass("is-open");
+  group.children(".srb-wa-sidebar-items").stop(true,true).slideToggle(120);
 });
   </script>
 

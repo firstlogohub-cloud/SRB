@@ -1,0 +1,418 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+
+{% block content %}
+<style>
+  .customer-profile {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .profile-hero,
+  .profile-card {
+    border-radius: 8px;
+    border: 1px solid rgba(203, 12, 159, 0.12);
+    background: #fff;
+    box-shadow: 0 18px 44px rgba(28, 18, 58, 0.08);
+  }
+  .profile-hero {
+    padding: 22px;
+    overflow: hidden;
+  }
+  .profile-hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .profile-identity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .profile-avatar {
+    width: 64px;
+    height: 64px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #fff;
+    background: linear-gradient(310deg, #7928ca 0%, #ff0080 100%);
+    font-size: 26px;
+    font-weight: 900;
+    box-shadow: 0 14px 34px rgba(203, 12, 159, 0.18);
+  }
+  .profile-identity h2 {
+    margin: 0;
+    color: #17101f;
+    font-size: 28px;
+    font-weight: 900;
+  }
+  .profile-phone {
+    margin-top: 5px;
+    color: #6b6478;
+    font-size: 13px;
+    font-weight: 800;
+    direction: ltr;
+  }
+  .profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .profile-actions .btn {
+    border-radius: 999px;
+    font-weight: 900;
+  }
+  .profile-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .profile-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: #f7f1ff;
+    color: #5e35b1;
+    font-size: 12px;
+    font-weight: 900;
+  }
+  .profile-badge.vip {
+    background: #fff4d8;
+    color: #9f6b00;
+  }
+  .profile-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .stat-card {
+    border-radius: 8px;
+    padding: 16px;
+    background: linear-gradient(135deg, rgba(203, 12, 159, 0.07), rgba(121, 40, 202, 0.07));
+    border: 1px solid rgba(203, 12, 159, 0.12);
+  }
+  .stat-card span {
+    display: block;
+    color: #6b6478;
+    font-size: 12px;
+    font-weight: 900;
+  }
+  .stat-card strong {
+    display: block;
+    margin-top: 7px;
+    color: #17101f;
+    font-size: 24px;
+    font-weight: 900;
+  }
+  .profile-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 14px;
+  }
+  .profile-tab {
+    border: 1px solid rgba(203, 12, 159, 0.16);
+    border-radius: 999px;
+    background: #fff;
+    color: #5e35b1;
+    min-height: 40px;
+    padding: 8px 16px;
+    font-weight: 900;
+  }
+  .profile-tab.is-active {
+    color: #fff;
+    background: linear-gradient(310deg, #7928ca 0%, #ff0080 100%);
+  }
+  .profile-card {
+    padding: 18px;
+  }
+  .profile-panel {
+    display: none;
+  }
+  .profile-panel.is-active {
+    display: block;
+  }
+  .profile-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .profile-section-title h3 {
+    margin: 0;
+    color: #17101f;
+    font-size: 20px;
+    font-weight: 900;
+  }
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .overview-item {
+    min-height: 112px;
+    border-radius: 8px;
+    padding: 15px;
+    background: #fbf9ff;
+    border: 1px solid #eeeaf7;
+  }
+  .overview-item span {
+    display: block;
+    color: #6b6478;
+    font-size: 12px;
+    font-weight: 900;
+  }
+  .overview-item strong {
+    display: block;
+    margin-top: 8px;
+    color: #17101f;
+    font-size: 18px;
+    font-weight: 900;
+  }
+  .history-table th {
+    color: #17101f;
+    font-size: 12px;
+    font-weight: 900;
+  }
+  .history-table td {
+    vertical-align: middle;
+  }
+  .empty-state {
+    border-radius: 8px;
+    background: #fbf9ff;
+    color: #81758f;
+    padding: 24px;
+    text-align: center;
+    font-weight: 800;
+  }
+  .notes-box {
+    border-radius: 8px;
+    background: #fbf9ff;
+    border: 1px solid #eeeaf7;
+    min-height: 140px;
+    padding: 16px;
+    color: #332d42;
+    font-weight: 800;
+    line-height: 1.9;
+    white-space: pre-wrap;
+  }
+  @media (max-width: 992px) {
+    .profile-stats,
+    .overview-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 768px) {
+    .profile-hero-top,
+    .profile-identity,
+    .profile-actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+    .profile-stats,
+    .overview-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<div class="customer-profile {% if LANGUAGE_BIDI %}dir-rtl{% endif %}">
+  <div class="profile-hero">
+    <div class="profile-hero-top">
+      <div class="profile-identity">
+        <div class="profile-avatar">{{ customer.name|default:"C"|slice:":1" }}</div>
+        <div>
+          <h2>{{ customer.name|default:"-" }}</h2>
+          <div class="profile-phone">{{ customer.phone }}</div>
+        </div>
+      </div>
+      <div class="profile-actions">
+        <a href="{% url 'update_customer' customer.id %}" class="btn bg-gradient-info mb-0">
+          <i class="fa fa-pen mx-1"></i>{% if LANGUAGE_CODE == 'ar' %}تعديل{% else %}Edit{% endif %}
+        </a>
+        {% if whatsapp_link %}
+          <a href="{{ whatsapp_link }}" target="_blank" rel="noopener" class="btn bg-gradient-success mb-0">
+            <i class="fa-brands fa-whatsapp mx-1"></i>{% if LANGUAGE_CODE == 'ar' %}إرسال رسالة{% else %}Send message{% endif %}
+          </a>
+        {% endif %}
+        <a href="{% url 'customers' %}" class="btn btn-light mb-0">{% if LANGUAGE_CODE == 'ar' %}رجوع{% else %}Back{% endif %}</a>
+      </div>
+    </div>
+
+    <div class="profile-badges">
+      <span class="profile-badge {% if is_vip %}vip{% endif %}">
+        <i class="fa fa-star"></i>
+        {% if is_vip %}{% if LANGUAGE_CODE == 'ar' %}عميل مميز{% else %}VIP{% endif %}{% elif customer.customer_level == "follow_up" %}{% if LANGUAGE_CODE == 'ar' %}يحتاج متابعة{% else %}Needs follow-up{% endif %}{% else %}{% if LANGUAGE_CODE == 'ar' %}عميل عادي{% else %}Regular customer{% endif %}{% endif %}
+      </span>
+      {% if days_since_last_visit is not None %}
+        <span class="profile-badge"><i class="fa fa-calendar"></i>{% if LANGUAGE_CODE == 'ar' %}آخر زيارة منذ {{ days_since_last_visit }} يوم{% else %}Last: {{ days_since_last_visit }} days ago{% endif %}</span>
+      {% endif %}
+      {% for tag in tag_list %}
+        <span class="profile-badge">{{ tag }}</span>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="profile-stats">
+    <div class="stat-card">
+      <span>{% if LANGUAGE_CODE == 'ar' %}إجمالي الزيارات{% else %}Total visits{% endif %}</span>
+      <strong>{{ total_visits }}</strong>
+    </div>
+    <div class="stat-card">
+      <span>{% if LANGUAGE_CODE == 'ar' %}إجمالي الصرف{% else %}Total spend{% endif %}</span>
+      <strong>{{ total_spend|floatformat:"2" }}</strong>
+    </div>
+    <div class="stat-card">
+      <span>{% if LANGUAGE_CODE == 'ar' %}متوسط الصرف{% else %}Average spend{% endif %}</span>
+      <strong>{{ avg_spend|floatformat:"2" }}</strong>
+    </div>
+    <div class="stat-card">
+      <span>{% if LANGUAGE_CODE == 'ar' %}الخدمة المفضلة{% else %}Favorite service{% endif %}</span>
+      <strong>{{ favorite_service|default:"-" }}</strong>
+    </div>
+  </div>
+
+  <div class="profile-tabs" role="tablist">
+    <button class="profile-tab is-active" type="button" data-profile-tab="overview">{% if LANGUAGE_CODE == 'ar' %}نظرة عامة{% else %}Overview{% endif %}</button>
+    <button class="profile-tab" type="button" data-profile-tab="history">{% if LANGUAGE_CODE == 'ar' %}السجل{% else %}History{% endif %}</button>
+    <button class="profile-tab" type="button" data-profile-tab="notes">{% if LANGUAGE_CODE == 'ar' %}الملاحظات{% else %}Notes{% endif %}</button>
+    <button class="profile-tab" type="button" data-profile-tab="tags">{% if LANGUAGE_CODE == 'ar' %}التصنيفات{% else %}Tags{% endif %}</button>
+  </div>
+
+  <div class="profile-card">
+    <section class="profile-panel is-active" id="profile-panel-overview">
+      <div class="profile-section-title">
+        <h3>{% if LANGUAGE_CODE == 'ar' %}نظرة عامة{% else %}Overview{% endif %}</h3>
+      </div>
+      <div class="overview-grid">
+        <div class="overview-item">
+          <span>{% if LANGUAGE_CODE == 'ar' %}عدد الفواتير{% else %}Invoices{% endif %}</span>
+          <strong>{{ total_visits }}</strong>
+        </div>
+        <div class="overview-item">
+          <span>{% if LANGUAGE_CODE == 'ar' %}آخر زيارة{% else %}Last visit{% endif %}</span>
+          <strong>{% if last_visit_date %}{{ last_visit_date|date:"Y-m-d" }}{% else %}-{% endif %}</strong>
+        </div>
+        <div class="overview-item">
+          <span>{% if LANGUAGE_CODE == 'ar' %}أفضل خدمة{% else %}Top service{% endif %}</span>
+          <strong>{{ favorite_service|default:"-" }}</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-panel" id="profile-panel-history">
+      <div class="profile-section-title">
+        <h3>{% if LANGUAGE_CODE == 'ar' %}سجل الفواتير والخدمات{% else %}Invoice and service history{% endif %}</h3>
+      </div>
+      {% if recent_orders %}
+        <div class="table-responsive">
+          <table class="table history-table align-items-center">
+            <thead>
+              <tr>
+                <th>{% if LANGUAGE_CODE == 'ar' %}التاريخ{% else %}Date{% endif %}</th>
+                <th>{% if LANGUAGE_CODE == 'ar' %}الخدمات{% else %}Services{% endif %}</th>
+                <th>{% if LANGUAGE_CODE == 'ar' %}الموظف{% else %}Employee{% endif %}</th>
+                <th>{% if LANGUAGE_CODE == 'ar' %}الإجمالي{% else %}Total{% endif %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for order in recent_orders %}
+                <tr>
+                  <td>{{ order.date_created|date:"Y-m-d" }}</td>
+                  <td>
+                    {% for service in order.orderservice_set.all %}
+                      <span class="profile-badge">{{ service.service_name|default:service.service.name }}</span>
+                    {% empty %}
+                      <span class="text-muted">-</span>
+                    {% endfor %}
+                  </td>
+                  <td>{% if order.employee %}{{ order.employee.name }}{% else %}-{% endif %}</td>
+                  <td>{{ order.total|floatformat:"2" }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty-state">{% if LANGUAGE_CODE == 'ar' %}لا يوجد سجل فواتير لهذا العميل حتى الآن.{% else %}No invoice history for this customer yet.{% endif %}</div>
+      {% endif %}
+
+      <div class="profile-section-title mt-4">
+        <h3>{% if LANGUAGE_CODE == 'ar' %}الحجوزات الأخيرة{% else %}Recent bookings{% endif %}</h3>
+      </div>
+      {% if recent_bookings %}
+        <div class="table-responsive">
+          <table class="table history-table align-items-center">
+            <thead>
+              <tr>
+                <th>{% if LANGUAGE_CODE == 'ar' %}التاريخ{% else %}Date{% endif %}</th>
+                <th>{% if LANGUAGE_CODE == 'ar' %}الوقت{% else %}Time{% endif %}</th>
+                <th>{% if LANGUAGE_CODE == 'ar' %}الموظف{% else %}Employee{% endif %}</th>
+                <th>{% if LANGUAGE_CODE == 'ar' %}الحالة{% else %}Status{% endif %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for booking in recent_bookings %}
+                <tr>
+                  <td>{{ booking.appointment_date|date:"Y-m-d" }}</td>
+                  <td>{{ booking.schedule_start|time:"H:i" }}</td>
+                  <td>{% if booking.employee %}{{ booking.employee.name }}{% else %}-{% endif %}</td>
+                  <td>{% if booking.status %}{% if LANGUAGE_CODE == 'ar' %}مؤكد{% else %}Confirmed{% endif %}{% else %}{% if LANGUAGE_CODE == 'ar' %}قيد الانتظار{% else %}Pending{% endif %}{% endif %}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty-state">{% if LANGUAGE_CODE == 'ar' %}لا توجد حجوزات لهذا العميل حتى الآن.{% else %}No bookings for this customer yet.{% endif %}</div>
+      {% endif %}
+    </section>
+
+    <section class="profile-panel" id="profile-panel-notes">
+      <div class="profile-section-title">
+        <h3>{% if LANGUAGE_CODE == 'ar' %}ملاحظات العميل{% else %}Customer notes{% endif %}</h3>
+        <a href="{% url 'update_customer' customer.id %}" class="btn btn-sm btn-light mb-0">{% if LANGUAGE_CODE == 'ar' %}تعديل{% else %}Edit{% endif %}</a>
+      </div>
+      <div class="notes-box">{{ customer.notes|default:"-" }}</div>
+    </section>
+
+    <section class="profile-panel" id="profile-panel-tags">
+      <div class="profile-section-title">
+        <h3>{% if LANGUAGE_CODE == 'ar' %}التصنيفات{% else %}Tags{% endif %}</h3>
+        <a href="{% url 'update_customer' customer.id %}" class="btn btn-sm btn-light mb-0">{% if LANGUAGE_CODE == 'ar' %}إضافة تصنيف{% else %}Add tag{% endif %}</a>
+      </div>
+      <div class="profile-badges">
+        {% for tag in tag_list %}
+          <span class="profile-badge">{{ tag }}</span>
+        {% empty %}
+          <div class="empty-state w-100">{% if LANGUAGE_CODE == 'ar' %}لا توجد تصنيفات بعد.{% else %}No tags yet.{% endif %}</div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll("[data-profile-tab]").forEach(function(tab) {
+    tab.addEventListener("click", function() {
+      var target = tab.getAttribute("data-profile-tab");
+      document.querySelectorAll("[data-profile-tab]").forEach(function(item) {
+        item.classList.toggle("is-active", item === tab);
+      });
+      document.querySelectorAll(".profile-panel").forEach(function(panel) {
+        panel.classList.toggle("is-active", panel.id === "profile-panel-" + target);
+      });
+    });
+  });
+</script>
+{% endblock %}

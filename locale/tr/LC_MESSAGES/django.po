@@ -3,7 +3,6 @@
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
@@ -5860,3 +5859,87 @@ msgstr "Müşteriler"
 #~| msgid "choose vat status"
 #~ msgid "choose time slots"
 #~ msgstr "Vergi durumunu seçin"
+
+msgid "SRB WhatsApp"
+msgstr "SRB WhatsApp"
+
+msgid "SRB WhatsApp Notifications"
+msgstr "SRB WhatsApp Bildirimleri"
+
+msgid "SRB WhatsApp Settings"
+msgstr "SRB WhatsApp Ayarları"
+
+msgid "SRB WhatsApp Logs"
+msgstr "SRB WhatsApp Kayıtları"
+
+msgid "SRB WhatsApp is not configured or inactive."
+msgstr "SRB WhatsApp yapılandırılmamış veya aktif değil."
+
+msgid "Configure now"
+msgstr "Şimdi yapılandır"
+
+msgid "Available placeholders:"
+msgstr "Kullanılabilir değişkenler:"
+
+msgid "Provider"
+msgstr "Sağlayıcı"
+
+msgid "Meta Phone Number ID"
+msgstr "Meta Telefon Numarası ID"
+
+msgid "Meta Access Token"
+msgstr "Meta Erişim Anahtarı"
+
+msgid "Meta Template Name"
+msgstr "Meta Şablon Adı"
+
+msgid "Meta Template Language"
+msgstr "Meta Şablon Dili"
+
+msgid "Meta WhatsApp Cloud API"
+msgstr "Meta WhatsApp Cloud API"
+
+msgid "Twilio WhatsApp Number"
+msgstr "Twilio WhatsApp Numarası"
+
+msgid "Default country code"
+msgstr "Varsayılan ülke kodu"
+
+msgid "Support phone"
+msgstr "Destek telefonu"
+
+msgid "Active"
+msgstr "Aktif"
+
+msgid "Notification type"
+msgstr "Bildirim türü"
+
+msgid "Days before expiry"
+msgstr "Bitişten önceki gün sayısı"
+
+msgid "Expired subscription"
+msgstr "Süresi dolmuş abonelik"
+
+msgid "Expiring soon"
+msgstr "Yakında sona erecek"
+
+msgid "Manual message"
+msgstr "Manuel mesaj"
+
+msgid "Salons"
+msgstr "Salonlar"
+
+msgid "Leave empty to use all matching salons."
+msgstr "Eşleşen tüm salonları kullanmak için boş bırakın."
+
+msgid "Hello {salon_name}, your subscription for {branch_name} expired on {expiry_date}. Please contact support or sales to learn about our latest subscriptions and discounts."
+msgstr "Merhaba {salon_name}, {branch_name} şubesinin aboneliği {expiry_date} tarihinde sona erdi. En güncel abonelikler ve indirimler için lütfen destek veya satış ekibiyle iletişime geçin."
+
+msgid "SRB WhatsApp configuration saved."
+msgstr "SRB WhatsApp ayarları kaydedildi."
+
+msgid "WhatsApp notifications were prepared for sending."
+msgstr "WhatsApp bildirimleri gönderim için hazırlandı."
+
+msgid "No matching subscriptions found."
+msgstr "Eşleşen abonelik bulunamadı."

@@ -5,22 +5,180 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <link rel="apple-touch-icon" sizes="76x76" href="{% static 'img/apple-icon.png' %}">
     <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
-    <title>
-       سرب - SRB
-    </title>
-    <!--     Fonts and icons     -->
+    <title>SRB - Booking</title>
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet" />
-    <!-- Nucleo Icons -->
     <link href="{% static 'css/nucleo-icons.css' %}" rel="stylesheet" />
     <link href="{% static 'css/nucleo-svg.css' %}" rel="stylesheet" />
-    <!-- Font Awesome Icons -->
     <script src="https://kit.fontawesome.com/42d5adcbca.js" crossorigin="anonymous"></script>
-    <link href="{% static 'css/nucleo-svg.css' %}" rel="stylesheet" />
-    <!-- CSS Files -->
     <link id="pagestyle" href="{% static 'css/soft-ui-dashboard.css' %}" rel="stylesheet" />
+    <style>
+      .booking-public-body {
+        min-height: 100vh;
+        margin: 0;
+        background: #f7f2eb;
+        color: #181512;
+      }
+      .booking-public-body,
+      .booking-public-body button,
+      .booking-public-body input,
+      .booking-public-body select {
+        font-family: "Open Sans", Arial, sans-serif;
+        letter-spacing: 0;
+      }
+      .booking-public-nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        width: 100%;
+        border-bottom: 1px solid rgba(24, 21, 18, 0.08);
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(18px);
+      }
+      .booking-public-nav__inner {
+        width: min(1180px, calc(100% - 32px));
+        min-height: 74px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+      .booking-public-brand {
+        min-width: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: #181512;
+        text-decoration: none;
+      }
+      .booking-public-brand:hover {
+        color: #181512;
+      }
+      .booking-public-brand__mark {
+        width: 48px;
+        height: 48px;
+        flex: 0 0 48px;
+        border: 1px solid rgba(24, 21, 18, 0.08);
+        border-radius: 14px;
+        background: #fff;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        box-shadow: 0 12px 30px rgba(24, 21, 18, 0.08);
+      }
+      .booking-public-brand__mark img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 5px;
+      }
+      .booking-public-brand__text {
+        min-width: 0;
+        display: grid;
+        gap: 3px;
+      }
+      .booking-public-brand__text strong,
+      .booking-public-brand__text small {
+        display: block;
+        max-width: 360px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .booking-public-brand__text strong {
+        font-size: 15px;
+        font-weight: 900;
+      }
+      .booking-public-brand__text small {
+        color: #71685f;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .booking-public-actions {
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .booking-language-switch {
+        min-height: 40px;
+        padding: 3px;
+        border: 1px solid rgba(24, 21, 18, 0.1);
+        border-radius: 999px;
+        background: #f5efe8;
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+      }
+      .booking-language-switch form {
+        margin: 0;
+      }
+      .booking-language-switch button,
+      .booking-public-link {
+        min-height: 34px;
+        border: 0;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        white-space: nowrap;
+        font-size: 12px;
+        font-weight: 900;
+      }
+      .booking-language-switch button {
+        padding: 0 13px;
+        color: #5f564d;
+        background: transparent;
+        cursor: pointer;
+      }
+      .booking-language-switch button.is-active {
+        color: #fff;
+        background: #181512;
+        box-shadow: 0 8px 18px rgba(24, 21, 18, 0.15);
+      }
+      .booking-public-link {
+        padding: 0 14px;
+        color: #181512;
+        border: 1px solid rgba(24, 21, 18, 0.1);
+        background: rgba(255, 255, 255, 0.78);
+        text-decoration: none;
+      }
+      .booking-public-link:hover {
+        color: #181512;
+        background: #fff;
+      }
+      .dir-rtl {
+        direction: rtl;
+      }
+      @media (max-width: 767.98px) {
+        .booking-public-nav__inner {
+          width: min(100% - 20px, 1180px);
+          min-height: auto;
+          padding: 10px 0;
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .booking-public-actions {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .booking-language-switch {
+          flex: 1 1 auto;
+        }
+        .booking-language-switch form,
+        .booking-language-switch button {
+          flex: 1 1 0;
+        }
+        .booking-public-link span {
+          display: none;
+        }
+      }
+    </style>
 </head>
 
-<body class="" style="background:url(../../static/img/barbershop.jpg) no-repeat;min-height: 100vh;">
+<body class="booking-public-body">
   <div class="container position-sticky z-index-sticky top-0">
     <div class="row">
     </div>

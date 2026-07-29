@@ -1,19 +1,140 @@
 {% extends 'base.html' %}
 {% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
 
 {% block content %}
-<div class="row">
-    <div class="col-12">
-    <div class="card px-4 py-4">
-    <div class="col-xl-6 col-lg-6 col-md-6 col-xs-12">
-        <h3 class="mb-4">{% trans "Update customer" %}</h3>
-        <form action="" method="POST">
-            {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit" class="btn btn-primary {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "Update" %}</button>
+<style>
+  .customer-form-card {
+    max-width: 920px;
+    margin: 0 auto;
+    border: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 18px 44px rgba(28, 18, 58, 0.08);
+  }
+  .customer-form-header {
+    padding: 22px 26px;
+    color: #fff;
+    background: linear-gradient(310deg, #7928ca 0%, #ff0080 100%);
+  }
+  .customer-form-header h3 {
+    color: #fff;
+    margin: 0;
+    font-weight: 900;
+  }
+  .customer-form-header p {
+    margin: 7px 0 0;
+    color: rgba(255, 255, 255, 0.86);
+    font-weight: 700;
+  }
+  .customer-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .customer-form-field.full {
+    grid-column: 1 / -1;
+  }
+  .customer-form-field label {
+    color: #17101f;
+    font-size: 13px;
+    font-weight: 900;
+  }
+  .customer-form-field .form-control {
+    min-height: 46px;
+    border: 1px solid #eeeaf7;
+    border-radius: 999px;
+    background: #fbf9ff;
+    color: #17101f;
+    font-weight: 700;
+    padding-inline: 18px;
+  }
+  .customer-form-field textarea.form-control {
+    border-radius: 8px;
+    min-height: 130px;
+    padding: 14px 18px;
+  }
+  .customer-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .customer-form-actions .btn {
+    border-radius: 999px;
+    font-weight: 900;
+    min-width: 130px;
+  }
+  @media (max-width: 768px) {
+    .customer-form-grid {
+      grid-template-columns: 1fr;
+    }
+    .customer-form-actions {
+      flex-direction: column-reverse;
+    }
+  }
+</style>
+
+<div class="card customer-form-card {% if LANGUAGE_BIDI %}dir-rtl{% endif %}">
+  <div class="customer-form-header">
+    <h3>{% if LANGUAGE_CODE == 'ar' %}تحديث بيانات العميل{% else %}Update customer{% endif %}</h3>
+    <p>{% if LANGUAGE_CODE == 'ar' %}حدّث مستوى العميل، الملاحظات والتصنيفات حتى يبقى ملفه مفيدًا للفريق.{% else %}Update the customer level, notes, and tags so the profile stays useful for the team.{% endif %}</p>
+  </div>
+  <div class="card-body p-4">
+    <form action="" method="POST">
+      {% csrf_token %}
+      <div class="customer-form-grid">
+        <div class="customer-form-field">
+          {{ form.name.label_tag }}
+          {{ form.name }}
+          {{ form.name.errors }}
+        </div>
+        <div class="customer-form-field">
+          {{ form.phone.label_tag }}
+          {{ form.phone }}
+          {{ form.phone.errors }}
+        </div>
+        <div class="customer-form-field">
+          {{ form.gender.label_tag }}
+          {{ form.gender }}
+          {{ form.gender.errors }}
+        </div>
+        <div class="customer-form-field">
+          {{ form.birth_date.label_tag }}
+          {{ form.birth_date }}
+          {{ form.birth_date.errors }}
+        </div>
+        <div class="customer-form-field">
+          {{ form.customer_level.label_tag }}
+          {{ form.customer_level }}
+          {{ form.customer_level.errors }}
+        </div>
+        <div class="customer-form-field">
+          {{ form.tags.label_tag }}
+          {{ form.tags }}
+          <small class="text-muted">{% if LANGUAGE_CODE == 'ar' %}افصل التصنيفات بفاصلة، مثال: عميل مميز، صبغة شعر{% else %}Separate tags with commas, e.g. VIP, Hair Color{% endif %}</small>
+          {{ form.tags.errors }}
+        </div>
+        <div class="customer-form-field full">
+          {{ form.notes.label_tag }}
+          {{ form.notes }}
+          {{ form.notes.errors }}
+        </div>
+        <div class="customer-form-field full">
+          <label class="d-flex align-items-center gap-2">
+            {{ form.whatsapp_opt_out }}
+            <span>{{ form.whatsapp_opt_out.label }}</span>
+          </label>
+          {{ form.whatsapp_opt_out.errors }}
+        </div>
+      </div>
+
+      <div class="customer-form-actions">
+        <a href="{% if customer %}{% url 'customer_profile' customer.id %}{% else %}{% url 'customers' %}{% endif %}" class="btn btn-light mb-0">{% if LANGUAGE_CODE == 'ar' %}رجوع{% else %}Back{% endif %}</a>
+        <button type="submit" class="btn bg-gradient-primary mb-0">{% if LANGUAGE_CODE == 'ar' %}تحديث{% else %}Update{% endif %}</button>
+      </div>
     </form>
-    </div>
-</div>
-    </div>
+  </div>
 </div>
 {% endblock %}

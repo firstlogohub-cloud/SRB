@@ -48,7 +48,7 @@
                             <div class="col-md-6 col-lg-6 col-sm-4 colxs-12">
                                 <h5>{% trans "branch link" %}</h5>
                                 <hr>
-                                <p class="mylink">{{ request.get_host }}{{branch_link}}</p>
+                                <p class="mylink">{{ branch_link }}</p>
                                 <p><button type="button" class="btn bg-gradient-primary btn-sm copy_link {% if LANGUAGE_BIDI %}float-right{% else %}float-left{% endif %} mx-2">{% trans "copy link" %}</button></p>
                             </div>
                         </div>

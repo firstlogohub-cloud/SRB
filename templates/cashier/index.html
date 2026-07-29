@@ -3,7 +3,8 @@
 {% load has_group %}
  {% load i18n %}
  {% load humanize l10n %}
-{% get_current_language_bidi as LANGUAGE_BIDI %} -->
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% get_current_language as LANGUAGE_CODE %}
 
 
 {% block content%}
@@ -39,6 +40,28 @@
   {% endfor %}
   {% endif %}
   {% if request.user|has_group:"salon manager" %}
+
+  {% if salon_profile_incomplete %}
+  <div class="alert border-0 mb-4" style="background:#f7f4ff;color:#17101f;border-radius:8px;box-shadow:0 12px 28px rgba(68,38,134,.14);">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <div>
+        <strong style="font-weight:900;">
+          {% if LANGUAGE_CODE == "ar" %}أكمل بروفايل الصالون{% else %}Complete your salon profile{% endif %}
+        </strong>
+        <div style="font-size:13px;font-weight:700;color:#6b6478;">
+          {% if LANGUAGE_CODE == "ar" %}
+            أضف بيانات الصالون والفرع واللوجو والسجل التجاري حتى تكون فواتيرك وواجهة الصالون جاهزة.
+          {% else %}
+            Add salon, branch, logo, and registration details so invoices and salon branding are ready.
+          {% endif %}
+        </div>
+      </div>
+      <a class="btn bg-gradient-info mb-0" href="{% url 'salon_update_data' %}">
+        {% if LANGUAGE_CODE == "ar" %}تعديل البروفايل{% else %}Edit profile{% endif %}
+      </a>
+    </div>
+  </div>
+  {% endif %}
 
   <!-- admin total salses-->
 

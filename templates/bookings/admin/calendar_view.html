@@ -1,18 +1,71 @@
 {% extends 'base.html' %}
 {% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
 {% block content %}
+<style>
+  .booking-calendar-heading{margin:34px auto 22px;text-align:center}
+  .booking-calendar-heading h1{margin-bottom:8px;font-weight:900}
+  .booking-calendar-heading p{color:#8b8197;margin-bottom:18px}
+  .booking-date-toolbar{width:min(100%,760px);margin:0 auto 26px;padding:14px;display:grid;grid-template-columns:auto minmax(230px,1fr) auto;align-items:center;gap:10px;background:#fff;border:1px solid #e9e1f4;border-radius:20px;box-shadow:0 12px 35px rgba(58,35,93,.09)}
+  .booking-date-nav{display:flex;gap:8px}
+  .booking-date-nav a,.booking-today-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:0;border-radius:13px;background:#f4effb;color:#4d2a91;font-weight:900;text-decoration:none}
+  .booking-date-nav a:hover,.booking-today-link:hover{background:#e9def8;color:#3f1f80}
+  .booking-date-form{position:relative;display:flex;align-items:center}
+  .booking-date-form i{position:absolute;inset-inline-start:16px;color:#6740b6;pointer-events:none}
+  .booking-date-form input{width:100%;height:48px;padding-inline:48px 15px;border:1.5px solid #ded2f0;border-radius:14px;background:#fbf9ff;text-align:center;font-weight:900;color:#27183b}
+  .booking-date-form button{position:absolute;inset-inline-end:5px;height:38px;padding:0 14px;border:0;border-radius:10px;background:linear-gradient(90deg,#4b2695,#7951c5);color:#fff;font-weight:900}
+  .booking-date-count{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:#f3edfb;color:#542c9e;font-weight:900;font-size:13px}
+  .booking-calendar-table-card{background:#fff;border:1px solid #ece5f4;border-radius:20px;overflow:hidden;box-shadow:0 16px 42px rgba(47,29,76,.07)}
+  .booking-appointment-card{margin:6px;padding:13px!important;border:0!important;border-radius:16px!important;background:linear-gradient(145deg,#4b2695 0%,#7045bd 58%,#875ed0 100%)!important;color:#fff!important;box-shadow:0 12px 28px rgba(69,35,137,.24);text-align:start!important}
+  .booking-appointment-card p{color:#fff!important}
+  .booking-appointment-card .booking-customer-name{font-size:14px;font-weight:900;margin-bottom:5px!important}
+  .booking-appointment-card .booking-status-pill{display:inline-flex;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.17);color:#fff;font-size:10px;font-weight:900}
+  .booking-appointment-card .booking-time{margin:9px 0 7px!important;padding:7px 9px;border-radius:10px;background:rgba(28,10,66,.24);font-weight:900;text-align:center}
+  .booking-service-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0;padding:5px 8px;border-radius:9px;background:rgba(255,255,255,.1);font-size:11px}
+  .booking-service-line strong{color:#fff;white-space:nowrap}
+  .booking-total-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;padding:9px 10px;border-radius:11px;background:#fff;color:#48228e;font-weight:900}
+  .booking-total-line strong{font-size:15px;color:#48228e}
+  .booking-card-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:10px}
+  .booking-card-actions form,.booking-card-actions a{margin:0!important}
+  .booking-card-action{display:flex!important;align-items:center;justify-content:center;min-height:31px;padding:5px 7px!important;border:0!important;border-radius:9px!important;text-decoration:none!important;font-size:10px;font-weight:900;cursor:pointer}
+  .booking-card-action.accept{background:#fff!important;color:#4b2695!important}
+  .booking-card-action.reject{background:rgba(255,255,255,.14)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+  .booking-card-action.cancel{background:#34206b!important;color:#fff!important}
+  .booking-card-action.invoice{background:#efe8fb!important;color:#4b2695!important}
+  @media(max-width:700px){.booking-date-toolbar{grid-template-columns:1fr}.booking-date-nav{justify-content:center}.booking-date-form{order:-1}}
+</style>
 <div class="row">
-    <div class="col-12 mt-5 mb-8 text-center">
-        <h1 class="text-center font-weight-bolder">
-            {% trans 'booking today' %}
+    <div class="col-12 booking-calendar-heading">
+        <h1>
+          {% if is_today %}
+            {% if LANGUAGE_CODE == 'ar' %}حجوزات اليوم{% else %}Today's bookings{% endif %}
+          {% else %}
+            {% if LANGUAGE_CODE == 'ar' %}حجوزات يوم {{ selected_date|date:"Y-m-d" }}{% else %}Bookings for {{ selected_date|date:"Y-m-d" }}{% endif %}
+          {% endif %}
         </h1>
-        <a href="{% url 'booking_list' %}" class="btn btn-primary btn-lg active p-3 mt-1" role="button" aria-pressed="true">{% trans 'view list' %}</a>
+        <p>{% if LANGUAGE_CODE == 'ar' %}اختر تاريخ الحجز لعرضه تحت الموظف والوقت المحددين.{% else %}Choose a booking date to show appointments under the selected employee and time.{% endif %}</p>
+        <span class="booking-date-count"><i class="fa fa-calendar-check"></i> {{ selected_bookings_count }} {% if LANGUAGE_CODE == 'ar' %}حجز{% else %}booking(s){% endif %}</span>
+        <a href="{% url 'booking_list' %}" class="btn btn-primary active p-2 mt-1 mx-2" role="button">{% trans 'view list' %}</a>
     </div>
+</div>
+<div class="booking-date-toolbar">
+  <div class="booking-date-nav">
+    <a href="?date={{ previous_date|date:'Y-m-d' }}" title="{% if LANGUAGE_CODE == 'ar' %}اليوم السابق{% else %}Previous day{% endif %}"><i class="fa fa-chevron-right"></i></a>
+    {% if not is_today %}<a class="booking-today-link" href="?date={% now 'Y-m-d' %}">{% if LANGUAGE_CODE == 'ar' %}اليوم{% else %}Today{% endif %}</a>{% endif %}
+  </div>
+  <form class="booking-date-form" method="get">
+    <i class="fa fa-calendar-alt"></i>
+    <input type="date" name="date" value="{{ selected_date|date:'Y-m-d' }}" aria-label="{% if LANGUAGE_CODE == 'ar' %}تاريخ الحجوزات{% else %}Booking date{% endif %}">
+    <button type="submit">{% if LANGUAGE_CODE == 'ar' %}عرض{% else %}View{% endif %}</button>
+  </form>
+  <div class="booking-date-nav">
+    <a href="?date={{ next_date|date:'Y-m-d' }}" title="{% if LANGUAGE_CODE == 'ar' %}اليوم التالي{% else %}Next day{% endif %}"><i class="fa fa-chevron-left"></i></a>
+  </div>
 </div>
 {% if slotes %}
 <div class="row">
     <div class="col-12">
-        <div class="card bg-white">
+        <div class="booking-calendar-table-card">
             <div class="table-responsive">
               <table class="table align-items-center mb-0 table-bordered">
                   <thead>
@@ -25,8 +78,8 @@
                           {% endif %}
                       </tr>
                   </thead>
-                <tbody>                
-                {% for slot in slotes %} 
+                <tbody>
+                {% for slot in slotes %}
                     <tr>
                         <td width="10%" align="center"><h4 class="font-weight-bolder">{{slot|date:'h:i'}}</h4>
                            <small class="text-secondary"> {{slot|date:'A'}}</small>
@@ -34,40 +87,68 @@
                         {% with index=forloop.counter0 %}
                         {% if employees %}
                           {% for emp in employees %}
-                          <td>                            
+                          <td>
                             {% for key, value in schedules.items %}
                             {% if key == index %}
                             {% if value %}
                                 {%  for  v in value %}
                                 {% if v.employee.id == emp.0 %}
-                                <div class="alert bg-gray p-2 text-center" style="background: {{ colours | random }};" role="alert">
-                                 
-                                   <p class="mb-0">
+                                <div class="booking-appointment-card" data-booking-id="{{ v.id }}" role="article">
+
+                                   <p class="booking-customer-name">
                                     {% if v.custom_name  %}
                                     <i title="{% trans "Booked by admin" %}" class="ni ni-circle-08"></i>
                                     {% endif %}
                                     {{v.customer.name }}
-                                  </p> 
-                                   <p class="mb-0 font-weight-bolder">{{ v.schedule_start|date:'h:i' }}  -  {{ v.schedule_end|date:'h:i' }}</p>
+                                  </p>
+                                  <p class="mb-1">
+                                    {% if v.approval_status == 'confirmed' %}
+                                      <span class="booking-status-pill">{% if LANGUAGE_CODE == 'ar' %}مؤكد{% else %}Confirmed{% endif %}</span>
+                                    {% elif v.approval_status == 'rejected' %}
+                                      <span class="booking-status-pill">{% if LANGUAGE_CODE == 'ar' %}مرفوض{% else %}Rejected{% endif %}</span>
+                                    {% else %}
+                                      <span class="booking-status-pill">{% if LANGUAGE_CODE == 'ar' %}بانتظار الموافقة{% else %}Pending{% endif %}</span>
+                                    {% endif %}
+                                  </p>
+                                   <p class="booking-time"><i class="fa fa-clock mx-1"></i>{{ v.schedule_start|time:'h:i A' }} – {{ v.schedule_end|time:'h:i A' }}</p>
                                    {% for service in v.service.all %}
-                                    <p class="mb-0">{{ service}}</p>
-                                    {% endfor %}
-                                    <div class="mt-2">
-                                      <a class="text-center p-1 mt-2" style="background:red;color:#fff" onclick="confirm('{% url 'delete_booking' id=v.id return_url='booking_index' %}')" href="javascript:void(0);">{% trans "cancel" %}</a>
-                                      <a class="text-center p-1 mt-2" style="background:green;color:#fff"  href="{% url 'create_order' v.id %}">{% trans "to invoice" %}</a>
+                                    <div class="booking-service-line">
+                                      <span>{{ service }}</span>
+                                      <strong>{{ service.price|floatformat:2 }} {% if LANGUAGE_CODE == 'ar' %}ريال{% else %}SAR{% endif %}</strong>
                                     </div>
-                                  </div>                                    
+                                    {% endfor %}
+                                    <div class="booking-total-line">
+                                      <span>{% if LANGUAGE_CODE == 'ar' %}إجمالي الخدمات{% else %}Services total{% endif %}</span>
+                                      <strong>{{ v.booking_total|default:0|floatformat:2 }} {% if LANGUAGE_CODE == 'ar' %}ريال{% else %}SAR{% endif %}</strong>
+                                    </div>
+                                    <div class="booking-card-actions">
+                                      {% if v.approval_status == 'pending' %}
+                                      <form method="post" action="{% url 'update_booking_approval' v.id 'confirm' %}" class="d-inline">
+                                        {% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
+                                        <button type="submit" class="booking-card-action accept">{% if LANGUAGE_CODE == 'ar' %}قبول{% else %}Accept{% endif %}</button>
+                                      </form>
+                                      <form method="post" action="{% url 'update_booking_approval' v.id 'reject' %}" class="d-inline">
+                                        {% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
+                                        <button type="submit" class="booking-card-action reject">{% if LANGUAGE_CODE == 'ar' %}رفض{% else %}Reject{% endif %}</button>
+                                      </form>
+                                      {% endif %}
+                                      <a class="booking-card-action cancel" onclick="confirm('{% url 'delete_booking' id=v.id return_url='booking_index' %}')" href="javascript:void(0);">{% trans "cancel" %}</a>
+                                      {% if v.approval_status == 'confirmed' %}
+                                      <a class="booking-card-action invoice" href="{% url 'create_order' v.id %}">{% trans "to invoice" %}</a>
+                                      {% endif %}
+                                    </div>
+                                  </div>
                                 {% endif %}
                                 {% endfor %}
                             {% endif %}
                             {% endif %}
-                            {% endfor %}                           
+                            {% endfor %}
                           </td>
                           {% endfor %}
                           {% endif %}
                           {% endwith %}
                     </tr>
-                {% endfor %}                 
+                {% endfor %}
                 </tbody>
               </table>
             </div>
@@ -80,8 +161,8 @@
         <h1 class="text-center">{% trans 'No schedule today' %}</h1>
     </div>
 </div>
-                
-{% endif %} 
+
+{% endif %}
 </div>
 {% if messages %}
 {% for message in messages %}

@@ -1,5 +1,6 @@
 from django.urls import path
 from . import views
+from subscriptions import notification_views
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib.sitemaps.views import sitemap
@@ -15,6 +16,8 @@ urlpatterns = [
     path("branch/<slug:slug>", views.branch_details, name="branch_details"),
     path('dashboard', views.index, name="index"),
     path('branches_list/', views.branches_list, name="branches_list"),
+    path('subscription/payment/', views.subscription_payment, name="subscription_payment"),
+    path('subscription/packages/change/', views.renew_subscription_package, name="renew_subscription_package"),
     path('employees/', views.employees, name="employees"),
     path('create_employee/', views.create_employee, name="create_employee"),
     path('update_employee/<str:pk>', views.update_employee, name="update_employee"),
@@ -39,6 +42,7 @@ urlpatterns = [
 
     path('customers/', views.customers, name="customers"),
     path('create_customer/', views.create_customer, name="create_customer"),
+    path('customer_profile/<str:pk>', views.customer_profile, name="customer_profile"),
     path('update_customer/<str:pk>', views.update_customer, name="update_customer"),
     path('delete_customer/<str:pk>', views.delete_customer, name="delete_customer"),
 
@@ -203,7 +207,11 @@ urlpatterns = [
     path('assign_permissions', views.assign_permissions, name="assign_permissions"),
     path("settings/salon/", views.salon_update, name="salon_update_data"),
     path("settings/branch/", views.branch_update, name="branch_update_data"),
-    
+    path("notifications/", notification_views.notifications_page, name="notifications_page"),
+    path("notifications/feed/", notification_views.notifications_feed, name="notifications_feed"),
+    path("notifications/mark-read/", notification_views.notifications_mark_read, name="notifications_mark_read"),
+    path("notifications/open/<int:pk>/", notification_views.notifications_open, name="notifications_open"),
+
 ]
 urlpatterns += static(settings.STATIC_URL,document_root=settings.STATIC_ROOT)
 urlpatterns += static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)

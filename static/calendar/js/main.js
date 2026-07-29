@@ -1,23 +1,22 @@
-(function($) {    
+(function($) {
     "use strict";
-	document.addEventListener('DOMContentLoaded', function(){  
+	document.addEventListener('DOMContentLoaded', function(){
 
     var today = new Date(),
-        // year = today.getFullYear(),
-        // month = today.getMonth(),
-        // monthTag =["January","February","March","April","May","June","July","August","September","October","November","December"],
-        // day = today.getDate(),
-        // days = $('#calendar tbody tr td:not(".disabled")'),
         selectedDay,
         setDate,
-        daysLen = days.length;
-// options should like '2014-01-01'
+        year = today.getFullYear(),
+        month = today.getMonth(),
+        day = today.getDate(),
+        days = document.querySelectorAll('#calendar tbody td'),
+        monthTag = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
     function Calendar(selector, options) {
-        this.options;
+        this.options = options;
         this.draw();
     }
-    
-    Calendar.prototype.draw  = function() {
+
+    Calendar.prototype.draw = function() {
         this.getCookie('selected_day');
         this.getOptions();
         this.drawDays();
@@ -25,120 +24,139 @@
             reset = document.getElementById('reset'),
             pre = document.getElementsByClassName('pre-button'),
             next = document.getElementsByClassName('next-button');
-            
-            pre[0].addEventListener('click', function(){that.preMonth(); });
-            next[0].addEventListener('click', function(){that.nextMonth(); });
-            reset.addEventListener('click', function(){that.reset(); });
-        while(daysLen--) {
-            days[daysLen].addEventListener('click', function(){that.clickDay(this); });
+
+        if(pre.length > 0) pre[0].addEventListener('click', function(){that.preMonth(); });
+        if(next.length > 0) next[0].addEventListener('click', function(){that.nextMonth(); });
+        if(reset) reset.addEventListener('click', function(){that.reset(); });
+
+        for(var i = 0; i < days.length; i++) {
+            days[i].addEventListener('click', function(){that.clickDay(this); });
         }
     };
-    
+
     Calendar.prototype.drawHeader = function(e) {
         var headDay = document.getElementsByClassName('head-day'),
             headMonth = document.getElementsByClassName('head-month');
-            e?headDay[0].innerHTML = e : headDay[0].innerHTML = day;
-            headMonth[0].innerHTML = monthTag[month] +" - " + year;  
-            document.getElementById("date").value = year+'-'+parseInt(month+1)+'-'+e
-            $('.date_tag').html('<center>'+$('.head-info').text()+'</center>')
-     };
-    
+
+        if(headDay.length > 0) {
+            headDay[0].innerHTML = e || day;
+        }
+        if(headMonth.length > 0) {
+            headMonth[0].innerHTML = monthTag[month] +" - " + year;
+        }
+
+        var selectedDate = e || day;
+        var monthStr = String(month + 1).padStart(2, '0');
+        var dayStr = String(selectedDate).padStart(2, '0');
+        document.getElementById("date").value = year + '-' + monthStr + '-' + dayStr;
+        $('.date_tag').html(
+            '<div class="text-center summary-service-muted">' +
+            dayStr + ' ' + monthTag[month] + ' ' + year +
+            '</div>'
+        );
+    };
+
     Calendar.prototype.drawDays = function() {
-        var startDay = new Date(year, month, 1).getDay(),        
-//      下面表示这个月总共有几天
-        nDays = new Date(year, month + 1, 0).getDate(),    
-        n = startDay;
-//      清除原来的样式和日期
-        for(var k = 0; k <42; k++) {
+        var startDay = new Date(year, month, 1).getDay(),
+        nDays = new Date(year, month + 1, 0).getDate(),
+        n = startDay,
+        todayDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        var headMonth = document.getElementsByClassName('head-month');
+        if(headMonth.length > 0) {
+            headMonth[0].innerHTML = monthTag[month] +" - " + year;
+        }
+
+        for(var k = 0; k < 42; k++) {
             days[k].innerHTML = '';
             days[k].id = '';
             days[k].className = '';
         }
 
-        for(var i  = 1; i <= nDays ; i++) {
-            days[n].innerHTML = i; 
+        for(var i = 1; i <= nDays; i++) {
+            days[n].innerHTML = i;
             n++;
         }
-        
+
         for(var j = 0; j < 42; j++) {
             if(days[j].innerHTML === ""){
-                
                 days[j].id = "disabled";
-                
-            }else if(j === day + startDay - 1){
-                if((this.options && (month === setDate.getMonth()) && (year === setDate.getFullYear())) || (!this.options && (month === today.getMonth())&&(year===today.getFullYear()))){
-                    this.drawHeader(day);
+            } else {
+                var cellDate = new Date(year, month, parseInt(days[j].innerHTML));
+
+                if(cellDate.toDateString() === todayDate.toDateString()) {
                     days[j].id = "today";
                 }
-            }         
 
-            if((month === today.getMonth() && year===today.getFullYear() && j < (day + startDay-1)) || (month < today.getMonth() && year <= today.getFullYear()) || (month > today.getMonth() && year < today.getFullYear())){
-                this.drawHeader(day);
-                days[j].className = "gray disabled";
-            }
+                if(cellDate < todayDate) {
+                    days[j].className = "gray disabled";
+                    days[j].id = "disabled";
+                }
 
-            if(selectedDay){
-                if((j === selectedDay.getDate() + startDay - 1)&&(month === selectedDay.getMonth())&&(year === selectedDay.getFullYear())){
-                days[j].className = "selected";
-                this.drawHeader(selectedDay.getDate());
+                if(selectedDay && cellDate.toDateString() === selectedDay.toDateString()) {
+                    days[j].className = "selected";
+                    this.drawHeader(selectedDay.getDate());
                 }
             }
         }
     };
-    
+
     Calendar.prototype.clickDay = function(o) {
-        var selected = document.getElementsByClassName("selected"),
-            len = selected.length;
-        if(len !== 0){
+        if(o.className.includes('disabled') || o.id === 'disabled') {
+            return;
+        }
+
+        var selected = document.getElementsByClassName("selected");
+        if(selected.length > 0){
             selected[0].className = "";
         }
+
         o.className = "selected";
-        selectedDay = new Date(year, month, day);
-        this.drawHeader(o.innerHTML);
+        var dayNum = parseInt(o.innerHTML);
+        selectedDay = new Date(year, month, dayNum);
+        this.drawHeader(dayNum);
         this.setCookie('selected_day', 1);
-        
     };
-    
+
     Calendar.prototype.preMonth = function() {
-        if(month < 1){ 
+        if(month < 1){
             month = 11;
-            year = year - 1; 
+            year = year - 1;
         }else{
             month = month - 1;
         }
-        this.drawHeader(1);
         this.drawDays();
     };
-    
+
     Calendar.prototype.nextMonth = function() {
         if(month >= 11){
             month = 0;
-            year =  year + 1; 
+            year = year + 1;
         }else{
             month = month + 1;
         }
-        this.drawHeader(1);
         this.drawDays();
     };
-    
+
     Calendar.prototype.getOptions = function() {
         if(this.options){
             var sets = this.options.split('-');
-                setDate = new Date(sets[0], sets[1]-1, sets[2]);
-                day = setDate.getDate();
-                year = setDate.getFullYear();
-                month = setDate.getMonth();
+            setDate = new Date(parseInt(sets[0]), parseInt(sets[1])-1, parseInt(sets[2]));
+            day = setDate.getDate();
+            year = setDate.getFullYear();
+            month = setDate.getMonth();
+            selectedDay = setDate;
         }
     };
-    
-     Calendar.prototype.reset = function() {
-         month = today.getMonth();
-         year = today.getFullYear();
-         day = today.getDate();
-         this.options = undefined;
-         this.drawDays();
-     };
-    
+
+    Calendar.prototype.reset = function() {
+        month = today.getMonth();
+        year = today.getFullYear();
+        day = today.getDate();
+        selectedDay = new Date(year, month, day);
+        this.options = undefined;
+        this.drawDays();
+    };
+
     Calendar.prototype.setCookie = function(name, expiredays){
         if(expiredays) {
             var date = new Date();
@@ -149,7 +167,7 @@
         }
         document.cookie = name + "=" + selectedDay + expires + "; path=/";
     };
-    
+
     Calendar.prototype.getCookie = function(name) {
         if(document.cookie.length){
             var arrCookie  = document.cookie.split(';'),
@@ -166,8 +184,8 @@
         }
     };
     var calendar = new Calendar();
-    
-        
+
+
 }, false);
 
 })(jQuery);

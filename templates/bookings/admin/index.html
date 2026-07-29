@@ -1,6 +1,19 @@
 {% extends 'base.html' %}
 {% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
 {% block content %}
+<style>
+  .booking-list-status{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;font-size:11px;font-weight:900}
+  .booking-list-status.pending{background:#eee7fb;color:#5a30a4}
+  .booking-list-status.confirmed{background:#dfd2f6;color:#43218f}
+  .booking-list-status.rejected{background:#f2eef8;color:#746687}
+  .booking-list-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:7px 13px;border:0;border-radius:999px;font-size:11px;font-weight:900;box-shadow:none!important;transition:.2s ease}
+  .booking-list-action:hover{transform:translateY(-1px)}
+  .booking-list-action.accept{background:linear-gradient(90deg,#43218f,#7045bd);color:#fff}
+  .booking-list-action.reject{background:#eee7fb;color:#4c2695;box-shadow:inset 0 0 0 1px #d9caf1!important}
+  .booking-list-action.delete{background:#3b2866;color:#fff}
+  .booking-list-action.invoice{background:#dfd2f6;color:#43218f}
+</style>
 <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
 <div class="row">
   <div class="col-12 mt-3 mb-5 text-center">
@@ -35,6 +48,8 @@
                 <th class=" text-uppercase text-xs">{% trans "time" %}</th>
                 <th class=" text-uppercase text-xs">{% trans "employee" %}</th>
                 <th class=" text-uppercase text-xs">{% trans "services" %}</th>
+                <th class=" text-uppercase text-xs">{% if LANGUAGE_CODE == 'ar' %}إجمالي الخدمات{% else %}Services total{% endif %}</th>
+                <th class=" text-uppercase text-xs">{% if LANGUAGE_CODE == 'ar' %}حالة الطلب{% else %}Request status{% endif %}</th>
                 <th class=" text-uppercase text-xs"></th>
               </tr>
             </thead>
@@ -63,15 +78,42 @@
 <td>
   <p class="text-xs mb-0">
       {% for service in booking.service.all %}
-        {{ service|linebreaks}}
+        <div class="d-flex justify-content-between gap-3 mb-1">
+          <span>{{ service }}</span>
+          <strong>{{ service.price|floatformat:2 }} {% if LANGUAGE_CODE == 'ar' %}ريال{% else %}SAR{% endif %}</strong>
+        </div>
       {% endfor %}
   </p>
 </td>
 <td>
-  {% if not booking.status %}
-    <a href="{% url 'create_order' booking.id %}" class="btn bg-gradient-info btn-sm" ><i class="fa fa-file-pdf"></i> {% trans "create invoice" %}</a>
+  <span class="badge" style="background:#efe8fb;color:#4b2695;font-size:12px;padding:8px 12px;">
+    {{ booking.booking_total|default:0|floatformat:2 }} {% if LANGUAGE_CODE == 'ar' %}ريال{% else %}SAR{% endif %}
+  </span>
+</td>
+<td>
+  {% if booking.approval_status == 'confirmed' %}
+    <span class="booking-list-status confirmed"><i class="fa fa-check-circle"></i>{% if LANGUAGE_CODE == 'ar' %}مؤكد{% else %}Confirmed{% endif %}</span>
+  {% elif booking.approval_status == 'rejected' %}
+    <span class="booking-list-status rejected"><i class="fa fa-times-circle"></i>{% if LANGUAGE_CODE == 'ar' %}مرفوض{% else %}Rejected{% endif %}</span>
+  {% else %}
+    <span class="booking-list-status pending"><i class="fa fa-clock"></i>{% if LANGUAGE_CODE == 'ar' %}بانتظار الموافقة{% else %}Pending approval{% endif %}</span>
+  {% endif %}
+</td>
+<td>
+  {% if booking.approval_status == 'pending' %}
+    <form method="post" action="{% url 'update_booking_approval' booking.id 'confirm' %}" class="d-inline">
+      {% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
+      <button class="booking-list-action accept" type="submit"><i class="fa fa-check"></i> {% if LANGUAGE_CODE == 'ar' %}قبول{% else %}Accept{% endif %}</button>
+    </form>
+    <form method="post" action="{% url 'update_booking_approval' booking.id 'reject' %}" class="d-inline" onsubmit="return window.confirm('{% if LANGUAGE_CODE == 'ar' %}هل تريد رفض الحجز وإتاحة الموعد مرة أخرى؟{% else %}Reject this booking and release the time?{% endif %}')">
+      {% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
+      <button class="booking-list-action reject" type="submit"><i class="fa fa-times"></i> {% if LANGUAGE_CODE == 'ar' %}رفض{% else %}Reject{% endif %}</button>
+    </form>
+  {% endif %}
+  {% if not booking.status and booking.approval_status == 'confirmed' %}
+    <a href="{% url 'create_order' booking.id %}" class="booking-list-action invoice"><i class="fa fa-file-pdf"></i> {% trans "create invoice" %}</a>
   {% endif %}  
-    <a onclick="confirm('{% url 'delete_booking' id=booking.id return_url='booking_index' %}')" href="javascript:void(0);" class="btn bg-gradient-danger btn-sm"><i class="fa fa-trash"></i> {% trans "Delete" %}</a>
+    <a onclick="confirm('{% url 'delete_booking' id=booking.id return_url='booking_index' %}')" href="javascript:void(0);" class="booking-list-action delete"><i class="fa fa-trash"></i> {% trans "Delete" %}</a>
 </td>
 
 </tr>
@@ -98,7 +140,7 @@
 <script>
   $(document).ready(function() {
     $('#purchases').DataTable( {
-      "order": [[8, 'desc']],
+      "order": [[0, 'desc']],
       responsive: true,
       "lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "All"]],
       

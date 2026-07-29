@@ -1,42 +1,48 @@
 {% load i18n %}
 <div class="card wave pb-3">
-<div class="card-body p-1 py-3">
-    <center>
-    <img src="{{ MEDIA_URL }}{{ branch_data.salon.logo }}" alt="" class="w-30">
-    <h5 class="text-primary"><b>{{ branch_data.name }}</b></h5>
-    </center>
-    <hr>
-    <div class="row date_tag" id="date_tag">        
-            {% if booking_date %}
-            <center>{{ booking_date }}</center>
-            {% endif %}
+  <div class="card-body p-1 py-3">
+    <div class="booking-summary-head">
+      {% if branch_data.salon.logo %}
+        <img src="{{ MEDIA_URL }}{{ branch_data.salon.logo }}" alt="{{ branch_data.salon.name }}">
+      {% endif %}
+      <h5>{{ branch_data.name }}</h5>
     </div>
-    <div class="row time_tag"></div>
-    <div class="row emp_tag">
-        {% if booking_emp %}
-        <div class="col-12"><center>
-          <h5 class="font-weight-bolder">{{ booking_emp.name }}</h5>
-        </div><hr>
-        {% endif %}
+
+    <div class="booking-summary-section date_tag" id="date_tag">
+      {% if booking_date %}
+        <div class="text-center summary-service-muted">{{ booking_date }}</div>
+      {% endif %}
     </div>
-    <div class="row services_tag py-3 pt-0">
-    <table class="details-table" style="table-layout: fixed;">
+
+    <div class="booking-summary-section time_tag"></div>
+
+    <div class="booking-summary-section emp_tag">
+      {% if booking_emp %}
+        <div class="text-center">
+          <h5 class="font-weight-bolder mb-0">{{ booking_emp.name }}</h5>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="booking-summary-section services_tag py-3 pt-0">
+      <table class="details-table">
         {% if booking_services %}
-        {% for b_service in booking_services %}
-        <tr class="col-12"><center>
-        <td class="font-weight-bolder text-center">{{ b_service.name }}</td>
-        <td class="text-sm m-0 text-center">{{ b_service.duration }} {% trans 'mnts' %}</td>
-        <td class="font-weight-bolder text-center">{{ b_service.price }}</td></center>
-    </tr>
-    {% endfor %}
+          {% for b_service in booking_services %}
+          <tr>
+            <td class="summary-service-name">{{ b_service.name }}</td>
+            <td class="summary-service-muted text-center">{{ b_service.duration }} {% trans 'mnts' %}</td>
+            <td class="summary-service-price text-end">{{ b_service.price }}</td>
+          </tr>
+          {% endfor %}
         {% endif %}
-    </table>
-    </div>   
-    
-    <div class="row sum_tag">
-    {% if total_service_price %}
-    <hr><div class="col-12"><center><h3 class="font-weight-bolder">{{ total_service_price }}{% trans 'SR' %}</h3></center></div>
-    {% endif %}
+      </table>
     </div>
-</div>
+
+    <div class="sum_tag">
+      {% if total_service_price %}
+        <span class="summary-total-label">{% trans 'total' %}</span>
+        <h3>{{ total_service_price }} {% trans 'SR' %}</h3>
+      {% endif %}
+    </div>
+  </div>
 </div>
