@@ -1,154 +1,154 @@
 {% load i18n %}
 {% load static %}
-
-<!DOCTYPE html>
-<html lang="ar">
-
+<!doctype html>
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="apple-touch-icon" sizes="76x76" href="{% static 'img/apple-icon.png' %}">
-    <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
-    <title>
-      Select Branch - اختيار الفرع
-    </title>
-    <!--     Fonts and icons     -->
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet" />
-    <!-- Nucleo Icons -->
-    <link href="{% static 'css/nucleo-icons.css' %}" rel="stylesheet" />
-    <link href="{% static 'css/nucleo-svg.css' %}" rel="stylesheet" />
-    <!-- Font Awesome Icons -->
-    <script src="https://kit.fontawesome.com/42d5adcbca.js" crossorigin="anonymous"></script>
-    <link href="{% static 'css/nucleo-svg.css' %}" rel="stylesheet" />
-    <!-- CSS Files -->
-    <link id="pagestyle" href="{% static 'css/soft-ui-dashboard.css' %}" rel="stylesheet" />
-</head>
-
-<body class="" style="background:
-  radial-gradient(at 14% 32%, rgba(98, 63, 181, 0.62) 0%, transparent 58%),
-  radial-gradient(at 87% 21%, rgba(122, 84, 205, 0.54) 0%, transparent 63%),
-  radial-gradient(at 61% 81%, rgba(86, 58, 154, 0.60) 0%, transparent 67%),
-  radial-gradient(at 29% 74%, rgba(72, 49, 132, 0.56) 0%, transparent 62%),
-  radial-gradient(at 92% 68%, rgba(60, 40, 115, 0.48) 0%, transparent 72%),
-url(../../static/img/login-bg1.jpg) no-repeat;min-height: 100vh;background-size:cover;background-position:center center">
-  <div class="container position-sticky z-index-sticky top-0">
-    <div class="row">
-    </div>
-  </div>
-  <main class="main-content  mt-0">
-    <section>
-      <div class="page-header min-vh-75">
-        <div class="container">
-          <div class="row">
-            <div class="col-xl-4 col-lg-5 col-md-6 d-flex flex-column mx-auto">
-            </div>
-            <div class="col-xl-4 col-lg-5 col-md-6 d-flex flex-column mx-auto">
-              <div class="card login-card card-plain mt-8 pt-4 px-4 pb-3" style="background: rgb(255 255 255 / 80%);">
-                <div class="card-header text-center login pb-0 text-left bg-transparent">
-                    {% if user.user_salon.logo %}
-                        <img src="{{ user.user_salon.logo.url }}" style="width:120px">
-                    {% endif %}
-                  <h4 class="font-weight-bolder text-info fst mt-3" style="color:#000 !important;">{% trans "please select a branch to login" %}</h4>
-                </div>
-                <div class="card-body">
-                    <div class="row gx-5" style="justify-content:center;">
-                        {% if user_branches %}
-                        {% for branch in user_branches %}
-                        <div class="col-md-12 col-sm-12 p-3" style="text-align: center;">
-                            <div>
-                            <a class="btn bg-gradient-info w-100 mb-0" href="{% url 'select_branch' branch.id %}">{{branch.name}}</a>
-                            </div>
-                          
-                        </div>
-                        {% endfor %}
-                        {% else %}
-                        <p class="p-5">{% trans "you have no active subscriptions" %}</p>
-                        {% endif %}
-                    </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-xl-4 col-lg-5 col-md-6 d-flex flex-column mx-auto">
-              
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-  <!-- -------- START FOOTER 3 w/ COMPANY DESCRIPTION WITH LINKS & SOCIAL ICONS & COPYRIGHT ------- -->
-  <!-- <footer class="footer py-5">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-8 mb-4 mx-auto text-center">
-          <a href="javascript:;" target="_blank" class="text-secondary me-xl-5 me-3 mb-sm-0 mb-2">
-            Company
-          </a>
-          <a href="javascript:;" target="_blank" class="text-secondary me-xl-5 me-3 mb-sm-0 mb-2">
-            About Us
-          </a>
-          <a href="javascript:;" target="_blank" class="text-secondary me-xl-5 me-3 mb-sm-0 mb-2">
-            Team
-          </a>
-          <a href="javascript:;" target="_blank" class="text-secondary me-xl-5 me-3 mb-sm-0 mb-2">
-            Products
-          </a>
-          <a href="javascript:;" target="_blank" class="text-secondary me-xl-5 me-3 mb-sm-0 mb-2">
-            Blog
-          </a>
-          <a href="javascript:;" target="_blank" class="text-secondary me-xl-5 me-3 mb-sm-0 mb-2">
-            Pricing
-          </a>
-        </div>
-        <div class="col-lg-8 mx-auto text-center mb-4 mt-2">
-          <a href="javascript:;" target="_blank" class="text-secondary me-xl-4 me-4">
-            <span class="text-lg fab fa-dribbble"></span>
-          </a>
-          <a href="javascript:;" target="_blank" class="text-secondary me-xl-4 me-4">
-            <span class="text-lg fab fa-twitter"></span>
-          </a>
-          <a href="javascript:;" target="_blank" class="text-secondary me-xl-4 me-4">
-            <span class="text-lg fab fa-instagram"></span>
-          </a>
-          <a href="javascript:;" target="_blank" class="text-secondary me-xl-4 me-4">
-            <span class="text-lg fab fa-pinterest"></span>
-          </a>
-          <a href="javascript:;" target="_blank" class="text-secondary me-xl-4 me-4">
-            <span class="text-lg fab fa-github"></span>
-          </a>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-8 mx-auto text-center mt-1">
-          <p class="mb-0 text-secondary">
-            Copyright © <script>
-              document.write(new Date().getFullYear())
-            </script> Soft by Creative Tim.
-          </p>
-        </div>
-      </div>
-    </div>
-  </footer> -->
-  <!-- -------- END FOOTER 3 w/ COMPANY DESCRIPTION WITH LINKS & SOCIAL ICONS & COPYRIGHT ------- -->
-  <!--   Core JS Files   -->
-  <script src="{% static 'js/core/popper.min.js' %}"></script>
-  <script src="{% static 'js/core/bootstrap.min.js' %}"></script>
-  <script src="{% static 'js/plugins/perfect-scrollbar.min.js' %}"></script>
-  <script src="{% static 'js/plugins/smooth-scrollbar.min.js' %}"></script>
-  <script src="{% static 'js/plugins/chartjs.min.js' %}"></script>
-  <script>
-    var win = navigator.platform.indexOf('Win') > -1;
-    if (win && document.querySelector('#sidenav-scrollbar')) {
-      var options = {
-        damping: '0.5'
-      }
-      Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>اختيار الفرع</title>
+  <link rel="apple-touch-icon" sizes="76x76" href="{% static 'img/apple-icon.png' %}">
+  <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
+  <link id="pagestyle" href="{% static 'css/soft-ui-dashboard.css' %}" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  {% include "authenticate/_auth_styles.html" %}
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      font-family: Cairo, Arial, Tahoma, sans-serif;
+      background:
+        linear-gradient(rgba(104, 70, 171, .56), rgba(104, 70, 171, .56)),
+        url("{% static 'img/login-bg1.jpg' %}") no-repeat center center / cover;
     }
-  </script>
-  <!-- Github buttons -->
-  <script async defer src="https://buttons.github.io/buttons.js"></script>
-  <!-- Control Center for Soft Dashboard: parallax effects, scripts for the example pages etc -->
-  <script src="{% static 'js/soft-ui-dashboard.min.js' %}"></script>
-</body>
+    .branch-card {
+      width: min(414px, calc(100vw - 32px));
+      min-height: 270px;
+      padding: 26px 54px 34px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 18px;
+      background: rgba(176, 160, 213, .78);
+      box-shadow: 0 18px 44px rgba(60, 35, 126, .20);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-logo {
+      width: 102px;
+      height: 70px;
+      object-fit: contain;
+      margin-bottom: 16px;
+      background: rgba(255, 255, 255, .72);
+    }
+    h1 {
+      margin: 0 0 36px;
+      color: #05020a;
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.4;
+      text-shadow: none;
+    }
+    p {
+      margin: 0 0 14px;
+      color: #514865;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.9;
+    }
+    .actions {
+      display: grid;
+      width: 100%;
+      gap: 10px;
+      margin-top: 0;
+    }
+    .btn-action {
+      min-height: 41px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 999px;
+      color: #fff !important;
+      text-decoration: none;
+      background: linear-gradient(310deg, #4f2ca0 0%, #7d55d8 100%);
+      font-weight: 900;
+      padding: 9px 18px;
+      box-shadow: none;
+    }
+    .btn-outline {
+      color: #4f2ca0 !important;
+      background: #fff;
+      border: 1px solid rgba(79, 44, 160, .28);
+      box-shadow: none;
+    }
+    .state-icon {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #4f2ca0;
+      background: rgba(125, 85, 216, .14);
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+  <main class="branch-card">
+    {% if salon_logo_url %}
+      <img class="brand-logo" src="{{ salon_logo_url }}" alt="salon logo" onerror="this.onerror=null;this.src='{% static 'img/logo.svg' %}'">
+    {% else %}
+      <img class="brand-logo" src="{% static 'img/logo.svg' %}" alt="SRB logo">
+    {% endif %}
 
+    {% if user_branches %}
+      <h1>يرجى اختيار الفرع لتسجيل الدخول</h1>
+      <div class="actions">
+        {% for branch in user_branches %}
+          <a class="btn-action" href="{% url 'select_branch' branch.id %}">{{ branch.name }}</a>
+        {% endfor %}
+      </div>
+    {% elif subscription_expired %}
+      <div class="state-icon"><i class="fa-solid fa-lock"></i></div>
+      <h1>انتهت فترة التجربة المجانية</h1>
+      <p>
+        انتهت فترة التجربة المجانية لمدة 7 أيام{% if expired_until %} بتاريخ {{ expired_until|date:"Y-m-d" }}{% endif %}. تم إيقاف النظام مؤقتاً ويجب دفع قيمة الاشتراك لاستعادة الوصول.
+      </p>
+      <p>
+        اضغط على زر الدفع لإكمال الاشتراك وفتح الصالون مرة أخرى.
+      </p>
+      <div class="actions">
+        <a class="btn-action" href="{% url 'subscription_payment' %}{% if expired_branch %}?branch_id={{ expired_branch.id }}{% endif %}">
+          <i class="fa-solid fa-credit-card"></i>
+          اضغط لدفع الاشتراك
+        </a>
+        <a class="btn-action" href="{{ support_whatsapp_url }}" target="_blank" rel="noopener">
+          <i class="fa-brands fa-whatsapp"></i>
+          اتصل بالدعم
+        </a>
+        <a class="btn-action btn-outline" href="{{ public_login_url }}">
+          الرجوع إلى صفحة الدخول
+        </a>
+      </div>
+    {% else %}
+      <div class="state-icon"><i class="fa-solid fa-info"></i></div>
+      <h1>لا توجد فروع متاحة</h1>
+      <p>لا توجد اشتراكات نشطة مرتبطة بهذا الحساب حالياً.</p>
+      <div class="actions">
+        <a class="btn-action btn-outline" href="{{ public_login_url }}">
+          الرجوع إلى صفحة الدخول
+        </a>
+      </div>
+    {% endif %}
+  </main>
+</body>
 </html>

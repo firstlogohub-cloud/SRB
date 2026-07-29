@@ -1,0 +1,59 @@
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% get_current_language as LANGUAGE_CODE %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE|default:'ar' }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if role == "manager" %}{% if LANGUAGE_CODE == "ar" %}حساب المدير{% else %}Manager Account{% endif %}{% else %}{% if LANGUAGE_CODE == "ar" %}حساب الكاشير{% else %}Cashier Account{% endif %}{% endif %}</title>
+  {% include "subscriptions/public/_base_styles.html" %}
+</head>
+<body>
+  <main class="public-flow">
+    {% include "subscriptions/public/_language_switcher.html" %}
+    <section class="flow-hero">
+      <h1>{% if role == "manager" %}{% if LANGUAGE_CODE == "ar" %}إنشاء حساب المدير{% else %}Create Manager Account{% endif %}{% else %}{% if LANGUAGE_CODE == "ar" %}إنشاء حساب الكاشير{% else %}Create Cashier Account{% endif %}{% endif %}</h1>
+      <p>{% if LANGUAGE_CODE == "ar" %}سيستخدم العميل هذه البيانات للدخول إلى النظام بعد اكتمال الاشتراك.{% else %}The customer will use these credentials to login after the subscription is completed.{% endif %}</p>
+    </section>
+    {% if messages %}
+      <div class="messages">{% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}</div>
+    {% endif %}
+    <section class="flow-card">
+      <div class="section-title">
+        <h2>{% if role == "manager" %}{% if LANGUAGE_CODE == "ar" %}بيانات المدير{% else %}Manager Details{% endif %}{% else %}{% if LANGUAGE_CODE == "ar" %}بيانات الكاشير{% else %}Cashier Details{% endif %}{% endif %}</h2>
+        <span class="step-badge">{% if role == "manager" %}{% if LANGUAGE_CODE == "ar" %}الخطوة 3 من 5{% else %}Step 3 of 5{% endif %}{% else %}{% if LANGUAGE_CODE == "ar" %}الخطوة 4 من 5{% else %}Step 4 of 5{% endif %}{% endif %}</span>
+      </div>
+      <form action="{% if role == 'manager' %}{% url 'public_add_manager' %}{% else %}{% url 'public_add_cashier' %}{% endif %}" method="POST">
+        {% csrf_token %}
+        <div class="form-grid">
+          <div>
+            <label for="first_name">{% trans 'first name' %}</label>
+            <input required type="text" name="first_name" id="first_name">
+          </div>
+          <div>
+            <label for="last_name">{% trans 'last name' %}</label>
+            <input required type="text" name="last_name" id="last_name">
+          </div>
+          <div>
+            <label for="phone">{% trans 'phone number' %}</label>
+            <input required type="tel" inputmode="numeric" name="phone" id="phone" placeholder="05xxxxxxxx">
+          </div>
+          <div>
+            <label for="email">{% trans 'email' %}</label>
+            <input required type="email" name="email" id="email">
+          </div>
+          <div class="field-full">
+            <label for="password">{% trans 'password' %}</label>
+            <input required type="password" name="password" id="password">
+          </div>
+        </div>
+        <div class="submit-row">
+          <a class="light-btn" href="{% if role == 'manager' %}{% url 'public_subscription_branch' %}{% else %}{% url 'public_add_manager' %}{% endif %}">{% trans "back" %}</a>
+          <button type="submit" class="primary-btn">{% trans "next" %}</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

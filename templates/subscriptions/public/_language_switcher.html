@@ -1,0 +1,18 @@
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_available_languages as LANGUAGES %}
+{% get_language_info_list for LANGUAGES as languages %}
+<div class="public-language">
+  {% for lang in languages %}
+    {% if lang.code != LANGUAGE_CODE %}
+      <form action="{% url 'set_language' %}" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="language" value="{{ lang.code }}">
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button type="submit">
+          {% if lang.code == "ar" %}العربية{% elif lang.code == "en" %}English{% elif lang.code == "tr" %}Türkçe{% else %}{{ lang.name_local }}{% endif %}
+        </button>
+      </form>
+    {% endif %}
+  {% endfor %}
+</div>

@@ -1,0 +1,511 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% get_current_language as LANGUAGE_CODE %}
+{% block content %}
+<style>
+  .plan-picker {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 10px 18px 36px;
+  }
+  .plan-picker-hero {
+    min-height: 176px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px 32px;
+    border-radius: 8px;
+    color: #fff;
+    background: linear-gradient(90deg, #442686 0%, #7958c0 100%);
+    box-shadow: 0 22px 55px rgba(68, 38, 134, 0.18);
+  }
+  .plan-picker-hero h1 {
+    margin: 0;
+    color: #fff;
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.35;
+  }
+  .plan-picker-hero p {
+    max-width: 720px;
+    margin: 8px 0 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.8;
+  }
+  .plan-picker-mark {
+    min-width: 130px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    text-align: center;
+    font-weight: 900;
+  }
+  .plan-admin-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    margin-top: 14px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    font-weight: 900;
+  }
+  .plan-admin-link:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.22);
+  }
+  .plan-switch-panel {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid rgba(68, 38, 134, 0.13);
+    box-shadow: 0 16px 42px rgba(24, 16, 52, 0.07);
+  }
+  .plan-toggle {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 6px;
+    border-radius: 8px;
+    background: #f8f5fb;
+    border: 1px solid rgba(121, 40, 202, 0.12);
+  }
+  .plan-toggle-btn {
+    min-height: 44px;
+    border: 0;
+    border-radius: 7px;
+    color: #6b6478;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 900;
+    transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+  }
+  .plan-toggle-btn.is-active {
+    color: #fff;
+    background: linear-gradient(90deg, #442686 0%, #7958c0 100%);
+    box-shadow: 0 10px 22px rgba(68, 38, 134, 0.2);
+  }
+  .plan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+    margin-top: 24px;
+  }
+  .plan-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: 30px 28px 24px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid rgba(68, 38, 134, 0.16);
+    box-shadow: 0 18px 45px rgba(24, 16, 52, 0.08);
+    overflow: hidden;
+  }
+  .plan-card.featured {
+    color: #fff;
+    background: linear-gradient(90deg, #442686 0%, #7958c0 100%);
+    border-color: transparent;
+    box-shadow: 0 24px 55px rgba(68, 38, 134, 0.26);
+  }
+  .plan-card.featured h2,
+  .plan-card.featured h3,
+  .plan-card.featured p,
+  .plan-card.featured li,
+  .plan-card.featured .price,
+  .plan-card.featured .currency,
+  .plan-card.featured .period,
+  .plan-card.featured .billing-note {
+    color: #fff;
+  }
+  .plan-badge {
+    width: fit-content;
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 18px;
+    border-radius: 8px;
+    border: 1px solid rgba(68, 38, 134, 0.36);
+    color: #442686;
+    background: #fff;
+    font-size: 16px;
+    font-weight: 900;
+  }
+  .featured .plan-badge {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.72);
+  }
+  .trial-pill {
+    position: absolute;
+    top: 24px;
+    inset-inline-end: 24px;
+    min-height: 28px;
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: #fff5fc;
+    color: #442686;
+    font-size: 11px;
+    font-weight: 900;
+  }
+  .featured .trial-pill {
+    color: #442686;
+    background: #fff;
+  }
+  .plan-card h3 {
+    margin: 28px 0 10px;
+    color: #17101f;
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.5;
+  }
+  .plan-description {
+    min-height: 44px;
+    margin: 0 0 18px;
+    color: #6b6478;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.7;
+  }
+  .plan-features {
+    display: grid;
+    gap: 12px;
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+  }
+  .plan-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: #6b6478;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.55;
+  }
+  .plan-features i {
+    margin-top: 3px;
+    color: #442686;
+  }
+  .featured .plan-features i {
+    color: #fff;
+  }
+  .plan-price {
+    margin-top: auto;
+    padding-top: 10px;
+  }
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin-bottom: 4px;
+  }
+  .currency {
+    color: #2a2433;
+    font-size: 25px;
+    font-weight: 900;
+  }
+  .price {
+    color: #17101f;
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .period {
+    color: #6b6478;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .billing-note {
+    margin: 6px 0 18px;
+    color: #8a8398;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .price-saving {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    margin-bottom: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    color: #442686;
+    background: #fff5fc;
+    font-size: 11px;
+    font-weight: 900;
+  }
+  .featured .price-saving {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .plan-action {
+    min-height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    border: 0;
+    border-radius: 8px;
+    color: #fff;
+    background: linear-gradient(90deg, #442686 0%, #7958c0 100%);
+    font-size: 15px;
+    font-weight: 900;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+  .plan-action:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(68, 38, 134, 0.28);
+  }
+  .featured .plan-action {
+    color: #442686;
+    background: #fff;
+  }
+  .plan-footnote {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 8px;
+    background: #fff5fc;
+    border: 1px solid rgba(68, 38, 134, 0.13);
+    color: #6b6478;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.7;
+  }
+  .renewal-context {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid rgba(68, 38, 134, 0.13);
+    box-shadow: 0 12px 34px rgba(24, 16, 52, 0.06);
+    color: #6b6478;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.7;
+  }
+  .renewal-context strong {
+    color: #17101f;
+    font-weight: 900;
+  }
+  .plan-empty {
+    margin-top: 24px;
+    padding: 28px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px dashed rgba(121, 40, 202, .3);
+    color: #6b6478;
+    font-weight: 800;
+    text-align: center;
+  }
+  @media (max-width: 980px) {
+    .plan-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .plan-picker {
+      padding-inline: 10px;
+    }
+    .plan-picker-hero {
+      display: block;
+      padding: 24px 20px;
+    }
+    .plan-picker-hero h1 {
+      font-size: 26px;
+    }
+    .plan-picker-mark {
+      display: inline-flex;
+      margin-top: 16px;
+    }
+    .plan-card {
+      padding: 24px 20px;
+    }
+    .trial-pill {
+      position: static;
+      margin-top: 14px;
+    }
+  }
+</style>
+
+<section class="plan-picker {% if LANGUAGE_BIDI %}dir-rtl{% endif %}">
+  <div class="plan-picker-hero">
+    <div>
+      <h1>{% if renewal_mode %}{% if LANGUAGE_CODE == "ar" %}تغيير باقة التجديد{% else %}Change Renewal Package{% endif %}{% else %}{% if LANGUAGE_CODE == "ar" %}اختيار باقة الصالون{% else %}Choose a Salon Package{% endif %}{% endif %}</h1>
+      <p>{% if renewal_mode %}{% if LANGUAGE_CODE == "ar" %}اختر الباقة المناسبة للفرع، ويمكنك التحويل من الاشتراك الشهري إلى السنوي قبل إتمام الدفع.{% else %}Choose the right package for this branch, including switching from monthly to yearly before payment.{% endif %}{% else %}{% if LANGUAGE_CODE == "ar" %}قارن الباقات، راجع المميزات والسعر، ثم ابدأ الاشتراك. يستطيع فريق المبيعات تعديل الأسعار والمميزات من شاشة إدارة الباقات.{% else %}Compare packages, review features and pricing, then start the subscription. Sales can edit prices and features from package management.{% endif %}{% endif %}</p>
+      {% if not renewal_mode %}
+        <a class="plan-admin-link" href="{% url 'subscription_packages' %}">
+          <i class="fa fa-pen"></i>
+          {% if LANGUAGE_CODE == "ar" %}إدارة قوالب الباقات{% else %}Manage package templates{% endif %}
+        </a>
+      {% endif %}
+    </div>
+    <div class="plan-picker-mark">SRB</div>
+  </div>
+
+  {% if renewal_mode %}
+    <div class="renewal-context">
+      {% if LANGUAGE_CODE == "ar" %}
+        يتم تغيير الباقة للفرع: <strong>{{ renewal_branch.name }}</strong>. بعد اختيار الباقة سيتم الرجوع إلى صفحة الدفع بالمبلغ الجديد.
+      {% else %}
+        Changing package for branch: <strong>{{ renewal_branch.name }}</strong>. After choosing, you will return to payment with the updated amount.
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <div class="plan-switch-panel" data-plan-switch>
+    <div class="plan-toggle" role="group" aria-label="{% if LANGUAGE_CODE == "ar" %}نوع الاشتراك{% else %}Subscription type{% endif %}">
+      <button class="plan-toggle-btn is-active" type="button" data-toggle-group="subscriptionType" data-toggle-value="monthly">
+        {% if LANGUAGE_CODE == "ar" %}اشتراك شهري{% else %}Monthly subscription{% endif %}
+      </button>
+      <button class="plan-toggle-btn" type="button" data-toggle-group="subscriptionType" data-toggle-value="secondary">
+        {% if LANGUAGE_CODE == "ar" %}اشتراك ثانوي{% else %}Secondary subscription{% endif %}
+      </button>
+    </div>
+  </div>
+
+  {% if plan_items %}
+    <div class="plan-grid">
+      {% for item in plan_items %}
+        {% with package=item.package %}
+        <article
+          class="plan-card {% if package.is_featured %}featured{% endif %}"
+          data-plan-card
+          data-package-id="{{ package.id }}"
+          data-plan="{{ item.plan_code }}"
+          data-access-level="{{ item.access_level }}"
+          data-monthly-price="{{ item.monthly_price }}"
+          data-secondary-price="{{ item.secondary_price }}"
+        >
+          <span class="plan-badge">{{ item.display.badge }}</span>
+          <span class="trial-pill">{% if LANGUAGE_CODE == "ar" %}تجربة مجانية{% else %}Free trial{% endif %}</span>
+          <h3>{{ item.display.name }}</h3>
+          {% if item.display.description %}
+            <p class="plan-description">{{ item.display.description }}</p>
+          {% else %}
+            <p class="plan-description">{% if LANGUAGE_CODE == "ar" %}يمكن تعديل وصف هذه الباقة من شاشة إدارة الباقات.{% else %}Edit this package description from package management.{% endif %}</p>
+          {% endif %}
+          <ul class="plan-features">
+            {% for feature in item.features %}
+              <li><i class="fa fa-check-circle"></i><span>{{ feature }}</span></li>
+            {% empty %}
+              <li><i class="fa fa-check-circle"></i><span>{% if LANGUAGE_CODE == "ar" %}أضف مميزات الباقة من شاشة إدارة الباقات، كل ميزة في سطر مستقل.{% else %}Add package features from package management, one feature per line.{% endif %}</span></li>
+            {% endfor %}
+          </ul>
+          <div class="plan-price">
+            <div class="price-row">
+              <span class="currency">{% trans "sr" %}</span>
+              <span class="price" data-plan-price>{{ item.monthly_price|floatformat:"0" }}</span>
+              <span class="period">/ {% if LANGUAGE_CODE == "ar" %}بالشهر{% else %}month{% endif %}</span>
+            </div>
+            <p class="billing-note" data-plan-note>{% if LANGUAGE_CODE == "ar" %}فاتورة شهرية{% else %}Monthly billing{% endif %}</p>
+            <span class="price-saving" data-plan-saving>{% if item.access_level == "premium" %}{% if LANGUAGE_CODE == "ar" %}وصول متكامل{% else %}Premium access{% endif %}{% else %}{% if LANGUAGE_CODE == "ar" %}وصول أساسي{% else %}Basic access{% endif %}{% endif %}</span>
+            <a class="plan-action" data-plan-action href="{% if renewal_mode %}{{ renewal_payment_url }}?branch_id={{ renewal_branch_id }}&package_id={{ package.id }}&subscription_type=monthly&lang={{ selected_language|default:LANGUAGE_CODE }}{% else %}{% url 'add_subscription' %}?package_id={{ package.id }}&subscription_plan={{ item.access_level }}&subscription_type=monthly{% endif %}">
+              {% if renewal_mode %}{% if LANGUAGE_CODE == "ar" %}اختيار هذه الباقة{% else %}Choose this package{% endif %}{% else %}{{ item.display.cta }}{% endif %}
+            </a>
+          </div>
+        </article>
+        {% endwith %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="plan-empty">
+      {% if LANGUAGE_CODE == "ar" %}لا توجد باقات ظاهرة في صفحة الاختيار. أضف باقة أو فعّل ظهورها من إدارة الباقات.{% else %}No packages are visible on the picker. Add a package or enable it from package management.{% endif %}
+    </div>
+  {% endif %}
+
+  <div class="plan-footnote">
+    {% if LANGUAGE_CODE == "ar" %}
+      عند انتهاء التجربة المجانية وعدم وجود اشتراك فعال، تظهر للعميل رسالة توضح أن الاشتراك انتهى وأن عليه الاشتراك للاستفادة من النظام.
+    {% else %}
+      When the free trial ends and there is no active subscription, the customer sees a message explaining that the subscription has expired and must be renewed to continue using the system.
+    {% endif %}
+  </div>
+</section>
+<script>
+  (function() {
+    var addSubscriptionUrl = "{% url 'add_subscription' %}";
+    var renewalMode = {% if renewal_mode %}true{% else %}false{% endif %};
+    var renewalPaymentUrl = "{{ renewal_payment_url|default:'' }}";
+    var renewalBranchId = "{{ renewal_branch_id|default:'' }}";
+    var selectedLanguage = "{{ selected_language|default:LANGUAGE_CODE }}";
+    var isArabic = "{{ LANGUAGE_CODE }}" === "ar";
+    var state = {
+      subscriptionType: "monthly"
+    };
+    var labels = {
+      note: {
+        monthly: isArabic ? "فاتورة شهرية" : "Monthly billing",
+        secondary: isArabic ? "فاتورة اشتراك ثانوي" : "Secondary subscription billing"
+      },
+      type: {
+        monthly: isArabic ? "اشتراك شهري" : "Monthly subscription",
+        secondary: isArabic ? "اشتراك ثانوي" : "Secondary subscription"
+      }
+    };
+
+    function updateButtons(group, value) {
+      document.querySelectorAll('[data-toggle-group="' + group + '"]').forEach(function(button) {
+        button.classList.toggle('is-active', button.getAttribute('data-toggle-value') === value);
+      });
+    }
+
+    function formatPrice(value) {
+      var number = Number(value || 0);
+      if (!Number.isFinite(number)) return value || "0";
+      return number % 1 === 0 ? String(number.toFixed(0)) : String(number.toFixed(2));
+    }
+
+    function updateCards() {
+      document.querySelectorAll('[data-plan-card]').forEach(function(card) {
+        var price = state.subscriptionType === "secondary"
+          ? card.getAttribute("data-secondary-price")
+          : card.getAttribute("data-monthly-price");
+        var action = card.querySelector('[data-plan-action]');
+        card.querySelector('[data-plan-price]').textContent = formatPrice(price);
+        card.querySelector('[data-plan-note]').textContent = labels.note[state.subscriptionType];
+        card.querySelector('[data-plan-saving]').textContent = labels.type[state.subscriptionType];
+        if (renewalMode) {
+          action.href = renewalPaymentUrl
+            + "?branch_id=" + encodeURIComponent(renewalBranchId)
+            + "&package_id=" + encodeURIComponent(card.getAttribute("data-package-id"))
+            + "&subscription_type=" + encodeURIComponent(state.subscriptionType)
+            + "&lang=" + encodeURIComponent(selectedLanguage);
+        } else {
+          action.href = addSubscriptionUrl
+            + "?package_id=" + encodeURIComponent(card.getAttribute("data-package-id"))
+            + "&subscription_plan=" + encodeURIComponent(card.getAttribute("data-access-level"))
+            + "&subscription_type=" + encodeURIComponent(state.subscriptionType);
+        }
+      });
+    }
+
+    document.querySelectorAll('[data-toggle-group]').forEach(function(button) {
+      button.addEventListener('click', function() {
+        var group = button.getAttribute('data-toggle-group');
+        var value = button.getAttribute('data-toggle-value');
+        state[group] = value;
+        updateButtons(group, value);
+        updateCards();
+      });
+    });
+
+    updateCards();
+  })();
+</script>
+{% endblock %}

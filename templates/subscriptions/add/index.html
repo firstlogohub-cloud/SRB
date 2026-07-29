@@ -1,176 +1,1253 @@
 {% extends 'base.html' %}
 {% load i18n %}
-{% get_current_language_bidi as LANGUAGE_BIDI %}
-{% block content %}  
 {% load static %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% get_current_language as LANGUAGE_CODE %}
+{% block content %}
 <link href="//cdn.datatables.net/1.12.0/css/jquery.dataTables.min.css" rel="stylesheet" />
-{% if LANGUAGE_BIDI %}
-  <style>
-    .dataTables_filter{
-      float:left !important;
+
+<style>
+  .subscription-entry {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .subscription-entry-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 26px 30px;
+    border-radius: 8px;
+    background: linear-gradient(310deg, #7928ca 0%, #ff0080 100%);
+    color: #fff;
+    box-shadow: 0 18px 42px rgba(203, 12, 159, 0.18);
+  }
+  .subscription-entry-hero h1 {
+    margin: 0;
+    color: #fff;
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1.45;
+  }
+  .subscription-entry-hero p {
+    margin: 6px 0 0;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .subscription-entry-badge {
+    min-width: 118px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 900;
+  }
+  .subscription-route-grid,
+  .subscription-plan-grid,
+  .subscription-form-grid,
+  .subscription-checks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .subscription-route-grid {
+    margin-top: 18px;
+  }
+  .subscription-route,
+  .subscription-plan {
+    width: 100%;
+    min-height: 112px;
+    padding: 18px;
+    border: 1px solid rgba(203, 12, 159, 0.14);
+    border-radius: 8px;
+    background: #fff;
+    color: #17101f;
+    text-align: inherit;
+    box-shadow: 0 12px 34px rgba(28, 18, 58, 0.08);
+    transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  }
+  .subscription-route {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .subscription-route:hover,
+  .subscription-route.is-active,
+  .subscription-plan:hover,
+  .subscription-plan.is-selected {
+    transform: translateY(-2px);
+    border-color: rgba(203, 12, 159, 0.42);
+    box-shadow: 0 16px 38px rgba(203, 12, 159, 0.14);
+  }
+  .subscription-plan.is-selected {
+    background: #fff5fc;
+  }
+  .subscription-route-icon,
+  .subscription-plan-icon {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(203, 12, 159, 0.10);
+    color: #cb0c9f;
+    font-size: 21px;
+  }
+  .subscription-route h3,
+  .subscription-plan h3 {
+    margin: 0;
+    color: #17101f;
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1.45;
+  }
+  .subscription-route p,
+  .subscription-plan p {
+    margin: 5px 0 0;
+    color: #6b6478;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+  .subscription-workspace {
+    display: none;
+    margin-top: 18px;
+    padding: 24px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid rgba(203, 12, 159, 0.12);
+    box-shadow: 0 14px 42px rgba(28, 18, 58, 0.08);
+  }
+  .subscription-workspace.is-visible {
+    display: block;
+  }
+  .subscription-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #eeeaf7;
+  }
+  .subscription-section-title h2 {
+    margin: 0;
+    color: #17101f;
+    font-size: 21px;
+    font-weight: 900;
+  }
+  .subscription-section-title span {
+    color: #cb0c9f;
+    font-size: 12px;
+    font-weight: 900;
+  }
+  .subscription-plan {
+    display: block;
+    cursor: pointer;
+  }
+  .subscription-plan-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .subscription-plan-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #fff5fc;
+    color: #cb0c9f;
+    font-size: 11px;
+    font-weight: 900;
+  }
+  .subscription-type-box {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 8px;
+    background: #fbf9ff;
+    border: 1px solid #eeeaf7;
+  }
+  .subscription-type-title {
+    margin-bottom: 12px;
+    color: #17101f;
+    font-size: 14px;
+    font-weight: 900;
+  }
+  .subscription-type-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .subscription-type-option {
+    min-height: 58px;
+    padding: 12px 14px;
+    border: 1px solid rgba(203, 12, 159, 0.14);
+    border-radius: 8px;
+    background: #fff;
+    color: #17101f;
+    text-align: inherit;
+    font-weight: 900;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  }
+  .subscription-type-option span {
+    display: block;
+    color: #6b6478;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .subscription-type-option.is-selected {
+    border-color: rgba(203, 12, 159, 0.42);
+    background: #fff5fc;
+    box-shadow: 0 10px 26px rgba(203, 12, 159, 0.10);
+  }
+  .subscription-feature-list {
+    display: grid;
+    gap: 9px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .subscription-feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: #332d42;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.55;
+  }
+  .subscription-feature-list i {
+    margin-top: 3px;
+    color: #cb0c9f;
+  }
+  .selected-package-summary {
+    margin-bottom: 22px;
+    padding: 18px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(203, 12, 159, 0.08), rgba(121, 40, 202, 0.08));
+    border: 1px solid rgba(203, 12, 159, 0.18);
+  }
+  .selected-package-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .selected-package-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .selected-package-icon {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #fff;
+    background: linear-gradient(310deg, #7928ca 0%, #ff0080 100%);
+    font-size: 20px;
+    box-shadow: 0 12px 28px rgba(203, 12, 159, 0.18);
+  }
+  .selected-package-title h2 {
+    margin: 0;
+    color: #17101f;
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.4;
+  }
+  .selected-package-title p {
+    margin: 3px 0 0;
+    color: #6b6478;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.6;
+  }
+  .selected-package-price {
+    min-width: 170px;
+    text-align: end;
+  }
+  .selected-package-price strong {
+    color: #17101f;
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .selected-package-price span {
+    color: #6b6478;
+    font-size: 12px;
+    font-weight: 900;
+  }
+  .selected-package-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .selected-package-pill {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: #fff;
+    color: #332d42;
+    border: 1px solid rgba(203, 12, 159, 0.11);
+    font-size: 12px;
+    font-weight: 900;
+  }
+  .selected-package-pill i {
+    color: #cb0c9f;
+  }
+  .selected-package-change {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 8px 13px;
+    border-radius: 8px;
+    color: #cb0c9f;
+    background: #fff;
+    border: 1px solid rgba(203, 12, 159, 0.18);
+    font-size: 12px;
+    font-weight: 900;
+  }
+  .selected-package-change:hover {
+    color: #fff;
+    background: linear-gradient(310deg, #7928ca 0%, #ff0080 100%);
+  }
+  .subscription-form-panel {
+    display: none;
+    margin-top: 18px;
+  }
+  .subscription-form-panel.is-visible {
+    display: block;
+  }
+  .subscription-form-grid .form-group {
+    margin-bottom: 0;
+  }
+  .subscription-form-grid label,
+  .subscription-check-row label {
+    color: #17101f;
+    font-size: 13px;
+    font-weight: 900;
+    margin-bottom: 7px;
+  }
+  .subscription-form-grid .form-control {
+    min-height: 46px;
+    border: 1px solid #eeeaf7;
+    border-radius: 999px;
+    background: #fbf9ff;
+    color: #17101f;
+    font-weight: 700;
+    padding-inline: 18px;
+  }
+  .subscription-form-grid select.form-control {
+    appearance: auto;
+  }
+  .phone-input-group {
+    display: grid;
+    grid-template-columns: 185px minmax(0, 1fr);
+    gap: 10px;
+    position: relative;
+  }
+  .phone-input-group .form-control {
+    width: 100%;
+  }
+  .phone-country-picker {
+    position: relative;
+  }
+  .phone-country-button {
+    width: 100%;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 14px;
+    border: 1px solid #eeeaf7;
+    border-radius: 999px;
+    background: #fbf9ff;
+    color: #17101f;
+    font-weight: 800;
+  }
+  #phoneCountrySelected {
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .phone-country-flag {
+    flex: 0 0 auto;
+  }
+  .phone-country-dial {
+    flex: 0 0 auto;
+    color: #cb0c9f;
+    font-weight: 900;
+  }
+  .phone-country-short-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .phone-country-menu {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 8px);
+    inset-inline-start: 0;
+    width: 310px;
+    max-height: 280px;
+    display: none;
+    overflow: auto;
+    padding: 8px;
+    border: 1px solid rgba(203, 12, 159, 0.16);
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 18px 45px rgba(24, 16, 52, 0.14);
+  }
+  .phone-country-menu.is-open {
+    display: block;
+  }
+  .phone-country-search {
+    width: 100%;
+    min-height: 38px;
+    margin-bottom: 7px;
+    padding: 6px 12px;
+    border: 1px solid #eeeaf7;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .phone-country-option {
+    width: 100%;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 9px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #17101f;
+    text-align: inherit;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .phone-country-option:hover,
+  .phone-country-option.is-selected {
+    background: #fff5fc;
+    color: #cb0c9f;
+  }
+  .phone-country-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .phone-country-code {
+    color: #6b6478;
+    font-weight: 900;
+  }
+  .phone-otp-card {
+    grid-column: 1 / -1;
+    display: none;
+    padding: 14px;
+    border-radius: 8px;
+    background: #fff5fc;
+    border: 1px solid rgba(203, 12, 159, 0.16);
+  }
+  .phone-otp-card.is-visible {
+    display: block;
+  }
+  .phone-otp-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 10px;
+    align-items: center;
+  }
+  .phone-otp-actions .form-control {
+    min-height: 44px;
+  }
+  .phone-otp-status {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .phone-otp-status.is-success {
+    color: #17ad37;
+  }
+  .phone-otp-status.is-error {
+    color: #ea0606;
+  }
+  .tax-number-field {
+    display: none;
+  }
+  .tax-number-field.is-visible {
+    display: block;
+  }
+  .subscription-check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #fbf9ff;
+    border: 1px solid #eeeaf7;
+  }
+  .subscription-file {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #fbf9ff;
+    border: 1px dashed rgba(203, 12, 159, 0.32);
+  }
+  .subscription-submit {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+  }
+  .subscription-submit .btn {
+    min-width: 190px;
+    border-radius: 999px;
+    font-weight: 900;
+  }
+  .existing-salon-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 14px;
+    border-radius: 8px;
+    color: #17101f;
+    font-weight: 900;
+    background: #fbf9ff;
+    transition: background 160ms ease, color 160ms ease;
+  }
+  .existing-salon-link:hover {
+    color: #cb0c9f;
+    background: #fff5fc;
+  }
+  .dataTables_wrapper .dataTables_filter input,
+  .dataTables_wrapper .dataTables_length select {
+    border: 1px solid #eeeaf7;
+    border-radius: 999px;
+    background: #fbf9ff;
+    min-height: 38px;
+    padding: 6px 14px;
+    margin-inline-start: 8px;
+  }
+  @media (max-width: 768px) {
+    .subscription-entry-hero {
+      display: block;
+      padding: 22px;
     }
-    .nav-link:not(.mytab).active{
-      border-top-left-radius: 50px !important;
-      border-bottom-left-radius: 50px !important;
+    .subscription-entry-badge {
+      display: inline-block;
+      margin-top: 14px;
     }
-    .nav-link:not(.mytab):hover{
-      border-top-left-radius: 50px !important;
-      border-bottom-left-radius: 50px !important;
+    .subscription-route-grid,
+    .subscription-plan-grid,
+    .phone-otp-actions,
+    .phone-input-group,
+    .subscription-type-grid,
+    .subscription-form-grid,
+    .selected-package-meta,
+    .subscription-checks {
+      grid-template-columns: 1fr;
     }
-    .nav-link:not(.mytab){
-      border-top-left-radius: 50px !important;
-      border-bottom-left-radius: 50px !important;
+    .selected-package-top {
+      display: block;
     }
-  </style>
-  {% else %}
-  <style>
-    .dataTables_filter{
-      float:right !important;
+    .selected-package-price {
+      margin-top: 14px;
+      text-align: inherit;
     }
-    .nav-link:not(.mytab).active{
-      border-top-right-radius: 50px !important;
-      border-bottom-right-radius: 50px !important;
+    .subscription-workspace {
+      padding: 18px;
     }
-    .nav-link:not(.mytab):hover{
-      border-top-right-radius: 50px !important;
-      border-bottom-right-radius: 50px !important;
-    }
-    .nav-link:not(.mytab){
-      border-top-right-radius: 50px !important;
-      border-bottom-right-radius: 50px !important;
-    }
-  </style>
-  {% endif %}
-<!-- <link  href="{% static 'css/soft-ui-dashboard.css' %}" rel="stylesheet" /> -->
-<section>
-  <div class="page-header">
-    <div class="container">
-       
-      <div class="row">            
-        <div class="col-xl-12 col-lg-12 col-md-12 d-flex flex-column mx-auto">
-          <div class="card card-plain mt-5 {% if LANGUAGE_BIDI %}dir-rtl{%endif%}" >
-            <div class="card-header pb-0 text-left bg-transparent">
-              <div style="text-align: center;" class="">
-                <h1 class="font-weight-bolder">{% trans 'Create subscription by :' %}</h1>                
-              </div>
-              {% include "bookings/templates/booked.html" %}    
-            </div>
-            <div class="card-body">
-             <div class="row">
-              <div class="col-md-3 col-sm-12 col-xs-12 col-lg-3"></div>
-              <div class="col-md-6 col-sm-12 col-xs-12 col-lg-6 bg-white">
-                             
-                <div class="accordion" id="accordionRental" style="background-color:#f3f3f3">
-                  <div class="accordion-item mb-3">
-                     
-                    <h5 class="accordion-header" id="headingOne">
-                      <button class="accordion-button border-bottom font-weight-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
-                        <h3>{% trans 'new salon' %}</h3>
-                  
-                      </button>
-                    </h5>
-                    <div id="collapseOne" class="accordion-collapse collapse p-2 {% if messages %} show {% endif %}" aria-labelledby="headingOne" data-bs-parent="#accordionRental">
-                      <div class="accordion-body">  
-                      <form enctype="multipart/form-data" action="{% url 'new_salon' %}" method="POST" >
-                        {% csrf_token %}              
-                      <div class="row">
-                          <div class="col-12">
-                            <div class="form-group">
-                              <label for="name" class="p-0 m-0">{% trans 'name' %}</label>
-                              <input type="text" required class="form-control" name="name" placeholder="{% trans 'name' %}">
-                            </div>
-                          </div>
-                          <div class="col-12">
-                              <div class="form-check">
-                                  <input name="tax_status" class="form-check-input" type="checkbox" id="fcustomCheck1" >
-                                  <label class="custom-control-label" for="customCheck1">{% trans 'tax status' %}</label>
-                              </div>
-                          </div>
-                          <div class="col-12">
-                            <div class="form-group">
-                              <label for="tax_number" class="p-0 m-0">{% trans 'tax number' %}</label>
-                              <input type="number" class="form-control" name="tax_number" placeholder="{% trans 'tax number' %}">
-                            </div>
-                          </div>
-                          <div class="col-12">
-                              <div class="form-group">
-                                <label for="phone" class="p-0 m-0">{% trans 'phone' %}</label>
-                                <input type="number" required class="form-control" name="phone" placeholder="{% trans 'phone' %}">
-                                <small class="text-danger" style="font-size: 11px">{% trans 'phone number should start from 05' %}</small style="font-size: 11px">
-                              </div>
-                          </div>
-                          <div class="col-12">
-                              <div class="form-group">
-                                <label for="phone" class="p-0 m-0">{% trans 'logo' %}</label><br>
-                                <input type="file" required name="logo" accept="image/*" id="id_logo">
-                              </div>
-                          </div>
-                          <div class="col-12">
-                              <div class="form-check">
-                                  <input class="form-check-input" name="demo" type="checkbox" id="demo" >
-                                  <label class="custom-control-label" for="demo">{% trans 'demo' %}</label>
-                              </div>
-                          </div>
-                          <div class="col-12">
-                              <button type="submit" class="btn btn-primary btn-lg p-3 w-100 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "next" %} <i class="fa {% if LANGUAGE_BIDI%} fa-arrow-left {%else%} fa-arrow-right {%endif%}"></i></button>
-                          </div>
-                        </div>
-                        </form>
-                        </div>
-                    </div>
-                  </div>
-                  <div class="accordion-item mb-3">
-                    <h5 class="accordion-header" id="headingTwo">
-                      <button class="accordion-button font-weight-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                        <h3>{% trans 'existing salon' %}</h3>
-           
-                      </button>
-                    </h5>
-                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionRental">
-                      <div class="accordion-body">
-                        {% comment %} <form action="{% url 'select_branch' %}" method="POST" > {% endcomment %}
-                          {% csrf_token %} 
-                          <div class="table-responsive">
-                              <table class="table align-items-center mb-0" id="salons">
-                              <thead class="thead-light">
-                              <tr>
-                              <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"><h5 class="font-weight-bolder">{% trans 'Salon' %}</h5 class="font-weight-bolder"></th>                                
-                              </tr>
-                              </thead>
-                              <tbody>
-                              {% for salon in salons %}      
-                              <tr>
-                                  <td class="text-sm font-weight-normal">
-                                      <a href="{% url 'existing_salon' salon.0 %}" style="color:black;font-size: 15px;">{{ salon.1 }}</a>
-                                  </td>
-                              </tr>                             
-                              {% endfor %}
-                          </tbody>
-                              </table>
-                          </div>
-                      {% comment %} </form>   {% endcomment %}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                </div>
-              <div class="col-md-3 col-sm-12 col-xs-12 col-lg-3"></div>
-             </div>               
+  }
+</style>
+
+<section class="{% if LANGUAGE_BIDI %}dir-rtl{% endif %}">
+  <div class="subscription-entry">
+    {% include "subscriptions/add/_progress.html" %}
+    <div class="subscription-entry-hero">
+      <div>
+        <h1>{% if LANGUAGE_CODE == "ar" %}إضافة اشتراك{% else %}Add Subscription{% endif %}</h1>
+        <p>{% if LANGUAGE_CODE == "ar" %}راجع الباقة المختارة، ثم أدخل بيانات الصالون لإكمال الاشتراك.{% else %}Review the selected package, then enter salon details to complete the subscription.{% endif %}</p>
+      </div>
+      <div class="subscription-entry-badge">SRB</div>
+    </div>
+
+    {% include "bookings/templates/booked.html" %}
+
+    <div class="subscription-route-grid">
+      <button class="subscription-route" id="newSalonRoute" type="button" data-target="newSalonWorkspace">
+        <span class="subscription-route-icon"><i class="fa fa-store"></i></span>
+        <span>
+          <h3>{% if LANGUAGE_CODE == "ar" %}إنشاء صالون جديد{% else %}Create New Salon{% endif %}</h3>
+          <p>{% if LANGUAGE_CODE == "ar" %}ابدأ بعميل جديد باستخدام الباقة التي تم اختيارها من شاشة الأسعار.{% else %}Start a new customer using the package selected from pricing.{% endif %}</p>
+        </span>
+      </button>
+
+      <button class="subscription-route" type="button" data-target="existingSalonWorkspace">
+        <span class="subscription-route-icon"><i class="fa fa-code-branch"></i></span>
+        <span>
+          <h3>{% if LANGUAGE_CODE == "ar" %}إضافة فرع لصالون موجود{% else %}Add Branch To Existing Salon{% endif %}</h3>
+          <p>{% if LANGUAGE_CODE == "ar" %}اختر صالونا موجودا بالفعل، ثم أكمل بيانات الفرع والاشتراك.{% else %}Select an existing salon, then complete branch and subscription details.{% endif %}</p>
+        </span>
+      </button>
+    </div>
+
+    <div id="newSalonWorkspace" class="subscription-workspace {% if messages %}is-visible{% endif %}">
+      <div class="selected-package-summary">
+        <div class="selected-package-top">
+          <div class="selected-package-title">
+            <span class="selected-package-icon">
+              <i class="fa {% if not selected_subscription_plan %}fa-exclamation-circle{% elif selected_subscription_plan == 'premium' %}fa-gem{% else %}fa-leaf{% endif %}"></i>
+            </span>
+            <div>
+              <h2>
+                {% if selected_subscription_plan %}
+                  {% if LANGUAGE_CODE == "ar" %}الباقة المختارة:{% else %}Selected package:{% endif %}
+                  {% if selected_package_display %}{{ selected_package_display.name }}{% elif selected_subscription_plan == 'premium' %}Premium{% else %}Basic{% endif %}
+                {% else %}
+                  {% if LANGUAGE_CODE == "ar" %}لم يتم اختيار باقة بعد{% else %}No package selected yet{% endif %}
+                {% endif %}
+              </h2>
+              <p>
+                {% if not selected_subscription_plan %}
+                  {% if LANGUAGE_CODE == "ar" %}ارجع إلى شاشة الباقات واختر الباقة ونوع الاشتراك قبل إدخال البيانات.{% else %}Go back to packages and choose the package and subscription type before entering details.{% endif %}
+                {% elif selected_subscription_plan == 'premium' %}
+                  {% if selected_package_display and selected_package_display.description %}{{ selected_package_display.description }}{% else %}{% if LANGUAGE_CODE == "ar" %}تشغيل كامل يشمل الحجز و WhatsApp CRM وإدارة العملاء.{% else %}Full operations with booking, WhatsApp CRM, and customer management.{% endif %}{% endif %}
+                {% else %}
+                  {% if selected_package_display and selected_package_display.description %}{{ selected_package_display.description }}{% else %}{% if LANGUAGE_CODE == "ar" %}إدارة أساسية للصالون والفرع والمبيعات والفواتير.{% else %}Core salon, branch, sales, and invoice management.{% endif %}{% endif %}
+                {% endif %}
+              </p>
             </div>
           </div>
+          <div class="selected-package-price">
+            {% if selected_subscription_plan %}
+              <strong>
+                {% if selected_subscription_type == 'secondary' %}
+                  {% if selected_package %}{{ selected_package.secondary_display_price|floatformat:"0" }}{% elif selected_subscription_plan == 'premium' %}399{% else %}300{% endif %}
+                {% else %}
+                  {% if selected_package %}{{ selected_package.price|floatformat:"0" }}{% elif selected_subscription_plan == 'premium' %}299{% else %}240{% endif %}
+                {% endif %}
+              </strong>
+              <span>{% trans "sr" %} / {% if LANGUAGE_CODE == "ar" %}بالشهر{% else %}month{% endif %}</span>
+            {% else %}
+              <a class="selected-package-change" href="{% url 'choose_subscription_plan' %}">
+                {% if LANGUAGE_CODE == "ar" %}اختيار باقة{% else %}Choose package{% endif %}
+              </a>
+            {% endif %}
+          </div>
         </div>
-        
+        <div class="selected-package-meta">
+          {% if selected_subscription_plan %}
+            <div class="selected-package-pill">
+              <i class="fa fa-check-circle"></i>
+              <span>
+                {% if selected_subscription_type == 'secondary' %}
+                  {% if LANGUAGE_CODE == "ar" %}اشتراك ثانوي{% else %}Secondary subscription{% endif %}
+                {% else %}
+                  {% if LANGUAGE_CODE == "ar" %}اشتراك شهري{% else %}Monthly subscription{% endif %}
+                {% endif %}
+              </span>
+            </div>
+            <div class="selected-package-pill">
+              <i class="fa fa-clock"></i>
+              <span>{% if LANGUAGE_CODE == "ar" %}تجربة 7 أيام مجانا{% else %}7-day free trial{% endif %}</span>
+            </div>
+            <a class="selected-package-change" href="{% url 'choose_subscription_plan' %}">
+              {% if LANGUAGE_CODE == "ar" %}تغيير الباقة{% else %}Change package{% endif %}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div id="newSalonFormPanel" class="subscription-form-panel {% if messages or selected_subscription_plan %}is-visible{% endif %}">
+        <div class="subscription-section-title mt-4">
+          <h2>{% if LANGUAGE_CODE == "ar" %}البيانات الشخصية{% else %}Personal details{% endif %}</h2>
+          <span id="selectedPlanLabel">{% if LANGUAGE_CODE == "ar" %}اختر الخطة أولا{% else %}Select a plan first{% endif %}</span>
+        </div>
+
+        <form enctype="multipart/form-data" action="{% url 'new_salon' %}" method="POST">
+          {% csrf_token %}
+          <input type="hidden" name="subscription_plan" id="subscriptionPlanInput" value="{{ selected_subscription_plan }}">
+          <input type="hidden" name="subscription_type" id="subscriptionTypeInput" value="{{ selected_subscription_type|default:'monthly' }}">
+          <input type="hidden" name="package_id" value="{% if selected_package %}{{ selected_package.id }}{% endif %}">
+
+          <div class="subscription-form-grid">
+            <div class="form-group">
+              <label for="name">{% trans 'name' %}</label>
+              <input type="text" required class="form-control" name="name" id="name" placeholder="{% trans 'name' %}">
+            </div>
+            <div class="form-group">
+              <label for="phone">{% trans 'phone' %}</label>
+              <div class="phone-input-group">
+                <div class="phone-country-picker" id="phoneCountryPicker">
+                  <input type="hidden" name="phone_country_code" id="phone_country_code" value="966">
+                  <button type="button" class="phone-country-button" id="phoneCountryButton" aria-expanded="false">
+                    <span id="phoneCountrySelected">
+                      <span class="phone-country-flag">🇸🇦</span>
+                      <span class="phone-country-short-name">{% if LANGUAGE_CODE == "ar" %}السعودية{% else %}Saudi Arabia{% endif %}</span>
+                      <span class="phone-country-dial">+966</span>
+                    </span>
+                    <i class="fa fa-angle-down"></i>
+                  </button>
+                  <div class="phone-country-menu" id="phoneCountryMenu">
+                    <input type="text" class="phone-country-search" id="phoneCountrySearch" placeholder="{% if LANGUAGE_CODE == "ar" %}ابحث باسم الدولة{% else %}Search country{% endif %}">
+                    <div id="phoneCountryOptions"></div>
+                  </div>
+                </div>
+                <input type="tel" required class="form-control" name="phone" id="phone" inputmode="numeric" maxlength="14" autocomplete="tel" placeholder="{% trans 'phone' %}">
+              </div>
+              <small class="text-muted d-block mt-1" style="font-size: 11px" id="phoneHint">{% if LANGUAGE_CODE == "ar" %}للرقم السعودي يجب أن يبدأ بـ 05{% else %}Saudi numbers must start with 05{% endif %}</small>
+            </div>
+            <div class="form-group">
+              <label for="tax_registered">{% if LANGUAGE_CODE == "ar" %}هل الصالون مسجل ضريبيا؟{% else %}Is the salon tax registered?{% endif %}</label>
+              <select class="form-control" name="tax_registered" id="tax_registered" required>
+                <option value="no">{% if LANGUAGE_CODE == "ar" %}لا{% else %}No{% endif %}</option>
+                <option value="yes">{% if LANGUAGE_CODE == "ar" %}نعم{% else %}Yes{% endif %}</option>
+              </select>
+            </div>
+            <div class="form-group tax-number-field" id="taxNumberField">
+              <label for="tax_number">{% trans 'tax number' %}</label>
+              <input type="number" class="form-control" name="tax_number" id="tax_number" placeholder="{% trans 'tax number' %}">
+            </div>
+            <div class="form-group">
+              <label for="id_logo">{% trans 'logo' %}</label>
+              <div class="subscription-file">
+                <input type="file" required name="logo" accept="image/*" id="id_logo">
+              </div>
+            </div>
+            <div class="phone-otp-card" id="phoneOtpCard">
+              <label class="d-block mb-2">{% if LANGUAGE_CODE == "ar" %}تأكيد رقم الجوال{% else %}Phone verification{% endif %}</label>
+              <div class="phone-otp-actions">
+                <input type="text" class="form-control" id="phoneOtpInput" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+                <button type="button" class="btn btn-sm bg-gradient-primary mb-0" id="sendPhoneOtpBtn">{% if LANGUAGE_CODE == "ar" %}إرسال الرمز{% else %}Send OTP{% endif %}</button>
+                <button type="button" class="btn btn-sm btn-outline-primary mb-0" id="verifyPhoneOtpBtn">{% if LANGUAGE_CODE == "ar" %}تأكيد{% else %}Verify{% endif %}</button>
+              </div>
+              <div class="phone-otp-status" id="phoneOtpStatus"></div>
+              <input type="hidden" id="phoneVerifiedInput" value="0">
+            </div>
+          </div>
+
+          <div class="subscription-submit">
+            <button type="submit" class="btn bg-gradient-primary btn-lg" id="newSalonSubmitBtn">
+              {% trans "next" %}
+              <i class="fa {% if LANGUAGE_BIDI %}fa-arrow-left{% else %}fa-arrow-right{% endif %} mx-1"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="existingSalonWorkspace" class="subscription-workspace">
+      <div class="subscription-section-title">
+        <h2>{% if LANGUAGE_CODE == "ar" %}اختيار صالون موجود{% else %}Select Existing Salon{% endif %}</h2>
+        <span>{% if LANGUAGE_CODE == "ar" %}بحث سريع{% else %}Quick search{% endif %}</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table align-items-center mb-0" id="salons">
+          <thead>
+            <tr>
+              <th>{% if LANGUAGE_CODE == "ar" %}الصالون{% else %}Salon{% endif %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for salon in salons %}
+            <tr>
+              <td>
+                <a class="existing-salon-link" data-existing-salon-link="true" href="{% url 'existing_salon' salon.0 %}">
+                  <span>{{ salon.1 }}</span>
+                  <i class="fa {% if LANGUAGE_BIDI %}fa-arrow-left{% else %}fa-arrow-right{% endif %}"></i>
+                </a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
 </section>
+
 <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
 <script src="//cdn.datatables.net/1.12.0/js/jquery.dataTables.min.js"></script>
 <script type="text/javascript">
-   $(document).ready(function() {
-    $('#salons').DataTable({
-      "ordering": false
+  $(document).ready(function() {
+    var planLabels = {
+      basic: '{% if LANGUAGE_CODE == "ar" %}الخطة المختارة: Basic{% else %}Selected plan: Basic{% endif %}',
+      premium: '{% if LANGUAGE_CODE == "ar" %}الخطة المختارة: Premium{% else %}Selected plan: Premium{% endif %}'
+    };
+
+    var typeLabels = {
+      monthly: '{% if LANGUAGE_CODE == "ar" %}اشتراك شهري{% else %}Monthly subscription{% endif %}',
+      secondary: '{% if LANGUAGE_CODE == "ar" %}اشتراك ثانوي{% else %}Secondary subscription{% endif %}'
+    };
+    var choosePlanMessage = '{% if LANGUAGE_CODE == "ar" %}اختر الخطة ونوع الاشتراك أولا.{% else %}Please select a plan and subscription type first.{% endif %}';
+    var phoneFormatMessage = '{% if LANGUAGE_CODE == "ar" %}رقم الجوال غير صحيح. للأرقام السعودية يجب أن يبدأ بـ 05 ويتكون من 10 أرقام.{% else %}Invalid phone number. Saudi numbers must start with 05 and contain 10 digits.{% endif %}';
+    var phoneVerifyMessage = '{% if LANGUAGE_CODE == "ar" %}يجب تأكيد رقم الجوال قبل الانتقال للخطوة التالية.{% else %}Please verify the phone number before continuing.{% endif %}';
+    var pressVerifyMessage = '{% if LANGUAGE_CODE == "ar" %}أدخل رمز التحقق ثم اضغط زر تأكيد قبل التالي.{% else %}Enter the OTP, then press Verify before Next.{% endif %}';
+    var phoneOkMessage = '{% if LANGUAGE_CODE == "ar" %}رقم الجوال صحيح. أرسل رمز التحقق ثم اضغط تأكيد.{% else %}Phone number looks valid. Send OTP, then press Verify.{% endif %}';
+    var saPhoneHint = '{% if LANGUAGE_CODE == "ar" %}للرقم السعودي يجب أن يبدأ بـ 05{% else %}Saudi numbers must start with 05{% endif %}';
+    var internationalPhoneHint = '{% if LANGUAGE_CODE == "ar" %}اكتب الرقم المحلي فقط بدون كود الدولة.{% else %}Enter the local number only, without the country code.{% endif %}';
+    var requiredMessage = '{% if LANGUAGE_CODE == "ar" %}يرجى إكمال البيانات المطلوبة أولا.{% else %}Please complete the required fields first.{% endif %}';
+    var taxNumberMessage = '{% if LANGUAGE_CODE == "ar" %}يرجى إدخال الرقم الضريبي عند اختيار نعم.{% else %}Please enter the tax number when selecting Yes.{% endif %}';
+    var sendingMessage = '{% if LANGUAGE_CODE == "ar" %}جاري إرسال الرمز...{% else %}Sending OTP...{% endif %}';
+    var verifyingMessage = '{% if LANGUAGE_CODE == "ar" %}جاري التأكيد...{% else %}Verifying...{% endif %}';
+    var useArabicCountryNames = {% if LANGUAGE_CODE == "ar" %}true{% else %}false{% endif %};
+    var countryOptions = [
+      {code:'966', flag:'🇸🇦', ar:'السعودية', en:'Saudi Arabia'},
+      {code:'971', flag:'🇦🇪', ar:'الإمارات العربية المتحدة', en:'United Arab Emirates'},
+      {code:'965', flag:'🇰🇼', ar:'الكويت', en:'Kuwait'},
+      {code:'974', flag:'🇶🇦', ar:'قطر', en:'Qatar'},
+      {code:'973', flag:'🇧🇭', ar:'البحرين', en:'Bahrain'},
+      {code:'968', flag:'🇴🇲', ar:'عمان', en:'Oman'},
+      {code:'20', flag:'🇪🇬', ar:'مصر', en:'Egypt'},
+      {code:'962', flag:'🇯🇴', ar:'الأردن', en:'Jordan'},
+      {code:'961', flag:'🇱🇧', ar:'لبنان', en:'Lebanon'},
+      {code:'963', flag:'🇸🇾', ar:'سوريا', en:'Syria'},
+      {code:'964', flag:'🇮🇶', ar:'العراق', en:'Iraq'},
+      {code:'970', flag:'🇵🇸', ar:'فلسطين', en:'Palestine'},
+      {code:'212', flag:'🇲🇦', ar:'المغرب', en:'Morocco'},
+      {code:'213', flag:'🇩🇿', ar:'الجزائر', en:'Algeria'},
+      {code:'216', flag:'🇹🇳', ar:'تونس', en:'Tunisia'},
+      {code:'218', flag:'🇱🇾', ar:'ليبيا', en:'Libya'},
+      {code:'249', flag:'🇸🇩', ar:'السودان', en:'Sudan'},
+      {code:'967', flag:'🇾🇪', ar:'اليمن', en:'Yemen'},
+      {code:'90', flag:'🇹🇷', ar:'تركيا', en:'Turkey'},
+      {code:'1', flag:'🇺🇸', ar:'الولايات المتحدة', en:'United States'},
+      {code:'1', flag:'🇨🇦', ar:'كندا', en:'Canada'},
+      {code:'44', flag:'🇬🇧', ar:'المملكة المتحدة', en:'United Kingdom'},
+      {code:'33', flag:'🇫🇷', ar:'فرنسا', en:'France'},
+      {code:'49', flag:'🇩🇪', ar:'ألمانيا', en:'Germany'},
+      {code:'39', flag:'🇮🇹', ar:'إيطاليا', en:'Italy'},
+      {code:'34', flag:'🇪🇸', ar:'إسبانيا', en:'Spain'},
+      {code:'31', flag:'🇳🇱', ar:'هولندا', en:'Netherlands'},
+      {code:'32', flag:'🇧🇪', ar:'بلجيكا', en:'Belgium'},
+      {code:'41', flag:'🇨🇭', ar:'سويسرا', en:'Switzerland'},
+      {code:'46', flag:'🇸🇪', ar:'السويد', en:'Sweden'},
+      {code:'47', flag:'🇳🇴', ar:'النرويج', en:'Norway'},
+      {code:'45', flag:'🇩🇰', ar:'الدنمارك', en:'Denmark'},
+      {code:'358', flag:'🇫🇮', ar:'فنلندا', en:'Finland'},
+      {code:'43', flag:'🇦🇹', ar:'النمسا', en:'Austria'},
+      {code:'351', flag:'🇵🇹', ar:'البرتغال', en:'Portugal'},
+      {code:'30', flag:'🇬🇷', ar:'اليونان', en:'Greece'},
+      {code:'7', flag:'🇷🇺', ar:'روسيا', en:'Russia'},
+      {code:'380', flag:'🇺🇦', ar:'أوكرانيا', en:'Ukraine'},
+      {code:'48', flag:'🇵🇱', ar:'بولندا', en:'Poland'},
+      {code:'40', flag:'🇷🇴', ar:'رومانيا', en:'Romania'},
+      {code:'420', flag:'🇨🇿', ar:'التشيك', en:'Czech Republic'},
+      {code:'36', flag:'🇭🇺', ar:'المجر', en:'Hungary'},
+      {code:'91', flag:'🇮🇳', ar:'الهند', en:'India'},
+      {code:'92', flag:'🇵🇰', ar:'باكستان', en:'Pakistan'},
+      {code:'880', flag:'🇧🇩', ar:'بنغلاديش', en:'Bangladesh'},
+      {code:'94', flag:'🇱🇰', ar:'سريلانكا', en:'Sri Lanka'},
+      {code:'977', flag:'🇳🇵', ar:'نيبال', en:'Nepal'},
+      {code:'93', flag:'🇦🇫', ar:'أفغانستان', en:'Afghanistan'},
+      {code:'62', flag:'🇮🇩', ar:'إندونيسيا', en:'Indonesia'},
+      {code:'60', flag:'🇲🇾', ar:'ماليزيا', en:'Malaysia'},
+      {code:'65', flag:'🇸🇬', ar:'سنغافورة', en:'Singapore'},
+      {code:'66', flag:'🇹🇭', ar:'تايلاند', en:'Thailand'},
+      {code:'63', flag:'🇵🇭', ar:'الفلبين', en:'Philippines'},
+      {code:'84', flag:'🇻🇳', ar:'فيتنام', en:'Vietnam'},
+      {code:'86', flag:'🇨🇳', ar:'الصين', en:'China'},
+      {code:'81', flag:'🇯🇵', ar:'اليابان', en:'Japan'},
+      {code:'82', flag:'🇰🇷', ar:'كوريا الجنوبية', en:'South Korea'},
+      {code:'852', flag:'🇭🇰', ar:'هونغ كونغ', en:'Hong Kong'},
+      {code:'886', flag:'🇹🇼', ar:'تايوان', en:'Taiwan'},
+      {code:'61', flag:'🇦🇺', ar:'أستراليا', en:'Australia'},
+      {code:'64', flag:'🇳🇿', ar:'نيوزيلندا', en:'New Zealand'},
+      {code:'27', flag:'🇿🇦', ar:'جنوب أفريقيا', en:'South Africa'},
+      {code:'234', flag:'🇳🇬', ar:'نيجيريا', en:'Nigeria'},
+      {code:'254', flag:'🇰🇪', ar:'كينيا', en:'Kenya'},
+      {code:'251', flag:'🇪🇹', ar:'إثيوبيا', en:'Ethiopia'},
+      {code:'233', flag:'🇬🇭', ar:'غانا', en:'Ghana'},
+      {code:'255', flag:'🇹🇿', ar:'تنزانيا', en:'Tanzania'},
+      {code:'256', flag:'🇺🇬', ar:'أوغندا', en:'Uganda'},
+      {code:'250', flag:'🇷🇼', ar:'رواندا', en:'Rwanda'},
+      {code:'221', flag:'🇸🇳', ar:'السنغال', en:'Senegal'},
+      {code:'225', flag:'🇨🇮', ar:'ساحل العاج', en:'Ivory Coast'},
+      {code:'237', flag:'🇨🇲', ar:'الكاميرون', en:'Cameroon'},
+      {code:'55', flag:'🇧🇷', ar:'البرازيل', en:'Brazil'},
+      {code:'52', flag:'🇲🇽', ar:'المكسيك', en:'Mexico'},
+      {code:'54', flag:'🇦🇷', ar:'الأرجنتين', en:'Argentina'},
+      {code:'56', flag:'🇨🇱', ar:'تشيلي', en:'Chile'},
+      {code:'57', flag:'🇨🇴', ar:'كولومبيا', en:'Colombia'},
+      {code:'51', flag:'🇵🇪', ar:'بيرو', en:'Peru'},
+      {code:'58', flag:'🇻🇪', ar:'فنزويلا', en:'Venezuela'},
+      {code:'593', flag:'🇪🇨', ar:'الإكوادور', en:'Ecuador'},
+      {code:'598', flag:'🇺🇾', ar:'أوروغواي', en:'Uruguay'},
+      {code:'595', flag:'🇵🇾', ar:'باراغواي', en:'Paraguay'},
+      {code:'591', flag:'🇧🇴', ar:'بوليفيا', en:'Bolivia'}
+    ];
+
+    function selectedPlan() {
+      return $('#subscriptionPlanInput').val();
+    }
+
+    function selectedType() {
+      return $('#subscriptionTypeInput').val() || 'monthly';
+    }
+
+    function updateSelectedPlanLabel() {
+      var plan = selectedPlan();
+      if (!plan) {
+        return;
+      }
+      $('#selectedPlanLabel').text(planLabels[plan] + ' - ' + typeLabels[selectedType()]);
+    }
+
+    function updateExistingSalonLinks() {
+      var plan = selectedPlan();
+      var type = selectedType();
+      $('[data-existing-salon-link="true"]').each(function() {
+        var href = $(this).attr('href').split('?')[0];
+        if (plan) {
+          href += '?subscription_plan=' + encodeURIComponent(plan) + '&subscription_type=' + encodeURIComponent(type);
+        }
+        $(this).attr('href', href);
+      });
+    }
+
+    function csrfToken() {
+      return $('input[name="csrfmiddlewaretoken"]').first().val();
+    }
+
+    function cleanPhone() {
+      return ($('#phone').val() || '').replace(/\D/g, '');
+    }
+
+    function selectedCountryCode() {
+      return ($('#phone_country_code').val() || '966').replace(/\D/g, '');
+    }
+
+    function countryName(country) {
+      return useArabicCountryNames ? country.ar : country.en;
+    }
+
+    function selectCountry(country) {
+      $('#phone_country_code').val(country.code);
+      $('#phoneCountrySelected').html(
+        '<span class="phone-country-flag">' + country.flag + '</span>' +
+        '<span class="phone-country-short-name">' + countryName(country) + '</span>' +
+        '<span class="phone-country-dial">+' + country.code + '</span>'
+      );
+      $('#phoneCountryMenu').removeClass('is-open');
+      $('#phoneCountryButton').attr('aria-expanded', 'false');
+      $('#phoneCountrySearch').val('');
+      renderCountries('');
+      var maxLength = country.code === '966' ? 10 : 14;
+      $('#phone').attr('maxlength', maxLength).val(localPhoneOnly(cleanPhone(), country.code).slice(0, maxLength));
+      resetPhoneVerification();
+      updatePhoneOtpVisibility();
+    }
+
+    function renderCountries(query) {
+      var q = (query || '').toLowerCase();
+      var selectedCode = selectedCountryCode();
+      var html = countryOptions
+        .map(function(country, index) {
+          return $.extend({originalIndex: index}, country);
+        })
+        .filter(function(country) {
+          var haystack = (country.ar + ' ' + country.en + ' +' + country.code).toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        })
+        .map(function(country) {
+          var selectedClass = country.code === selectedCode ? ' is-selected' : '';
+          return '<button type="button" class="phone-country-option' + selectedClass + '" data-country-index="' + country.originalIndex + '">' +
+            '<span class="phone-country-name">' + country.flag + ' ' + countryName(country) + '</span>' +
+            '<span class="phone-country-code">+' + country.code + '</span>' +
+            '</button>';
+        })
+        .join('');
+      $('#phoneCountryOptions').html(html);
+    }
+
+    function validPhone() {
+      var phone = cleanPhone();
+      if (selectedCountryCode() === '966') {
+        return phone.length === 10 && phone.indexOf('05') === 0;
+      }
+      return phone.length >= 6 && phone.length <= 14;
+    }
+
+    function updatePhoneHint() {
+      var hint = $('#phoneHint');
+      var phone = cleanPhone();
+      var isSaudi = selectedCountryCode() === '966';
+      hint.removeClass('text-danger text-success text-muted');
+      if (!phone) {
+        hint.addClass('text-muted').text(isSaudi ? saPhoneHint : internationalPhoneHint);
+      } else if (validPhone()) {
+        hint.addClass('text-success').text(phoneOkMessage);
+      } else {
+        hint.addClass('text-danger').text(isSaudi ? phoneFormatMessage : internationalPhoneHint);
+      }
+    }
+
+    function localPhoneOnly(phone, countryCode) {
+      phone = (phone || '').replace(/\D/g, '');
+      countryCode = (countryCode || selectedCountryCode()).replace(/\D/g, '');
+      if (phone.indexOf('00' + countryCode) === 0) {
+        phone = phone.substring(countryCode.length + 2);
+      } else if (phone.indexOf(countryCode) === 0) {
+        phone = phone.substring(countryCode.length);
+      } else if (phone.indexOf('+' + countryCode) === 0) {
+        phone = phone.substring(countryCode.length + 1);
+      }
+      return phone;
+    }
+
+    function setOtpStatus(message, state) {
+      $('#phoneOtpStatus')
+        .removeClass('is-success is-error')
+        .addClass(state ? 'is-' + state : '')
+        .text(message || '');
+    }
+
+    function resetPhoneVerification() {
+      $('#phoneVerifiedInput').val('0');
+      $('#phoneOtpInput').val('');
+      setOtpStatus('', '');
+    }
+
+    function updatePhoneOtpVisibility() {
+      if (validPhone()) {
+        $('#phoneOtpCard').addClass('is-visible');
+      } else {
+        $('#phoneOtpCard').removeClass('is-visible');
+      }
+      updatePhoneHint();
+    }
+
+    function updateTaxVisibility() {
+      var isTaxRegistered = $('#tax_registered').val() === 'yes';
+      $('#taxNumberField').toggleClass('is-visible', isTaxRegistered);
+      $('#tax_number').prop('required', isTaxRegistered);
+      if (!isTaxRegistered) {
+        $('#tax_number').val('');
+      }
+    }
+
+    $('[data-target]').on('click', function() {
+      var target = $(this).data('target');
+      $('[data-target]').removeClass('is-active');
+      $(this).addClass('is-active');
+      $('.subscription-workspace').removeClass('is-visible');
+      $('#' + target).addClass('is-visible');
     });
-});
-  </script>
+
+    $('.subscription-plan').on('click', function() {
+      var plan = $(this).data('plan');
+      $('.subscription-plan').removeClass('is-selected');
+      $(this).addClass('is-selected');
+      $('#subscriptionPlanInput').val(plan);
+      updateSelectedPlanLabel();
+      updateExistingSalonLinks();
+      $('#newSalonFormPanel').addClass('is-visible');
+    });
+
+    $('.subscription-type-option').on('click', function() {
+      var type = $(this).data('type');
+      $('.subscription-type-option').removeClass('is-selected');
+      $(this).addClass('is-selected');
+      $('#subscriptionTypeInput').val(type);
+      updateSelectedPlanLabel();
+      updateExistingSalonLinks();
+    });
+
+    $('#phone').on('input', function() {
+      var maxLength = selectedCountryCode() === '966' ? 10 : 14;
+      var phone = localPhoneOnly(cleanPhone(), selectedCountryCode()).slice(0, maxLength);
+      $(this).val(phone);
+      resetPhoneVerification();
+      updatePhoneOtpVisibility();
+    });
+
+    $('#phoneCountryButton').on('click', function() {
+      var menu = $('#phoneCountryMenu');
+      menu.toggleClass('is-open');
+      $(this).attr('aria-expanded', menu.hasClass('is-open') ? 'true' : 'false');
+      if (menu.hasClass('is-open')) {
+        $('#phoneCountrySearch').focus();
+      }
+    });
+
+    $('#phoneCountrySearch').on('input', function() {
+      renderCountries($(this).val());
+    });
+
+    $('#phoneCountryOptions').on('click', '.phone-country-option', function() {
+      var country = countryOptions[parseInt($(this).data('country-index'), 10)];
+      if (country) {
+        selectCountry(country);
+      }
+    });
+
+    $(document).on('click', function(event) {
+      if (!$(event.target).closest('#phoneCountryPicker').length) {
+        $('#phoneCountryMenu').removeClass('is-open');
+        $('#phoneCountryButton').attr('aria-expanded', 'false');
+      }
+    });
+
+    $('#tax_registered').on('change', updateTaxVisibility);
+
+    $('#sendPhoneOtpBtn').on('click', function() {
+      if (!validPhone()) {
+        setOtpStatus(phoneFormatMessage, 'error');
+        return;
+      }
+      var button = $(this);
+      button.prop('disabled', true);
+      setOtpStatus(sendingMessage, '');
+      $.ajax({
+        url: "{% url 'send_new_salon_phone_otp' %}",
+        method: 'POST',
+        data: {
+          phone: cleanPhone(),
+          phone_country_code: selectedCountryCode(),
+          csrfmiddlewaretoken: csrfToken()
+        },
+        success: function(response) {
+          var message = response.message || '';
+          if (response.debug_otp) {
+            message += ' ' + response.debug_otp;
+          }
+          setOtpStatus(message, 'success');
+        },
+        error: function(xhr) {
+          var response = xhr.responseJSON || {};
+          setOtpStatus(response.message || phoneVerifyMessage, 'error');
+        },
+        complete: function() {
+          button.prop('disabled', false);
+        }
+      });
+    });
+
+    $('#verifyPhoneOtpBtn').on('click', function() {
+      if (!validPhone()) {
+        setOtpStatus(phoneFormatMessage, 'error');
+        return;
+      }
+      var otp = ($('#phoneOtpInput').val() || '').replace(/\D/g, '');
+      if (otp.length !== 6) {
+        setOtpStatus(pressVerifyMessage, 'error');
+        return;
+      }
+      var button = $(this);
+      button.prop('disabled', true);
+      setOtpStatus(verifyingMessage, '');
+      $.ajax({
+        url: "{% url 'verify_new_salon_phone_otp' %}",
+        method: 'POST',
+        data: {
+          phone: cleanPhone(),
+          phone_country_code: selectedCountryCode(),
+          otp: otp,
+          csrfmiddlewaretoken: csrfToken()
+        },
+        success: function(response) {
+          $('#phoneVerifiedInput').val('1');
+          setOtpStatus(response.message || phoneVerifyMessage, 'success');
+        },
+        error: function(xhr) {
+          var response = xhr.responseJSON || {};
+          $('#phoneVerifiedInput').val('0');
+          setOtpStatus(response.message || phoneVerifyMessage, 'error');
+        },
+        complete: function() {
+          button.prop('disabled', false);
+        }
+      });
+    });
+
+    $('#phoneOtpInput').on('input', function() {
+      $(this).val(($(this).val() || '').replace(/\D/g, '').slice(0, 6));
+      $('#phoneVerifiedInput').val('0');
+      if ($(this).val().length === 6) {
+        setOtpStatus(pressVerifyMessage, 'error');
+      }
+    });
+
+    $('form[action="{% url "new_salon" %}"]').on('submit', function(event) {
+      if (!selectedPlan()) {
+        event.preventDefault();
+        alert(choosePlanMessage);
+        return;
+      }
+      if (!this.checkValidity()) {
+        event.preventDefault();
+        this.reportValidity();
+        setOtpStatus(requiredMessage, 'error');
+        return;
+      }
+      if ($('#tax_registered').val() === 'yes' && !$('#tax_number').val()) {
+        event.preventDefault();
+        $('#tax_number').focus();
+        setOtpStatus(taxNumberMessage, 'error');
+        return;
+      }
+      if ($('#phoneVerifiedInput').val() !== '1') {
+        event.preventDefault();
+        updatePhoneOtpVisibility();
+        setOtpStatus(pressVerifyMessage, 'error');
+        $('#verifyPhoneOtpBtn').focus();
+      }
+    });
+
+    $('[data-existing-salon-link="true"]').on('click', function(event) {
+      if (!selectedPlan()) {
+        event.preventDefault();
+        alert(choosePlanMessage);
+      }
+    });
+
+    $('#newSalonRoute').addClass('is-active');
+    $('#newSalonWorkspace').addClass('is-visible');
+    updateSelectedPlanLabel();
+    updateExistingSalonLinks();
+    renderCountries('');
+    updatePhoneOtpVisibility();
+    updateTaxVisibility();
+
+    $('#salons').DataTable({
+      ordering: false,
+      pageLength: 12,
+      language: {
+        search: '{% if LANGUAGE_CODE == "ar" %}بحث{% else %}Search{% endif %}',
+        lengthMenu: '{% if LANGUAGE_CODE == "ar" %}عرض _MENU_{% else %}Show _MENU_{% endif %}',
+        info: '{% if LANGUAGE_CODE == "ar" %}عرض _START_ إلى _END_ من _TOTAL_{% else %}Showing _START_ to _END_ of _TOTAL_{% endif %}',
+        paginate: {
+          previous: '{% if LANGUAGE_CODE == "ar" %}السابق{% else %}Previous{% endif %}',
+          next: '{% if LANGUAGE_CODE == "ar" %}التالي{% else %}Next{% endif %}'
+        },
+        zeroRecords: '{% if LANGUAGE_CODE == "ar" %}لا توجد نتائج{% else %}No matching records found{% endif %}',
+        emptyTable: '{% if LANGUAGE_CODE == "ar" %}لا توجد صالونات{% else %}No salons available{% endif %}'
+      }
+    });
+  });
+</script>
 {% endblock %}

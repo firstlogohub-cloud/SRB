@@ -1,0 +1,17 @@
+<div class="country-picker" data-country-picker>
+  <select class="country-code-native" name="phone_country_code" id="phone_country_code" aria-label="{% if LANGUAGE_CODE == "ar" %}مفتاح الدولة{% else %}Country code{% endif %}" tabindex="-1">
+    {% include "subscriptions/public/_country_code_options.html" %}
+  </select>
+  <button class="country-trigger" type="button" data-country-trigger aria-haspopup="listbox" aria-expanded="false">
+    <span class="country-selected-flag" data-country-selected-flag>🇸🇦</span>
+    <span class="country-selected-code" data-country-selected-code>+966</span>
+    <i class="fa fa-chevron-down"></i>
+  </button>
+  <div class="country-panel" data-country-panel hidden>
+    <div class="country-search-wrap">
+      <i class="fa fa-search"></i>
+      <input type="search" data-country-search placeholder="{% if LANGUAGE_CODE == "ar" %}بحث{% else %}Search{% endif %}">
+    </div>
+    <div class="country-list" data-country-list role="listbox"></div>
+  </div>
+</div>

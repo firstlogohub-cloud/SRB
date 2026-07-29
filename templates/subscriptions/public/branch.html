@@ -1,0 +1,98 @@
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% get_current_language as LANGUAGE_CODE %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE|default:'ar' }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if LANGUAGE_CODE == "ar" %}بيانات الفرع{% else %}Branch Details{% endif %}</title>
+  {% include "subscriptions/public/_base_styles.html" %}
+</head>
+<body>
+  <main class="public-flow">
+    {% include "subscriptions/public/_language_switcher.html" %}
+    <section class="flow-hero">
+      <h1>{% if LANGUAGE_CODE == "ar" %}بيانات الفرع{% else %}Branch Details{% endif %}</h1>
+      <p>{% if LANGUAGE_CODE == "ar" %}أكمل بيانات الفرع الأول للصالون للانتقال إلى إنشاء حساب المدير.{% else %}Complete the first branch details before creating the manager account.{% endif %}</p>
+    </section>
+    {% if messages %}
+      <div class="messages">{% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}</div>
+    {% endif %}
+    <section class="flow-card">
+      <div class="section-title">
+        <h2>{% if LANGUAGE_CODE == "ar" %}فرع {{ salon.name }}{% else %}{{ salon.name }} Branch{% endif %}</h2>
+        <span class="step-badge">{% if LANGUAGE_CODE == "ar" %}الخطوة 2 من 5{% else %}Step 2 of 5{% endif %}</span>
+      </div>
+      <form enctype="multipart/form-data" action="{% url 'public_subscription_branch' %}" method="POST">
+        {% csrf_token %}
+        <div class="form-grid">
+          <div>
+            <label for="name">{% trans 'name' %}</label>
+            <input required type="text" name="name" id="name">
+          </div>
+          <div>
+            <label for="location">{% if LANGUAGE_CODE == "ar" %}الموقع{% else %}Location{% endif %}</label>
+            <input required type="text" name="location" id="location">
+          </div>
+          <div>
+            <label for="gender">{% if LANGUAGE_CODE == "ar" %}الفئة{% else %}Category{% endif %}</label>
+            <select required name="gender" id="gender">
+              <option value="male">{% trans 'male' %}</option>
+              <option value="female">{% trans 'female' %}</option>
+            </select>
+          </div>
+          <div>
+            <label for="banner">{% trans 'banner' %}</label>
+            <input type="file" name="banner" accept="image/*" id="banner">
+          </div>
+          <div class="field-full">
+            <label for="slug">{% if LANGUAGE_CODE == "ar" %}رابط الفرع{% else %}Branch link{% endif %}</label>
+            <input required type="text" name="slug" id="slug">
+          </div>
+          <div>
+            <label for="latitude">{% trans 'latitude' %}</label>
+            <input type="text" name="latitude" id="latitude" value="24.7136">
+          </div>
+          <div>
+            <label for="longitude">{% trans 'longitude' %}</label>
+            <input type="text" name="longitude" id="longitude" value="46.6753">
+          </div>
+          <div class="field-full">
+            <label for="description">{% trans 'description' %}</label>
+            <textarea name="description" id="description"></textarea>
+          </div>
+          <div class="field-full">
+            <label>
+              <input style="width:auto;min-height:auto" name="booking_enabled" {% if salon.has_booking_access %}checked{% else %}disabled{% endif %} type="checkbox">
+              {% trans 'booking enabled' %}
+            </label>
+          </div>
+        </div>
+        <div class="submit-row">
+          <a class="light-btn" href="{% url 'public_subscription_start' %}">{% trans "back" %}</a>
+          <button type="submit" class="primary-btn">{% trans "next" %}</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script>
+    (function() {
+      function slugify(text) {
+        return (text || "").toString().toLowerCase().trim()
+          .replace(/\s+/g, "-")
+          .replace(/[^\w\u0600-\u06FF-]+/g, "")
+          .replace(/-+/g, "-")
+          .replace(/^-+|-+$/g, "");
+      }
+      function updateSlug() {
+        var name = document.getElementById("name").value;
+        var location = document.getElementById("location").value;
+        document.getElementById("slug").value = slugify(name + " " + location);
+      }
+      document.getElementById("name").addEventListener("input", updateSlug);
+      document.getElementById("location").addEventListener("input", updateSlug);
+    })();
+  </script>
+</body>
+</html>

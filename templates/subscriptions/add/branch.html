@@ -3,101 +3,237 @@
 {% get_current_language_bidi as LANGUAGE_BIDI %}
 {% load static %}
 {% block content %}
+<style>
+  .branch-entry {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .branch-entry-grid {
+    display: grid;
+    grid-template-columns: minmax(360px, 0.9fr) minmax(420px, 1.1fr);
+    gap: 18px;
+    align-items: stretch;
+  }
+  .branch-panel {
+    padding: 24px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid rgba(203, 12, 159, 0.13);
+    box-shadow: 0 14px 42px rgba(28, 18, 58, 0.08);
+  }
+  .branch-panel-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #eeeaf7;
+  }
+  .branch-panel-title h2,
+  .branch-panel-title h4 {
+    margin: 0;
+    color: #17101f;
+    font-size: 21px;
+    font-weight: 900;
+    line-height: 1.45;
+  }
+  .branch-panel-title span {
+    color: #cb0c9f;
+    font-size: 12px;
+    font-weight: 900;
+  }
+  .branch-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .branch-form-grid .form-group {
+    margin-bottom: 0;
+  }
+  .branch-form-grid .is-full {
+    grid-column: 1 / -1;
+  }
+  .branch-form-grid label {
+    color: #17101f;
+    font-size: 13px;
+    font-weight: 900;
+    margin-bottom: 7px;
+  }
+  .branch-form-grid .form-control {
+    min-height: 46px;
+    border: 1px solid #eeeaf7;
+    border-radius: 999px;
+    background: #fbf9ff;
+    color: #17101f;
+    font-weight: 700;
+    padding-inline: 18px;
+  }
+  .branch-form-grid textarea.form-control {
+    min-height: 116px;
+    border-radius: 8px;
+    padding-block: 13px;
+    resize: vertical;
+  }
+  .branch-file {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #fbf9ff;
+    border: 1px dashed rgba(203, 12, 159, 0.32);
+  }
+  .branch-help {
+    display: block;
+    margin-top: 6px;
+    color: #8a8398;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+  .branch-booking-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 50px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    background: #fbf9ff;
+    border: 1px solid #eeeaf7;
+  }
+  .branch-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .branch-actions .btn {
+    min-height: 48px;
+    border-radius: 999px;
+    font-weight: 900;
+  }
+  .branch-map-search {
+    min-height: 46px;
+    border: 1px solid #eeeaf7;
+    border-radius: 999px;
+    background: #fbf9ff;
+    padding-inline: 18px;
+    font-weight: 700;
+  }
+  #map {
+    height: 574px;
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #eeeaf7;
+    overflow: hidden;
+  }
+  @media (max-width: 992px) {
+    .branch-entry-grid,
+    .branch-form-grid,
+    .branch-actions {
+      grid-template-columns: 1fr;
+    }
+    #map {
+      height: 420px;
+    }
+  }
+</style>
+
 <section>
   <div class="page-header">
-    <div class="container" style="margin-left: 0px">
-       
-      <div class="row">            
-        <div class="col-xl-12 col-lg-12 col-md-12 d-flex flex-column mx-auto">
-          <div class="card card-plain mt-5 {% if LANGUAGE_BIDI %}dir-rtl{%endif%}">
-            
-            <div class="card-body p-0">                           
-               <div class="row">
-                <div class="col-xl-5 col-md-5 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4" style="border-radius: 30px ;background-color: #f3f3f3;" >
-                    <h2 class="font-weight-bolder text-info text-center p-3">{% trans 'Create branch' %}</h2> 
-                    <form enctype="multipart/form-data" action="{% url 'subscription_branch' %}" method="POST" >
-                        {% csrf_token %}                    
-                    <div class="row">
-                      
-                        <div class="col-12">
-                          <div class="form-group">
-                            <label for="name" class="p-0 m-0">{% trans 'name' %}</label>
-                            <input required type="text" name="name" class="form-control" id="name" placeholder="{% trans 'name' %}">
-                          </div>
-                        </div>
-                        <div class="col-12">
-                          <div class="form-group">
-                            <label for="location" class="p-0 m-0">{% trans 'location' %}</label>
-                            <input required type="text" name="location" class="form-control" id="location" placeholder="{% trans 'location' %}">
-                          </div>
-                        </div>
-                        <div class="col-12">
-                          <div class="form-group">
-                            <label for="gender" class="p-0 m-0">{% trans 'gender' %}</label>
-                            <select required name="gender" class="form-control" id="gender">
-                              <option value="male">{% trans 'male' %}</option>
-                              <option value="female">{% trans 'female' %}</option>
-                            </select>
-                          </div>
-                        </div>
-                        <div class="col-12">
-                          <div class="form-group">
-                            <label for="banner" class="p-0 m-0">{% trans 'banner' %}</label><br>
-                            <input required type="file" name="banner" accept="image/*" id="banner">
-                          </div>
-                        </div>
-                        <div class="col-12">
-                          <div class="form-group">
-                            <label for="slug" class="p-0 m-0">{% trans 'slug' %}</label>
-                            <input required type="text" name="slug" class="form-control" id="slug" placeholder="{% trans 'slug' %}">
-                          </div>
-                        </div>
-                        <div class="col-12">
-                          <div class="form-check form-switch">
-                            <input class="form-check-input" name="booking_enabled" checked type="checkbox" id="booking_enabled">
-                            <label class="form-check-label" for="booking_enabled">{% trans 'booking enabled' %}</label>
-                          </div>
-                        </div>
-                        <div class="col-12">
-                          <div class="form-group">
-                            <label for="latitude" class="p-0 m-0">{% trans 'latitude' %}</label>
-                            <input required type="text" name="latitude" class="form-control" id="latitude" placeholder="{% trans 'latitude' %}">
-                          </div>
-                        </div>
-                        <div class="col-12">
-                          <div class="form-group">
-                            <label for="longitude" class="p-0 m-0">{% trans 'longitude' %}</label>
-                            <input required type="text" name="longitude" class="form-control" id="longitude" placeholder="{% trans 'longitude' %}">
-                          </div>
-                        </div>
-                        <div class="col-12">
-                          <div class="form-group">
-                            <label for="description" class="p-0 m-0">{% trans 'description' %}</label>
-                            <textarea class="form-control" name="description" placeholder="{% trans 'description' %}" id="" cols="30" rows="5"></textarea>
-                          </div>
-                        </div>
-                        
-                        <div class="row mt-5"> 
-                            <div class="col-md-6 col-sm-6 col-xs-6">
-                              <a href="{% url 'add_subscription' %}" class="btn btn-light w-100 btn-lg p-3 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}" role="button" aria-pressed="true"><i class="fa {% if LANGUAGE_BIDI%} fa-arrow-right {%else%} fa-arrow-left {%endif%}"></i> {% trans "back" %}</a>
-                            </div>
-                            <div class="col-md-6 col-sm-6 col-xs-6">
-                              <button type="submit" class="btn btn-primary btn-lg w-100 p-3 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "next" %} <i class="fa {% if LANGUAGE_BIDI%} fa-arrow-left {%else%} fa-arrow-right {%endif%}"></i></button>
-                            </div>                
-                        </div>
-                      </div>
-                      </form>
-                  </div> 
+    <div class="container-fluid">
+      {% include "subscriptions/add/_progress.html" %}
 
-                <div class="col-xl-7 col-lg-7 col-md-7 col-sm-12 col-xs-12 mb-xl-0 mb-4 ">
-                  <h4 class="font-weight-bolder text-center">{% trans 'set location on the map' %}</h4>
-                  <input id="searchInput" class="form-control mb-2" type="text" placeholder="{% trans 'search location' %}">
-                  <div id="map" style="height: 500px;width:100%"></div>
-                </div>
-              </div>               
+      <div class="branch-entry {% if LANGUAGE_BIDI %}dir-rtl{% endif %}">
+        <div class="branch-entry-grid">
+          <div class="branch-panel">
+            <div class="branch-panel-title">
+              <h2>{% if LANGUAGE_BIDI %}بيانات الصالون{% else %}Salon Details{% endif %}</h2>
+              <span>{% if LANGUAGE_BIDI %}خطوة 3 من 6{% else %}Step 3 of 6{% endif %}</span>
             </div>
+            <form enctype="multipart/form-data" action="{% url 'subscription_branch' %}" method="POST">
+              {% csrf_token %}
+              <div class="branch-form-grid">
+                <div class="form-group">
+                  <label for="name">{% trans 'name' %}</label>
+                  <input required type="text" name="name" class="form-control" id="name" placeholder="{% trans 'name' %}">
+                </div>
+                <div class="form-group">
+                  <label for="location">{% if LANGUAGE_BIDI %}الموقع (لوكيشن){% else %}Location{% endif %}</label>
+                  <input required type="text" name="location" class="form-control" id="location" placeholder="{% if LANGUAGE_BIDI %}الموقع (لوكيشن){% else %}Location{% endif %}">
+                </div>
+                <div class="form-group">
+                  <label for="gender">{% if LANGUAGE_BIDI %}الفئة{% else %}Category{% endif %}</label>
+                  <select required name="gender" class="form-control" id="gender">
+                    <option value="male">{% trans 'male' %}</option>
+                    <option value="female">{% trans 'female' %}</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="banner">{% trans 'banner' %}</label>
+                  <div class="branch-file">
+                    <input required type="file" name="banner" accept="image/*" id="banner">
+                  </div>
+                </div>
+                <div class="form-group is-full">
+                  <label for="slug">{% if LANGUAGE_BIDI %}رابط الفرع{% else %}Branch link{% endif %}</label>
+                  <input required type="text" name="slug" class="form-control" id="slug" placeholder="{% if LANGUAGE_BIDI %}رابط الفرع{% else %}Branch link{% endif %}">
+                  <small class="branch-help">
+                    {% if LANGUAGE_BIDI %}
+                      هذا ليس رابط الصالون العام. هذا الجزء يستخدم لإنشاء رابط صفحة الفرع ورابط الحجز، وسيتم إضافة كود الصالون تلقائيا لضمان عدم تكراره.
+                    {% else %}
+                      This is not the main salon link. This part is used for the branch page and booking link, and the salon code is added automatically to keep it unique.
+                    {% endif %}
+                  </small>
+                </div>
+                <div class="form-group is-full">
+                  <div class="branch-booking-row">
+                    <label class="mb-0" for="booking_enabled">{% trans 'booking enabled' %}</label>
+                    <input class="form-check-input" name="booking_enabled" {% if salon.has_booking_access %}checked{% else %}disabled{% endif %} type="checkbox" id="booking_enabled">
+                  </div>
+                  {% if not salon.has_booking_access %}
+                    <small class="branch-help">
+                      {% if LANGUAGE_BIDI %}الحجز متاح في اشتراك Premium فقط.{% else %}Booking is available in the Premium plan only.{% endif %}
+                    </small>
+                  {% endif %}
+                </div>
+                <div class="form-group">
+                  <label for="latitude">{% trans 'latitude' %}</label>
+                  <input required type="text" name="latitude" class="form-control" id="latitude" placeholder="{% trans 'latitude' %}">
+                </div>
+                <div class="form-group">
+                  <label for="longitude">{% trans 'longitude' %}</label>
+                  <input required type="text" name="longitude" class="form-control" id="longitude" placeholder="{% trans 'longitude' %}">
+                </div>
+                <div class="form-group is-full">
+                  <label for="description">{% trans 'description' %}</label>
+                  <textarea class="form-control" name="description" placeholder="{% trans 'description' %}" id="description" cols="30" rows="5"></textarea>
+                </div>
+              </div>
+              <div class="branch-actions">
+                <a href="{% url 'add_subscription' %}" class="btn btn-light" role="button" aria-pressed="true">
+                  <i class="fa {% if LANGUAGE_BIDI%} fa-arrow-right {%else%} fa-arrow-left {%endif%} mx-1"></i>
+                  {% trans "back" %}
+                </a>
+                <button type="submit" class="btn bg-gradient-primary">
+                  {% trans "next" %}
+                  <i class="fa {% if LANGUAGE_BIDI%} fa-arrow-left {%else%} fa-arrow-right {%endif%} mx-1"></i>
+                </button>
+              </div>
+            </form>
           </div>
-        </div>        
+
+          <div class="branch-panel">
+            <div class="branch-panel-title">
+              <h4>{% if LANGUAGE_BIDI %}ابحث عن الموقع ثم اضغط على الخريطة لتحديده{% else %}Search and select the location on the map{% endif %}</h4>
+              <span>{% if LANGUAGE_BIDI %}الموقع{% else %}Location{% endif %}</span>
+            </div>
+            <input id="searchInput" class="form-control branch-map-search mb-3" type="text" placeholder="{% trans 'search location' %}">
+            <div id="map"></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>

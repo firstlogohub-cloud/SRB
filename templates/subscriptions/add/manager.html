@@ -1,74 +1,60 @@
 {% extends 'base.html' %}
 {% load i18n %}
 {% get_current_language_bidi as LANGUAGE_BIDI %}
-{% block content %}  
+{% block content %}
 {% load static %}
-<section>
-  <div class="page-header">
-    <div class="container">
-       
-      <div class="row">            
-        <div class="col-xl-12 col-lg-12 col-md-12 d-flex flex-column mx-auto">
-          <div class="card card-plain mt-5 {% if LANGUAGE_BIDI %}dir-rtl{%endif%}">
-            
-            <div class="card-body">                           
-               <div class="row">                  
-                    <div class="col-xl-4 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4" ></div>
-                <div class="col-xl-5 col-md-5 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4 bg-white" style="border-radius: 30px" >
-                    <h2 class="font-weight-bolder text-info text-center p-3">{% trans 'Create manager' %}</h2>
-                    {% include "bookings/templates/booked.html" %}      
-                    <form enctype="multipart/form-data" action="{% url 'add_manager' %}" method="POST" >
-                        {% csrf_token %}                    
-                    <div class="row">
-                      
-                        <div class="col-12">
-                          <div class="form-group">
-                            <label for="phone" class="p-0 m-0">{% trans 'phone number' %}</label>
-                            <input required type="number" name="phone" class="form-control" id="phone" placeholder="{% trans 'phone number' %}">
-                            <small class="text-danger" style="font-size: 11px">{% trans 'phone number should start from 05' %}</small style="font-size: 11px">
-                          </div>
-                        </div>
-                        <div class="col-12">
-                          <div class="form-group">
-                            <label for="password" class="p-0 m-0">{% trans 'password' %}</label>
-                            <input required type="password" name="password" class="form-control" id="password" placeholder="{% trans 'password' %}">
-                          </div>
-                        </div>                        
-                        <div class="col-12">
-                            <div class="form-group">
-                              <label for="first_name" class="p-0 m-0">{% trans 'first name' %}</label>
-                              <input required type="text" name="first_name" class="form-control" id="first_name" placeholder="{% trans 'first name' %}">
-                            </div>
-                        </div>
-                        <div class="col-12">
-                        <div class="form-group">
-                            <label for="last_name" class="p-0 m-0">{% trans 'last name' %}</label>
-                            <input required type="text" name="last_name" class="form-control" id="last_name" placeholder="{% trans 'lastname' %}">
-                        </div>
-                        </div>
-                        <div class="col-12">
-                        <div class="form-group">
-                            <label for="email" class="p-0 m-0">{% trans 'last email' %}</label>
-                            <input required type="email" name="email" class="form-control" id="email" placeholder="{% trans 'email' %}">
-                        </div>
-                        </div>
-                        <div class="row mt-5"> 
-                           <div class="col-md-12 col-sm-12 col-xs-12">
-                              <button type="submit" class="btn btn-primary btn-lg w-100 p-3 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "next" %} <i class="fa {% if LANGUAGE_BIDI%} fa-arrow-left {%else%} fa-arrow-right {%endif%}"></i></button>
-                            </div>                
-                        </div>
-                      </div>
-                      </form>
-                </div> 
-                <div class="col-xl-4 col-md-4 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4 " ></div>         
-               </div>
-               
-            </div>
+{% include "subscriptions/add/_flow_styles.html" %}
+<section class="flow-step {% if LANGUAGE_BIDI %}dir-rtl{% endif %}">
+  <div class="flow-shell">
+    {% include "subscriptions/add/_progress.html" %}
+
+    <div class="flow-card flow-card-narrow">
+      <div class="flow-card-title">
+        <h2>{% if LANGUAGE_BIDI %}إنشاء مدير الصالون{% else %}Create Salon Manager{% endif %}</h2>
+        <span class="flow-step-badge">{% if LANGUAGE_BIDI %}الخطوة 4 من 6{% else %}Step 4 of 6{% endif %}</span>
+      </div>
+
+      {% include "bookings/templates/booked.html" %}
+
+      <form enctype="multipart/form-data" action="{% url 'add_manager' %}" method="POST">
+        {% csrf_token %}
+        <div class="flow-grid">
+          <div class="flow-field flow-field-full">
+            <label for="phone">{% trans 'phone number' %}</label>
+            <input required type="tel" inputmode="numeric" name="phone" id="phone" placeholder="{% trans 'phone number' %}">
+            <small class="flow-help">{% trans 'phone number should start from 05' %}</small>
+          </div>
+
+          <div class="flow-field flow-field-full">
+            <label for="password">{% trans 'password' %}</label>
+            <input required type="password" name="password" id="password" placeholder="{% trans 'password' %}">
+          </div>
+
+          <div class="flow-field">
+            <label for="first_name">{% trans 'first name' %}</label>
+            <input required type="text" name="first_name" id="first_name" placeholder="{% trans 'first name' %}">
+          </div>
+
+          <div class="flow-field">
+            <label for="last_name">{% trans 'last name' %}</label>
+            <input required type="text" name="last_name" id="last_name" placeholder="{% trans 'lastname' %}">
+          </div>
+
+          <div class="flow-field flow-field-full">
+            <label for="email">{% trans 'email' %}</label>
+            <input required type="email" name="email" id="email" placeholder="{% trans 'email' %}">
           </div>
         </div>
-        <div class="col-xl-4 col-lg-5 col-md-6 d-flex flex-column mx-auto">              
+
+        <div class="flow-actions">
+          <a class="flow-back" href="{% url 'subscription_branch' %}">
+            <i class="fa {% if LANGUAGE_BIDI %}fa-arrow-right{% else %}fa-arrow-left{% endif %}"></i>&nbsp;{% trans "back" %}
+          </a>
+          <button type="submit" class="flow-submit">
+            {% trans "next" %} <i class="fa {% if LANGUAGE_BIDI %}fa-arrow-left{% else %}fa-arrow-right{% endif %}"></i>
+          </button>
         </div>
-      </div>
+      </form>
     </div>
   </div>
 </section>

@@ -1,0 +1,99 @@
+<style>
+  .auth-language-switcher {
+    position: fixed;
+    top: 22px;
+    z-index: 20;
+    display: flex;
+    gap: 8px;
+  }
+  .auth-language-right {
+    right: 24px;
+  }
+  .auth-language-left {
+    left: 24px;
+  }
+  .auth-language-btn {
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.82);
+    color: #2d1a5f;
+    font-weight: 700;
+    padding: 8px 14px;
+    box-shadow: 0 10px 24px rgba(55, 36, 112, 0.20);
+    cursor: pointer;
+  }
+  .auth-language-btn:hover {
+    background: #fff;
+  }
+  .auth-alert {
+    border: 0;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.7;
+    text-align: center;
+  }
+  .auth-alert-success {
+    background: #16a34a;
+  }
+  .auth-alert-error,
+  .auth-alert-danger {
+    background: #ff8f96;
+    color: #b00020;
+  }
+  .auth-alert-warning,
+  .auth-alert-info {
+    background: #ff8f96;
+    color: #b00020;
+  }
+  .auth-alert .btn-close {
+    color: inherit;
+    opacity: 0.85;
+  }
+  .otp-methods {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .otp-method {
+    position: relative;
+    margin: 0;
+  }
+  .otp-method input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .otp-method span {
+    display: flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.88);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.58);
+    color: #15101f;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+  }
+  .otp-method input:checked + span {
+    border-color: #4f2ca0;
+    background: linear-gradient(310deg, #4f2ca0 0%, #7d55d8 100%);
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(79, 44, 160, 0.28);
+  }
+  .otp-method input:checked + span::before {
+    content: "\2713";
+    display: inline-flex;
+    width: 18px;
+    height: 18px;
+    align-items: center;
+    justify-content: center;
+    margin-inline-end: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.24);
+    font-size: 12px;
+    line-height: 1;
+  }
+</style>

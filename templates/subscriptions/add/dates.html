@@ -3,95 +3,62 @@
 {% get_current_language_bidi as LANGUAGE_BIDI %}
 {% block content %}
 {% load static %}
-<section>
-  <div class="page-header">
-    <div class="container" style="margin-left: 0px">
-      <div class="row">
-        <div class="col-xl-12 col-lg-12 col-md-12 d-flex flex-column mx-auto">
-          <div class="card card-plain mt-5 {% if LANGUAGE_BIDI %}dir-rtl{%endif%}">
-            <div class="card-body">
-              <div class="row">
-                <div class="col-xl-5 col-md-5 col-sm-12 col-xs-12 mb-xl-0 mb-4 pb-4"
-                  style="border-radius: 30px;background-color: #f3f3f3;">
-                  <h2 class="font-weight-bolder text-info text-center p-3">{% trans 'choose plan' %}</h2>
-                  <form action="{% url 'sub_dates' %}" method="POST">
-                    {% csrf_token %}
-                    <div class="row">
-                      {% for plan in plans %}
-                      <div class="col-xl-4 col-md-4 col-lg-4 col-sm-12 col-xs-12 mb-xl-0 mt-2">
-                        <input type="radio" data-price="{{ plan.price }}" name="plan" value="{{ plan.id }}" id="{{ plan.id }}"
-                          class="service-image invisible" />
-                        <label class="service-image border border-secondary border-0" for="{{ plan.id }}">
-                          <div class="card bg-white">
-                            <div class="card-body p-1 py-3">
-                              <div class="row">
-                                <div class="col-12">
-                                  <div class="numbers">
-                                    <h5 class="font-weight-bolder mb-0">
-                                      <h5 class="text-info text-center mb-0">{{ plan.name }}</h5>
-                                      <p class="p-0 m-0"><span class="h2 font-weight-bolder">{{ plan.days }}</span>
-                                        <span>{% trans 'days' %}</span></p>
-                                      <p class="p-0 m-0">{{ plan.price }} {% trans 'sr' %}</p>
-                                    </h5>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </label>
-                      </div>
-                      {% endfor %}
-                      <div class="col-12">
-                        <div class="form-group">
-                          <label for="from_date" class="p-0 m-0">{% trans 'from date' %}</label>
-                          <input required type="date" value="{% now 'Y-m-d' %}" min="{% now 'Y-m-d' %}" name="date_from"
-                            class="form-control" id="from_date" placeholder="{% trans 'from date' %}">
-                        </div>
-                      </div>
-                      <div class="col-12">
-                        <div class="card">
-                          <div class="card-body p-1 py-3">
-                            <div class="row">
-                              <div class="col-12">
-                                <table class="w-100">
-                                  <tr>
-                                    <td id="price" align="center"></td>
-                                    <td id="tax" align="center"></td>
-                                    <td id="total" align="center"></td>
-                                  </tr>
-                                </table>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="col-12">
-                        <div class="form-group">
-                          <label for="to_date" class="p-0 m-0">{% trans 'paid' %}</label>
-                          <input required type="number" max="4500" value="0" id="paid" name="paid" class="form-control"
-                            id="paid" placeholder="{% trans 'paid' %}">
-                          <input type="hidden" name="tax_amount" id="tax_amount" />
-                        </div>
-                      </div>
-                      <div class="row mt-5">
-                        <div class="col-md-12 col-sm-12 col-xs-12">
-                          <button type="submit"
-                            class="btn btn-primary btn-lg w-100 p-3 {% if LANGUAGE_BIDI %}float-left{% else %}float-right{% endif %}">{% trans "save" %}
-                          </button>
-                        </div>
-                      </div>
+{% include "subscriptions/add/_flow_styles.html" %}
+<section class="flow-step {% if LANGUAGE_BIDI %}dir-rtl{% endif %}">
+  <div class="flow-shell">
+    {% include "subscriptions/add/_progress.html" %}
 
-                    </div>
-                  </form>
-                </div>
-              </div>
+    <div class="flow-card flow-card-wide">
+      <div class="flow-card-title">
+        <h2>{% if LANGUAGE_BIDI %}بيانات الاشتراك{% else %}Subscription Details{% endif %}</h2>
+        <span class="flow-step-badge">{% if LANGUAGE_BIDI %}الخطوة 6 من 6{% else %}Step 6 of 6{% endif %}</span>
+      </div>
 
-            </div>
+      <form action="{% url 'sub_dates' %}" method="POST">
+        {% csrf_token %}
+
+        <div class="flow-field flow-field-full">
+          <label>{% if LANGUAGE_BIDI %}اختر مدة الاشتراك{% else %}Choose Subscription Period{% endif %}</label>
+          <div class="flow-plan-grid">
+            {% for plan in plans %}
+              <label class="flow-plan-option" for="{{ plan.id }}">
+                <input type="radio" data-price="{{ plan.price }}" name="plan" value="{{ plan.id }}" id="{{ plan.id }}" {% if selected_package_id|stringformat:"s" == plan.id|stringformat:"s" %}checked{% endif %} required>
+                <span class="flow-plan-card">
+                  <span class="flow-plan-name">{{ plan.name }}</span>
+                  <span class="flow-plan-days">{{ plan.days }} {% trans 'days' %}</span>
+                  <span class="flow-plan-price">{{ plan.price }} {% trans 'sr' %}</span>
+                </span>
+              </label>
+            {% endfor %}
           </div>
         </div>
-        <div class="col-xl-4 col-lg-5 col-md-6 d-flex flex-column mx-auto">
+
+        <div class="flow-grid" style="margin-top: 24px;">
+          <div class="flow-field">
+            <label for="from_date">{% trans 'from date' %}</label>
+            <input required type="date" value="{% now 'Y-m-d' %}" min="{% now 'Y-m-d' %}" name="date_from" id="from_date" placeholder="{% trans 'from date' %}">
+          </div>
+
+          <div class="flow-field">
+            <label for="paid">{% trans 'paid' %}</label>
+            <input required type="number" max="4500" value="0" id="paid" name="paid" placeholder="{% trans 'paid' %}">
+            <input type="hidden" name="tax_amount" id="tax_amount">
+          </div>
         </div>
-      </div>
+
+        <div class="flow-summary">
+          <div class="flow-summary-item" id="price">{% trans "price" %}</div>
+          <div class="flow-summary-item" id="tax">{% trans "vat_amount" %}</div>
+          <div class="flow-summary-item" id="total">{% trans "total" %}</div>
+        </div>
+
+        <div class="flow-actions">
+          <a class="flow-back" href="{% url 'add_cachier' %}">
+            <i class="fa {% if LANGUAGE_BIDI %}fa-arrow-right{% else %}fa-arrow-left{% endif %}"></i>&nbsp;{% trans "back" %}
+          </a>
+          <button type="submit" class="flow-submit">{% trans "save" %}</button>
+        </div>
+      </form>
     </div>
   </div>
 </section>
@@ -100,20 +67,19 @@
   $(document).ready(function () {
     var tax_percent = parseInt('{{ tax_percent }}');
     $('input:radio').change(function () {
-      price = Number($(this).data('price')).toFixed(1);
-      vat = Number(price * (tax_percent / 100)).toFixed(1);
-      total = (Number(vat) + parseFloat(price)).toFixed(1);
+      var price = Number($(this).data('price')).toFixed(1);
+      var vat = Number(price * (tax_percent / 100)).toFixed(1);
+      var total = (Number(vat) + parseFloat(price)).toFixed(1);
       $('#price').html('{% trans "price" %} : <b>' + price + '</b>');
       $('#tax').html('{% trans "vat_amount" %} : <b>' + vat + '</b>');
-      $('#total').html('{% trans "total" %} : <b><span class="font-weight-bolder bind-total cursor-pointer" >' + total + '</span></b>');
+      $('#total').html('{% trans "total" %} : <b><span class="font-weight-bolder bind-total cursor-pointer">' + total + '</span></b>');
       $('#paid').attr('max', total);
-      $('#tax_amount').val(vat)
+      $('#tax_amount').val(vat);
     });
 
     $('body').on('click', '.bind-total', function() {
-      $('#paid').val($(this).html())
+      $('#paid').val($(this).html());
     });
-
-  })
+  });
 </script>
 {% endblock %}

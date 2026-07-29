@@ -1,0 +1,563 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+
+{% block content %}
+<style>
+  .trial-dashboard {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .trial-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 24px 28px;
+    border-radius: 8px;
+    color: #fff;
+    background: linear-gradient(90deg, #442686 0%, #7958c0 100%);
+    box-shadow: 0 18px 42px rgba(68, 38, 134, .22);
+  }
+  .trial-hero h2 {
+    margin: 0;
+    color: #fff;
+    font-weight: 600;
+  }
+  .trial-hero p {
+    margin: 6px 0 0;
+    color: rgba(255,255,255,.9);
+    font-weight: 600;
+  }
+  .trial-badge {
+    min-width: 132px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.34);
+    background: rgba(255,255,255,.14);
+    text-align: center;
+    font-weight: 600;
+  }
+  .trial-card {
+    margin-top: 18px;
+    padding: 24px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid rgba(68, 38, 134, .14);
+    box-shadow: 0 14px 34px rgba(24, 16, 52, .08);
+  }
+  .trial-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .trial-summary div {
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 8px;
+    background: #f7f4ff;
+    border: 1px solid rgba(68, 38, 134, .14);
+    font-weight: 600;
+    text-align: center;
+  }
+  .trial-summary i { color: #442686; }
+  .trial-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .field-full { grid-column: 1 / -1; }
+  .trial-card label {
+    display: block;
+    margin-bottom: 7px;
+    color: #17101f;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .trial-card input,
+  .trial-card select {
+    width: 100%;
+    min-height: 46px;
+    border: 1px solid #eeeaf7;
+    border-radius: 999px;
+    background: #fbf9ff;
+    color: #17101f;
+    padding: 10px 18px;
+    font-weight: 600;
+    outline: none;
+  }
+  .trial-card select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, #442686 50%), linear-gradient(135deg, #442686 50%, transparent 50%);
+    background-position: 20px 19px, 14px 19px;
+    background-repeat: no-repeat;
+    background-size: 6px 6px, 6px 6px;
+    direction: ltr;
+    text-align: center;
+    padding-inline-start: 38px;
+    padding-inline-end: 16px;
+    white-space: nowrap;
+  }
+  .trial-card input:focus,
+  .trial-card select:focus {
+    border-color: #7958c0;
+    box-shadow: 0 0 0 3px rgba(68, 38, 134, .12);
+  }
+  .phone-row {
+    display: grid;
+    grid-template-columns: minmax(220px, .7fr) minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+  }
+  .country-picker {
+    position: relative;
+    width: 100%;
+  }
+  .country-code-native {
+    position: absolute;
+    inset: 0;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .country-trigger {
+    width: 100%;
+    min-height: 46px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #eeeaf7;
+    border-radius: 999px;
+    background: #fbf9ff;
+    color: #17101f;
+    padding: 10px 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .country-trigger:focus {
+    border-color: #7958c0;
+    box-shadow: 0 0 0 3px rgba(68, 38, 134, .12);
+    outline: none;
+  }
+  .country-selected-flag {
+    font-size: 18px;
+    line-height: 1;
+  }
+  .country-selected-code {
+    direction: ltr;
+    text-align: start;
+    white-space: nowrap;
+  }
+  .country-trigger i {
+    color: #442686;
+    font-size: 11px;
+  }
+  .country-panel {
+    position: absolute;
+    z-index: 30;
+    inset-inline-start: 0;
+    top: calc(100% + 6px);
+    width: min(360px, 92vw);
+    overflow: hidden;
+    border: 1px solid rgba(68, 38, 134, .18);
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 18px 42px rgba(24, 16, 52, .18);
+  }
+  .country-search-wrap {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #eeeaf7;
+    background: #fbf9ff;
+  }
+  .country-search-wrap i {
+    color: #442686;
+  }
+  .country-search-wrap input {
+    min-height: 38px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #17101f;
+    padding: 0;
+  }
+  .country-search-wrap input:focus {
+    box-shadow: none;
+  }
+  .country-list {
+    max-height: 260px;
+    overflow: auto;
+    padding: 6px;
+  }
+  .country-option {
+    width: 100%;
+    min-height: 42px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #17101f;
+    padding: 8px 10px;
+    text-align: start;
+    cursor: pointer;
+  }
+  .country-option:hover,
+  .country-option.is-selected {
+    background: #f7f4ff;
+  }
+  .country-option-flag { font-size: 17px; }
+  .country-option-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .country-option-code {
+    direction: ltr;
+    color: #442686;
+    white-space: nowrap;
+  }
+  .country-empty {
+    padding: 14px;
+    color: #6b6478;
+    text-align: center;
+  }
+  .hint {
+    display: block;
+    margin-top: 6px;
+    color: #6b6478;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .otp-card {
+    display: none;
+    grid-column: 1 / -1;
+    padding: 14px;
+    border-radius: 8px;
+    background: #f7f4ff;
+    border: 1px solid rgba(68, 38, 134, .18);
+  }
+  .otp-card.is-visible { display: block; }
+  .otp-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+  }
+  .otp-status {
+    margin-top: 8px;
+    color: #6b6478;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .otp-status.is-success { color: #198754; }
+  .otp-status.is-error { color: #dc3545; }
+  .primary-btn,
+  .light-btn {
+    min-height: 44px;
+    border: 0;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .primary-btn { color: #fff; background: linear-gradient(90deg, #442686 0%, #7958c0 100%); }
+  .light-btn { color: #442686; background: #eee8fb; }
+  .phone-row .light-btn {
+    min-width: 132px;
+  }
+  .submit-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+  }
+  .submit-row .primary-btn { min-width: 210px; }
+  @media (max-width: 760px) {
+    .trial-hero, .trial-summary { display: block; }
+    .trial-badge, .trial-summary div { margin-top: 12px; }
+    .trial-grid, .phone-row, .otp-actions { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="trial-dashboard">
+  <section class="trial-hero">
+    <div>
+      <h2>{% if LANGUAGE_CODE == "ar" %}إضافة اشتراك تجريبي{% else %}Add Trial Subscription{% endif %}</h2>
+      <p>{% if LANGUAGE_CODE == "ar" %}أنشئ صالونًا جديدًا بتجربة 7 أيام من داخل لوحة الدعم بدون مغادرة الداشبورد.{% else %}Create a new salon with a 7-day trial from the support dashboard.{% endif %}</p>
+    </div>
+    <div class="trial-badge">{{ trial_days }} {% if LANGUAGE_CODE == "ar" %}أيام مجانًا{% else %}days free{% endif %}</div>
+  </section>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %} mt-3">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  <section class="trial-card">
+    {% if selected_package %}
+      <div class="trial-summary">
+        <div><i class="fa fa-layer-group"></i>{% if LANGUAGE_CODE == "ar" %}الباقة: {% else %}Package: {% endif %}{% if LANGUAGE_CODE == "ar" %}{{ selected_package.name }}{% else %}{{ selected_package.name_en|default:selected_package.name }}{% endif %}</div>
+        <div><i class="fa fa-tags"></i>{% if selected_subscription_type == "secondary" %}{{ selected_package.secondary_display_price|floatformat:"0" }}{% else %}{{ selected_package.price|floatformat:"0" }}{% endif %} {% trans "sr" %}</div>
+        <div><i class="fa fa-rotate-left"></i><a href="{% url 'choose_subscription_plan' %}" style="color:#442686;text-decoration:none;">{% if LANGUAGE_CODE == "ar" %}تغيير الباقة{% else %}Change package{% endif %}</a></div>
+      </div>
+    {% endif %}
+    <div class="trial-summary">
+      <div><i class="fa fa-clock"></i>{% if LANGUAGE_CODE == "ar" %}تجربة 7 أيام{% else %}7-day trial{% endif %}</div>
+      <div><i class="fa fa-mobile"></i>{% if LANGUAGE_CODE == "ar" %}تأكيد رقم الجوال{% else %}Phone OTP{% endif %}</div>
+      <div><i class="fa fa-credit-card"></i>{% if LANGUAGE_CODE == "ar" %}الدفع بعد التجربة{% else %}Payment after trial{% endif %}</div>
+    </div>
+
+    <form method="post" id="dashboardTrialForm" novalidate>
+      {% csrf_token %}
+      <input type="hidden" name="package_id" value="{{ selected_package.id }}">
+      <input type="hidden" name="subscription_type" value="{{ selected_subscription_type|default:'monthly' }}">
+      <div class="trial-grid">
+        <div>
+          <label for="full_name">{% if LANGUAGE_CODE == "ar" %}الاسم بالكامل{% else %}Full name{% endif %}</label>
+          <input id="full_name" name="full_name" required autocomplete="name" placeholder="{% if LANGUAGE_CODE == "ar" %}مثال: أحمد محمد{% else %}Example: Sarah Ahmed{% endif %}">
+        </div>
+        <div>
+          <label for="salon_name">{% if LANGUAGE_CODE == "ar" %}اسم الصالون{% else %}Salon name{% endif %}</label>
+          <input id="salon_name" name="salon_name" required autocomplete="organization" placeholder="{% if LANGUAGE_CODE == "ar" %}اسم الصالون{% else %}Salon name{% endif %}">
+        </div>
+        <div>
+          <label for="password1">{% if LANGUAGE_CODE == "ar" %}كلمة المرور{% else %}Password{% endif %}</label>
+          <input id="password1" name="password1" type="password" required minlength="8" autocomplete="new-password" placeholder="{% if LANGUAGE_CODE == "ar" %}8 أحرف على الأقل{% else %}At least 8 characters{% endif %}">
+        </div>
+        <div>
+          <label for="password2">{% if LANGUAGE_CODE == "ar" %}تأكيد كلمة المرور{% else %}Confirm password{% endif %}</label>
+          <input id="password2" name="password2" type="password" required minlength="8" autocomplete="new-password" placeholder="{% if LANGUAGE_CODE == "ar" %}أعد كتابة كلمة المرور{% else %}Repeat password{% endif %}">
+        </div>
+        <div class="field-full">
+          <label for="phone">{% if LANGUAGE_CODE == "ar" %}رقم الجوال{% else %}Mobile number{% endif %}</label>
+          <div class="phone-row">
+            {% include "subscriptions/public/_country_code_picker.html" %}
+            <input id="phone" name="phone" required inputmode="numeric" maxlength="14" autocomplete="tel" placeholder="05xxxxxxxx">
+            <button type="button" class="light-btn" id="sendOtpBtn">{% if LANGUAGE_CODE == "ar" %}إرسال الرمز{% else %}Send OTP{% endif %}</button>
+          </div>
+          <span class="hint">{% if LANGUAGE_CODE == "ar" %}للرقم السعودي اكتب 05xxxxxxxx أو 5xxxxxxxx بعد اختيار +966.{% else %}For Saudi numbers, enter 05xxxxxxxx or 5xxxxxxxx after selecting +966.{% endif %}</span>
+          <div class="otp-status" id="otpStatus"></div>
+        </div>
+        <div class="otp-card" id="otpCard">
+          <label>{% if LANGUAGE_CODE == "ar" %}تأكيد رقم الجوال{% else %}Phone verification{% endif %}</label>
+          <div class="otp-actions">
+            <input type="text" id="otpInput" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+            <button type="button" class="primary-btn" id="verifyOtpBtn">{% if LANGUAGE_CODE == "ar" %}تأكيد{% else %}Verify{% endif %}</button>
+          </div>
+          <input type="hidden" id="phoneVerified" value="0">
+        </div>
+      </div>
+      <div class="submit-row">
+        <button class="primary-btn" type="submit">{% if LANGUAGE_CODE == "ar" %}إنشاء التجربة{% else %}Create Trial{% endif %}</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<script>
+  (function() {
+    var form = document.getElementById("dashboardTrialForm");
+    var phone = document.getElementById("phone");
+    var code = document.getElementById("phone_country_code");
+    var otpCard = document.getElementById("otpCard");
+    var otpStatus = document.getElementById("otpStatus");
+    var verified = document.getElementById("phoneVerified");
+    var csrf = document.querySelector("input[name='csrfmiddlewaretoken']").value;
+
+    function setupCountryPickers() {
+      document.querySelectorAll("[data-country-picker]").forEach(function(picker) {
+        var select = picker.querySelector(".country-code-native");
+        var trigger = picker.querySelector("[data-country-trigger]");
+        var panel = picker.querySelector("[data-country-panel]");
+        var search = picker.querySelector("[data-country-search]");
+        var list = picker.querySelector("[data-country-list]");
+        var selectedFlag = picker.querySelector("[data-country-selected-flag]");
+        var selectedCode = picker.querySelector("[data-country-selected-code]");
+        if (!select || !trigger || !panel || !search || !list) return;
+
+        var items = Array.prototype.map.call(select.options, function(option) {
+          var raw = option.text || "";
+          var chars = Array.from(raw.trim());
+          var flag = chars.slice(0, 2).join("");
+          var label = chars.slice(2).join("").trim();
+          var code = "+" + option.value;
+          var name = label.replace(code, "").trim();
+          return { option: option, flag: flag, name: name || label, code: code, search: raw.toLowerCase() };
+        });
+
+        function render(term) {
+          list.innerHTML = "";
+          var matched = items.filter(function(item) {
+            return !term || item.search.indexOf(term) !== -1;
+          });
+          if (!matched.length) {
+            var empty = document.createElement("div");
+            empty.className = "country-empty";
+            empty.textContent = "{% if LANGUAGE_CODE == 'ar' %}لا توجد دولة مطابقة{% else %}No matching country{% endif %}";
+            list.appendChild(empty);
+            return;
+          }
+          matched.forEach(function(item) {
+            var button = document.createElement("button");
+            button.type = "button";
+            button.className = "country-option" + (item.option.selected ? " is-selected" : "");
+            button.setAttribute("role", "option");
+            button.innerHTML = '<span class="country-option-flag"></span><span class="country-option-name"></span><span class="country-option-code"></span>';
+            button.querySelector(".country-option-flag").textContent = item.flag;
+            button.querySelector(".country-option-name").textContent = item.name;
+            button.querySelector(".country-option-code").textContent = item.code;
+            button.addEventListener("click", function() {
+              select.value = item.option.value;
+              select.dispatchEvent(new Event("change", { bubbles: true }));
+              sync();
+              close();
+            });
+            list.appendChild(button);
+          });
+        }
+
+        function sync() {
+          var item = items.find(function(entry) { return entry.option.value === select.value; }) || items[0];
+          if (!item) return;
+          selectedFlag.textContent = item.flag;
+          selectedCode.textContent = item.code;
+          render((search.value || "").trim().toLowerCase());
+        }
+
+        function open() {
+          panel.hidden = false;
+          trigger.setAttribute("aria-expanded", "true");
+          search.value = "";
+          render("");
+          setTimeout(function() { search.focus(); }, 0);
+        }
+
+        function close() {
+          panel.hidden = true;
+          trigger.setAttribute("aria-expanded", "false");
+        }
+
+        trigger.addEventListener("click", function() {
+          panel.hidden ? open() : close();
+        });
+        search.addEventListener("input", function() {
+          render(search.value.trim().toLowerCase());
+        });
+        document.addEventListener("click", function(event) {
+          if (!picker.contains(event.target)) close();
+        });
+        document.addEventListener("keydown", function(event) {
+          if (event.key === "Escape") close();
+        });
+        select.addEventListener("change", sync);
+        sync();
+      });
+    }
+
+    function digits(value) { return (value || "").replace(/\D/g, ""); }
+    function localPhone() {
+      var country = digits(code.value) || "966";
+      var value = digits(phone.value);
+      if (value.indexOf("00" + country) === 0 && value.length > country.length + 2) value = value.substring(country.length + 2);
+      if (value.indexOf(country) === 0 && value.length > country.length) value = value.substring(country.length);
+      if (country === "966" && value.length === 9 && value.indexOf("5") === 0) value = "0" + value;
+      return value.slice(0, country === "966" ? 10 : 14);
+    }
+    function validPhone() {
+      var country = digits(code.value) || "966";
+      var value = localPhone();
+      return country === "966" ? value.length === 10 && value.indexOf("05") === 0 : value.length >= 6;
+    }
+    function setStatus(message, state) {
+      otpStatus.className = "otp-status" + (state ? " is-" + state : "");
+      otpStatus.textContent = message || "";
+    }
+    function updatePhone() {
+      var country = digits(code.value) || "966";
+      phone.maxLength = 14;
+      phone.value = localPhone();
+      verified.value = "0";
+      otpCard.classList.remove("is-visible");
+      document.getElementById("otpInput").value = "";
+      if (validPhone()) {
+        setStatus("{% if LANGUAGE_CODE == 'ar' %}رقم الجوال جاهز. اضغط إرسال الرمز ليصل كود التحقق على واتساب العميل.{% else %}Mobile number is ready. Click send OTP to send the WhatsApp code to the customer.{% endif %}");
+      } else {
+        setStatus("{% if LANGUAGE_CODE == 'ar' %}اختر كود الدولة واكتب رقم الجوال، ثم أرسل رمز التحقق عبر واتساب.{% else %}Choose the country code, enter the mobile number, then send the WhatsApp OTP.{% endif %}");
+      }
+    }
+    function postOtp(url, payload, done) {
+      fetch(url, {
+        method: "POST",
+        headers: {"Content-Type": "application/x-www-form-urlencoded", "X-CSRFToken": csrf},
+        body: new URLSearchParams(payload).toString()
+      }).then(function(response) {
+        return response.json().then(function(data) { done(response.ok, data); });
+      }).catch(function() {
+        done(false, {message: "{% if LANGUAGE_CODE == 'ar' %}تعذر الاتصال. حاول مرة أخرى.{% else %}Could not connect. Please try again.{% endif %}"});
+      });
+    }
+
+    phone.addEventListener("input", updatePhone);
+    code.addEventListener("change", updatePhone);
+
+    document.getElementById("sendOtpBtn").addEventListener("click", function() {
+      if (!validPhone()) {
+        setStatus("{% if LANGUAGE_CODE == 'ar' %}رقم الجوال غير صحيح.{% else %}Invalid mobile number.{% endif %}", "error");
+        return;
+      }
+      otpCard.classList.add("is-visible");
+      setStatus("{% if LANGUAGE_CODE == 'ar' %}جاري إرسال الرمز...{% else %}Sending OTP...{% endif %}");
+      postOtp("{% url 'send_new_salon_phone_otp' %}", {phone: localPhone(), phone_country_code: digits(code.value)}, function(ok, data) {
+        var message = data.message || "";
+        if (data.debug_otp) message += " " + data.debug_otp;
+        setStatus(message, ok ? "success" : "error");
+        if (ok) document.getElementById("otpInput").focus();
+      });
+    });
+
+    document.getElementById("verifyOtpBtn").addEventListener("click", function() {
+      var otp = digits(document.getElementById("otpInput").value).slice(0, 6);
+      if (!validPhone() || otp.length !== 6) {
+        setStatus("{% if LANGUAGE_CODE == 'ar' %}أدخل رمز التحقق المكون من 6 أرقام.{% else %}Enter the 6-digit OTP.{% endif %}", "error");
+        return;
+      }
+      postOtp("{% url 'verify_new_salon_phone_otp' %}", {phone: localPhone(), phone_country_code: digits(code.value), otp: otp}, function(ok, data) {
+        verified.value = ok ? "1" : "0";
+        setStatus(data.message || "", ok ? "success" : "error");
+      });
+    });
+
+    form.addEventListener("submit", function(event) {
+      var password1 = document.getElementById("password1").value || "";
+      var password2 = document.getElementById("password2").value || "";
+      if (password1.length < 8 || password1 !== password2) {
+        event.preventDefault();
+        setStatus("{% if LANGUAGE_CODE == 'ar' %}تأكد من كلمة المرور وتأكيدها قبل إنشاء التجربة.{% else %}Please check the password and confirmation before creating the trial.{% endif %}", "error");
+        return;
+      }
+      if (!validPhone() || verified.value !== "1") {
+        event.preventDefault();
+        otpCard.classList.add("is-visible");
+        setStatus("{% if LANGUAGE_CODE == 'ar' %}يجب تأكيد رقم الجوال قبل إنشاء التجربة.{% else %}Please verify the phone before creating the trial.{% endif %}", "error");
+      }
+    });
+
+    setupCountryPickers();
+    updatePhone();
+  })();
+</script>
+{% endblock %}

@@ -1,0 +1,118 @@
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+<style>
+  .subscription-progress {
+    max-width: 1180px;
+    margin: 0 auto 18px;
+    padding: 18px 20px;
+    border: 1px solid rgba(203, 12, 159, 0.13);
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 14px 34px rgba(28, 18, 58, 0.07);
+  }
+  .subscription-progress-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .subscription-progress-track::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    inset-inline: 40px;
+    height: 3px;
+    border-radius: 999px;
+    background: #eeeaf7;
+  }
+  .subscription-progress-fill {
+    position: absolute;
+    top: 20px;
+    inset-inline-start: 40px;
+    width: var(--progress-width, 0%);
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(310deg, #7928ca 0%, #ff0080 100%);
+  }
+  .subscription-progress-step {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    text-align: center;
+  }
+  .subscription-progress-dot {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 2px solid #eeeaf7;
+    background: #fff;
+    color: #8a8398;
+    font-weight: 900;
+    box-shadow: 0 8px 22px rgba(28, 18, 58, 0.08);
+  }
+  .subscription-progress-label {
+    display: block;
+    margin-top: 9px;
+    color: #8a8398;
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1.4;
+  }
+  .subscription-progress-step.is-done .subscription-progress-dot,
+  .subscription-progress-step.is-active .subscription-progress-dot {
+    border-color: transparent;
+    background: linear-gradient(310deg, #7928ca 0%, #ff0080 100%);
+    color: #fff;
+  }
+  .subscription-progress-step.is-active .subscription-progress-label {
+    color: #17101f;
+  }
+  .subscription-progress-step.is-done .subscription-progress-label {
+    color: #cb0c9f;
+  }
+  @media (max-width: 768px) {
+    .subscription-progress {
+      padding: 14px;
+    }
+    .subscription-progress-track {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 18px;
+    }
+    .subscription-progress-track::before,
+    .subscription-progress-fill {
+      display: none;
+    }
+    .subscription-progress-label {
+      font-size: 11px;
+    }
+  }
+</style>
+
+{% if subscription_progress_step == 1 %}
+  {% with progress_width="0%" %}
+    {% include "subscriptions/add/_progress_steps.html" %}
+  {% endwith %}
+{% elif subscription_progress_step == 2 %}
+  {% with progress_width="20%" %}
+    {% include "subscriptions/add/_progress_steps.html" %}
+  {% endwith %}
+{% elif subscription_progress_step == 3 %}
+  {% with progress_width="40%" %}
+    {% include "subscriptions/add/_progress_steps.html" %}
+  {% endwith %}
+{% elif subscription_progress_step == 4 %}
+  {% with progress_width="60%" %}
+    {% include "subscriptions/add/_progress_steps.html" %}
+  {% endwith %}
+{% elif subscription_progress_step == 5 %}
+  {% with progress_width="80%" %}
+    {% include "subscriptions/add/_progress_steps.html" %}
+  {% endwith %}
+{% else %}
+  {% with progress_width="100%" %}
+    {% include "subscriptions/add/_progress_steps.html" %}
+  {% endwith %}
+{% endif %}

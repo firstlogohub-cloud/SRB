@@ -1,0 +1,345 @@
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% get_current_language as LANGUAGE_CODE %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE|default:'ar' }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if LANGUAGE_CODE == "ar" %}باقات SRB{% else %}SRB Packages{% endif %}</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap');
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        linear-gradient(180deg, rgba(255,246,252,.9) 0%, rgba(251,241,255,.94) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='150' viewBox='0 0 220 150'%3E%3Ctext x='24' y='86' fill='%23442686' fill-opacity='.09' font-family='Arial,Tahoma,sans-serif' font-size='38' font-weight='900' transform='rotate(-18 110 75)'%3ESRB%3C/text%3E%3Cpath d='M150 42h38M150 64h54M150 86h42' stroke='%237958c0' stroke-opacity='.075' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"),
+        radial-gradient(circle at 18% 14%, rgba(121,88,192,.08), transparent 28%),
+        radial-gradient(circle at 82% 28%, rgba(68,38,134,.07), transparent 30%);
+      background-size: auto, 220px 150px, auto, auto;
+      background-attachment: fixed;
+      color: #17101f;
+      font-family: 'Rubik', Arial, Tahoma, sans-serif;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      font-family: 'Rubik', Arial, Tahoma, sans-serif;
+    }
+    .public-plans {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 36px;
+    }
+    .public-language {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .public-language form { margin: 0; }
+    .public-language button {
+      min-height: 34px;
+      border: 1px solid rgba(68, 38, 134, .22);
+      border-radius: 999px;
+      padding: 6px 12px;
+      background: #fff;
+      color: #442686;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .plans-hero {
+      min-height: 128px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 30px;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(90deg, #442686 0%, #7958c0 100%);
+      box-shadow: 0 22px 55px rgba(68, 38, 134, .18);
+    }
+    .plans-hero h1 {
+      margin: 0;
+      color: #fff;
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+    .plans-hero p {
+      max-width: 720px;
+      margin: 6px 0 0;
+      color: rgba(255,255,255,.9);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.8;
+    }
+    .plans-mark {
+      min-width: 112px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.28);
+      text-align: center;
+      font-weight: 900;
+    }
+    .plan-toggle {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 14px;
+      padding: 6px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid rgba(121, 40, 202, .12);
+      box-shadow: 0 16px 42px rgba(24, 16, 52, .07);
+    }
+    .plan-toggle button {
+      min-height: 38px;
+      border: 0;
+      border-radius: 7px;
+      color: #6b6478;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .plan-toggle button.is-active {
+      color: #fff;
+      background: linear-gradient(90deg, #442686 0%, #7958c0 100%);
+      box-shadow: 0 10px 22px rgba(68, 38, 134, .2);
+    }
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+      align-items: stretch;
+    }
+    .plan-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      padding: 24px 24px 20px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid rgba(68, 38, 134, .16);
+      box-shadow: 0 14px 34px rgba(24, 16, 52, .07);
+      overflow: hidden;
+    }
+    .plan-card.featured {
+      color: #fff;
+      background: linear-gradient(90deg, #442686 0%, #7958c0 100%);
+      border-color: transparent;
+      box-shadow: 0 18px 42px rgba(68, 38, 134, .22);
+    }
+    .plan-card.featured h2,
+    .plan-card.featured p,
+    .plan-card.featured li,
+    .plan-card.featured .currency,
+    .plan-card.featured .price,
+    .plan-card.featured .period,
+    .plan-card.featured .billing-note { color: #fff; }
+    .plan-badge {
+      width: fit-content;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 15px;
+      border-radius: 8px;
+      border: 1px solid rgba(68, 38, 134, .36);
+      color: #442686;
+      background: #fff;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .featured .plan-badge {
+      color: #fff;
+      background: rgba(255,255,255,.12);
+      border-color: rgba(255,255,255,.72);
+    }
+    .trial-pill {
+      position: absolute;
+      top: 22px;
+      inset-inline-end: 22px;
+      min-height: 24px;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff5fc;
+      color: #442686;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .plan-card h2 {
+      margin: 22px 0 8px;
+      color: #17101f;
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.5;
+    }
+    .plan-description {
+      min-height: 38px;
+      margin: 0 0 14px;
+      color: #6b6478;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.7;
+    }
+    .plan-features {
+      display: grid;
+      gap: 9px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      color: #6b6478;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.55;
+    }
+    .plan-features i { margin-top: 3px; color: #442686; font-size: 12px; }
+    .featured .plan-features i { color: #fff; }
+    .plan-price { margin-top: auto; padding-top: 8px; }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      margin-bottom: 4px;
+    }
+    .currency { color: #2a2433; font-size: 20px; font-weight: 900; }
+    .price { color: #17101f; font-size: 32px; font-weight: 900; line-height: 1; }
+    .period { color: #6b6478; font-size: 12px; font-weight: 800; }
+    .billing-note { margin: 5px 0 14px; color: #8a8398; font-size: 12px; font-weight: 800; }
+    .plan-action {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(90deg, #442686 0%, #7958c0 100%);
+      font-size: 13px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+    .featured .plan-action { color: #442686; background: #fff; }
+    .empty-state {
+      margin-top: 24px;
+      padding: 28px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px dashed rgba(121, 40, 202, .3);
+      color: #6b6478;
+      font-weight: 800;
+      text-align: center;
+    }
+    @media (max-width: 900px) {
+      .plans-grid { grid-template-columns: 1fr; }
+      .plans-hero { display: block; }
+      .plans-mark { display: inline-flex; margin-top: 16px; }
+    }
+    @media (max-width: 560px) {
+      .public-plans { padding-inline: 12px; }
+      .plans-hero { padding: 22px 18px; }
+      .plans-hero h1 { font-size: 23px; }
+      .plan-card { padding: 22px 18px; }
+      .trial-pill { position: static; margin-top: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="public-plans">
+    {% include "subscriptions/public/_language_switcher.html" %}
+    <section class="plans-hero">
+      <div>
+        <h1>{% if LANGUAGE_CODE == "ar" %}اختر باقة SRB المناسبة{% else %}Choose Your SRB Package{% endif %}</h1>
+        <p>{% if LANGUAGE_CODE == "ar" %}الباقات المتاحة للاشتراك، بدون لوحة تحكم أو إعدادات داخلية. اختر الباقة وسيتم نقلك إلى نموذج الاشتراك.{% else %}Available subscription packages only. Choose a package to continue to the subscription form.{% endif %}</p>
+      </div>
+      <div class="plans-mark">SRB</div>
+    </section>
+
+    <div class="plan-toggle">
+      <button class="is-active" type="button" data-subscription-type="monthly">{% if LANGUAGE_CODE == "ar" %}اشتراك شهري{% else %}Monthly{% endif %}</button>
+      <button type="button" data-subscription-type="secondary">{% if LANGUAGE_CODE == "ar" %}اشتراك ثانوي{% else %}Secondary{% endif %}</button>
+    </div>
+
+    {% if plan_items %}
+      <section class="plans-grid">
+        {% for item in plan_items %}
+          {% with package=item.package %}
+            <article class="plan-card {% if package.is_featured %}featured{% endif %}" data-plan-card data-package-id="{{ package.id }}" data-monthly-price="{{ item.monthly_price }}" data-secondary-price="{{ item.secondary_price }}">
+              <span class="plan-badge">{{ item.display.badge }}</span>
+              <span class="trial-pill">{% if LANGUAGE_CODE == "ar" %}تجربة مجانية{% else %}Free trial{% endif %}</span>
+              <h2>{{ item.display.name }}</h2>
+              <p class="plan-description">{{ item.display.description }}</p>
+              <ul class="plan-features">
+                {% for feature in item.features %}
+                  <li><i class="fa-solid fa-circle-check"></i><span>{{ feature }}</span></li>
+                {% endfor %}
+              </ul>
+              <div class="plan-price">
+                <div class="price-row">
+                  <span class="currency">{% trans "sr" %}</span>
+                  <span class="price" data-plan-price>{{ item.monthly_price|floatformat:"0" }}</span>
+                  <span class="period">/ {% if LANGUAGE_CODE == "ar" %}بالشهر{% else %}month{% endif %}</span>
+                </div>
+                <p class="billing-note" data-plan-note>{% if LANGUAGE_CODE == "ar" %}فاتورة شهرية{% else %}Monthly billing{% endif %}</p>
+                <a class="plan-action" data-plan-action href="{% url 'public_subscription_start' %}?package_id={{ package.id }}&subscription_type=monthly">
+                  {{ item.display.cta }}
+                </a>
+              </div>
+            </article>
+          {% endwith %}
+        {% endfor %}
+      </section>
+    {% else %}
+      <div class="empty-state">{% if LANGUAGE_CODE == "ar" %}لا توجد باقات متاحة حاليًا.{% else %}No packages are currently available.{% endif %}</div>
+    {% endif %}
+  </main>
+  <script>
+    (function() {
+      var selectedType = "monthly";
+      var notes = {
+        monthly: "{% if LANGUAGE_CODE == 'ar' %}فاتورة شهرية{% else %}Monthly billing{% endif %}",
+        secondary: "{% if LANGUAGE_CODE == 'ar' %}فاتورة اشتراك ثانوي{% else %}Secondary subscription billing{% endif %}"
+      };
+      function formatPrice(value) {
+        var number = Number(value || 0);
+        return number % 1 === 0 ? String(number.toFixed(0)) : String(number.toFixed(2));
+      }
+      function updateCards() {
+        document.querySelectorAll("[data-plan-card]").forEach(function(card) {
+          var price = selectedType === "secondary" ? card.dataset.secondaryPrice : card.dataset.monthlyPrice;
+          card.querySelector("[data-plan-price]").textContent = formatPrice(price);
+          card.querySelector("[data-plan-note]").textContent = notes[selectedType];
+          card.querySelector("[data-plan-action]").href = "{% url 'public_subscription_start' %}?package_id=" + encodeURIComponent(card.dataset.packageId) + "&subscription_type=" + encodeURIComponent(selectedType);
+        });
+      }
+      document.querySelectorAll("[data-subscription-type]").forEach(function(button) {
+        button.addEventListener("click", function() {
+          selectedType = button.dataset.subscriptionType;
+          document.querySelectorAll("[data-subscription-type]").forEach(function(item) {
+            item.classList.toggle("is-active", item === button);
+          });
+          updateCards();
+        });
+      });
+      updateCards();
+    })();
+  </script>
+</body>
+</html>

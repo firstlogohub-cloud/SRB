@@ -1,0 +1,144 @@
+{% load static %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE|default:'ar' }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if LANGUAGE_CODE == "en" %}Subscription Required{% elif LANGUAGE_CODE == "tr" %}Abonelik gerekli{% else %}انتهت التجربة المجانية{% endif %}</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  {% include "authenticate/_auth_styles.html" %}
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 72px 20px 28px;
+      color: #17101f;
+      font-family: Cairo, Arial, Tahoma, sans-serif;
+      background:
+        radial-gradient(at 14% 32%, rgba(98, 63, 181, 0.62) 0%, transparent 58%),
+        radial-gradient(at 87% 21%, rgba(122, 84, 205, 0.54) 0%, transparent 63%),
+        radial-gradient(at 61% 81%, rgba(86, 58, 154, 0.60) 0%, transparent 67%),
+        radial-gradient(at 29% 74%, rgba(72, 49, 132, 0.56) 0%, transparent 62%),
+        radial-gradient(at 92% 68%, rgba(60, 40, 115, 0.48) 0%, transparent 72%),
+        url('{% static "img/login-bg1.jpg" %}') no-repeat center center;
+      background-size: cover;
+    }
+    .lock-card {
+      width: min(352px, calc(100vw - 32px));
+      padding: 22px 34px 28px;
+      border: 1px solid rgba(255, 255, 255, .28);
+      border-radius: 14px;
+      background: rgba(176, 160, 213, .76);
+      box-shadow: 0 18px 44px rgba(45, 25, 94, .18);
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+    .salon-logo {
+      width: 86px;
+      max-height: 60px;
+      object-fit: contain;
+      margin-bottom: 16px;
+      background: rgba(255,255,255,.88);
+    }
+    .lock-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #4f2ca0;
+      background: rgba(126, 91, 207, .18);
+      font-size: 22px;
+    }
+    h1 {
+      margin: 0 0 24px;
+      font-size: 20px;
+      font-weight: 900;
+      color: #06050a;
+      line-height: 1.45;
+    }
+    p {
+      margin: 0 auto 16px;
+      color: rgba(20, 14, 34, .70);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 2;
+    }
+    .actions {
+      display: grid;
+      gap: 9px;
+      margin-top: 16px;
+    }
+    .action-button {
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      border: 0;
+      color: #fff;
+      text-decoration: none;
+      background: linear-gradient(90deg, #7d55d8 0%, #4f2ca0 100%);
+      font-size: 14px;
+      font-weight: 900;
+      box-shadow: 0 10px 22px rgba(79, 44, 160, .22);
+    }
+    .action-button.light {
+      color: #4f2ca0;
+      background: #fff;
+    }
+    @media (max-width: 520px) {
+      body { padding-top: 88px; }
+      .lock-card { padding-inline: 22px; }
+      .auth-language-switcher { top: 14px; left: 16px; right: 16px; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  {% include "authenticate/_language_switcher.html" %}
+  <main class="lock-card">
+    {% if request.user.user_salon.logo %}
+      <img class="salon-logo" src="{{ request.user.user_salon.logo.url }}" alt="{{ request.user.user_salon.name }}">
+    {% endif %}
+    <div class="lock-icon"><i class="fa-solid fa-lock"></i></div>
+    <h1>
+      {% if LANGUAGE_CODE == "en" %}Your free trial has ended{% elif LANGUAGE_CODE == "tr" %}Ücretsiz deneme süresi sona erdi{% else %}انتهت فترة التجربة المجانية{% endif %}
+    </h1>
+    <p>
+      {% if LANGUAGE_CODE == "en" %}
+        The 7-day free trial ended{% if expired_until %} on {{ expired_until|date:"Y-m-d" }}{% endif %}. The system is temporarily locked until the subscription is paid.
+      {% elif LANGUAGE_CODE == "tr" %}
+        7 günlük ücretsiz deneme{% if expired_until %} {{ expired_until|date:"Y-m-d" }} tarihinde{% endif %} sona erdi. Abonelik ödenene kadar sistem geçici olarak kapalıdır.
+      {% else %}
+        انتهت فترة التجربة المجانية لمدة 7 أيام{% if expired_until %} بتاريخ {{ expired_until|date:"Y-m-d" }}{% endif %}. تم إيقاف النظام مؤقتاً ويجب دفع قيمة الاشتراك لاستعادة الوصول.
+      {% endif %}
+    </p>
+    <p>
+      {% if LANGUAGE_CODE == "en" %}Press pay to complete the subscription and open the salon again.{% elif LANGUAGE_CODE == "tr" %}Aboneliği tamamlamak ve salonu tekrar açmak için ödeme yapın.{% else %}اضغط على زر الدفع لإكمال الاشتراك وفتح الصالون مرة أخرى.{% endif %}
+    </p>
+    <div class="actions">
+      <a class="action-button" href="{{ payment_url }}">
+        <i class="fa-solid fa-credit-card"></i>
+        {% if LANGUAGE_CODE == "en" %}Pay Subscription{% elif LANGUAGE_CODE == "tr" %}Aboneliği öde{% else %}اضغط لدفع الاشتراك{% endif %}
+      </a>
+      <a class="action-button" href="{{ support_whatsapp_url|default:'#' }}">
+        <i class="fa-brands fa-whatsapp"></i>
+        {% if LANGUAGE_CODE == "en" %}Contact support{% elif LANGUAGE_CODE == "tr" %}Destekle iletişime geç{% else %}اتصل بالدعم{% endif %}
+      </a>
+      <a class="action-button light" href="{{ public_login_url|default:'/login_user/' }}">
+        {% if LANGUAGE_CODE == "en" %}Back to login{% elif LANGUAGE_CODE == "tr" %}Girişe dön{% else %}الرجوع إلى صفحة الدخول{% endif %}
+      </a>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% load i18n %}
+<div class="subscription-progress {% if LANGUAGE_BIDI %}dir-rtl{% endif %}">
+  <div class="subscription-progress-track" style="--progress-width: {{ progress_width }};">
+    <div class="subscription-progress-fill"></div>
+    <div class="subscription-progress-step {% if subscription_progress_step > 1 %}is-done{% elif subscription_progress_step == 1 %}is-active{% endif %}">
+      <span class="subscription-progress-dot">{% if subscription_progress_step > 1 %}<i class="fa fa-check"></i>{% else %}1{% endif %}</span>
+      <span class="subscription-progress-label">{% if LANGUAGE_CODE == "ar" %}اختيار الخطة{% else %}Plan{% endif %}</span>
+    </div>
+    <div class="subscription-progress-step {% if subscription_progress_step > 2 %}is-done{% elif subscription_progress_step == 2 %}is-active{% endif %}">
+      <span class="subscription-progress-dot">{% if subscription_progress_step > 2 %}<i class="fa fa-check"></i>{% else %}2{% endif %}</span>
+      <span class="subscription-progress-label">{% if LANGUAGE_CODE == "ar" %}البيانات الشخصية{% else %}Personal{% endif %}</span>
+    </div>
+    <div class="subscription-progress-step {% if subscription_progress_step > 3 %}is-done{% elif subscription_progress_step == 3 %}is-active{% endif %}">
+      <span class="subscription-progress-dot">{% if subscription_progress_step > 3 %}<i class="fa fa-check"></i>{% else %}3{% endif %}</span>
+      <span class="subscription-progress-label">{% if LANGUAGE_CODE == "ar" %}بيانات الفرع{% else %}Branch{% endif %}</span>
+    </div>
+    <div class="subscription-progress-step {% if subscription_progress_step > 4 %}is-done{% elif subscription_progress_step == 4 %}is-active{% endif %}">
+      <span class="subscription-progress-dot">{% if subscription_progress_step > 4 %}<i class="fa fa-check"></i>{% else %}4{% endif %}</span>
+      <span class="subscription-progress-label">{% if LANGUAGE_CODE == "ar" %}المدير{% else %}Manager{% endif %}</span>
+    </div>
+    <div class="subscription-progress-step {% if subscription_progress_step > 5 %}is-done{% elif subscription_progress_step == 5 %}is-active{% endif %}">
+      <span class="subscription-progress-dot">{% if subscription_progress_step > 5 %}<i class="fa fa-check"></i>{% else %}5{% endif %}</span>
+      <span class="subscription-progress-label">{% if LANGUAGE_CODE == "ar" %}الكاشير{% else %}Cashier{% endif %}</span>
+    </div>
+    <div class="subscription-progress-step {% if subscription_progress_step == 6 %}is-active{% endif %}">
+      <span class="subscription-progress-dot">6</span>
+      <span class="subscription-progress-label">{% if LANGUAGE_CODE == "ar" %}الاشتراك{% else %}Subscription{% endif %}</span>
+    </div>
+  </div>
+</div>

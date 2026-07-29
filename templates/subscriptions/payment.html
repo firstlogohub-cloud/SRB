@@ -1,0 +1,1158 @@
+{% load i18n static %}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% get_available_languages as LANGUAGES %}
+{% get_language_info_list for LANGUAGES as languages %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE|default:'ar' }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if LANGUAGE_CODE == "en" %}Subscription Payment{% elif LANGUAGE_CODE == "tr" %}Abonelik ödemesi{% else %}دفع الاشتراك{% endif %}</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  {% include "authenticate/_auth_styles.html" %}
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #17101f;
+      font-family: Cairo, Arial, Tahoma, sans-serif;
+      background: linear-gradient(180deg, #f7fbff 0%, #fff7fc 100%);
+    }
+    button, input, select { font-family: inherit; }
+    .pay-shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 72px 0 44px;
+    }
+    .pay-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 24px 28px;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(90deg, #442686 0%, #7958c0 100%);
+      box-shadow: 0 18px 42px rgba(68, 38, 134, .22);
+    }
+    .pay-hero h1 { margin: 0; color: #fff; font-size: 26px; font-weight: 900; }
+    .pay-hero p { margin: 6px 0 0; color: rgba(255,255,255,.9); font-size: 13px; font-weight: 800; line-height: 1.8; }
+    .trial-pill {
+      min-width: 132px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.34);
+      background: rgba(255,255,255,.14);
+      color: #fff;
+      text-align: center;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .pay-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) 360px;
+      gap: 18px;
+      margin-top: 18px;
+      align-items: start;
+    }
+    .panel {
+      border-radius: 8px;
+      background: rgba(255,255,255,.94);
+      border: 1px solid rgba(68, 38, 134, .14);
+      box-shadow: 0 14px 34px rgba(24, 16, 52, .08);
+      padding: 20px;
+    }
+    .panel h2 { margin: 0 0 14px; font-size: 18px; font-weight: 900; }
+    .methods {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(142px, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+    .method {
+      min-height: 64px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid #dfe4ee;
+      border-radius: 8px;
+      background: #fff;
+      color: #17101f;
+      font-weight: 900;
+      cursor: pointer;
+      transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+    }
+    .method:hover {
+      border-color: rgba(68, 38, 134, .42);
+      box-shadow: 0 10px 22px rgba(68, 38, 134, .11);
+      transform: translateY(-1px);
+    }
+    .method.is-selected {
+      border-color: #7958c0;
+      box-shadow: inset 0 0 0 1px rgba(121, 88, 192, .5), 0 10px 22px rgba(68, 38, 134, .12);
+    }
+    .method:focus-visible {
+      outline: 3px solid rgba(121, 88, 192, .22);
+      outline-offset: 2px;
+    }
+    .method-logo {
+      min-width: 78px;
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      line-height: 1;
+    }
+    .payment-logo {
+      display: block;
+      width: auto;
+      max-width: 92px;
+      max-height: 34px;
+      object-fit: contain;
+    }
+    .payment-logo--mada { max-width: 82px; max-height: 34px; }
+    .payment-logo--tabby { max-width: 86px; max-height: 34px; }
+    .payment-logo--tamara { max-width: 90px; max-height: 32px; }
+    .payment-logo--apple { max-width: 92px; max-height: 34px; }
+    .payment-logo--stc { max-width: 78px; max-height: 34px; }
+    .payment-card-logos {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .payment-card-logos .payment-logo {
+      max-width: 36px;
+      max-height: 24px;
+    }
+    .method-check {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 1px solid #dfe4ee;
+      background: #fff;
+      box-shadow: inset 0 0 0 4px #fff;
+      flex: 0 0 auto;
+    }
+    .method.is-selected .method-check {
+      border-color: #7958c0;
+      background: #7958c0;
+    }
+    .method.is-bank {
+      grid-column: 1 / -1;
+      width: 100%;
+      margin-top: 14px;
+      align-items: stretch;
+      display: grid;
+      gap: 14px;
+      cursor: default;
+      background: linear-gradient(180deg, #fff 0%, #fff7fc 100%);
+    }
+    .method-head { display: flex; align-items: flex-start; gap: 10px; }
+    .method-icon {
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #442686;
+      background: #fff5fc;
+      flex: 0 0 auto;
+    }
+    .method strong { display: block; font-size: 15px; font-weight: 900; }
+    .method small { color: #6b6478; font-weight: 800; line-height: 1.7; }
+    .method:not(.is-bank) {
+      position: relative;
+      overflow: hidden;
+    }
+    .method:not(.is-bank) .method-head {
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .method:not(.is-bank) .method-head > span:last-child {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+    }
+    .method:not(.is-bank) .method-icon {
+      display: none;
+    }
+    .method:not(.is-bank) strong {
+      font-size: 13px;
+      line-height: 1.2;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .method:not(.is-bank) small {
+      display: none;
+    }
+    .method:not(.is-bank) button {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border: 0;
+      border-radius: inherit;
+      color: transparent;
+      background: transparent;
+      cursor: pointer;
+    }
+    .method:not(.is-bank)::after {
+      content: "";
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 1px solid #dfe4ee;
+      background: #fff;
+      box-shadow: inset 0 0 0 4px #fff;
+      flex: 0 0 auto;
+    }
+    .method:not(.is-bank).is-selected::after {
+      border-color: #7958c0;
+      background: #7958c0;
+    }
+    .method.is-bank button {
+      min-height: 40px;
+      border: 0;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(90deg, #442686 0%, #7958c0 100%);
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .card-brands {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .bank-box {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .bank-item {
+      padding: 12px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #f0d7eb;
+    }
+    .bank-item span { display: block; color: #8a8398; font-size: 11px; font-weight: 900; }
+    .bank-item b { display: block; margin-top: 4px; font-size: 12px; overflow-wrap: anywhere; }
+    .file-upload {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px dashed rgba(68, 38, 134, .32);
+      background: rgba(255,255,255,.72);
+      color: #6b6478;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .reference-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    input {
+      min-height: 42px;
+      border: 1px solid #dfe4ee;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-weight: 700;
+    }
+    input[type="file"] {
+      padding: 8px;
+      background: #fff;
+      min-height: 44px;
+    }
+    .summary-list { display: grid; gap: 10px; }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f0edf5;
+      color: #6b6478;
+      font-weight: 800;
+    }
+    .summary-row strong { color: #17101f; font-weight: 900; text-align: end; }
+    .summary-total {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(90deg, #442686 0%, #7958c0 100%);
+      font-size: 22px;
+      font-weight: 900;
+      text-align: center;
+    }
+    .change-package-card {
+      margin: 12px 0 4px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #fff7fc;
+      border: 1px solid #ead8f5;
+    }
+    .change-package-card p {
+      margin: 0 0 10px;
+      color: #6b6478;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.7;
+    }
+    .change-package-link {
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      border-radius: 8px;
+      color: #442686;
+      background: #fff;
+      border: 1px solid rgba(68, 38, 134, .22);
+      text-decoration: none;
+      font-weight: 900;
+    }
+    .change-package-link:hover {
+      color: #fff;
+      background: linear-gradient(90deg, #442686 0%, #7958c0 100%);
+    }
+    .change-package-card.is-primary {
+      margin: 0 0 16px;
+      background: linear-gradient(180deg, #fff 0%, #fbf7ff 100%);
+    }
+    .change-package-card.is-primary p {
+      font-size: 13px;
+    }
+    .package-switcher {
+      display: grid;
+      gap: 12px;
+      margin: 0 0 16px;
+      padding: 14px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #fff 0%, #fbf7ff 100%);
+      border: 1px solid #ead8f5;
+    }
+    .package-switcher-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .package-switcher-head strong {
+      color: #17101f;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .billing-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 28px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #442686;
+      background: #f3edff;
+      border: 1px solid rgba(68, 38, 134, .14);
+      font-size: 11px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .package-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .package-choice {
+      min-height: 104px;
+      display: grid;
+      align-content: center;
+      gap: 8px;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #dfe4ee;
+      background: #fff;
+      color: #17101f;
+      text-decoration: none;
+      transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+    }
+    .package-choice:hover {
+      border-color: rgba(68, 38, 134, .42);
+      box-shadow: 0 10px 22px rgba(68, 38, 134, .1);
+      transform: translateY(-1px);
+    }
+    .package-choice.is-selected {
+      border-color: #7958c0;
+      box-shadow: inset 0 0 0 1px rgba(121, 88, 192, .5), 0 10px 22px rgba(68, 38, 134, .12);
+      background: linear-gradient(180deg, #fff 0%, #f8f4ff 100%);
+    }
+    .package-choice-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .package-choice-title {
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1.4;
+    }
+    .selected-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid #dfe4ee;
+      background: #fff;
+      box-shadow: inset 0 0 0 4px #fff;
+      flex: 0 0 auto;
+    }
+    .package-choice.is-selected .selected-dot {
+      border-color: #7958c0;
+      background: #7958c0;
+    }
+    .package-choice-price {
+      color: #442686;
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .package-choice-price small {
+      color: #6b6478;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .package-details-link {
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      border-radius: 8px;
+      color: #442686;
+      background: #fff;
+      border: 1px solid rgba(68, 38, 134, .22);
+      text-decoration: none;
+      font-weight: 900;
+    }
+    .package-details-link:hover {
+      color: #fff;
+      background: linear-gradient(90deg, #442686 0%, #7958c0 100%);
+    }
+    .message {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #e9f8ef;
+      color: #0f5132;
+      font-weight: 800;
+    }
+    .payment-feedback-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(23, 16, 31, .56);
+      backdrop-filter: blur(4px);
+    }
+    .payment-feedback-modal.is-closed {
+      display: none;
+    }
+    .payment-feedback-dialog {
+      width: min(520px, 100%);
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid rgba(68, 38, 134, .16);
+      box-shadow: 0 28px 80px rgba(24, 16, 52, .28);
+      overflow: hidden;
+    }
+    .payment-feedback-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      color: #fff;
+      background: linear-gradient(90deg, #442686 0%, #7958c0 100%);
+    }
+    .payment-feedback-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.5;
+    }
+    .payment-feedback-title i {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,.16);
+      flex: 0 0 auto;
+    }
+    .payment-feedback-close {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255,255,255,.32);
+      border-radius: 50%;
+      color: #fff;
+      background: rgba(255,255,255,.12);
+      cursor: pointer;
+    }
+    .payment-feedback-body {
+      display: grid;
+      gap: 12px;
+      padding: 22px;
+    }
+    .payment-feedback-message {
+      margin: 0;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: #f7f3ff;
+      color: #17101f;
+      border: 1px solid #ead8f5;
+      font-weight: 800;
+      line-height: 1.9;
+      text-align: center;
+    }
+    .payment-feedback-message.error,
+    .payment-feedback-message.danger {
+      background: #fff1f1;
+      border-color: #ffd5d5;
+      color: #8f1d1d;
+    }
+    .payment-feedback-action {
+      min-height: 44px;
+      border: 0;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(90deg, #442686 0%, #7958c0 100%);
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .payment-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(23, 16, 31, .54);
+      overflow-y: auto;
+    }
+    .payment-modal.is-open { display: flex; }
+    .payment-dialog {
+      width: min(640px, calc(100vw - 48px));
+      max-height: calc(100vh - 48px);
+      display: flex;
+      flex-direction: column;
+      margin: auto;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid rgba(68, 38, 134, .16);
+      box-shadow: 0 24px 70px rgba(24, 16, 52, .26);
+      overflow: hidden;
+    }
+    .payment-dialog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 22px;
+      color: #fff;
+      background: linear-gradient(90deg, #442686 0%, #7958c0 100%);
+      flex: 0 0 auto;
+    }
+    .payment-dialog-head h3 {
+      flex: 1;
+      margin: 0;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.5;
+    }
+    .payment-dialog-close {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255,255,255,.34);
+      border-radius: 50%;
+      color: #fff;
+      background: rgba(255,255,255,.12);
+      cursor: pointer;
+    }
+    .payment-dialog-body {
+      display: grid;
+      gap: 12px;
+      padding: 22px;
+      overflow-y: auto;
+    }
+    .payment-field {
+      display: grid;
+      gap: 7px;
+      color: #6b6478;
+      font-size: 12px;
+      font-weight: 900;
+      min-width: 0;
+    }
+    .payment-field input,
+    .payment-field select {
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      border: 1px solid #dfe4ee;
+      border-radius: 8px;
+      padding: 9px 12px;
+      background: #fff;
+      color: #17101f;
+      font-weight: 800;
+    }
+    .payment-field-grid {
+      display: grid;
+      grid-template-columns: 1fr 150px;
+      gap: 10px;
+    }
+    .is-hidden {
+      display: none !important;
+    }
+    .payment-submit {
+      min-height: 46px;
+      border: 0;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(90deg, #442686 0%, #7958c0 100%);
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .modal-note {
+      margin: 0;
+      color: #6b6478;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.8;
+    }
+    @media (max-width: 860px) {
+      .pay-hero, .pay-grid { display: block; }
+      .trial-pill { display: inline-flex; margin-top: 14px; }
+      .pay-grid .panel + .panel { margin-top: 18px; }
+      .methods, .bank-box, .reference-row, .package-choice-grid { grid-template-columns: 1fr; }
+      .payment-field-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .pay-shell { padding-top: 88px; }
+      .pay-hero { padding: 20px; }
+      .pay-hero h1 { font-size: 22px; }
+      .payment-modal { padding: 12px; align-items: flex-start; }
+      .payment-dialog { width: 100%; max-height: calc(100vh - 24px); }
+      .payment-dialog-head { padding: 16px; }
+      .payment-dialog-body { padding: 16px; }
+      .auth-language-switcher { top: 14px; left: 16px; right: 16px; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-language-switcher {% if LANGUAGE_BIDI %}auth-language-left{% else %}auth-language-right{% endif %}">
+    {% for lang in languages %}
+      {% if lang.code != LANGUAGE_CODE %}
+        <form action="{% url 'set_language' %}" method="post">
+          {% csrf_token %}
+          <input type="hidden" name="language" value="{{ lang.code }}">
+          <input type="hidden" name="next" value="{% if branch %}{% url 'subscription_payment' %}?branch_id={{ branch.id }}{% if package %}&package_id={{ package.id }}{% endif %}&subscription_type={{ subscription_type }}&lang={{ lang.code }}{% else %}{{ request.get_full_path }}{% endif %}">
+          <button type="submit" class="auth-language-btn">
+            {% if lang.code == "ar" %}العربية{% elif lang.code == "en" %}English{% elif lang.code == "tr" %}Türkçe{% else %}{{ lang.name_local }}{% endif %}
+          </button>
+        </form>
+      {% endif %}
+    {% endfor %}
+  </div>
+  <main class="pay-shell">
+    <section class="pay-hero">
+      <div>
+        <h1>{% if LANGUAGE_CODE == "en" %}SRB Subscription Payment{% elif LANGUAGE_CODE == "tr" %}SRB abonelik ödemesi{% else %}دفع اشتراك SRB{% endif %}</h1>
+        <p>{% if LANGUAGE_CODE == "en" %}Complete payment to reactivate your dashboard after the 7-day free trial ends.{% elif LANGUAGE_CODE == "tr" %}7 günlük ücretsiz deneme bittikten sonra paneli yeniden açmak için ödemeyi tamamlayın.{% else %}أكمل الدفع لإعادة فتح لوحة التحكم فوراً بعد انتهاء التجربة المجانية لمدة 7 أيام.{% endif %}</p>
+      </div>
+      <div class="trial-pill">{% if LANGUAGE_CODE == "en" %}Instant activation{% elif LANGUAGE_CODE == "tr" %}Anında aktivasyon{% else %}تفعيل فوري{% endif %}</div>
+    </section>
+
+    {% if messages %}
+      <div class="payment-feedback-modal" data-payment-feedback-modal role="dialog" aria-modal="true" aria-labelledby="paymentFeedbackTitle">
+        <div class="payment-feedback-dialog">
+          <div class="payment-feedback-head">
+            <div class="payment-feedback-title" id="paymentFeedbackTitle">
+              <i class="fa-solid fa-circle-check"></i>
+              {% if LANGUAGE_CODE == "en" %}Payment Confirmation{% elif LANGUAGE_CODE == "tr" %}Ödeme onayı{% else %}تأكيد الدفع{% endif %}
+            </div>
+            <button type="button" class="payment-feedback-close" data-close-payment-feedback aria-label="Close">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <div class="payment-feedback-body">
+            {% for message in messages %}
+              <p class="payment-feedback-message {{ message.tags|default:'success' }}">{{ message }}</p>
+            {% endfor %}
+            <button type="button" class="payment-feedback-action" data-close-payment-feedback>
+              {% if LANGUAGE_CODE == "en" %}Done{% elif LANGUAGE_CODE == "tr" %}Tamam{% else %}تم{% endif %}
+            </button>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    <section class="pay-grid">
+      <div class="panel">
+        <h2>{% if LANGUAGE_CODE == "en" %}Payment Methods{% elif LANGUAGE_CODE == "tr" %}Ödeme yöntemleri{% else %}طرق الدفع{% endif %}</h2>
+        {% if package_options %}
+          <div class="package-switcher">
+            <div class="package-switcher-head">
+              <strong>{% if LANGUAGE_CODE == "en" %}Choose the package to pay for{% elif LANGUAGE_CODE == "tr" %}Ödenecek paketi seçin{% else %}اختر الباقة التي تريد دفعها{% endif %}</strong>
+              <span class="billing-pill">
+                <i class="fa-solid fa-calendar-days"></i>
+                {% if subscription_type == "secondary" %}{% if LANGUAGE_CODE == "en" %}Yearly{% elif LANGUAGE_CODE == "tr" %}Yıllık{% else %}سنوي{% endif %}{% else %}{% if LANGUAGE_CODE == "en" %}Monthly{% elif LANGUAGE_CODE == "tr" %}Aylık{% else %}شهري{% endif %}{% endif %}
+              </span>
+            </div>
+            <div class="package-choice-grid">
+              {% for option in package_options %}
+                <a class="package-choice {% if option.is_selected %}is-selected{% endif %}" href="{{ option.select_url }}" aria-current="{% if option.is_selected %}true{% else %}false{% endif %}">
+                  <span class="package-choice-top">
+                    <span class="package-choice-title">
+                      {% if option.package.access_level == "premium" %}
+                        {% if LANGUAGE_CODE == "en" %}Premium Package{% elif LANGUAGE_CODE == "tr" %}Premium paket{% else %}الباقة الاحترافية{% endif %}
+                      {% else %}
+                        {% if LANGUAGE_CODE == "en" %}Basic Package{% elif LANGUAGE_CODE == "tr" %}Temel paket{% else %}الباقة الأساسية{% endif %}
+                      {% endif %}
+                    </span>
+                    <span class="selected-dot" aria-hidden="true"></span>
+                  </span>
+                  <span class="package-choice-price">
+                    {{ option.price|floatformat:"2" }} {% trans "sr" %}
+                    <small>/ {% if subscription_type == "secondary" %}{% if LANGUAGE_CODE == "en" %}year{% elif LANGUAGE_CODE == "tr" %}yıl{% else %}سنة{% endif %}{% else %}{% if LANGUAGE_CODE == "en" %}month{% elif LANGUAGE_CODE == "tr" %}ay{% else %}شهر{% endif %}{% endif %}</small>
+                  </span>
+                </a>
+              {% endfor %}
+            </div>
+            {% if change_package_url %}
+              <a class="package-details-link" href="{{ change_package_url }}">
+                <i class="fa-solid fa-list-check"></i>
+                {% if LANGUAGE_CODE == "en" %}View package details and features{% elif LANGUAGE_CODE == "tr" %}Paket detaylarını ve özelliklerini görüntüle{% else %}عرض تفاصيل ومميزات الباقات{% endif %}
+              </a>
+            {% endif %}
+          </div>
+        {% endif %}
+        <div class="methods">
+          <form class="method" method="post">
+            {% csrf_token %}
+          <input type="hidden" name="payment_method" value="card">
+          <input type="hidden" name="lang" value="{{ LANGUAGE_CODE }}">
+          <input type="hidden" name="package_id" value="{% if package %}{{ package.id }}{% endif %}">
+          <input type="hidden" name="subscription_type" value="{{ subscription_type }}">
+            <div class="method-head">
+              <span class="method-icon"><i class="fa-solid fa-credit-card"></i></span>
+              <span>
+                <strong>{% if LANGUAGE_CODE == "en" %}Visa / Mastercard{% elif LANGUAGE_CODE == "tr" %}Visa / Mastercard{% else %}Visa / Mastercard{% endif %}</strong>
+                <small>{% if LANGUAGE_CODE == "en" %}Pay now to reopen the salon immediately.{% elif LANGUAGE_CODE == "tr" %}Salonu hemen yeniden açmak için şimdi ödeyin.{% else %}ادفع الاشتراك الآن ليتم فتح الصالون مباشرة.{% endif %}</small>
+                <span class="payment-card-logos" aria-label="Visa Mastercard">
+                  <img class="payment-logo" src="{% static 'images/payment/visa.svg' %}" alt="Visa">
+                  <img class="payment-logo" src="{% static 'images/payment/mastercard.svg' %}" alt="Mastercard">
+                </span>
+              </span>
+            </div>
+            <button type="button" data-payment-modal="card">{% if LANGUAGE_CODE == "en" %}Pay and Activate{% elif LANGUAGE_CODE == "tr" %}Öde ve etkinleştir{% else %}إتمام الدفع والتفعيل{% endif %}</button>
+          </form>
+
+          <form class="method" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="payment_method" value="tabby">
+            <input type="hidden" name="lang" value="{{ LANGUAGE_CODE }}">
+            <input type="hidden" name="package_id" value="{% if package %}{{ package.id }}{% endif %}">
+            <input type="hidden" name="subscription_type" value="{{ subscription_type }}">
+            <div class="method-head">
+              <span class="method-icon"><i class="fa-solid fa-layer-group"></i></span>
+              <span>
+                <strong><img class="payment-logo payment-logo--tabby" src="{% static 'images/payment/tabby.svg' %}" alt="Tabby"></strong>
+                <small>{% if LANGUAGE_CODE == "en" %}Flexible payment with activation after confirmation.{% elif LANGUAGE_CODE == "tr" %}Onaydan sonra aktivasyon ile esnek ödeme.{% else %}خيار دفع مرن مع تفعيل الصالون بعد تأكيد العملية.{% endif %}</small>
+              </span>
+            </div>
+            <button type="button" data-payment-modal="tabby">{% if LANGUAGE_CODE == "en" %}Pay with Tabby{% elif LANGUAGE_CODE == "tr" %}Tabby ile öde{% else %}الدفع عبر Tabby{% endif %}</button>
+          </form>
+
+          <form class="method" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="payment_method" value="tamara">
+            <input type="hidden" name="lang" value="{{ LANGUAGE_CODE }}">
+            <input type="hidden" name="package_id" value="{% if package %}{{ package.id }}{% endif %}">
+            <input type="hidden" name="subscription_type" value="{{ subscription_type }}">
+            <div class="method-head">
+              <span class="method-icon"><i class="fa-solid fa-calendar-check"></i></span>
+              <span>
+                <strong><img class="payment-logo payment-logo--tamara" src="{% static 'images/payment/tamara.svg' %}" alt="Tamara"></strong>
+                <small>{% if LANGUAGE_CODE == "en" %}Use flexible payment and restore system access.{% elif LANGUAGE_CODE == "tr" %}Esnek ödeme kullanın ve sistem erişimini geri alın.{% else %}ادفع بطريقة مرنة ثم استعد الوصول للنظام.{% endif %}</small>
+              </span>
+            </div>
+            <button type="button" data-payment-modal="tamara">{% if LANGUAGE_CODE == "en" %}Pay with Tamara{% elif LANGUAGE_CODE == "tr" %}Tamara ile öde{% else %}الدفع عبر Tamara{% endif %}</button>
+          </form>
+
+          <form class="method" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="payment_method" value="mada">
+            <input type="hidden" name="lang" value="{{ LANGUAGE_CODE }}">
+            <input type="hidden" name="package_id" value="{% if package %}{{ package.id }}{% endif %}">
+            <input type="hidden" name="subscription_type" value="{{ subscription_type }}">
+            <div class="method-head">
+              <span class="method-icon"><i class="fa-solid fa-credit-card"></i></span>
+              <span>
+                <strong>{% if LANGUAGE_CODE == "en" %}Mada{% elif LANGUAGE_CODE == "tr" %}Mada{% else %}مدى{% endif %}</strong>
+                <small>{% if LANGUAGE_CODE == "en" %}Pay locally with Mada and activate after confirmation.{% elif LANGUAGE_CODE == "tr" %}Mada ile yerel ödeme yapın ve onaydan sonra etkinleştirin.{% else %}ادفع عبر مدى ثم يتم التفعيل بعد تأكيد العملية.{% endif %}</small>
+                <span class="card-brands" aria-label="Mada">
+                  <img class="payment-logo payment-logo--mada" src="{% static 'images/payment/mada.svg' %}" alt="Mada">
+                </span>
+              </span>
+            </div>
+            <button type="button" data-payment-modal="mada">{% if LANGUAGE_CODE == "en" %}Pay with Mada{% elif LANGUAGE_CODE == "tr" %}Mada ile öde{% else %}الدفع عبر مدى{% endif %}</button>
+          </form>
+
+          <form class="method" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="payment_method" value="apple_pay">
+            <input type="hidden" name="lang" value="{{ LANGUAGE_CODE }}">
+            <input type="hidden" name="package_id" value="{% if package %}{{ package.id }}{% endif %}">
+            <input type="hidden" name="subscription_type" value="{{ subscription_type }}">
+            <div class="method-head">
+              <span class="method-icon"><i class="fa-brands fa-apple"></i></span>
+              <span>
+                <strong><img class="payment-logo payment-logo--apple" src="{% static 'images/payment/apple-pay.svg' %}" alt="Apple Pay"></strong>
+                <small>{% if LANGUAGE_CODE == "en" %}Pay quickly with Apple Pay after confirmation.{% elif LANGUAGE_CODE == "tr" %}Onaydan sonra Apple Pay ile hızlı ödeme yapın.{% else %}ادفع بسرعة عبر Apple Pay بعد تأكيد العملية.{% endif %}</small>
+              </span>
+            </div>
+            <button type="button" data-payment-modal="apple_pay">{% if LANGUAGE_CODE == "en" %}Pay with Apple Pay{% elif LANGUAGE_CODE == "tr" %}Apple Pay ile öde{% else %}الدفع عبر Apple Pay{% endif %}</button>
+          </form>
+
+          <form class="method" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="payment_method" value="stc_pay">
+            <input type="hidden" name="lang" value="{{ LANGUAGE_CODE }}">
+            <input type="hidden" name="package_id" value="{% if package %}{{ package.id }}{% endif %}">
+            <input type="hidden" name="subscription_type" value="{{ subscription_type }}">
+            <div class="method-head">
+              <span class="method-icon"><i class="fa-solid fa-wallet"></i></span>
+              <span>
+                <strong><img class="payment-logo payment-logo--stc" src="{% static 'images/payment/stc-pay.svg' %}" alt="STC Pay"></strong>
+                <small>{% if LANGUAGE_CODE == "en" %}Use STC Pay and activate after confirmation.{% elif LANGUAGE_CODE == "tr" %}STC Pay kullanın ve onaydan sonra etkinleştirin.{% else %}ادفع عبر STC Pay ثم يتم التفعيل بعد التأكيد.{% endif %}</small>
+              </span>
+            </div>
+            <button type="button" data-payment-modal="stc_pay">{% if LANGUAGE_CODE == "en" %}Pay with STC Pay{% elif LANGUAGE_CODE == "tr" %}STC Pay ile öde{% else %}الدفع عبر STC Pay{% endif %}</button>
+          </form>
+
+          <form class="method is-bank" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="hidden" name="payment_method" value="bank_transfer">
+            <input type="hidden" name="payment_status" value="pending_review">
+            <input type="hidden" name="lang" value="{{ LANGUAGE_CODE }}">
+            <input type="hidden" name="package_id" value="{% if package %}{{ package.id }}{% endif %}">
+            <input type="hidden" name="subscription_type" value="{{ subscription_type }}">
+            <div class="method-head">
+              <span class="method-icon"><i class="fa-solid fa-building-columns"></i></span>
+              <span>
+                <strong>{% if LANGUAGE_CODE == "en" %}Bank Transfer{% elif LANGUAGE_CODE == "tr" %}Banka havalesi{% else %}تحويل بنكي{% endif %}</strong>
+                <small>{% if LANGUAGE_CODE == "en" %}Transfer the amount, upload the receipt, then send it for review.{% elif LANGUAGE_CODE == "tr" %}Tutarı transfer edin, dekontu yükleyin ve incelemeye gönderin.{% else %}حوّل المبلغ ثم ارفع الإيصال ليقوم فريق المبيعات أو الإدارة بمراجعته.{% endif %}</small>
+              </span>
+            </div>
+            <div class="bank-box">
+              <div class="bank-item"><span>{% if LANGUAGE_CODE == "en" %}Bank{% elif LANGUAGE_CODE == "tr" %}Banka{% else %}البنك{% endif %}</span><b>{{ bank_name }}</b></div>
+              <div class="bank-item"><span>{% if LANGUAGE_CODE == "en" %}Account name{% elif LANGUAGE_CODE == "tr" %}Hesap adı{% else %}اسم الحساب{% endif %}</span><b>{{ bank_account_name }}</b></div>
+              <div class="bank-item"><span>IBAN</span><b>{{ bank_iban }}</b></div>
+            </div>
+            <label class="file-upload">
+              <span><i class="fa-solid fa-paperclip"></i> {% if LANGUAGE_CODE == "en" %}Upload transfer receipt{% elif LANGUAGE_CODE == "tr" %}Transfer dekontunu yükle{% else %}رفع إيصال التحويل{% endif %}</span>
+              <input type="file" name="receipt_file" accept=".pdf,.png,.jpg,.jpeg,.webp" required>
+            </label>
+            <div class="reference-row">
+              <input type="text" name="reference" placeholder="{% if LANGUAGE_CODE == 'en' %}Transfer reference or note{% elif LANGUAGE_CODE == 'tr' %}Transfer referansı veya not{% else %}رقم العملية أو ملاحظة التحويل{% endif %}">
+              <button type="submit">{% if LANGUAGE_CODE == "en" %}Confirm and Activate{% elif LANGUAGE_CODE == "tr" %}Onayla ve etkinleştir{% else %}تأكيد الدفع والتفعيل{% endif %}</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <h2>{% if LANGUAGE_CODE == "en" %}Subscription Summary{% elif LANGUAGE_CODE == "tr" %}Abonelik özeti{% else %}ملخص الاشتراك{% endif %}</h2>
+        <div class="summary-list">
+          <div class="summary-row">
+            <span>{% if LANGUAGE_CODE == "en" %}Branch{% elif LANGUAGE_CODE == "tr" %}Şube{% else %}الفرع{% endif %}</span>
+            <strong>{% if branch %}{{ branch.name }}{% else %}{% if LANGUAGE_CODE == "en" %}Confirmed after review{% elif LANGUAGE_CODE == "tr" %}İncelemeden sonra onaylanır{% else %}يحدد بعد مراجعة الطلب{% endif %}{% endif %}</strong>
+          </div>
+          <div class="summary-row">
+            <span>{% if LANGUAGE_CODE == "en" %}Package{% elif LANGUAGE_CODE == "tr" %}Paket{% else %}الباقة{% endif %}</span>
+            <strong>
+              {% if package %}
+                {% if package.access_level == "premium" %}
+                  {% if LANGUAGE_CODE == "en" %}Premium Package{% elif LANGUAGE_CODE == "tr" %}Premium paket{% else %}الباقة الاحترافية{% endif %}
+                {% else %}
+                  {% if LANGUAGE_CODE == "en" %}Basic Package{% elif LANGUAGE_CODE == "tr" %}Temel paket{% else %}الباقة الأساسية{% endif %}
+                {% endif %}
+              {% else %}
+                SRB
+              {% endif %}
+            </strong>
+          </div>
+          <div class="summary-row">
+            <span>{% if LANGUAGE_CODE == "en" %}Subscription type{% elif LANGUAGE_CODE == "tr" %}Abonelik türü{% else %}نوع الاشتراك{% endif %}</span>
+            <strong>{% if subscription_type == "secondary" %}{% if LANGUAGE_CODE == "en" %}Yearly{% elif LANGUAGE_CODE == "tr" %}Yıllık{% else %}سنوي{% endif %}{% else %}{% if LANGUAGE_CODE == "en" %}Monthly{% elif LANGUAGE_CODE == "tr" %}Aylık{% else %}شهري{% endif %}{% endif %}</strong>
+          </div>
+          <div class="summary-row"><span>{% if LANGUAGE_CODE == "en" %}Price{% elif LANGUAGE_CODE == "tr" %}Fiyat{% else %}السعر{% endif %}</span><strong>{{ price|floatformat:"2" }} {% trans "sr" %}</strong></div>
+          <div class="summary-row"><span>{% if LANGUAGE_CODE == "en" %}VAT{% elif LANGUAGE_CODE == "tr" %}KDV{% else %}ضريبة القيمة المضافة{% endif %} {{ tax_percent|floatformat:"0" }}%</span><strong>{{ tax_amount|floatformat:"2" }} {% trans "sr" %}</strong></div>
+        </div>
+        <div class="summary-total">{{ total|floatformat:"2" }} {% trans "sr" %}</div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="payment-modal" id="paymentModal" aria-hidden="true">
+    <div class="payment-dialog" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+      <div class="payment-dialog-head">
+        <h3 id="paymentModalTitle">{% if LANGUAGE_CODE == "en" %}Complete Payment{% elif LANGUAGE_CODE == "tr" %}Ödemeyi tamamla{% else %}إتمام الدفع{% endif %}</h3>
+        <button type="button" class="payment-dialog-close" data-close-payment-modal aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form class="payment-dialog-body" method="post" id="gatewayPaymentForm">
+        {% csrf_token %}
+        <input type="hidden" name="payment_method" id="modalPaymentMethod" value="card">
+        <input type="hidden" name="payment_status" value="paid">
+        <input type="hidden" name="lang" value="{{ LANGUAGE_CODE }}">
+        <input type="hidden" name="package_id" value="{% if package %}{{ package.id }}{% endif %}">
+        <input type="hidden" name="subscription_type" value="{{ subscription_type }}">
+        <input type="hidden" name="card_brand" id="modalCardBrand">
+        <input type="hidden" name="card_last4" id="modalCardLast4">
+
+        <p class="modal-note" id="modalPaymentNote">
+          {% if LANGUAGE_CODE == "en" %}This screen is ready for API integration. Sensitive card data is not stored by SRB.{% elif LANGUAGE_CODE == "tr" %}Bu ekran API entegrasyonu için hazırdır. Hassas kart bilgileri SRB tarafından saklanmaz.{% else %}هذه الشاشة جاهزة للربط مع بوابة الدفع. لا يتم حفظ رقم البطاقة أو رمز CVV داخل SRB.{% endif %}
+        </p>
+
+        <label class="payment-field payment-card-field payment-brand-field">
+          {% if LANGUAGE_CODE == "en" %}Card type{% elif LANGUAGE_CODE == "tr" %}Kart türü{% else %}نوع البطاقة{% endif %}
+          <select id="visibleCardBrand">
+            <option value="visa">Visa</option>
+            <option value="mastercard">Mastercard</option>
+          </select>
+        </label>
+
+        <label class="payment-field payment-card-field">
+          {% if LANGUAGE_CODE == "en" %}Card holder name{% elif LANGUAGE_CODE == "tr" %}Kart üzerindeki isim{% else %}اسم حامل البطاقة{% endif %}
+          <input type="text" id="visibleCardHolder" autocomplete="cc-name" placeholder="{% if LANGUAGE_CODE == 'en' %}Name on card{% elif LANGUAGE_CODE == 'tr' %}Kart üzerindeki isim{% else %}الاسم كما يظهر على البطاقة{% endif %}">
+        </label>
+
+        <label class="payment-field payment-card-field">
+          {% if LANGUAGE_CODE == "en" %}Card number{% elif LANGUAGE_CODE == "tr" %}Kart numarası{% else %}رقم البطاقة{% endif %}
+          <input type="text" id="visibleCardNumber" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="0000 0000 0000 0000">
+        </label>
+
+        <div class="payment-field-grid payment-card-field">
+          <label class="payment-field">
+            {% if LANGUAGE_CODE == "en" %}Expiry date{% elif LANGUAGE_CODE == "tr" %}Son kullanma{% else %}تاريخ الانتهاء{% endif %}
+            <input type="text" id="visibleCardExpiry" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY">
+          </label>
+          <label class="payment-field">
+            CVV
+            <input type="password" id="visibleCardCvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="***">
+          </label>
+        </div>
+
+        <label class="payment-field payment-wallet-field is-hidden">
+          {% if LANGUAGE_CODE == "en" %}Mobile number{% elif LANGUAGE_CODE == "tr" %}Telefon numarası{% else %}رقم الجوال{% endif %}
+          <input type="tel" name="gateway_phone" id="gatewayPhone" placeholder="05xxxxxxxx">
+        </label>
+
+        <label class="payment-field payment-wallet-field is-hidden">
+          {% if LANGUAGE_CODE == "en" %}Customer note{% elif LANGUAGE_CODE == "tr" %}Müşteri notu{% else %}ملاحظة العميل{% endif %}
+          <input type="text" name="gateway_note" placeholder="{% if LANGUAGE_CODE == 'en' %}Optional note{% elif LANGUAGE_CODE == 'tr' %}İsteğe bağlı not{% else %}ملاحظة اختيارية{% endif %}">
+        </label>
+
+        <button type="submit" class="payment-submit" id="modalSubmitButton">
+          {% if LANGUAGE_CODE == "en" %}Pay and Activate{% elif LANGUAGE_CODE == "tr" %}Öde ve etkinleştir{% else %}إتمام الدفع والتفعيل{% endif %}
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var feedbackModal = document.querySelector('[data-payment-feedback-modal]');
+      if (!feedbackModal) return;
+
+      function closeFeedback() {
+        feedbackModal.classList.add('is-closed');
+      }
+
+      document.querySelectorAll('[data-close-payment-feedback]').forEach(function (button) {
+        button.addEventListener('click', closeFeedback);
+      });
+
+      feedbackModal.addEventListener('click', function (event) {
+        if (event.target === feedbackModal) closeFeedback();
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeFeedback();
+      });
+    })();
+
+    (function () {
+      var modal = document.getElementById('paymentModal');
+      var methodInput = document.getElementById('modalPaymentMethod');
+      var title = document.getElementById('paymentModalTitle');
+      var note = document.getElementById('modalPaymentNote');
+      var form = document.getElementById('gatewayPaymentForm');
+      var cardFields = Array.prototype.slice.call(document.querySelectorAll('.payment-card-field'));
+      var brandFields = Array.prototype.slice.call(document.querySelectorAll('.payment-brand-field'));
+      var walletFields = Array.prototype.slice.call(document.querySelectorAll('.payment-wallet-field'));
+      var cardNumber = document.getElementById('visibleCardNumber');
+      var cardExpiry = document.getElementById('visibleCardExpiry');
+      var cardCvv = document.getElementById('visibleCardCvv');
+      var cardBrand = document.getElementById('visibleCardBrand');
+      var hiddenBrand = document.getElementById('modalCardBrand');
+      var hiddenLast4 = document.getElementById('modalCardLast4');
+      var methodCards = Array.prototype.slice.call(document.querySelectorAll('.method:not(.is-bank)'));
+      if (methodCards[0]) methodCards[0].classList.add('is-selected');
+
+      function textFor(method) {
+        var labels = {
+          card: {
+            title: "{% if LANGUAGE_CODE == 'en' %}Visa / Mastercard Payment{% elif LANGUAGE_CODE == 'tr' %}Visa / Mastercard ödemesi{% else %}دفع Visa / Mastercard{% endif %}",
+            note: "{% if LANGUAGE_CODE == 'en' %}Enter card details. SRB will not store the full card number or CVV.{% elif LANGUAGE_CODE == 'tr' %}Kart bilgilerini girin. SRB tam kart numarasını veya CVV kodunu saklamaz.{% else %}أدخل بيانات البطاقة. لن يتم حفظ رقم البطاقة الكامل أو رمز CVV داخل SRB.{% endif %}"
+          },
+          mada: {
+            title: "{% if LANGUAGE_CODE == 'en' %}Mada Payment{% elif LANGUAGE_CODE == 'tr' %}Mada ödemesi{% else %}دفع مدى{% endif %}",
+            note: "{% if LANGUAGE_CODE == 'en' %}Enter Mada card details. SRB will not store the full card number or CVV.{% elif LANGUAGE_CODE == 'tr' %}Mada kart bilgilerini girin. SRB tam kart numarasını veya CVV kodunu saklamaz.{% else %}أدخل بيانات بطاقة مدى. لن يتم حفظ رقم البطاقة الكامل أو رمز CVV داخل SRB.{% endif %}"
+          },
+          tabby: {
+            title: "Tabby",
+            note: "{% if LANGUAGE_CODE == 'en' %}Enter the mobile number that will be used with Tabby. The real API can be connected here later.{% elif LANGUAGE_CODE == 'tr' %}Tabby için kullanılacak telefon numarasını girin. Gerçek API daha sonra buraya bağlanabilir.{% else %}أدخل رقم الجوال المستخدم مع Tabby. هذا المكان جاهز لاحقاً للربط مع API الحقيقي.{% endif %}"
+          },
+          tamara: {
+            title: "Tamara",
+            note: "{% if LANGUAGE_CODE == 'en' %}Enter the mobile number that will be used with Tamara. The real API can be connected here later.{% elif LANGUAGE_CODE == 'tr' %}Tamara için kullanılacak telefon numarasını girin. Gerçek API daha sonra buraya bağlanabilir.{% else %}أدخل رقم الجوال المستخدم مع Tamara. هذا المكان جاهز لاحقاً للربط مع API الحقيقي.{% endif %}"
+          },
+          apple_pay: {
+            title: "Apple Pay",
+            note: "{% if LANGUAGE_CODE == 'en' %}Confirm the mobile number that will be used with Apple Pay. The real API can be connected here later.{% elif LANGUAGE_CODE == 'tr' %}Apple Pay ile kullanılacak telefon numarasını onaylayın. Gerçek API daha sonra buraya bağlanabilir.{% else %}أكد رقم الجوال المستخدم مع Apple Pay. هذا المكان جاهز لاحقاً للربط مع API الحقيقي.{% endif %}"
+          },
+          stc_pay: {
+            title: "STC Pay",
+            note: "{% if LANGUAGE_CODE == 'en' %}Enter the mobile number that will be used with STC Pay. The real API can be connected here later.{% elif LANGUAGE_CODE == 'tr' %}STC Pay için kullanılacak telefon numarasını girin. Gerçek API daha sonra buraya bağlanabilir.{% else %}أدخل رقم الجوال المستخدم مع STC Pay. هذا المكان جاهز لاحقاً للربط مع API الحقيقي.{% endif %}"
+          }
+        };
+        return labels[method] || labels.card;
+      }
+
+      function toggleFields(method) {
+        var isCard = method === 'card' || method === 'mada';
+        cardFields.forEach(function (field) { field.classList.toggle('is-hidden', !isCard); });
+        brandFields.forEach(function (field) { field.classList.toggle('is-hidden', method === 'mada' || !isCard); });
+        walletFields.forEach(function (field) { field.classList.toggle('is-hidden', isCard); });
+        if (cardNumber) cardNumber.required = isCard;
+        if (cardExpiry) cardExpiry.required = isCard;
+        if (cardCvv) cardCvv.required = isCard;
+        var phone = document.getElementById('gatewayPhone');
+        if (phone) phone.required = !isCard;
+        if (cardBrand) {
+          cardBrand.value = 'visa';
+        }
+      }
+
+      function openModal(method) {
+        var copy = textFor(method);
+        methodInput.value = method;
+        title.textContent = copy.title;
+        note.textContent = copy.note;
+        toggleFields(method);
+        methodCards.forEach(function (card) {
+          var trigger = card.querySelector('[data-payment-modal]');
+          card.classList.toggle('is-selected', trigger && trigger.getAttribute('data-payment-modal') === method);
+        });
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      document.querySelectorAll('[data-payment-modal]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          openModal(button.getAttribute('data-payment-modal'));
+        });
+      });
+
+      document.querySelectorAll('[data-close-payment-modal]').forEach(function (button) {
+        button.addEventListener('click', closeModal);
+      });
+
+      modal.addEventListener('click', function (event) {
+        if (event.target === modal) closeModal();
+      });
+
+      if (cardNumber) {
+        cardNumber.addEventListener('input', function () {
+          var digits = cardNumber.value.replace(/\D/g, '').slice(0, 19);
+          cardNumber.value = digits.replace(/(.{4})/g, '$1 ').trim();
+          if (digits.charAt(0) === '4') {
+            cardBrand.value = 'visa';
+          } else if (/^5[1-5]/.test(digits) || /^2[2-7]/.test(digits)) {
+            cardBrand.value = 'mastercard';
+          }
+        });
+      }
+
+      if (cardExpiry) {
+        cardExpiry.addEventListener('input', function () {
+          var digits = cardExpiry.value.replace(/\D/g, '').slice(0, 4);
+          cardExpiry.value = digits.length > 2 ? digits.slice(0, 2) + '/' + digits.slice(2) : digits;
+        });
+      }
+
+      form.addEventListener('submit', function (event) {
+        if (methodInput.value === 'card' || methodInput.value === 'mada') {
+          var digits = (cardNumber.value || '').replace(/\D/g, '');
+          if (digits.length < 12 || !cardExpiry.value || !cardCvv.value) {
+            event.preventDefault();
+            alert("{% if LANGUAGE_CODE == 'en' %}Please complete card details.{% elif LANGUAGE_CODE == 'tr' %}Lütfen kart bilgilerini tamamlayın.{% else %}يرجى إكمال بيانات البطاقة.{% endif %}");
+            return;
+          }
+          hiddenBrand.value = methodInput.value === 'mada' ? 'mada' : cardBrand.value;
+          hiddenLast4.value = digits.slice(-4);
+          cardNumber.removeAttribute('name');
+          cardCvv.removeAttribute('name');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

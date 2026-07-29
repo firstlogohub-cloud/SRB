@@ -1,0 +1,70 @@
+{% load i18n %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% get_current_language as LANGUAGE_CODE %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE|default:'ar' }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if LANGUAGE_CODE == "ar" %}بيانات الاشتراك{% else %}Subscription Details{% endif %}</title>
+  {% include "subscriptions/public/_base_styles.html" %}
+</head>
+<body>
+  <main class="public-flow">
+    {% include "subscriptions/public/_language_switcher.html" %}
+    <section class="flow-hero">
+      <h1>{% if LANGUAGE_CODE == "ar" %}بيانات الاشتراك{% else %}Subscription Details{% endif %}</h1>
+      <p>{% if LANGUAGE_CODE == "ar" %}راجع الباقة المختارة وابدأ تجربة مجانية لمدة 7 أيام. الدفع سيكون بعد انتهاء التجربة من شاشة الدفع داخل النظام.{% else %}Review the selected package and start a 7-day free trial. Payment will be available after the trial from the in-system payment page.{% endif %}</p>
+    </section>
+    <section class="flow-card">
+      <div class="section-title">
+        <h2>{% if LANGUAGE_CODE == "ar" %}الخطوة الأخيرة{% else %}Final Step{% endif %}</h2>
+        <span class="step-badge">{% if LANGUAGE_CODE == "ar" %}الخطوة 5 من 5{% else %}Step 5 of 5{% endif %}</span>
+      </div>
+      <form action="{% url 'public_subscription_dates' %}" method="POST">
+        {% csrf_token %}
+        <div class="field-full">
+          <label>{% if LANGUAGE_CODE == "ar" %}الباقة المختارة{% else %}Selected package{% endif %}</label>
+          <div class="plan-grid">
+            {% for item in plan_items %}
+              {% with plan=item.package %}
+              <label class="plan-option" for="plan-{{ plan.id }}">
+                <input type="radio" data-price="{{ plan.price }}" name="plan" value="{{ plan.id }}" id="plan-{{ plan.id }}" checked required>
+                <span class="plan-card">
+                  <strong>{{ item.display.name }}</strong><br>
+                  <span>{% if LANGUAGE_CODE == "ar" %}تجربة 7 أيام مجانية{% else %}7-day free trial{% endif %}</span><br>
+                  <span>{{ plan.price }} {% trans 'sr' %} / {% if LANGUAGE_CODE == "ar" %}بعد التجربة{% else %}after trial{% endif %}</span>
+                </span>
+              </label>
+              {% endwith %}
+            {% endfor %}
+          </div>
+        </div>
+        <div class="form-grid" style="margin-top:18px">
+          <div>
+            <label for="from_date">{% trans 'from date' %}</label>
+            <input required type="date" value="{% now 'Y-m-d' %}" min="{% now 'Y-m-d' %}" name="date_from" id="from_date">
+          </div>
+          <input type="hidden" value="0" id="paid" name="paid">
+          <input type="hidden" value="0" name="tax_amount" id="tax_amount">
+        </div>
+        <div class="summary-row">
+          <div class="summary-item" id="price">{% if LANGUAGE_CODE == "ar" %}المستحق الآن: 0 ريال{% else %}Due now: 0 SR{% endif %}</div>
+          <div class="summary-item" id="tax">{% if LANGUAGE_CODE == "ar" %}مدة التجربة: 7 أيام{% else %}Trial: 7 days{% endif %}</div>
+          <div class="summary-item" id="total">{% if LANGUAGE_CODE == "ar" %}الدفع بعد التجربة{% else %}Pay after trial{% endif %}</div>
+        </div>
+        <div class="submit-row">
+          <a class="light-btn" href="{% url 'public_add_cashier' %}">{% trans "back" %}</a>
+          <button type="submit" class="primary-btn">{% if LANGUAGE_CODE == "ar" %}بدء التجربة المجانية{% else %}Start Free Trial{% endif %}</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script>
+    (function() {
+      document.getElementById("paid").value = "0";
+      document.getElementById("tax_amount").value = "0";
+    })();
+  </script>
+</body>
+</html>

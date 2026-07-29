@@ -16,52 +16,466 @@
     font-size: 12px;
     color: black;
   }
+  .renewal-panel {
+    background: linear-gradient(135deg, #faf8ff 0%, #f4effd 100%);
+    border: 1px solid #e5dcf7;
+    border-radius: 18px;
+    padding: 1.25rem;
+  }
+  .renewal-type {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    margin-bottom: 1rem;
+  }
+  .renewal-choice input,
+  .renewal-plan input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .renewal-choice label {
+    display: block;
+    padding: .8rem 1rem;
+    margin: 0;
+    border: 1px solid #d9ccef;
+    border-radius: 12px;
+    background: #fff;
+    color: #4b269f;
+    text-align: center;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .renewal-choice input:checked + label {
+    color: #fff;
+    border-color: #6840bd;
+    background: linear-gradient(135deg, #7a56d8 0%, #4b269f 100%);
+    box-shadow: 0 8px 18px rgba(75, 38, 159, .2);
+  }
+  .renewal-plans {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .renewal-plan label {
+    display: block;
+    min-height: 150px;
+    padding: 1rem;
+    margin: 0;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    background: #fff;
+    cursor: pointer;
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .renewal-plan label:hover {
+    transform: translateY(-2px);
+    border-color: #c8b5eb;
+  }
+  .renewal-plan input:checked + label {
+    color: #fff !important;
+    border-color: #6840bd;
+    background: linear-gradient(135deg, #7651cf 0%, #49238f 100%);
+    box-shadow: 0 10px 24px rgba(75, 38, 159, .16);
+  }
+  .renewal-plan input:checked + label *,
+  .renewal-plan input:checked + label .text-primary,
+  .renewal-plan input:checked + label .text-secondary,
+  .renewal-plan input:checked + label .renewal-plan-price,
+  .renewal-plan input:checked + label .renewal-plan-period {
+    color: #fff !important;
+  }
+  .renewal-summary {
+    margin: 1rem 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #fff;
+  }
+  @media (max-width: 767px) {
+    .renewal-plans { grid-template-columns: 1fr; }
+  }
+  .subscription-admin {
+    --srb-primary: #5f38b4;
+    --srb-primary-dark: #3f2187;
+    --srb-soft: #f7f4fc;
+    --srb-border: #e9e3f2;
+    --srb-text: #241b35;
+    --srb-muted: #817691;
+    min-height: 100vh;
+    padding: 2rem 0 4rem;
+    background:
+      radial-gradient(circle at 12% 4%, rgba(121, 88, 192, .12), transparent 24rem),
+      linear-gradient(180deg, #fbfaff 0%, #f7f5fb 100%);
+  }
+  .subscription-admin .container {
+    width: calc(100% - 3rem);
+    max-width: none;
+  }
+  .subscription-layout {
+    align-items: flex-start;
+    gap: 1.5rem 0;
+  }
+  .subscription-card,
+  .summary-card {
+    margin-top: 0 !important;
+    overflow: hidden;
+    border: 1px solid var(--srb-border) !important;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, .96);
+    box-shadow: 0 20px 50px rgba(48, 29, 82, .07);
+  }
+  .subscription-card .card-body,
+  .summary-card .card-body {
+    padding: 0 !important;
+  }
+  .subscription-card .card-header,
+  .summary-card .card-header {
+    display: none;
+  }
+  .branch-hero {
+    position: relative;
+    padding: 2rem !important;
+    margin: 0 !important;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(135deg, #32156f 0%, #6541b8 58%, #8363ca 100%);
+  }
+  .branch-hero::after {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    top: -130px;
+    left: -90px;
+    content: "";
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .08);
+  }
+  .branch-logo {
+    width: 130px;
+    height: 100px;
+    margin: 0 auto .9rem;
+    padding: 5px;
+    object-fit: contain;
+    object-position: center;
+    border: 4px solid rgba(255, 255, 255, .25);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 12px 28px rgba(24, 9, 56, .25);
+  }
+  .branch-hero h1 {
+    margin-bottom: .35rem;
+    color: #fff !important;
+    font-size: clamp(1.65rem, 3vw, 2.45rem);
+  }
+  .branch-hero h5 {
+    color: rgba(255, 255, 255, .75) !important;
+  }
+  .branch-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .45rem .8rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .12);
+    color: #fff;
+    font-size: .78rem;
+    font-weight: 700;
+  }
+  .branch-primary-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin: 1.1rem 0 0;
+  }
+  .branch-primary-actions .btn {
+    min-width: 135px;
+    margin: 0;
+    padding: .75rem 1.15rem;
+    border-radius: 12px;
+    font-weight: 700;
+    box-shadow: none;
+  }
+  .branch-primary-actions .btn-light {
+    color: var(--srb-primary-dark);
+    background: #fff;
+  }
+  .branch-primary-actions .btn-outline-light:hover {
+    color: #fff !important;
+    border-color: #fff;
+    background: rgba(255, 255, 255, .14);
+  }
+  .branch-primary-actions .btn-outline-light,
+  .branch-primary-actions .btn-outline-light:focus,
+  .branch-primary-actions .btn-outline-light:active {
+    color: #fff !important;
+  }
+  .branch-details-wrap,
+  .subscriptions-history {
+    padding: 1.5rem 2rem !important;
+  }
+  .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  .section-heading h5 {
+    margin: 0;
+    color: var(--srb-text) !important;
+  }
+  .branch-details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .85rem;
+  }
+  .detail-item {
+    padding: 1rem;
+    border: 1px solid var(--srb-border);
+    border-radius: 15px;
+    background: var(--srb-soft);
+  }
+  .detail-item i {
+    width: 34px;
+    height: 34px;
+    display: inline-grid;
+    place-items: center;
+    margin-bottom: .65rem;
+    border-radius: 10px;
+    color: var(--srb-primary);
+    background: #ebe3fa;
+  }
+  .detail-label {
+    display: block;
+    margin-bottom: .2rem;
+    color: var(--srb-muted);
+    font-size: .78rem;
+  }
+  .detail-value {
+    display: block;
+    color: var(--srb-text);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .subscriptions-history {
+    border-top: 1px solid var(--srb-border);
+  }
+  .subscriptions-history .table {
+    overflow: hidden;
+    border: 1px solid var(--srb-border);
+    border-radius: 14px;
+  }
+  .subscriptions-history thead th {
+    border: 0;
+    color: #665b73;
+    background: var(--srb-soft);
+    font-size: .75rem;
+  }
+  .subscriptions-history tbody td {
+    vertical-align: middle;
+    border-color: #f0ebf5;
+  }
+  .summary-card .card-body {
+    padding: 1.6rem 2rem !important;
+  }
+  .summary-title {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    margin-bottom: 1rem;
+    color: var(--srb-text);
+  }
+  .summary-title i {
+    width: 42px;
+    height: 42px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 13px;
+    color: #fff;
+    background: linear-gradient(135deg, #7a56d8, #4b269f);
+  }
+  .finance-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .55rem;
+  }
+  .finance-stat {
+    padding: 1.1rem .75rem;
+    border-radius: 13px;
+    text-align: center;
+    background: var(--srb-soft);
+  }
+  .finance-stat span {
+    display: block;
+    color: var(--srb-muted);
+    font-size: .72rem;
+  }
+  .finance-stat strong {
+    display: block;
+    margin-top: .2rem;
+    color: var(--srb-text);
+    font-size: 1.05rem;
+  }
+  .status-panel {
+    padding: 1rem;
+    margin-top: 1rem;
+    border: 1px solid var(--srb-border);
+    border-radius: 14px;
+  }
+  .status-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: .75rem;
+    color: var(--srb-text);
+    font-weight: 700;
+  }
+  .admin-actions {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr;
+    gap: .65rem;
+    margin-top: 1rem;
+  }
+  .admin-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    min-height: 44px;
+    margin: 0;
+    border-radius: 11px;
+  }
+  .admin-actions .wide {
+    grid-column: auto;
+  }
+  .subscription-sidebar .summary-card {
+    width: 100%;
+    border-top: 5px solid var(--srb-primary) !important;
+  }
+  .subscription-sidebar .summary-card .card-body {
+    display: grid;
+    grid-template-columns: minmax(240px, .8fr) minmax(420px, 1.5fr);
+    gap: 1.25rem 2rem;
+    align-items: center;
+  }
+  .subscription-sidebar .summary-title,
+  .subscription-sidebar .finance-grid {
+    grid-column: 1 / -1;
+  }
+  .subscription-sidebar .status-panel,
+  .subscription-sidebar .admin-actions {
+    margin-top: 0;
+  }
+  @media (max-width: 991px) {
+    .branch-details-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .subscription-sidebar .summary-card .card-body { grid-template-columns: 1fr; }
+    .subscription-sidebar .summary-title,
+    .subscription-sidebar .finance-grid { grid-column: auto; }
+    .admin-actions { grid-template-columns: 1fr 1fr; }
+    .admin-actions .wide { grid-column: 1 / -1; }
+  }
+  @media (max-width: 575px) {
+    .subscription-admin { padding-top: 1rem; }
+    .subscription-admin .container { width: calc(100% - 1rem); }
+    .branch-hero, .branch-details-wrap, .subscriptions-history { padding: 1.2rem !important; }
+    .branch-details-grid, .finance-grid, .admin-actions { grid-template-columns: 1fr; }
+    .admin-actions .wide { grid-column: auto; }
+    .finance-stat { text-align: start; }
+    .branch-primary-actions { flex-direction: column; }
+    .branch-primary-actions .btn { width: 100%; }
+    .branch-logo { width: 112px; height: 88px; }
+  }
 </style>
-<section>
+<section class="subscription-admin">
   <div class="page-header">
     <div class="container">
-       
-      <div class="row">            
-        <div class="col-xl-8 col-lg-8 col-md-8 d-flex flex-column">
-          <div class="card card-plain mt-5 {% if LANGUAGE_BIDI %}dir-rtl{%endif%} border" >
+
+      <div class="row subscription-layout">
+        <div class="col-12 d-flex flex-column subscription-main">
+          <div class="card card-plain {% if LANGUAGE_BIDI %}dir-rtl{%endif%} subscription-card" >
             <div class="card-header pb-0 text-left bg-transparent">             
               {% include "bookings/templates/booked.html" %}    
             </div>
             <div class="card-body pb-5 ">
-             <div class="row p-4">
+             <div class="row branch-hero">
+              <div class="col-12 text-center">
+                <span class="branch-eyebrow"><i class="fa fa-store"></i>{% if LANGUAGE_CODE == "ar" %}ملف الفرع{% else %}Branch profile{% endif %}</span>
               {% if branch.salon %}
               {% if branch.salon.logo %}
-              <p class="font-weight-bolder text-primary text-center p-0 m-0">
-                <img width="100" src="{{ MEDIA_URL }}/{{ branch.salon.logo }}" alt="">
-              </p>
+                <img class="branch-logo" src="{{ MEDIA_URL }}/{{ branch.salon.logo }}" alt="{{ branch.salon.name }}">
               {% endif %}
-              {% endif %} 
+              {% endif %}
                 <h1 class="font-weight-bolder text-primary text-center">{{ branch.name }}</h1>                    
                 <h5 class="font-weight-bolder text-secondary text-center">
                   {% if branch.salon %}
                   {{ branch.salon.name }}
                   {%endif%}
                 </h5>
-                  <p class="py-2 text-center">
-                    <a class="btn btn-primary" data-bs-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
+                  <div class="branch-primary-actions">
+                    <a class="btn btn-light" data-bs-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
+                      <i class="fa fa-sync-alt"></i>
                       {%  if branch.date_to == None and  branch.date_to == Null %}
                       {% trans 'add subscription' %}
                       {% else %}
                       {% trans 'renew subscription' %}
                       {% endif %}
                     </a>
-                  </p>
-                  <p class="py-2 text-center">
                     {%if manager is not None%}
-                    <a class="btn btn-primary btn-sm"  href="{% url 'login_as' manager.id %}" >{% trans "login" %}</a>
+                    <a class="btn btn-outline-light" href="{% url 'login_as' manager.id %}"><i class="fa fa-sign-in-alt"></i>{% trans "login" %}</a>
                     {%endif%}
-                  </p>
+                  </div>
+              </div>
+             </div>
                   <div class="collapse" id="collapseExample">
-                    <div class="card card-body p-2" style="background-color: #f0f0f0">
+                    <div class="card card-body renewal-panel">
                       <form action="{% url 'renew_subscription' %}" method="post">
-                        {% csrf_token %} 
-                      <div class="row">  
-                        <table>
+                        {% csrf_token %}
+                        <h4 class="text-center mb-3">{% if LANGUAGE_CODE == "ar" %}اختر الباقة ونوع الاشتراك{% else %}Choose package and subscription type{% endif %}</h4>
+                        <div class="renewal-type" role="radiogroup" aria-label="{% if LANGUAGE_CODE == 'ar' %}نوع الاشتراك{% else %}Subscription type{% endif %}">
+                          <div class="renewal-choice">
+                            <input type="radio" required name="subscription_type" value="monthly" id="renewal-monthly" checked>
+                            <label for="renewal-monthly">{% if LANGUAGE_CODE == "ar" %}اشتراك شهري{% else %}Monthly subscription{% endif %}</label>
+                          </div>
+                          <div class="renewal-choice">
+                            <input type="radio" required name="subscription_type" value="secondary" id="renewal-secondary">
+                            <label for="renewal-secondary">{% if LANGUAGE_CODE == "ar" %}اشتراك ثانوي{% else %}Secondary subscription{% endif %}</label>
+                          </div>
+                        </div>
+
+                        <div class="renewal-plans">
+                        {% for plan in plans %}
+                          <div class="renewal-plan">
+                            <input
+                              type="radio"
+                              required
+                              data-monthly-price="{{ plan.price }}"
+                              data-secondary-price="{{ plan.secondary_display_price }}"
+                              name="plan"
+                              value="{{ plan.id }}"
+                              id="renewal-plan-{{ plan.id }}"
+                            >
+                            <label for="renewal-plan-{{ plan.id }}">
+                              <h5 class="text-primary text-center font-weight-bolder">{{ plan.name }}</h5>
+                              <p class="text-center mb-1">
+                                <span class="h2 font-weight-bolder renewal-plan-price">{{ plan.price|floatformat:2 }}</span>
+                                {% trans 'sr' %}
+                              </p>
+                              <p class="text-secondary text-center mb-0 renewal-plan-period">
+                                {% if LANGUAGE_CODE == "ar" %}لمدة {{ plan.days }} يومًا{% else %}For {{ plan.days }} days{% endif %}
+                              </p>
+                            </label>
+                          </div>
+                        {% empty %}
+                          <div class="alert alert-warning w-100">
+                            {% if LANGUAGE_CODE == "ar" %}لا توجد باقات مفعّلة للتجديد. فعّل الباقات من إدارة الباقات أولًا.{% else %}No renewal packages are enabled. Enable packages in package management first.{% endif %}
+                          </div>
+                        {% endfor %}
+                        </div>
+
+                        <div class="renewal-summary table-responsive">
+                        <table class="table mb-0">
                           <tr>
                             <td align="center">{% trans "price" %}</td>
                             <td align="center">{% trans "vat_amount" %}</td>
@@ -72,32 +486,9 @@
                             <td id="tax" align="center"></td>
                             <td id="total" align="center"></td>
                           </tr>
-                        </table>      
-                                                
-                        {% for plan in plans %}
-                        <div class="col-xl-4 col-md-4 col-lg-4 col-sm-12 col-xs-12 mb-xl-0 mt-2">
-                          <input type="radio" required data-price="{{plan.price}}" name="plan" value="{{plan.id}}" id="{{plan.id}}" class="service-image invisible" />
-                          <label class="service-image border border-secondary border-0" for="{{plan.id}}">
-                              <div class="card bg-white">
-                                  <div class="card-body p-1 py-3">
-                                    <div class="row">
-                                      <div class="col-12">
-                                        <div class="numbers">
-                                          <h5 class="font-weight-bolder mb-0">
-                                            <h5 class="text-info text-center mb-0">{{plan.name}}</h5> 
-                                            <p class="p-0 m-0"><span class="h2 font-weight-bolder">{{plan.days}}</span> <span>{% trans 'days' %}</span></p>
-                                            <p class="p-0 m-0">{{plan.price}} {% trans 'sr' %}</p>
-                                          </h5>
-                                        </div>
-                                      </div>                                   
-                                    </div>
-                                  </div>
-                                </div>
-                          </label>
+                        </table>
                         </div>
-                        {% endfor %}
-                      </div>
-                      <div class="row"> 
+                      <div class="row">
                           <div class="col-xl-6 col-md-6 col-lg-6 col-sm-12 col-xs-12 mb-xl-0 mt-2">                          
                             <div class="form-group">
                               <label for="to_date" class="p-0 m-0">{% trans 'paid' %}</label>
@@ -117,67 +508,57 @@
                           {% endif %}
                           <!-- </div> -->
                           <div class="col-12">
-                            <button class="btn btn-primary" onclick="return validate();" type="submit">{% trans 'save' %}</button>
+                            <button class="btn btn-primary w-100" onclick="return validate();" type="submit">
+                              {% if LANGUAGE_CODE == "ar" %}تجديد الاشتراك{% else %}Renew subscription{% endif %}
+                            </button>
                           </div>               
                       </div>
                     </form>  
                     </div>                 
                     </div>
                   </div>
-                <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12 p-4">
-                <div class="table-responsive">
-                  <table class="table table-hover align-items-center mb-0">                    
-                  <tbody>                    
-                  <tr>
-                      <td><h6 class="font-weight-bolder">{% trans 'location' %}</h6>
-                      <span class="text-secondary">{{ branch.location }}</span>
-                      </td>
-                      <td ><h6 class="font-weight-bolder">{% trans 'booking status' %}</h6>
-                      <span class="text-secondary">
-                        {% if branch.booking_status %}
-                        {% trans 'yes' %}
-                        {% else %}
-                        {% trans 'no' %}
-                        {% endif %}
-                      </span>
-                      </td>
-                  </tr>
-                  <tr>
-                    <td ><h6 class="font-weight-bolder">{% trans 'gender type' %}</h6>
-                      <span class="text-secondary">
-                        {% if branch.gender_type == 'm' %}
-                        {% trans 'male' %}
-                        {% else %}
-                        {% trans 'female' %}
-                        {% endif %}
-                      </span>
-                      </td>
-                      <td ><h6 class="font-weight-bolder">{% trans 'latitude' %}</h6>
-                        <span class="text-secondary">{{ branch.lat }}</span>
-                      </td>
-                  </tr>
-                  <tr>
-                    <td ><h6 class="font-weight-bolder">{% trans 'longitude' %}</h6>
-                      <span class="text-secondary">{{ branch.longt }}</span>
-                    </td> 
-                    <td  colspan="2"><h6 class="font-weight-bolder">{% trans 'valid until' %}</h6>
-                      <span class="text-secondary">
-                        {% if branch.date_to %}
-                        {{ branch.date_to }}
-                        {% else %}
-                        {{ '....' }}
-                        {% endif %}
-                      </span>
-                    </td>                  
-                  </tr>
-              </tbody>
-                  </table>
-              </div>
-              </div> 
-              <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12 px-4">
-                <h5 class="font-weight-bolder text-primary">{% trans 'subscriptions' %} </h5>
-              </div> 
-              <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12 px-4">
+                <div class="col-12 branch-details-wrap">
+                  <div class="section-heading">
+                    <h5 class="font-weight-bolder"><i class="fa fa-info-circle text-primary me-2"></i>{% if LANGUAGE_CODE == "ar" %}بيانات الفرع{% else %}Branch details{% endif %}</h5>
+                  </div>
+                  <div class="branch-details-grid">
+                    <div class="detail-item">
+                      <i class="fa fa-map-marker-alt"></i>
+                      <span class="detail-label">{% trans 'location' %}</span>
+                      <span class="detail-value">{{ branch.location|default:"—" }}</span>
+                    </div>
+                    <div class="detail-item">
+                      <i class="fa fa-calendar-check"></i>
+                      <span class="detail-label">{% trans 'booking status' %}</span>
+                      <span class="detail-value">{% if branch.booking_status %}{% trans 'yes' %}{% else %}{% trans 'no' %}{% endif %}</span>
+                    </div>
+                    <div class="detail-item">
+                      <i class="fa fa-venus-mars"></i>
+                      <span class="detail-label">{% trans 'gender type' %}</span>
+                      <span class="detail-value">{% if branch.gender_type == 'male' or branch.gender_type == 'm' %}{% trans 'male' %}{% else %}{% trans 'female' %}{% endif %}</span>
+                    </div>
+                    <div class="detail-item">
+                      <i class="fa fa-map-pin"></i>
+                      <span class="detail-label">{% trans 'latitude' %}</span>
+                      <span class="detail-value">{{ branch.lat|default:"—" }}</span>
+                    </div>
+                    <div class="detail-item">
+                      <i class="fa fa-location-arrow"></i>
+                      <span class="detail-label">{% trans 'longitude' %}</span>
+                      <span class="detail-value">{{ branch.longt|default:"—" }}</span>
+                    </div>
+                    <div class="detail-item">
+                      <i class="fa fa-hourglass-half"></i>
+                      <span class="detail-label">{% trans 'valid until' %}</span>
+                      <span class="detail-value">{% if branch.date_to %}{{ branch.date_to }}{% else %}—{% endif %}</span>
+                    </div>
+                  </div>
+                </div>
+              <div class="col-12 subscriptions-history">
+                <div class="section-heading">
+                  <h5 class="font-weight-bolder"><i class="fa fa-history text-primary me-2"></i>{% trans 'subscriptions' %}</h5>
+                  <span class="badge bg-light text-primary">{{ subscriptions|length }}</span>
+                </div>
                 {% if  subscriptions.count > 0 %}
                 <div class="table-responsive">
                 <table class="table w-100">
@@ -238,97 +619,90 @@
             </div>
           </div>
         
-        <div class="col-xl-4 col-lg-4 col-md-4 d-flex flex-column mx-auto">
-          
+        <div class="col-12 d-flex flex-column subscription-sidebar">
           <div class="row">
-            <div class="col-xl-12 col-lg-12 col-md-12 d-flex flex-column mx-auto">
-              <div class="card card-plain mt-5 {% if LANGUAGE_BIDI %}dir-rtl{%endif%} border" >
-                <div class="card-header pb-0 text-left bg-transparent">             
-                  <!-- <h1 class="font-weight-bolder text-primary text-center">Emily Figueroa</h1> -->
-                </div>
-                <div class="card-body pb-5 ">
-                 <div class="row">
-                  <div class="col-12">
-                    <h3 class="font-weight-bolder text-primary text-center pb-4">{% trans "payments" as rel %}{{ rel|upper }}</h3>
-                    {% if branch.date_to != Null   %}
-                    <table class="w-100">
-                      <tr>
-                        <td align="center">{% trans 'total' %}</td>
-                        <td align="center">{% trans 'paid' %}</td>
-                        <td align="center">{% trans 'remaining' %}</td>
-                      </tr>
-                      <tr>
-                        <td align="center"><h4 class="font-weight-bolder text-primary text-center">{{ sub_total_due|floatformat:2 }}</h4></td>
-                        <td align="center"><h4 class="font-weight-bolder text-primary text-center">{{ sub_total_paid|floatformat:2 }}</h4></td>
-                        <td align="center"><h4 class="font-weight-bolder text-primary text-center">{{ sub_total_due|sub:sub_total_paid|floatformat:2 }}</h4></td>
-                      </tr>
-                      {% if sub_total_due > 0 %}
-                      <tr>
-                        <td colspan="3">
-                          <div class="progress">
-                            <div class="progress-bar progress-bar-striped bg-success mt-0" role="progressbar" style="width: {{ sub_total_paid|div:sub_total_due|mul:100|floatformat:'0' }}%;"  aria-valuemin="0" aria-valuemax="100">
-                              {{ sub_total_paid|div:sub_total_due|mul:100|floatformat:'0' }}% {% trans 'paid' %}
-                            </div>
-                          </div>
-                        </td>
-                      </tr>
-                      {% endif %}                     
-                      <tr>
-                        <td colspan="3">
-                          <h3 class="font-weight-bolder text-primary text-center pt-5">{% trans "subscription" as rel %}{{ rel|upper }}</h3>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td colspan="3" id="status_bar"></td>
-                      </tr>
-                    </table>
-                    {% else %}
-                      <table class="w-100">
-                        <tr>
-                          <td class="2" align="center">
-                            <a data-bs-toggle="collapse" href="#collapseExample"  aria-expanded="false" aria-controls="collapseExample">
-                              <img src="{{ MEDIA_URL }}images/tears.gif" class="w-100" alt="" >
-                            </a>
-                          </td>
-                        </tr>
-                        
-                      </table>
-                    {% endif %}
+            <div class="col-12 d-flex flex-column">
+              <div class="card card-plain {% if LANGUAGE_BIDI %}dir-rtl{%endif%} summary-card">
+                <div class="card-header"></div>
+                <div class="card-body">
+                  <div class="summary-title">
+                    <i class="fa fa-wallet"></i>
+                    <div>
+                      <h5 class="mb-0 font-weight-bolder">{% trans "payments" %}</h5>
+                      <small class="text-secondary">{% if LANGUAGE_CODE == "ar" %}ملخص الحساب والاشتراك{% else %}Account and subscription summary{% endif %}</small>
+                    </div>
                   </div>
-                  <div class="col-12 pt-5">
-                    <!-- <h3 class="font-weight-bolder text-primary text-center pb-4">{% trans "update branch" as rel %}{{ rel|upper }}</h3> -->
-                    <p class="py-2 text-center">
-                      <a class="btn btn-primary"  href="{% url 'update_branch' branch.slug %}" >
-                        {% trans 'update branch' %}
+
+                  <div class="finance-grid">
+                    <div class="finance-stat">
+                      <span>{% trans 'total' %}</span>
+                      <strong>{{ sub_total_due|floatformat:2 }}</strong>
+                    </div>
+                    <div class="finance-stat">
+                      <span>{% trans 'paid' %}</span>
+                      <strong class="text-success">{{ sub_total_paid|floatformat:2 }}</strong>
+                    </div>
+                    <div class="finance-stat">
+                      <span>{% trans 'remaining' %}</span>
+                      <strong class="text-danger">{{ sub_total_due|sub:sub_total_paid|floatformat:2 }}</strong>
+                    </div>
+                  </div>
+
+                  {% if sub_total_due > 0 %}
+                  <div class="mt-3">
+                    <div class="d-flex justify-content-between mb-2">
+                      <small class="text-secondary">{% if LANGUAGE_CODE == "ar" %}نسبة السداد{% else %}Payment progress{% endif %}</small>
+                      <small class="font-weight-bolder">{{ sub_total_paid|div:sub_total_due|mul:100|floatformat:'0' }}%</small>
+                    </div>
+                    <div class="progress">
+                      <div class="progress-bar bg-success mt-0" role="progressbar" style="width: {{ sub_total_paid|div:sub_total_due|mul:100|floatformat:'0' }}%;" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                  </div>
+                  {% endif %}
+
+                  <div class="status-panel">
+                    <div class="status-panel-header">
+                      <span><i class="fa fa-shield-alt text-primary me-2"></i>{% trans "subscription" %}</span>
+                      {% if branch.date_to and not flag %}
+                        <span class="badge bg-success">{% if LANGUAGE_CODE == "ar" %}مفعّل{% else %}Active{% endif %}</span>
+                      {% elif branch.date_to %}
+                        <span class="badge bg-danger">{% if LANGUAGE_CODE == "ar" %}منتهي{% else %}Expired{% endif %}</span>
+                      {% else %}
+                        <span class="badge bg-danger">{% if LANGUAGE_CODE == "ar" %}غير مفعّل{% else %}Inactive{% endif %}</span>
+                      {% endif %}
+                    </div>
+                    {% if branch.date_to %}
+                      <div id="status_bar"></div>
+                    {% else %}
+                      <a class="btn btn-primary w-100 mb-0" data-bs-toggle="collapse" href="#collapseExample">
+                        {% trans 'add subscription' %}
                       </a>
-                    </p>
-                  </div>
-                  
-                 </div>
-                 
-                 <div class="row">
-                  <div class="col-12 text-center">
-                    {% if manager != None  %}
-                    <a class="btn btn-primary btn-sm"  href="{% url 'update_subscription_user' manager.id %}" >
-                      {% trans "salon manager" as rel %}{{ rel|upper }}
-                    </a>
-                    {% else %}
-                     <a class="btn btn-primary btn-sm"  href="{% url 'add_manager_if_not_exist' branch.id %}" >
-                      {% trans 'add manager' %}
-                    </a>
-                    {% endif %}
-                    {% if cachier is not None  %}
-                    <a class="btn btn-primary btn-sm"  href="{% url 'update_subscription_user' cachier.id %}" >
-                      {% trans "salon cashier" as rel %}{{ rel|upper }}
-                    </a>
-                    {% else %}
-                     <a class="btn btn-primary btn-sm"  href="{% url 'add_cashier_if_not_exist' branch.id %}" >
-                      {% trans 'add cashier' %}
-                    </a>
                     {% endif %}
                   </div>
-                </div>
-                 
+
+                  <div class="admin-actions">
+                    <a class="btn btn-primary wide" href="{% url 'update_branch' branch.slug %}">
+                      <i class="fa fa-edit"></i>{% trans 'update branch' %}
+                    </a>
+                    {% if manager != None %}
+                      <a class="btn btn-outline-primary" href="{% url 'update_subscription_user' manager.id %}">
+                        <i class="fa fa-user-tie"></i>{% trans "salon manager" %}
+                      </a>
+                    {% else %}
+                      <a class="btn btn-outline-primary" href="{% url 'add_manager_if_not_exist' branch.id %}">
+                        <i class="fa fa-user-plus"></i>{% trans 'add manager' %}
+                      </a>
+                    {% endif %}
+                    {% if cachier is not None %}
+                      <a class="btn btn-outline-primary" href="{% url 'update_subscription_user' cachier.id %}">
+                        <i class="fa fa-cash-register"></i>{% trans "salon cashier" %}
+                      </a>
+                    {% else %}
+                      <a class="btn btn-outline-primary" href="{% url 'add_cashier_if_not_exist' branch.id %}">
+                        <i class="fa fa-user-plus"></i>{% trans 'add cashier' %}
+                      </a>
+                    {% endif %}
+                  </div>
                 </div>
               </div>
             </div>
@@ -361,10 +735,94 @@
 <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
 <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-$(document).ready(function(){var t=parseInt("{{ tax_percent }}");$("input:radio").change(function(){$("#paid").val(""),price=Number($(this).data("price")).toFixed(1),vat=Number(price*(t/100)).toFixed(1),total=(Number(vat)+parseFloat(price)).toFixed(1),$("#price").html('<span class="h5 font-weight-bolder" >'+price+"</span>"),$("#tax").html('<span class="h5 font-weight-bolder" >'+vat+"</span>"),$("#total").html('<span class="h3 font-weight-bolder bind-total" >'+total+"</span>"),$("#paid").attr("max",total),$("#tax_amount").val(vat)}),$("body").on("click",".bind-total",function(){$("#paid").val($(this).html())}),loadStatusBar()});
-function validate(){return!($('input[name="plan"]:checked').length<1)||(Swal.fire({position:"top-end",icon:"error",title:'{% trans "select a plan" %}',showConfirmButton:!1,timer:1500}),!1)}
+$(document).ready(function(){
+  var taxPercent = Number("{{ tax_percent }}");
+
+  function updateRenewalSummary() {
+    var selectedPlan = $('input[name="plan"]:checked');
+    var subscriptionType = $('input[name="subscription_type"]:checked').val() || "monthly";
+    var isSecondary = subscriptionType === "secondary";
+
+    $(".renewal-plan input").each(function(){
+      var planInput = $(this);
+      var price = Number(isSecondary ? planInput.data("secondary-price") : planInput.data("monthly-price"));
+      var planCard = planInput.closest(".renewal-plan");
+      planCard.find(".renewal-plan-price").text(price.toFixed(2));
+      planCard.find(".renewal-plan-period").text(
+        isSecondary
+          ? '{% if LANGUAGE_CODE == "ar" %}لمدة 365 يومًا{% else %}For 365 days{% endif %}'
+          : '{% if LANGUAGE_CODE == "ar" %}اشتراك شهري{% else %}Monthly subscription{% endif %}'
+      );
+    });
+
+    if (!selectedPlan.length) {
+      $("#price, #tax, #total").empty();
+      $("#tax_amount").val("");
+      return;
+    }
+
+    var price = Number(isSecondary ? selectedPlan.data("secondary-price") : selectedPlan.data("monthly-price"));
+    var vat = price * (taxPercent / 100);
+    var total = price + vat;
+    $("#paid").val("").attr("max", total.toFixed(2));
+    $("#price").html('<span class="h5 font-weight-bolder">' + price.toFixed(2) + "</span>");
+    $("#tax").html('<span class="h5 font-weight-bolder">' + vat.toFixed(2) + "</span>");
+    $("#total").html('<span class="h3 font-weight-bolder bind-total">' + total.toFixed(2) + "</span>");
+    $("#tax_amount").val(vat.toFixed(2));
+  }
+
+  $('input[name="plan"], input[name="subscription_type"]').on("change", updateRenewalSummary);
+  $("body").on("click", ".bind-total", function() {
+    $("#paid").val($(this).text());
+  });
+  updateRenewalSummary();
+  loadStatusBar();
+});
+function validate(){
+  if ($('input[name="plan"]:checked').length < 1) {
+    Swal.fire({position:"top-end",icon:"error",title:'{% trans "select a plan" %}',showConfirmButton:false,timer:1500});
+    return false;
+  }
+  if ($('input[name="subscription_type"]:checked').length < 1) {
+    Swal.fire({position:"top-end",icon:"error",title:'{% if LANGUAGE_CODE == "ar" %}اختر نوع الاشتراك{% else %}Select a subscription type{% endif %}',showConfirmButton:false,timer:1500});
+    return false;
+  }
+  return true;
+}
 function makePayment(a,e,t){$("#reck_total").val(a),$("#reck_subscription_id").val(t),Swal.fire({text:'{% trans "balance : " %}'+(a-e),input:"number",showCancelButton:!0,inputValue:a-e,inputAttributes:{min:1,max:a-e},inputValidator:n=>new Promise(t=>{$("#reck_paid").val(n),Number(n)>Number(a-e)||""==n?t('{% trans "invalid amount" %}'):$("#reckoning_form").submit()})}).then(function(t){t.value&&$("#total").val()})}
-function loadStatusBar(){var a,e='{{ branch.date_to|date:"Y-m-d" }}';sub_days=parseInt(getDateDiffs(e,'{{ branch.date_from|date:"Y-m-d" }}')),a=(new Date).toISOString().slice(0,10),remaining_days=parseInt(getDateDiffs(e,a)),status_label=remaining_days<0?(percent=100,bg_color="bg-danger",remaining_days=0,'{% trans "expired" %}'):0==remaining_days?(percent=1,bg_color="bg-danger",'{% trans "today" %}'):(percent=parseInt(remaining_days/sub_days*100),bg_color=getBgColor(percent),remaining_days+' {% trans "days remaining" %}'),document.getElementById("status_bar").innerHTML='<div class="progress w-100 bg-muted"><div class="mt-0 progress-bar '+bg_color+'" role="progressbar" style="width: '+percent+'%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">'+percent+'%</div></div><small style="font-size:12px">'+status_label+"</small>"}
+function loadStatusBar(){
+  var statusBar = document.getElementById("status_bar");
+  var dateTo = '{{ branch.date_to|date:"Y-m-d" }}';
+  var dateFrom = '{{ branch.date_from|date:"Y-m-d" }}';
+  if (!statusBar || !dateTo) return;
+
+  var today = new Date().toISOString().slice(0, 10);
+  var subscriptionDays = Math.max(1, parseInt(getDateDiffs(dateTo, dateFrom), 10) || 1);
+  var remainingDays = parseInt(getDateDiffs(dateTo, today), 10);
+  var percent;
+  var color;
+  var label;
+
+  if (remainingDays < 0) {
+    percent = 100;
+    color = "bg-danger";
+    label = '{% trans "expired" %}';
+  } else if (remainingDays === 0) {
+    percent = 1;
+    color = "bg-danger";
+    label = '{% trans "today" %}';
+  } else {
+    percent = Math.max(1, Math.min(100, parseInt(remainingDays / subscriptionDays * 100, 10)));
+    color = getBgColor(percent);
+    label = remainingDays + ' {% trans "days remaining" %}';
+  }
+
+  statusBar.innerHTML =
+    '<div class="progress w-100 bg-muted"><div class="mt-0 progress-bar ' + color +
+    '" role="progressbar" style="width:' + percent +
+    '%" aria-valuenow="' + percent + '" aria-valuemin="0" aria-valuemax="100"></div></div>' +
+    '<small class="d-block mt-2 text-secondary">' + label + "</small>";
+}
 function getDateDiffs(e,t){return e<t?-1:(e=new Date(e),t=new Date(t),e=Math.abs(t-e),Math.ceil(e/864e5))}
 function getBgColor(g){switch(!(bg="")){case 70<=g:bg="bg-success";break;case 40<=g&&g<70:bg="bg-info";break;case 20<=g&&g<40:bg="bg-warning";break;default:bg="bg-danger"}return bg}
  
